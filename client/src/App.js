@@ -12,6 +12,7 @@ const AuthPage = lazy(() => import("./Pages/auth/AuthPage"));
 const Privacy = lazy(() => import("./Pages/site/ContentPages").then(m => ({ default: m.Privacy })));
 const Terms = lazy(() => import("./Pages/site/ContentPages").then(m => ({ default: m.Terms })));
 const HallOfFame = lazy(() => import("./Pages/site/HallOfFame"));
+const BrandKit = lazy(() => import("./Pages/site/BrandKit"));
 const NotFound = lazy(() => import("./Pages/site/ContentPages").then(m => ({ default: m.NotFound })));
 
 const TeacherPortal = lazy(() => import("./Pages/teacher/TeacherPortal"));
@@ -47,6 +48,7 @@ function App() {
               <Route path="/signin" element={<AuthPage tab="in" />} />
               <Route path="/register" element={<AuthPage tab="up" />} />
               <Route path="/hall-of-fame" element={<HallOfFame />} />
+              {process.env.NODE_ENV !== "production" && <Route path="/brand" element={<BrandKit />} />}
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               {Object.entries(SECTION_REDIRECTS).map(([path, id]) => (

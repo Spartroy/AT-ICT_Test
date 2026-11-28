@@ -4,7 +4,6 @@ import Seo from '../../components/Seo';
 import { useStories } from '../../context/StoriesContext';
 import useMediaQuery, { useReducedMotion } from '../../hooks/useMediaQuery';
 import tutorPhoto from '../../assets/PP.jpg';
-import videoThumbnail from '../../assets/video-thumbnail.png';
 import SiteLayout, { SI, useReveal } from './SiteLayout';
 import Method from './Method';
 import Lore, { useLoreTaps } from './Lore';
@@ -14,6 +13,7 @@ import { SAMPLE_FILTERS, PLANS, PERKS, CONTACT } from './siteContent';
 import SampleViewer, { OptInGate } from './SampleViewer';
 import { hasLead, track, variantFor } from '../../lib/leadTest';
 import { API_ENDPOINTS } from '../../config/api';
+import { Surface, Tag, Headline, Wavy, CtaWhatsApp, BrandHeader, Avatar, Card, Modal } from '../../components/brand';
 
 /** Number that counts up (1.4s, ease-out) the first time it is 60% visible. */
 export function CountUp({ to }) {
@@ -80,16 +80,14 @@ function Sections() {
       {hallOfFame && <HallSection />}
       <Faq />
       <Contact />
-      <section className="final">
-        <div className="wrap rv">
-          <h2>Your A* journey starts today.</h2>
-          <p>Try the free samples first, or jump straight in and reserve your seat.</p>
-          <div className="ctas">
-            <a className="btn btn-w" href="#samples">Try free samples</a>
-            <Link className="btn btn-o" to="/register">Reserve my seat</Link>
-          </div>
+      <Surface kit="red" dots mark className="final at-sec">
+        <div className="wrap rv" style={{ display: 'grid', gap: 22, justifyItems: 'center' }}>
+          <Tag>Cambridge IGCSE ICT 0417</Tag>
+          <Headline>Send the word <b><Wavy>ICT.</Wavy></b></Headline>
+          <CtaWhatsApp />
+          <Link className="at-btn at-btn-secondary" to="/register">Register</Link>
         </div>
-      </section>
+      </Surface>
     </div>
   );
 }
@@ -98,50 +96,92 @@ function Hero() {
   const { site } = useSite();
   const [playing, setPlaying] = useState(false);
   return (
-    <section id="top" className="hero dark" aria-labelledby="hero-title">
-      <div className="wrap">
-        <div className="hero-g">
-          <div>
-            <span className="badge"><SI name="award" />92% average across students.an A*? It's Our standard.</span>
-            <h1 id="hero-title">Struggling with <span className="hl">ICT</span> ? Let's fix that — <span className="hl">fast.</span></h1>
-            <p className="lead">The only ICT tutoring course built on interactive sessions. No boring sessions. No memorizing.</p>
-            <div className="ctas">
-              <a className="btn btn-p" href="#samples"><SI name="play" />Watch a free lesson</a>
-              {site.sections.fees ? <a className="btn btn-o" href="#fees">See plans</a> : <a className="btn btn-o" href="#method">See how it works</a>}
+    <>
+      <Surface kit="dark" dots mark id="top" className="at-hero" aria-labelledby="hero-title">
+        <div className="wrap">
+          <div className="at-hero-g">
+            <div className="at-hero-copy at-fade">
+              <BrandHeader />
+              <Tag>Cambridge IGCSE ICT 0417</Tag>
+              <Headline as="h1" id="hero-title">Stop memorizing ICT. Start <b><Wavy>understanding</Wavy></b> it.</Headline>
+              <p className="at-ar" lang="ar">افهم المادة، مش تحفظها.</p>
+              <p className="at-lead">Interactive sessions, notes and practice built around the mark scheme.</p>
+              <div className="ctas">
+                <CtaWhatsApp />
+                <a className="at-btn at-btn-secondary" href="#method">See how it works</a>
+                <button type="button" className="at-btn at-btn-ghost" onClick={() => setPlaying(true)}><SI name="play" />Watch the intro</button>
+              </div>
+              <div className="ctas">
+                <a className="at-chip" href="/study-guide.html">Complete IGCSE ICT revision</a>
+                <a className="at-chip" href="/ict-mindmap.html">ICT mindmap</a>
+              </div>
             </div>
-            <div className="trust">
-              {['Scoring A*','Interactive Learning', '24/7 support'].map(t => <span key={t}><SI name="cc" />{t}</span>)}
+            <div className="at-hero-photo at-fade">
+              <Avatar photo src="/brand/ahmad-800.jpg" width="800" height="800" alt="Ahmad Tamer, your ICT tutor" />
             </div>
           </div>
-          <div className="vid">
-            {playing ? (
-              <iframe
-                className="vid-frame"
-                title="AT-ICT intro video"
-                src="https://www.instagram.com/reel/DBGr8dvton8/embed"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <>
-                <img className="vid-thumb" src={videoThumbnail} width="467" height="854" loading="lazy" decoding="async" alt="" aria-hidden="true" />
-                <button type="button" className="play" aria-label="Play intro video" onClick={() => setPlaying(true)}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z" /></svg>
-                </button>
-              </>
-            )}
-            <a className="float a" href="/study-guide.html"><em>NEW FOR STUDENTS</em><b>Complete IGCSE ICT Revision</b><span>Every chapter in one place.</span></a>
-            <a className="float b" href="/ict-mindmap.html"><em>VISUAL REVISION</em><b>ICT Mindmap</b><span>The whole syllabus at a glance.</span></a>
+          <div className="stats">
+            {site.heroStats.map(s => (
+              <div className="stat" key={s.label}><b><CountUp to={s.n} /><i>{s.suffix}</i></b><span>{s.label}</span></div>
+            ))}
           </div>
         </div>
-        <div className="stats">
-          {site.heroStats.map(s => (
-            <div className="stat" key={s.label}><b><CountUp to={s.n} /><i>{s.suffix}</i></b><span>{s.label}</span></div>
-          ))}
+      </Surface>
+      <Modal open={playing} onClose={() => setPlaying(false)} title="Intro video">
+        <iframe
+          className="vid-frame"
+          title="AT-ICT intro video"
+          style={{ width: '100%', aspectRatio: '9 / 14', border: 0, borderRadius: 24 }}
+          src="https://www.instagram.com/reel/DBGr8dvton8/embed"
+          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+          allowFullScreen
+        />
+      </Modal>
+      <Roles />
+      <GroupSize />
+    </>
+  );
+}
+
+const ROLES = [
+  { tag: 'Teacher', title: 'Runs the group', text: 'Groups, sessions, marks and content in one place.' },
+  { tag: 'Student', title: 'Learns the method', text: 'Notes, recorded sessions, quizzes and past papers.' },
+  { tag: 'Parent', title: 'Sees the progress', text: 'Progress, attendance and reports in plain language.' }
+];
+
+function Roles() {
+  return (
+    <Surface kit="cream" className="at-sec" aria-labelledby="roles-title">
+      <div className="wrap">
+        <div className="at-sec-head rv">
+          <Tag>One platform, three roles</Tag>
+          <Headline id="roles-title">Everyone sees <b><Wavy>their</Wavy></b> part.</Headline>
+        </div>
+        <div className="at-grid-3 rv">
+          {ROLES.map(r => <Card key={r.tag} tag={r.tag} title={r.title}><p>{r.text}</p></Card>)}
         </div>
       </div>
-      <div className="scroll-cue" aria-hidden="true" />
-    </section>
+    </Surface>
+  );
+}
+
+function GroupSize() {
+  return (
+    <Surface kit="red" dots className="at-sec" aria-labelledby="group-title">
+      <div className="wrap">
+        <div className="at-sec-head rv">
+          <Tag>New group open</Tag>
+          <ul className="at-ten" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <li key={i}>{i + 1}</li>)}</ul>
+          <Headline id="group-title">Ten per <b><Wavy>group.</Wavy></b></Headline>
+          <p className="at-lead">Groups are capped at 10 students. A new group is open and classes started on 25 October.</p>
+        </div>
+        <div className="at-facts rv">
+          <Card tag="Closed" title="November 2026 session"><p>This session is closed.</p></Card>
+          <Card tag="Next" title="June 2027 session"><p>The next session starts in June 2027.</p></Card>
+        </div>
+        <div className="rv" style={{ marginTop: 32 }}><CtaWhatsApp /></div>
+      </div>
+    </Surface>
   );
 }
 
