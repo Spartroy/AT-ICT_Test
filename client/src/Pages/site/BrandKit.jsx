@@ -47,7 +47,7 @@ function Kit({ kit }) {
 export default function BrandKit() {
   const [rtl, setRtl] = useState(false);
   return (
-    <div dir={rtl ? 'rtl' : 'ltr'}>
+    <div className="brandkit" dir={rtl ? 'rtl' : 'ltr'}>
       <div style={{ position: 'fixed', top: 8, insetInlineEnd: 8, zIndex: 50 }}><Button onClick={() => setRtl(!rtl)}>{rtl ? 'LTR' : 'RTL'}</Button></div>
       {['dark', 'red', 'cream'].map(k => <Kit key={k} kit={k} />)}
       <Toast>Toast message</Toast>

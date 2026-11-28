@@ -184,3 +184,13 @@
 .at-404{min-height:80svh;display:grid;place-items:center;text-align:center;padding:140px 0 60px}
 .at-404 .wrap{display:grid;gap:22px;justify-items:center}
 .at-404 .at-h{font-size:clamp(2.6rem,8vw,6rem)}
+
+/* headlines inside kits take the kit colour, not the site's default heading colour */
+.site .at-h,.at-h{color:inherit}
+.site .at-h b,.at-h b{color:var(--acc-text,var(--acc))}
+.kit-red .at-h b,.site .kit-red .at-h b{color:var(--at-ink)}
+.site .at-card h3,.site .at-route h3{color:inherit}
+.site .at-lead,.site .at-card p{color:var(--mut)}
+@media(max-width:1180px){.site .nav-cta .at-wa{display:none}}
+.brandkit .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.brandkit{font-family:var(--font-body)}
