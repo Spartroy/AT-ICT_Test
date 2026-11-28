@@ -54,3 +54,6 @@ Thumbs.db
 # Uploads (exclude user uploads but keep directory structure)
 /backend/uploads/*
 !/backend/uploads/.gitkeep
+
+# Content Scheduler private files (drafts of unpublished posts)
+backend/private/
