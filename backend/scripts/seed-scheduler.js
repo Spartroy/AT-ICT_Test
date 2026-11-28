@@ -110,8 +110,8 @@ if (require.main === module) {
   const arg = (name) => { const i = process.argv.indexOf(`--${name}`); return i > -1 ? process.argv[i + 1] : undefined; };
   require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
   const pack = arg('pack') || process.env.SCHEDULER_PACK_DIR;
-  const uri = arg('uri') || process.env.MONGODB_URI;
-  if (!pack || !uri) { console.error('Usage: node scripts/seed-scheduler.js --pack <AT-ICT_Scheduler_Pack folder> [--uri <mongodb uri>]'); process.exit(1); }
+  const uri = arg('uri') || process.env.MONGO_URI || process.env.MONGODB_URI;
+  if (!pack || !uri) { console.error('Usage: node scripts/seed-scheduler.js --pack <AT-ICT_Scheduler_Pack folder> [--uri <mongodb uri>]  (or set MONGO_URI in backend/.env)'); process.exit(1); }
   mongoose.connect(uri)
     .then(() => seedScheduler({ pack: path.resolve(pack) }))
     .then((c) => { console.log('Scheduler seeded:', c); return mongoose.disconnect(); })

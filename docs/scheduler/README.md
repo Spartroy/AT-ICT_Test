@@ -34,7 +34,7 @@ cd backend
 node scripts/seed-scheduler.js --pack "C:\path\to\AT-ICT_Scheduler_Pack" --uri "<your MongoDB URI>"
 ```
 
-`--uri` defaults to `MONGODB_URI` in `backend/.env`, and `--pack` to `SCHEDULER_PACK_DIR`. The script creates 128 items, 40 posts, 272 file records (100 previews, 128 downloads, 42 carousel PPTX, 2 master decks) and 8 list/setting rows, and copies the files. **Run it as often as you like:** every write is an upsert, posts and lists are insert-only, so it never undoes a status, a date, a swap, a resolved warning or an edited list (checked in `scheduler.integration.test.js` and by running it twice on the real pack).
+`--uri` defaults to `MONGO_URI` (the name the server uses) in `backend/.env`, and `--pack` to `SCHEDULER_PACK_DIR`. The script creates 128 items, 40 posts, 272 file records (100 previews, 128 downloads, 42 carousel PPTX, 2 master decks) and 8 list/setting rows, and copies the files. **Run it as often as you like:** every write is an upsert, posts and lists are insert-only, so it never undoes a status, a date, a swap, a resolved warning or an edited list (checked in `scheduler.integration.test.js` and by running it twice on the real pack).
 
 Hook singles (21) show the "Singles Attention" deck as their editable PPTX; the two master decks are on the Library tab under **Source decks**.
 
