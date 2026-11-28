@@ -5,11 +5,11 @@ export const TABS = ['calendar', 'list', 'library', 'production', 'playbook'];
 
 /** Format colours: Reel purple, Carousel red, Single green, Proof gold (Motion graphics count as reels). */
 export const FORMATS = {
-  Reel: { label: 'Reel', color: '#8B5CF6' },
+  Reel: { label: 'Reel', color: '#7C3AED' },
   Carousel: { label: 'Carousel', color: '#C8103E' },
-  Single: { label: 'Single', color: '#0E9F6E' },
+  Single: { label: 'Single', color: '#0B7F58' },
   Proof: { label: 'Proof', color: '#E9B44C' },
-  Motion: { label: 'Motion graphic', color: '#8B5CF6' }
+  Motion: { label: 'Motion graphic', color: '#7C3AED' }
 };
 export const formatOf = (post) => FORMATS[post.itemType === 'Motion' ? 'Motion' : post.format] || FORMATS.Single;
 export const itemKey = (type, id) => `${type}:${id}`;
@@ -30,7 +30,7 @@ export function weeksOf(posts) {
 /** { 'yyyy-mm-dd': [posts sorted by time] } in Cairo days. */
 export function byDay(posts) {
   const map = {};
-  [...posts].sort((a, b) => new Date(a.scheduledFor) - new Date(b.scheduledFor)).forEach((p) => { (map[dateKey(p.scheduledFor)] ||= []).push(p); });
+  [...posts].sort((a, b) => new Date(a.scheduledFor) - new Date(b.scheduledFor)).forEach((p) => { const k = dateKey(p.scheduledFor); if (!map[k]) map[k] = []; map[k].push(p); });
   return map;
 }
 
