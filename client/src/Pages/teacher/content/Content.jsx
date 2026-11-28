@@ -141,7 +141,12 @@ export default function Content() {
 
       <Seg tabs={TABS} value={tab} onChange={id => setParam('tab', id === 'calendar' ? '' : id)} label="Content sections" />
 
-      {failed && !posts.data ? <ErrorNote error={failed} onRetry={() => { posts.reload(); library.reload(); }} /> : (
+      {failed && !posts.data ? <ErrorNote error={failed} onRetry={() => { posts.reload(); library.reload(); }} /> : !loading && posts.data && library.data && list.length === 0 && items.length === 0 ? (
+        <div className="card sch-note">
+          <h3>Nothing loaded yet</h3>
+          <p className="sch-sub">The 128 content items and the 40-post calendar are loaded once from the Scheduler Pack. They are not in the database yet, so every tab is empty. Run the seed script on the server (steps in docs/scheduler/README.md), then reload this page.</p>
+        </div>
+      ) : (
         <>
           {tab === 'calendar' && <CalendarTab {...ctx} />}
           {tab === 'list' && <ListTab {...ctx} />}
