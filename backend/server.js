@@ -313,6 +313,7 @@ app.use('/api/teacher/preview', previewRoutes);
 app.use('/api/teacher/live', liveRoutes.teacherRouter);
 app.use('/api/teacher/samples', sampleRoutes.teacherRouter);
 app.use('/api/teacher/reports', reportRoutes);
+app.use('/api/scheduler', require('./routes/schedulerRoutes'));
 app.use('/api/teacher', teacherRoutes);
 
 /**
