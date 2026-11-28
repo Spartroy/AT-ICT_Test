@@ -158,6 +158,7 @@ const streamFile = async (req, res) => {
     res.setHeader('Content-Length', fs.statSync(full).size);
     res.setHeader('Cache-Control', 'private, no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'); // the site and the API are different origins; the signed link is what protects the file
     if (file.kind !== 'thumb') res.setHeader('Content-Disposition', `attachment; filename="${file.filename.replace(/[^\x20-\x7e]/g, '_').replace(/"/g, '')}"; filename*=UTF-8''${encodeURIComponent(file.filename)}`);
     fs.createReadStream(full).pipe(res);
   } catch (e) { crash(res, e, 'sending the file'); }
