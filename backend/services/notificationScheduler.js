@@ -7,7 +7,6 @@ const Announcement = require('../models/Announcement');
 const User = require('../models/User');
 const { notify, flushPending, getNotificationSettings, studentIds, teacherIds } = require('./notifications');
 const { clockToMinutes, humanMinutes, zonedParts } = require('./notificationTime');
-const { runSchedulerReminders } = require('./schedulerReminders');
 
 const TICK_MS = 5 * 60 * 1000;
 const MIN = 60 * 1000;
@@ -126,7 +125,7 @@ async function runDigest(now = new Date()) {
 }
 
 async function runAll(now = new Date()) {
-  const steps = { runHomeworkReminders, runClassReminders, runScheduledAnnouncements, runDigest, runSchedulerReminders, flushPending };
+  const steps = { runHomeworkReminders, runClassReminders, runScheduledAnnouncements, runDigest, flushPending };
   for (const [name, fn] of Object.entries(steps)) {
     try { await fn(now); } catch (err) { console.error(`Notification scheduler (${name}):`, err.message); }
   }

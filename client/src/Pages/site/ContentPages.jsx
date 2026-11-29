@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import SiteLayout from './SiteLayout';
-import { Surface, Tag, Headline, Wavy } from '../../components/brand';
 
 const PageHero = ({ eyebrow, title, lead }) => (
   <section className="page-hero dark">
@@ -56,14 +55,17 @@ export function NotFound() {
   return (
     <SiteLayout>
       <Seo title="Page Not Found" description="The page you're looking for doesn't exist." path="/404" noIndex />
-      <Surface kit="dark" dots mark className="at-404">
-        <div className="wrap">
-          <Tag>404</Tag>
-          <Headline as="h1">Page <b><Wavy>not found.</Wavy></b></Headline>
-          <p className="at-lead">The page you're looking for doesn't exist or has been moved.</p>
-          <Link className="at-btn at-btn-primary" to="/">Back home</Link>
+      <section className="page-hero dark" style={{ minHeight: '80svh', display: 'grid', placeItems: 'center' }}>
+        <div className="wrap center">
+          <span className="eyebrow">404</span>
+          <h1 className="h2">Page <em>not found.</em></h1>
+          <p className="lead">The page you're looking for doesn't exist or has been moved.</p>
+          <div className="ctas" style={{ justifyContent: 'center', marginTop: 24 }}>
+            <Link className="btn btn-p" to="/">Go home</Link>
+            <Link className="btn btn-o" to="/#samples">Free samples</Link>
+          </div>
         </div>
-      </Surface>
+      </section>
     </SiteLayout>
   );
 }

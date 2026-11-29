@@ -6,7 +6,6 @@ import './styles/tokens.css';
 import './styles/numerals.css';
 import './index.css';
 import './styles/theme-light.css';
-import './styles/brand.css';
 import { initTheme } from './utils/theme';
 import App from './App';
 

@@ -9,7 +9,6 @@ import logoFullLight from '../../assets/brand/logo-full-light.png';
 import { SiteSettingsProvider, useSite } from './SiteSettings';
 import '../../styles/generated/site.css';
 import '../../styles/site-extra.css';
-import { SiteFooterStrip } from '../../components/brand';
 
 const ICONS = {
   award: Award, cc: CheckCircle2, play: Play, book: BookOpen, cal: CalendarDays, vid: Video, chart: BarChart3,
@@ -196,7 +195,6 @@ function SiteChrome({ home = false, children }) {
           <div className="nav-cta">
             <Link className="btn btn-o" to="/signin">Log in</Link>
             <Link className="btn btn-p" to="/register">Join now</Link>
-            <a className="at-btn at-btn-primary at-wa kit-dark" href={whatsappLink('ICT')} target="_blank" rel="noreferrer"><SI name="msg" />WhatsApp</a>
             <button ref={burgerRef} type="button" className="burger" aria-label="Open menu" aria-expanded={menu} aria-controls="mnav" onClick={() => setMenu(true)}><SI name="menu" /></button>
           </div>
         </div>
@@ -253,7 +251,6 @@ function SiteChrome({ home = false, children }) {
               </ul>
             </div>
           </div>
-          <SiteFooterStrip />
           <div className="fb"><span>© {new Date().getFullYear()} AT-ICT. All rights reserved.</span><span>Built with care for IGCSE ICT students.</span></div>
         </div>
       </footer>
