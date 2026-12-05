@@ -10,8 +10,11 @@
    "topics": [
     "What is a Computer?",
     "Hardware",
+    "Main Components",
     "Central Processing Unit",
-    "Main Memory & Storage",
+    "Output Devices",
+    "Main Memory",
+    "Secondary Storage",
     "Software",
     "Operating System",
     "User Interfaces",
@@ -25,13 +28,16 @@
    "title": "Input Devices",
    "phase": 1,
    "topics": [
-    "Analogue and Digital Data",
+    "What are Input Devices?",
     "Pointing Devices",
-    "Keyboard Devices",
-    "Scanning & Recognition (DDE)",
-    "Image Capture Devices",
-    "Audio Input",
-    "Touch and Stylus"
+    "Data-entry Devices",
+    "Controllers",
+    "Cameras",
+    "Scanners",
+    "Direct Data Entry (DDE)",
+    "Sensors",
+    "Other Input Devices",
+    "Comparisons"
    ],
    "questions": 18
   },
@@ -56,12 +62,12 @@
    "title": "Storage Devices",
    "phase": 1,
    "topics": [
-    "Key Storage Concepts",
+    "Main Memory",
+    "Backing Storage",
     "Magnetic Storage",
     "Optical Storage",
     "Solid State Storage",
-    "Cloud Storage",
-    "Backup"
+    "Cloud Storage"
    ],
    "questions": 29
   },
@@ -71,12 +77,10 @@
    "title": "Networks Part 1",
    "phase": 2,
    "topics": [
-    "Why Network?",
+    "What is a Network?",
     "Types of Networks",
-    "Wireless Technologies",
     "Network Devices",
-    "Firewall",
-    "ISP"
+    "Firewall"
    ],
    "questions": 19
   },
@@ -87,9 +91,10 @@
    "phase": 2,
    "topics": [
     "Internet, Intranet, Extranet",
-    "Network Protocols",
-    "URL Structure",
+    "Web Pages and Websites",
     "Web Browsers",
+    "URLs and Protocols",
+    "Email",
     "Conferencing"
    ],
    "questions": 28
@@ -227,7 +232,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Central Processing Unit"
+   "topic": "User Interfaces"
   },
   {
    "chapter": 1,
@@ -311,7 +316,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Software"
+   "topic": "Hardware"
   },
   {
    "chapter": 1,
@@ -364,7 +369,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -632,7 +637,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -743,7 +748,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -821,7 +826,7 @@
    "needsContext": false,
    "dupOf": "c01-q14",
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -962,7 +967,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Hardware"
   },
   {
    "chapter": 1,
@@ -1138,7 +1143,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Operating System"
+   "topic": "Software"
   },
   {
    "chapter": 1,
@@ -1362,7 +1367,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Central Processing Unit"
   },
   {
    "chapter": 1,
@@ -1384,7 +1389,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -1406,7 +1411,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -1428,7 +1433,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -1449,7 +1454,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "1",
-   "topic": "Main Memory & Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 1,
@@ -1861,7 +1866,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Pointing Devices"
+   "topic": "What are Input Devices?"
   },
   {
    "chapter": 2,
@@ -1904,7 +1909,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -1940,7 +1945,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Pointing Devices"
+   "topic": "Other Input Devices"
   },
   {
    "chapter": 2,
@@ -1982,7 +1987,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Touch and Stylus"
+   "topic": "Pointing Devices"
   },
   {
    "chapter": 2,
@@ -2025,7 +2030,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2074,7 +2079,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Pointing Devices"
+   "topic": "What are Input Devices?"
   },
   {
    "chapter": 2,
@@ -2095,7 +2100,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2133,7 +2138,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2167,7 +2172,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2191,7 +2196,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2211,7 +2216,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2259,7 +2264,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2282,7 +2287,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Analogue and Digital Data"
+   "topic": "What are Input Devices?"
   },
   {
    "chapter": 2,
@@ -2330,7 +2335,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2354,7 +2359,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2387,7 +2392,7 @@
    "needsContext": true,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2411,7 +2416,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Image Capture Devices"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 2,
@@ -2433,7 +2438,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "2",
-   "topic": "Scanning & Recognition (DDE)"
+   "topic": "Direct Data Entry (DDE)"
   },
   {
    "chapter": 3,
@@ -2567,7 +2572,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "3",
-   "topic": "Printers"
+   "topic": "Input vs Output"
   },
   {
    "chapter": 3,
@@ -2719,7 +2724,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "3",
-   "topic": "Monitors"
+   "topic": "Input vs Output"
   },
   {
    "chapter": 3,
@@ -3205,7 +3210,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "3",
-   "topic": "Speakers"
+   "topic": "Actuators"
   },
   {
    "chapter": 3,
@@ -3262,7 +3267,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "3",
-   "topic": "Speakers"
+   "topic": "Actuators"
   },
   {
    "chapter": 3,
@@ -3324,7 +3329,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Backup"
+   "topic": "Backing Storage"
   },
   {
    "chapter": 4,
@@ -3438,7 +3443,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Key Storage Concepts"
+   "topic": "Backing Storage"
   },
   {
    "chapter": 4,
@@ -3590,7 +3595,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Magnetic Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 4,
@@ -3611,7 +3616,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Cloud Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 4,
@@ -3631,7 +3636,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Key Storage Concepts"
+   "topic": "Main Memory"
   },
   {
    "chapter": 4,
@@ -3651,7 +3656,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Optical Storage"
+   "topic": "Main Memory"
   },
   {
    "chapter": 4,
@@ -3878,7 +3883,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Solid State Storage"
+   "topic": "Optical Storage"
   },
   {
    "chapter": 4,
@@ -3970,7 +3975,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Key Storage Concepts"
+   "topic": "Backing Storage"
   },
   {
    "chapter": 4,
@@ -4055,7 +4060,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "4",
-   "topic": "Key Storage Concepts"
+   "topic": "Backing Storage"
   },
   {
    "chapter": 4,
@@ -4520,7 +4525,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6a",
-   "topic": "ISP"
+   "topic": "Network Devices"
   },
   {
    "chapter": 6,
@@ -4584,7 +4589,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6a",
-   "topic": "Wireless Technologies"
+   "topic": "Types of Networks"
   },
   {
    "chapter": 6,
@@ -4627,7 +4632,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6a",
-   "topic": "Wireless Technologies"
+   "topic": "Types of Networks"
   },
   {
    "chapter": 6,
@@ -4666,8 +4671,8 @@
    "difficulty": "easy",
    "needsContext": false,
    "dupOf": null,
-   "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "chapterKey": "6a",
+   "topic": "What is a Network?"
   },
   {
    "chapter": 6,
@@ -4853,7 +4858,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -4895,7 +4900,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "URL Structure"
+   "topic": "Email"
   },
   {
    "chapter": 6,
@@ -4939,7 +4944,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -5027,7 +5032,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -5047,7 +5052,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "URL Structure"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -5135,7 +5140,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -5171,7 +5176,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "URL Structure"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -5471,7 +5476,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "URL Structure"
+   "topic": "Web Pages and Websites"
   },
   {
    "chapter": 6,
@@ -5535,7 +5540,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "Email"
   },
   {
    "chapter": 6,
@@ -5556,7 +5561,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 6,
@@ -5578,8 +5583,8 @@
    "difficulty": "medium",
    "needsContext": false,
    "dupOf": null,
-   "chapterKey": "6a",
-   "topic": "Network Devices"
+   "chapterKey": "6b",
+   "topic": "Email"
   },
   {
    "chapter": 6,
@@ -5623,7 +5628,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "URL Structure"
+   "topic": "Web Pages and Websites"
   },
   {
    "chapter": 6,
@@ -5667,7 +5672,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "6b",
-   "topic": "Network Protocols"
+   "topic": "URLs and Protocols"
   },
   {
    "chapter": 7,
@@ -5929,7 +5934,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "7",
-   "topic": "Types of Malware"
+   "topic": "Security Methods"
   },
   {
    "chapter": 7,
@@ -6781,7 +6786,7 @@
    "needsContext": false,
    "dupOf": null,
    "chapterKey": "7",
-   "topic": "Types of Malware"
+   "topic": "Security Methods"
   },
   {
    "chapter": 7,

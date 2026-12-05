@@ -130,7 +130,7 @@ class CompilerDemo extends Sim{
     const HL=[K('#include')+' '+N('&lt;iostream&gt;'),K('using namespace')+' std;',K('int')+' main() {','','cout &lt;&lt; '+S('"Hello this is a calculator "')+'&lt;&lt;endl;','cout &lt;&lt; '+S('"2 + 2 = "')+'&lt;&lt;endl&lt;&lt;endl;','cout&lt;&lt; '+N('2+2')+';','',K('return')+' '+N('0')+';','}'];
     const hl=(l,i)=>HL[i];
     return `<div class="wrap" id="root">
-<div class="def">Computer program that <b class="gy">translates</b> program written in a <b class="r">High-level language</b> into <b class="gr">Machine code</b></div>
+<div class="def">A computer program that <b class="gy">translates</b> a program written in a <b class="r">high-level language</b> into <b class="gr">Machine code</b></div>
 <div class="row">
  <div class="card c1"><div class="h">Source code</div><div class="d">Original program code</div>
   <div class="pane mono code" id="src" style="margin-top:8px">${SRC.map((l,i)=>`<div data-i="${i}"><i>${i+1}</i><span>${hl(l,i)}</span></div>`).join('')}</div>
@@ -194,7 +194,7 @@ class LinkerDemo extends Sim{
 @container (max-width:420px){.users{grid-template-columns:repeat(2,1fr)}}`;}
   html(){
     return `<div class="wrap" id="root" style="position:relative">
-<div class="def">Program that takes <b class="r">multiple object files</b> produced by a compiler<br>Then<br><b class="gr">Combines them into a Single program</b></div>
+<div class="def">A program that takes <b class="r">multiple object files</b> produced by a compiler<br>and then<br><b class="gr">combines them into a single program</b></div>
 <div class="users">${[1,2,3,4].map(i=>`<div class="u" id="u${i}">${PERSON(COL[i-1])}<div class="n">User ${i}</div><div class="dn">↓</div><div class="cp" id="cp${i}">Compiler</div><div class="dn">↓</div><div class="slot" id="sl${i}"><div class="f" id="f${i}">${FILE(COL[i-1],'OBJ')}</div></div><div class="lbl">Object file</div></div>`).join('')}</div>
 <div class="mid"><div class="lk" id="lk"><div class="gear">${GEAR(34)}</div><div class="h">Linker</div></div></div>
 <div class="dn" style="text-align:center;font-size:18px">↓</div>
@@ -284,7 +284,7 @@ svg.cb{width:100%;display:block;background:#0f3d2e;background:linear-gradient(13
  <li data-n="1">There is a <b>circuit board</b> at the base of the keys.</li>
  <li data-n="2">Key is pressed and this <b>completes</b> a circuit</li>
  <li data-n="3" id="st3">Signal is <b class="sent">sent</b> to the <b>CPU</b>, showing that Key 'H' is pressed</li>
- <li data-n="4">The <b>CPU transmit</b> signal to an <b>index file</b> to identify which character the key press represents.</li></ol>
+ <li data-n="4">The <b>CPU compares</b> the signal with an <b>index file</b> to identify which character the key press represents.</li></ol>
 </div>`;}
   init(){this.typed='';
     this.r.querySelectorAll('.key').forEach(k=>k.addEventListener('click',()=>{this.letter=k.dataset.k;this.begin();}));
@@ -394,12 +394,12 @@ ${W3.map((w,i)=>`<rect class="blk" x="${CX-w/2}" y="${186-14*i}" width="${w}" he
 </svg>
 <div class="cap" id="cap"></div></div>
 <ol class="steps" id="steps">
-<li data-n="1">A design is made using (CAD) software.</li><li data-n="2">Software Slices the drawing into layers</li><li data-n="3">Solid object is built up layer by layer</li><li data-n="4">Layers are binded together</li><li data-n="5">Excess plastic powder is removed</li></ol></div>
+<li data-n="1">A design is made using (CAD) software.</li><li data-n="2">The software slices the drawing into layers</li><li data-n="3">The solid object is built up layer by layer</li><li data-n="4">The layers are bound together</li><li data-n="5">Excess plastic powder is removed</li></ol></div>
 <div class="act"><button class="re" id="re" type="button">▶ Replay</button></div></div>`;}
   init(){this.mode='D';this.$('tD').onclick=()=>this.setMode('D');this.$('tB').onclick=()=>this.setMode('B');this.$('tS').onclick=()=>this.setMode('S');this.setMode('D',true);}
   setMode(m,quiet){this.mode=m;this.$('tD').classList.toggle('on',m==='D');this.$('tB').classList.toggle('on',m==='B');this.$('tS').classList.toggle('on',m==='S');this.$('gS').style.display=m==='S'?'':'none';this.$('steps').style.display=m==='S'?'none':'';this.r.querySelector('.grid').style.gridTemplateColumns=m==='S'?'1fr':'';
     this.$('gD').style.display=m==='D'?'':'none';this.$('gB').style.display=m==='B'?'':'none';
-    this.$('cap').innerHTML=m==='S'?`<div class="ind"><span id="iH">↔ cutter moves</span></div><div><b>Subtractive</b> — removal of material to produce an object</div>`:m==='D'?`<div class="ind"><span id="iH">↔ left / right</span><span id="iV">↕ up / down</span></div><div>Print head moves (left/right) &amp; (up/down) to build the layer of object</div>`
+    this.$('cap').innerHTML=m==='S'?`<div class="ind"><span id="iH">↔ cutter moves</span></div><div><b>Subtractive</b> — removal of material to produce an object</div>`:m==='D'?`<div class="ind"><span id="iH">↔ left / right</span><span id="iV">↕ up / down</span></div><div>The print head moves left/right and up/down to build the layer of the object</div>`
      :`<div><span class="m" id="m1">· Dry powder is sprayed</span></div><div><span class="m" id="m2">· Binder (glue like material) is sprayed to make a solid form.</span></div>`;
     if(!quiet)this.begin();else this.reset();}
   step(n,all){this.r.querySelectorAll('#steps li').forEach((l,i)=>{l.classList.toggle('cur',!all&&i===n-1);l.classList.toggle('done',all?i<n:i<n-1);});}
@@ -470,7 +470,7 @@ ${W3.map((w,i)=>`<rect class="blk" x="${CX-w/2}" y="${186-14*i}" width="${w}" he
 
 /* ---------------- Speaker ---------------- */
 class SpeakerDemo extends Sim{
-  meta(){return {n:4,labels:['Current flows through the coil','Current varies: iron core vibrates','Paper cone vibrates','Sound wave is produced']};}
+  meta(){return {n:4,labels:['Current flows through the coil','Current varies: iron core vibrates','Thin paper vibrates with the core','A sound wave is produced']};}
   css(){return `
 .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:start}
 .stage{background:#fff;border:2px solid #CA133E;border-radius:16px;padding:8px;box-shadow:0 4px 10px rgba(202,19,62,.1)}
@@ -518,9 +518,9 @@ ${loops}
 </svg></div>
 <ol class="steps" id="steps">
 <li data-n="1">Current flows through the coil of wire around an iron core</li>
-<li data-n="2">Electric current varies and make the iron core vibrated</li>
-<li data-n="3">Thin sheet of paper is attached to the iron core is vibrated within it</li>
-<li data-n="4">Sound wave is produced</li></ol></div>
+<li data-n="2">The electric current varies and makes the iron core vibrate</li>
+<li data-n="3">A thin sheet of paper attached to the iron core vibrates with it</li>
+<li data-n="4">A sound wave is produced</li></ol></div>
 <div class="act"><button class="re" id="re" type="button">▶ Replay</button></div></div>`;}
   reset(){this.clear();this.root.classList.remove('noanim');const s=this.$('svg');s.setAttribute('class','s');this.r.querySelectorAll('#steps li').forEach(l=>l.classList.remove('cur','done'));}
   step(n){const s=this.$('svg');s.setAttribute('class','s '+[1,2,3,4].filter(i=>i<=n).map(i=>'s'+i).join(' '));
@@ -539,7 +539,7 @@ bulb:`<svg viewBox="0 0 64 64"><g class="rays" stroke="#DC9F0E" stroke-width="3"
 heater:`<svg viewBox="0 0 64 64"><g class="heat" fill="none" stroke="#EF4444" stroke-width="3" stroke-linecap="round"><path d="M20 22q-5-5 0-10t0-9"/><path d="M32 22q-5-5 0-10t0-9"/><path d="M44 22q-5-5 0-10t0-9"/></g><rect x="6" y="26" width="52" height="30" rx="6" fill="#44444B"/><path class="coilh" d="M12 41h6l3-9 6 18 6-18 6 18 3-9h6" fill="none" stroke="#bdbdc2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 valve:`<svg viewBox="0 0 64 64"><rect x="0" y="34" width="64" height="16" fill="#6B6B73"/><g class="water"><rect x="0" y="38" width="64" height="8" fill="#BFD8FB"/><path d="M0 42h64" stroke="#2563EB" stroke-width="4" stroke-dasharray="6 6"/></g><rect x="20" y="28" width="24" height="28" rx="4" fill="#2563EB"/><rect class="gate" x="28" y="32" width="8" height="20" fill="#1a1a1a"/><rect x="30" y="14" width="4" height="16" fill="#44444B"/><g class="wheel"><rect x="18" y="9" width="28" height="6" rx="3" fill="#CA133E"/></g></svg>`,
 buzzer:`<svg viewBox="0 0 64 64"><g class="snd" fill="none" stroke="#CA133E" stroke-width="3" stroke-linecap="round"><path d="M52 18q8 14 0 28"/><path d="M58 10q14 22 0 44"/></g><g class="bz"><circle cx="28" cy="32" r="22" fill="#1a1a1a"/><circle cx="28" cy="32" r="7" fill="#F5F5F6"/><circle cx="28" cy="32" r="3" fill="#44444B"/><text x="12" y="20" font-size="10" font-weight="700" fill="#DC9F0E">+</text></g></svg>`};
-const COMPS=[['motor','Motor','Washing machines · Robotics'],['bulb','Bulb','Produces light'],['heater','Heater','Turns heating on/off'],['valve','Water valve','Controls water flow'],['buzzer','Buzzer','Produces sound']];
+const COMPS=[['motor','Motor','Washing machines · Robotics'],['bulb','Light bulb','Produces light'],['heater','Heater','Turns heating on/off'],['valve','Water valve','Controls water flow'],['buzzer','Buzzer','Produces sound']];
 class ActuatorLab extends Sim{
   get stepper(){return false;}
   css(){return `
@@ -708,7 +708,7 @@ ${SCREW(34,34)}${SCREW(386,34)}${SCREW(34,466)}${SCREW(386,466)}${SCREW(386,250)
 <svg class="s" id="isv" viewBox="0 0 420 120" style="background:linear-gradient(135deg,#1a1a1a,#3a1a1a)"><g id="strip"></g>
  <g id="hh"><rect x="188" y="14" width="44" height="46" rx="6" fill="url(#gSteel)" stroke="#44444B" stroke-width="2"/><rect x="198" y="22" width="12" height="30" fill="#CA133E"/><rect x="210" y="22" width="12" height="30" fill="#2563EB"/><polygon points="196,60 224,60 210,72" fill="#16B981"/></g></svg>
 <div class="readout" id="ro"></div></div></div>
-${stepsOl(['Actuators moves the (read/write) Arm','A (read/write) arm swings the (read/write) head back and forth across the platter','Each (read/write) head contains a tiny magnet which reads the data on the platter'])}</div>
+${stepsOl(['Actuators move the read/write arm','The read/write arm swings the read/write head back and forth across the platter','Each read/write head contains a tiny magnet which reads the data on the platter'])}</div>
 <div class="act"><button class="re" id="re" type="button">▶ Replay</button></div></div>`;}
   init(){this.bits=[1,0,1,1,0,0,1,0,1,0,0,1,1,0,1,0,0,1,0,1,1,0,0,1];this.W=34;
     const st=this.$('strip');this.bits.forEach((b,i)=>{const x=i*this.W;st.appendChild(this.dom(x,b));});this.pos=0;
@@ -802,7 +802,7 @@ class CdDemo extends Sim{
  <g class="dim" stroke="#DC9F0E" stroke-width="2"><line x1="${14+CW*15}" y1="108" x2="${14+CW*17}" y2="108"/></g><text class="dim" x="${14+CW*18.2}" y="112" fill="#DC9F0E" font-size="12" font-weight="700" font-family="Poppins,sans-serif">length</text>
  <g id="pb" style="transform:translate(14px,0);transition:transform 90ms linear"><line x1="0" y1="2" x2="0" y2="40" stroke="#EF4444" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #EF4444)"/><g class="refl" id="rf"><path d="M7 38 L7 8" stroke="#EF4444" stroke-width="3" stroke-dasharray="3 3"/><polygon points="3,12 11,12 7,4" fill="#EF4444"/></g></g>
 </svg><div class="bitsr mono" id="br"></div><div class="sig" id="sg"></div></div>
-</div>${stepsOl(['Data is stored in pits and lands on the spiral track','Red laser is Beamed to the CD','Each pit has a certain depth and land has a certain length','The change of depth &amp; length cause interferance','Which convert this difference into binary'])}</div>
+</div>${stepsOl(['Data is stored in pits and lands on the spiral track','A laser beam is shone onto the CD','Each pit has a certain depth and land has a certain length','The change of depth &amp; length cause interference','which is converted into binary'])}</div>
 <div class="btns"><button class="re" id="re" type="button">▶ Replay</button></div></div>`;}
   init(){this.mg=false;this.$('mg').onclick=()=>this.magnify(!this.mg);}
   magnify(on){this.mg=on;this.$('svg').classList.toggle('mg',on);this.$('mg').classList.toggle('on',on);this.$('mg').setAttribute('aria-pressed',on);}
@@ -1222,7 +1222,7 @@ ${LAP(34,72,150,92,'<text x="46" y="52" class="bits" id="b0">01101001</text><tex
 <text class="cp l3" x="470" y="192" text-anchor="middle">Router</text><text class="cp l3" x="470" y="206" text-anchor="middle" style="fill:#CA133E">radio waves → data</text>
 <text class="cp" x="109" y="224" text-anchor="middle">Computer</text>
 <g id="bt" style="opacity:0"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#1a1a1a"/><text y="4" text-anchor="middle" class="bits" style="fill:#DC9F0E">01101</text></g>
-${PKT('pk')}</svg></div>${stepsOl(['Computer sends data to its wireless adapter which converts to radio waves','Radio waves transmitted to a Router','Router receives radio waves and converts them into data'])}</div><div class="act"><div id="re"></div></div></div>`;}
+${PKT('pk')}</svg></div>${stepsOl(['The computer sends data to its wireless adapter, which converts it to radio waves','The radio waves are transmitted to the router','The router receives the radio waves and converts them into data'])}</div><div class="act"><div id="re"></div></div></div>`;}
   r0(){this.$('bt').style.opacity=0;this.$('bt').setAttribute('transform','translate(-60 -60)');}
   play(){this.reset();const bt=this.$('bt');
     this.stp(300,1,()=>{this.fly(bt,this.$('W1'),1500);});
@@ -1253,20 +1253,20 @@ class WebTerms extends Dual{
 <g class="sbox"><rect x="20" y="48" width="226" height="226" rx="12" fill="url(#gDark)" stroke="#111" filter="url(#fDrop)"/><rect x="28" y="56" width="210" height="18" rx="4" fill="#44444B"/><circle class="led" cx="224" cy="65" r="4" fill="#16B981"/><text x="36" y="69" class="cp" style="fill:#fff;font-size:10px;letter-spacing:.1em">WEB SERVER</text><rect x="28" y="78" width="210" height="188" rx="6" fill="#2b2b30"/></g>${tiles}
 <rect class="ws" x="32" y="86" width="206" height="170" rx="12"/>
 <g class="tgp g1"><rect x="44" y="14" width="180" height="24" rx="12" fill="#CA133E"/><text x="134" y="30" text-anchor="middle" class="tg" fill="#fff">Web server: contains pages</text></g>
-<g class="tgp g2"><rect x="262" y="96" width="128" height="22" rx="11" fill="#CA133E"/><text x="326" y="111" text-anchor="middle" class="tg" fill="#fff">Webpage: HTML</text><path d="M262 107 C 256 107 250 107 246 118" fill="none" stroke="#CA133E" stroke-width="2"/></g>
-<g class="tgp g3"><rect x="44" y="14" width="180" height="24" rx="12" fill="#DC9F0E"/><text x="134" y="30" text-anchor="middle" class="tg" fill="#1a1a1a">Website: related webpages</text></g>
+<g class="tgp g2"><rect x="262" y="96" width="128" height="22" rx="11" fill="#CA133E"/><text x="326" y="111" text-anchor="middle" class="tg" fill="#fff">Web page: HTML</text><path d="M262 107 C 256 107 250 107 246 118" fill="none" stroke="#CA133E" stroke-width="2"/></g>
+<g class="tgp g3"><rect x="44" y="14" width="180" height="24" rx="12" fill="#DC9F0E"/><text x="134" y="30" text-anchor="middle" class="tg" fill="#1a1a1a">Website: related web pages</text></g>
 <g class="brw"><g filter="url(#fDrop)"><rect x="318" y="150" width="224" height="124" rx="10" fill="#fff" stroke="#44444B" stroke-width="2.5"/><path d="M318 160a10 10 0 0 1 10-10h204a10 10 0 0 1 10 10v22H318z" fill="#E7E7E9"/><circle cx="334" cy="166" r="4" fill="#EF4444"/><circle cx="347" cy="166" r="4" fill="#DC9F0E"/><circle cx="360" cy="166" r="4" fill="#16B981"/><rect x="372" y="159" width="160" height="14" rx="7" fill="#fff" stroke="#bdbdc2"/><text x="380" y="170" class="cp" style="font-size:8px">www.cie.org.uk</text></g>
  <g class="pg"><rect x="334" y="192" width="90" height="12" rx="3" fill="#CA133E"/><rect x="334" y="212" width="190" height="6" rx="3" fill="#E7E7E9"/><rect x="334" y="224" width="170" height="6" rx="3" fill="#E7E7E9"/><rect x="334" y="236" width="150" height="6" rx="3" fill="#E7E7E9"/><rect x="450" y="190" width="72" height="16" rx="3" fill="#FDE8EC"/></g></g>
 <path class="link" d="M246 190 C 280 190 290 210 318 212"/>
 <g class="tgp g4"><rect x="340" y="120" width="192" height="22" rx="11" fill="#CA133E"/><text x="436" y="135" text-anchor="middle" class="tg" fill="#fff">Web browser: shows the page</text></g>
-</svg></div>${stepsOl(['<b>Web server:</b> Computer which contain pages','<b>Webpage:</b> document written in HTML','<b>Website:</b> Collection of related webpages','<b>Web browser:</b> Software which allows user to display webpage on computer screen'])}</div><div class="act"><div id="re"></div></div></div>`;}
+</svg></div>${stepsOl(['<b>Web server:</b> A computer which contains web pages','<b>Web page:</b> A web document written in HTML','<b>Website:</b> A collection of web pages related to each other','<b>Web browser:</b> Software which allows the user to display a web page on the computer screen'])}</div><div class="act"><div id="re"></div></div></div>`;}
   play(){this.reset();[0,1,2,3].forEach((i,k)=>{const t=300+k*2200;this.stp(t,[1,2,3,4][k]);});this.at(300+4*2200,()=>this.doneAll());}
   fin(){}
 }
 
 /* ---------- How a web browser works ---------- */
 class BrowserDemo extends Dual{
-  meta(){return {n:3,labels:['Code is retrieved from server','Web browser runs the code','Website is displayed']};}
+  meta(){return {n:3,labels:['The code is retrieved from the server','The web browser runs the code','The website is displayed']};}
   css(){return STEPS_CSS+NCSS+`
 .cl{font-family:ui-monospace,Menlo,monospace;font-size:10px;fill:#44444B;opacity:0;transition:opacity 250ms}
 .cl.on{opacity:1}.cl.hl{fill:#CA133E;font-weight:700}
@@ -1287,7 +1287,7 @@ class BrowserDemo extends Dual{
 ${SRV(440,70,100,120)}<text class="cp" x="490" y="212" text-anchor="middle">Web server</text>
 <g class="lbl l1"><text class="tg" x="350" y="98" text-anchor="middle" fill="#CA133E">request</text><text class="tg" x="350" y="176" text-anchor="middle" fill="#CA133E">code (HTML)</text></g>
 ${PKT('pk')}<g id="pc" style="opacity:0"><rect x="-13" y="-9" width="26" height="18" rx="3" fill="#1a1a1a"/><text y="4" text-anchor="middle" class="bits" style="font-size:9px;fill:#DC9F0E;font-family:ui-monospace,monospace;font-weight:700">&lt;/&gt;</text></g>
-</svg></div>${stepsOl(['Code is retrieved from server','Web browser runs the code','Website is displayed'])}</div><div class="act"><div id="re"></div></div></div>`;}
+</svg></div>${stepsOl(['The code is retrieved from the server','The web browser runs the code','The website is displayed'])}</div><div class="act"><div id="re"></div></div></div>`;}
   r0(){['pk','pc'].forEach(i=>this.$(i).style.opacity=0);this.r.querySelectorAll('.cl').forEach(c=>c.classList.remove('on','hl'));}
   play(){this.reset();
     this.stp(300,1,()=>{this.fly(this.$('pk'),this.$('RQ'),1100);this.at(1200,()=>{this.$('pk').style.opacity=0;this.fly(this.$('pc'),this.$('CD'),1300);});
@@ -1307,7 +1307,7 @@ class ProtocolDemo extends Dual{
 .ok{opacity:0;transition:opacity 300ms}.s1 .ok1{opacity:1}.s3 .ok3{opacity:1}
 .msg{opacity:0;transition:opacity 400ms}.s3 .msg{opacity:1}
 .def2{background:#fff;border:2px solid #CA133E;border-radius:14px;padding:8px 14px;font-size:14px;text-align:center;margin-bottom:10px;line-height:1.5}.def2 b{color:#CA133E}`;}
-  html(){return `<div class="wrap" id="root"><div class="def2"><b>Protocol:</b> Set of rules agreed by the sender and receiver when data is transferred between 2 devices over internet</div><div class="grid"><div class="stage"><svg class="s" id="svg" viewBox="0 0 560 250" role="img" aria-label="sender and receiver agree on rules, then data is sent">${DEFS}
+  html(){return `<div class="wrap" id="root"><div class="def2"><b>Protocol:</b> A set of rules agreed by the sender and the receiver when data is transferred between 2 devices over the internet</div><div class="grid"><div class="stage"><svg class="s" id="svg" viewBox="0 0 560 250" role="img" aria-label="sender and receiver agree on rules, then data is sent">${DEFS}
 <path id="PW" d="M150 128H410" fill="none" stroke="#E7E7E9" stroke-width="5" stroke-dasharray="4 7" stroke-linecap="round"/>
 ${LAP(16,76,130,84,'<text x="75" y="60" text-anchor="middle" class="cp" style="fill:#CA133E;font-size:13px">Hello!</text>')}${LAP(414,76,130,84,'<text class="msg" x="75" y="60" text-anchor="middle" style="fill:#16B981;font-size:13px;font-weight:700">Hello!</text>')}
 <text class="cp" x="81" y="196" text-anchor="middle">Sender</text><text class="cp" x="479" y="196" text-anchor="middle">Receiver</text>
@@ -1327,9 +1327,9 @@ ${PKT('pk','DATA')}</svg></div>${stepsOl(['Sender and receiver agree on a set of
 
 /* ---------- HTTP / SSL / HTTPS ---------- */
 const HTT={
- H:{t:'HTTP',st:'Hypertext transfer protocol',d:'Communication protocol which allows transmission of <b>data</b> to and from <b>webserver</b>',u:['Accessing "WWW"','Transfer contents of a webpage to webbrowser for viewing','Download From webserver']},
+ H:{t:'HTTP',st:'Hypertext Transfer Protocol',d:'A communication protocol which allows the transmission of <b>data</b> to and from a <b>web server</b>',u:['Accessing the WWW','Transfer the contents of a web page to a web browser for viewing','Download from a web server']},
  S:{t:'SSL',st:'Secure Socket Layer',d:'Communication protocol that forms an <b class="bl">encrypted link</b> between <b>webserver</b> &amp; <b>client</b>',u:['Allow data to be <b>encrypted</b> while being transmitted over the internet']},
- X:{t:'HTTPS',st:'Hypertext Transfer Protocol Secure',d:'Communication protocol which allows transmission of data to and from webserver by using <b>encryption</b>',u:['Uses <b>SSL</b>']}};
+ X:{t:'HTTPS',st:'Hypertext Transfer Protocol Secure',d:'A communication protocol which allows the transmission of data to and from a web server by using <b>encryption</b>',u:['Uses <b>SSL</b>']}};
 class HttpDemo extends Sim{
   get stepper(){return false;}get auto(){return true;}
   css(){return NCSS+`
@@ -1367,7 +1367,7 @@ ${lock(116,112)}${lock(404,112)}
   init(){this.m='H';[['tH','H'],['tS','S'],['tX','X']].forEach(([i,m])=>this.$(i).onclick=()=>this.mode(m));this.mode('H',true);}
   mode(m,q){this.m=m;[['tH','H'],['tS','S'],['tX','X']].forEach(([i,k])=>this.$(i).classList.toggle('on',k===m));const d=HTT[m];
     this.$('use').style.display=m==='X'?'':'none';
-    this.$('txt').innerHTML=`<div class="st"><b>Stands for:-</b><br>${d.st}</div><p>${d.d}</p><div class="ul">${m==='X'?'':'Usage'}</div><ul class="ul" style="padding-left:20px;font-weight:400;font-size:14px;text-transform:none;letter-spacing:0;color:#1A1A1A;margin-top:4px">${d.u.map(u=>`<li>${u}</li>`).join('')}</ul>`;
+    this.$('txt').innerHTML=`<div class="st"><b>Stands for:</b><br>${d.st}</div><p>${d.d}</p><div class="ul">${m==='X'?'':'Usage'}</div><ul class="ul" style="padding-left:20px;font-weight:400;font-size:14px;text-transform:none;letter-spacing:0;color:#1A1A1A;margin-top:4px">${d.u.map(u=>`<li>${u}</li>`).join('')}</ul>`;
     if(!q)this.begin();else this.reset();}
   reset(){this.clear();this.root.classList.remove('noanim','tn');['sc1','sc2'].forEach(i=>this.$(i).style.opacity=0);this.r.querySelectorAll('.use span').forEach(s=>s.classList.remove('on'));this.r.querySelectorAll('#txt li').forEach(l=>l.style.opacity=0);}
   play(){this.reset();const m=this.m,a=this.$('sc1'),b=this.$('sc2');
@@ -1381,7 +1381,7 @@ ${lock(116,112)}${lock(404,112)}
 
 /* ---------- FTP ---------- */
 class FtpDemo extends Dual{
-  meta(){return {n:5,labels:['Download FTP client program','Connect to FTP server','Login with username & password','Locate files on your computer','Click upload']};}
+  meta(){return {n:5,labels:['Download the FTP client program','Connect to the FTP server','Log in with a username and password','Locate the files on your computer','Click upload']};}
   css(){return STEPS_CSS+NCSS+`
 .win{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.85);transition:opacity 400ms,transform 500ms cubic-bezier(.3,1.4,.5,1)}.win.show{opacity:1;transform:none}
 .dl{opacity:0}.dlc{opacity:0;transition:opacity 300ms}
@@ -1394,7 +1394,7 @@ class FtpDemo extends Dual{
 .led{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.35}}
 .def2{background:#fff;border:2px solid #CA133E;border-radius:14px;padding:8px 14px;font-size:13.5px;text-align:center;margin-bottom:10px;line-height:1.5}.def2 b{color:#CA133E}`;}
   html(){const F=['index.html','logo.png','video.mp4'];
-    return `<div class="wrap" id="root"><div class="def2"><b>FTP</b> — File Transfer Protocol. Used to transfer files from 1 pc to another over internet · download from other servers · used in cases when file size is very large</div><div class="stage"><svg class="s" id="svg" viewBox="0 0 700 300" role="img" aria-label="uploading a file to an FTP server with an FTP client">${DEFS}
+    return `<div class="wrap" id="root"><div class="def2"><b>FTP</b> — File Transfer Protocol. Used to transfer files from one PC to another over the internet · download from other servers · used when the file size is very large</div><div class="stage"><svg class="s" id="svg" viewBox="0 0 700 300" role="img" aria-label="uploading a file to an FTP server with an FTP client">${DEFS}
 <path id="D1" d="M46 40 L190 200" fill="none"/><path id="U1" d="M110 210 C 200 150 300 120 566 150" fill="none"/><path class="line" pathLength="1" d="M360 150 C 420 150 440 150 480 150"/>
 ${CLOUD(20,6)}<text class="cp" x="46" y="58" text-anchor="middle">Internet</text>
 <rect x="14" y="70" width="352" height="220" rx="10" fill="#E7E7E9" stroke="#bdbdc2"/><text class="cp" x="28" y="86" style="font-size:9px">Your computer</text>
@@ -1410,7 +1410,7 @@ ${CLOUD(20,6)}<text class="cp" x="46" y="58" text-anchor="middle">Internet</text
 ${SRV(486,96,160,150,3)}<text class="cp" x="566" y="266" text-anchor="middle">FTP server</text>
 <g id="dli" style="opacity:0"><rect x="-17" y="-13" width="34" height="26" rx="5" fill="#CA133E"/><path d="M0 -6v10M-5 0l5 6 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g id="fl" style="opacity:0"><rect x="-13" y="-10" width="26" height="20" rx="3" fill="#fff" stroke="#CA133E" stroke-width="2"/><text y="4" text-anchor="middle" class="tg" fill="#CA133E" style="font-size:8px">HTML</text></g>
-</svg></div>${stepsOl(['Download FTP client program','Connect to FTP server','Login to server using username &amp; password','Locate files on your computer','Click the upload button, to upload files'])}<div class="act"><div id="re"></div></div></div>`.replace('class="steps"','class="steps h"');}
+</svg></div>${stepsOl(['Download the FTP client program','Connect to the FTP server','Log in to the server using a username and password','Locate the files on your computer','Click the upload button to upload the files'])}<div class="act"><div id="re"></div></div></div>`.replace('class="steps"','class="steps h"');}
   r0(){['dli','fl'].forEach(i=>this.$(i).style.opacity=0);['th'].forEach(()=>{});this.$('tu').textContent='';this.$('tp').textContent='';this.$('stt').textContent='Not connected';this.$('stt').setAttribute('fill','#6B6B73');this.$('bct').textContent='Connect';this.$('bct').setAttribute('fill','#CA133E');this.$('but').setAttribute('fill','#CA133E');this.r.querySelectorAll('.fr').forEach(f=>f.classList.remove('sel'));this.r.querySelectorAll('.btn').forEach(b=>b.classList.remove('pr'));this.$('sf').classList.remove('on');this.$('win').classList.remove('show');this.$('dli').setAttribute('transform','translate(46 40)');}
   type(el,txt,t,mask){for(let i=1;i<=txt.length;i++)this.at(t+i*110,()=>{this.$(el).textContent=mask?'•'.repeat(i):txt.slice(0,i);});}
   play(){this.reset();const d=this.$('dli');
