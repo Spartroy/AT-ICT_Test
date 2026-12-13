@@ -21,7 +21,9 @@ const schema = new mongoose.Schema({
     warnOnLeave: { type: Boolean, default: true },
     blockPaste: { type: Boolean, default: true },
     pledge: { type: Boolean, default: true },
-    passMark: { type: Number, default: 50 }
+    passMark: { type: Number, default: 50 },
+    // auto = ticks/fills are marked at once and only written answers wait; manual = the teacher confirms every result before students see it
+    grading: { type: String, enum: ['auto', 'manual'], default: 'auto' }
   },
   audience: {
     all: { type: Boolean, default: true },

@@ -11,7 +11,7 @@ import ChapterView from './GuideChapter';
 import GuideNav from './GuideNav';
 import GuideScreen from './GuideScreen';
 import { scrollToSection } from './StudyGuideReader';
-import { AUTO_COLOR, BLOCK_KINDS, TEXT_COLORS, TEXT_SIZES, insertAt, isActivity, moveItem, newBlock, newSection, removeAt, setIn } from './guideLogic';
+import { AUTO_COLOR, BLOCK_KINDS, GUIDE_KINDS, TEXT_COLORS, TEXT_SIZES, insertAt, isActivity, moveItem, newBlock, newSection, removeAt, setIn } from './guideLogic';
 
 const HISTORY_LIMIT = 80;
 const AUTOSAVE_MS = 1200;
@@ -110,10 +110,12 @@ function ToolMenu({ icon, label, disabled, children }) {
 }
 
 /** Library › Study guide: the teacher edits the revision guide that students read in Labs. Opens full screen. */
-export default function StudyGuideEditor({ onClose }) {
+export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
+  const info = GUIDE_KINDS[kind];
+  const EP = kind === 'practical' ? API_ENDPOINTS.GUIDE.PRACTICAL : API_ENDPOINTS.GUIDE;
   const toast = useToast();
   const confirm = useConfirm();
-  const loaded = useApi(API_ENDPOINTS.GUIDE.EDIT, (b) => b.data);
+  const loaded = useApi(EP.EDIT, (b) => b.data);
   const history = useHistory(null);
   const { doc, commit, undo, redo, reset } = history;
 
@@ -144,7 +146,7 @@ export default function StudyGuideEditor({ onClose }) {
     const timer = setTimeout(async () => {
       setStatus('saving');
       try {
-        const res = await api.put(API_ENDPOINTS.GUIDE.DRAFT, { content: doc });
+        const res = await api.put(EP.DRAFT, { content: doc });
         saved.current = doc;
         setMeta(m => ({ ...m, hasDraft: true, draftSavedAt: res.data?.draftSavedAt }));
         if (latest.current === doc) setStatus('saved');
@@ -154,7 +156,7 @@ export default function StudyGuideEditor({ onClose }) {
       }
     }, AUTOSAVE_MS);
     return () => clearTimeout(timer);
-  }, [doc, toast]);
+  }, [doc, toast, EP]);
 
   // Warn before leaving with edits that have not reached the server.
   useEffect(() => {
@@ -191,7 +193,7 @@ export default function StudyGuideEditor({ onClose }) {
   const requestClose = async () => {
     if (doc && doc !== saved.current) {
       try {
-        await api.put(API_ENDPOINTS.GUIDE.DRAFT, { content: doc });
+        await api.put(EP.DRAFT, { content: doc });
         saved.current = doc;
       } catch (err) {
         toast(`${apiError(err)} Your latest edits were not saved.`);
@@ -201,7 +203,7 @@ export default function StudyGuideEditor({ onClose }) {
     onClose();
   };
   const screen = (children) => (
-    <GuideScreen title="Study guide editor" backLabel="Library" onClose={requestClose} escCloses={false} editor>{children}</GuideScreen>
+    <GuideScreen title={info.editorTitle} backLabel="Library" onClose={requestClose} escCloses={false} editor>{children}</GuideScreen>
   );
 
   if (loaded.loading && !doc) return screen(<Loading label="Opening the guide editor…" />);
@@ -218,11 +220,11 @@ export default function StudyGuideEditor({ onClose }) {
   };
 
   const publish = async () => {
-    const ok = await confirm({ title: 'Publish the study guide?', body: 'Students will see this version in their Labs tab straight away.', confirmLabel: 'Publish' });
+    const ok = await confirm({ title: `Publish the ${info.noun}?`, body: 'Students will see this version in their Labs tab straight away.', confirmLabel: 'Publish' });
     if (!ok) return;
     setBusy(true);
     try {
-      const res = await api.post(API_ENDPOINTS.GUIDE.PUBLISH, { content: doc });
+      const res = await api.post(EP.PUBLISH, { content: doc });
       saved.current = doc;
       setStatus('saved');
       setMeta({ hasDraft: false, publishedAt: res.data?.publishedAt, draftSavedAt: null });
@@ -239,7 +241,7 @@ export default function StudyGuideEditor({ onClose }) {
     if (!ok) return;
     setBusy(true);
     try {
-      const res = await api.del(API_ENDPOINTS.GUIDE.DRAFT);
+      const res = await api.del(EP.DRAFT);
       saved.current = res.data.content;
       reset(res.data.content);
       setMeta(m => ({ ...m, hasDraft: false, draftSavedAt: null }));
@@ -257,7 +259,7 @@ export default function StudyGuideEditor({ onClose }) {
     if (!ok) return;
     setBusy(true);
     try {
-      const res = await api.post(API_ENDPOINTS.GUIDE.RESET, {});
+      const res = await api.post(EP.RESET, {});
       saved.current = res.data.content;
       reset(res.data.content);
       setMeta({ hasDraft: false, publishedAt: null, draftSavedAt: null });
@@ -322,7 +324,7 @@ export default function StudyGuideEditor({ onClose }) {
       {!preview && <p className="sg-help">Click any text to change it, then press Enter. Select words to make them bold, underlined, bigger or a different colour. Drag the grip beside any item, card or block to reorder it, and use the cross to remove it. Everything saves as a draft until you press Publish.</p>}
 
       <div className="sg-layout">
-        <GuideNav chapters={chapters} current={ci} onSelect={setChapter} onSection={scrollToSection} />
+        <GuideNav chapters={chapters} current={ci} onSelect={setChapter} onSection={scrollToSection} groupTitle={info.groupTitle} />
         <main className="sg-paper">
           <GuideCtx.Provider value={actions}>
             <ChapterView key={chapters[ci].id} ch={chapters[ci]} ci={ci} />

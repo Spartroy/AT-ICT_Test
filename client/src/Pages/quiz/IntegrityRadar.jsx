@@ -7,7 +7,7 @@ import { sfx, unlockAudio } from './quizSound';
 import '../../styles/quizgen.css';
 
 const T = API_ENDPOINTS.THEORY_QUIZ.TEACHER;
-const SWEEP_SECONDS = 60;
+const SWEEP_SECONDS = 10;
 const RING = { none: [0.8, 0.94], low: [0.6, 0.76], medium: [0.38, 0.56], high: [0.14, 0.34] };
 const RISK_LABEL = { none: 'Clear', low: 'Low', medium: 'Watch', high: 'Alert' };
 // The same ladder the student sees: reminder, yellow card (pause), second yellow (marks off), red card (sent off)
@@ -26,7 +26,7 @@ export function blipPosition(id, risk) {
 const clock = (d) => new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
 /**
- * The teacher's live anti-cheat screen. Scans every minute: who is sitting a quiz right now, who has been flagged,
+ * The teacher's live anti-cheat screen. Scans every 10 seconds: who is sitting a quiz right now, who has been flagged,
  * and a log of every anomaly (tab switches, pastes, cards...). Students show as blips; the closer to the centre, the higher the risk.
  */
 export default function IntegrityRadar({ onClose }) {

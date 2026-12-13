@@ -1,7 +1,7 @@
 // Helpers for the Schedule model shape: { schedule: [{ day: 'Monday', sessions: [{ startTime, endTime, type, topic, isActive }] }] }.
 // Times are free strings: "19:00" (time inputs) or "7:00 PM" (older data); both are handled.
 
-export const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** Minutes since midnight, or null. */
 export function toMinutes(t) {
@@ -29,7 +29,7 @@ export const typeChip = (type) => ({ practical: 'c-pr', revision: 'c-am', quiz: 
 /** Days array from either the Schedule document or its `schedule` array. */
 const daysOf = (s) => (Array.isArray(s) ? s : Array.isArray(s?.schedule) ? s.schedule : []);
 
-/** Sessions per weekday (Mon..Sun), active only, sorted by start time. Accepts the Schedule doc or its days. */
+/** Sessions per weekday (Sun..Sat), active only, sorted by start time. Accepts the Schedule doc or its days. */
 export function weekFromSchedule(schedule) {
   const days = daysOf(schedule);
   return WEEK.map(day => {
@@ -48,7 +48,7 @@ export function sessionsAhead(days, count, now = new Date()) {
   for (let offset = 0; offset < 7 && out.length < count; offset++) {
     const date = new Date(now);
     date.setDate(now.getDate() + offset);
-    const idx = (date.getDay() + 6) % 7;
+    const idx = date.getDay();
     week[idx]
       .filter(s => offset > 0 || (toMinutes(s.endTime) ?? toMinutes(s.startTime) ?? 0) >= nowMins)
       .forEach(s => {

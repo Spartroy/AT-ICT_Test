@@ -46,12 +46,16 @@ function Builder({ onClose, quizId }) {
   const [savedId, setSavedId] = useState(quizId);
   const [locked, setLocked] = useState(false);
   const [audience, setAudience] = useState(emptyAudience);
-  const [form, setForm] = useState({ title: '', description: '', mode: 'online', durationMin: 30, opensAt: '', closesAt: '', shuffleQuestions: false, fullscreen: false, warnOnLeave: true, blockPaste: true, pledge: true, passMark: 50 });
+  const [form, setForm] = useState({ title: '', description: '', mode: 'online', durationMin: 30, opensAt: '', closesAt: '', shuffleQuestions: false, fullscreen: false, warnOnLeave: true, blockPaste: true, pledge: true, passMark: 50, grading: 'manual' });
   const [durationTouched, setDurationTouched] = useState(false);
+  const [titleError, setTitleError] = useState('');
   const bodyRef = useRef(null);
 
   const scope = useMemo(() => ({ chapters: [...chapters], topics: [...topics] }), [chapters, topics]);
-  const set = (patch) => setForm(f => ({ ...f, ...patch }));
+  const set = (patch) => {
+    if ('title' in patch && patch.title.trim()) setTitleError('');
+    setForm(f => ({ ...f, ...patch }));
+  };
 
   // Load a saved quiz for editing
   useEffect(() => {
@@ -61,7 +65,7 @@ function Builder({ onClose, quizId }) {
     setForm({
       title: q.title, description: q.description || '', mode: q.mode, durationMin: q.settings.durationMin,
       opensAt: toLocalInput(q.settings.opensAt), closesAt: toLocalInput(q.settings.closesAt), shuffleQuestions: !!q.settings.shuffleQuestions, fullscreen: !!q.settings.fullscreen,
-      warnOnLeave: q.settings.warnOnLeave !== false, blockPaste: q.settings.blockPaste !== false, pledge: q.settings.pledge !== false, passMark: q.settings.passMark ?? 50
+      warnOnLeave: q.settings.warnOnLeave !== false, blockPaste: q.settings.blockPaste !== false, pledge: q.settings.pledge !== false, passMark: q.settings.passMark ?? 50, grading: q.settings.grading === 'manual' ? 'manual' : 'auto'
     });
     setDurationTouched(true);
     setChapters(new Set(q.scope?.chapters || []));
@@ -89,7 +93,15 @@ function Builder({ onClose, quizId }) {
   }, [items, durationTouched]);
 
   const scrollTop = () => { if (bodyRef.current) bodyRef.current.scrollTop = 0; };
-  const go = (n) => { setStep(n); scrollTop(); };
+  const go = (n) => {
+    // The title lives on the Arrange step; nobody moves on to Publish without one
+    if (n === 3 && !form.title.trim()) {
+      setTitleError('Enter a title for the quiz before you continue.');
+      if (step !== 2) { setStep(2); scrollTop(); }
+      return;
+    }
+    setStep(n); scrollTop();
+  };
 
   const askClose = async () => {
     if (items.length && !savedId && !(await confirm({ title: 'Leave without saving?', body: 'This quiz has not been saved to your library yet.', confirmLabel: 'Leave' }))) return;
@@ -146,7 +158,7 @@ function Builder({ onClose, quizId }) {
     mode: form.mode,
     items: items.map(specOf),
     scope: { chapters: [...chapters], topics: [...topics], counts, difficulty },
-    settings: { durationMin: Number(form.durationMin), opensAt: form.opensAt ? new Date(form.opensAt).toISOString() : undefined, closesAt: form.closesAt ? new Date(form.closesAt).toISOString() : undefined, shuffleQuestions: form.shuffleQuestions, fullscreen: form.fullscreen, warnOnLeave: form.warnOnLeave, blockPaste: form.blockPaste, pledge: form.pledge, passMark: Number(form.passMark) },
+    settings: { durationMin: Number(form.durationMin), opensAt: form.opensAt ? new Date(form.opensAt).toISOString() : undefined, closesAt: form.closesAt ? new Date(form.closesAt).toISOString() : undefined, shuffleQuestions: form.shuffleQuestions, fullscreen: form.fullscreen, warnOnLeave: form.warnOnLeave, blockPaste: form.blockPaste, pledge: form.pledge, passMark: Number(form.passMark), grading: form.grading },
     audience: audience.mode === 'groups' ? { mode: 'groups', groups: [...audience.groups] } : audience.mode === 'selected' ? { mode: 'selected', students: [...audience.students] } : { mode: 'all' }
   });
 
@@ -216,7 +228,7 @@ function Builder({ onClose, quizId }) {
           {step === 2 && (
             <ArrangeStep
               items={items} setItems={setItems} form={form} set={set} locked={locked} showAnswers={showAnswers} setShowAnswers={setShowAnswers}
-              move={move} swap={swap} openBank={() => setPicker(true)} regenerate={() => go(1)} loading={existing.loading && !existing.data}
+              titleError={titleError} move={move} swap={swap} openBank={() => setPicker(true)} regenerate={() => go(1)} loading={existing.loading && !existing.data}
             />
           )}
           {step === 3 && (
@@ -399,7 +411,7 @@ function MixStep({ meta, avail, counts, setCounts, difficulty, setDifficulty }) 
 
 // ---- step 3: arrange ------------------------------------------------------------------------------------------------------
 
-function ArrangeStep({ items, setItems, form, set, locked, showAnswers, setShowAnswers, move, swap, openBank, regenerate, loading }) {
+function ArrangeStep({ titleError, items, setItems, form, set, locked, showAnswers, setShowAnswers, move, swap, openBank, regenerate, loading }) {
   const confirm = useConfirm();
   const setMarks = (i, v) => setItems(list => list.map((x, k) => (k === i ? { ...x, marks: v === '' ? '' : Math.max(0, Math.round(Number(v) * 2) / 2) } : x)));
   const remove = async (i) => {
@@ -416,7 +428,10 @@ function ArrangeStep({ items, setItems, form, set, locked, showAnswers, setShowA
         <p>Drag the grip to reorder. Change any mark, swap a question for another of the same type, or add one from the bank.</p>
       </header>
       <div className="qz-bar">
-        <input className="inp qz-title" value={form.title} onChange={e => set({ title: e.target.value })} placeholder="Quiz title, e.g. Networks · Phase 2 test" aria-label="Quiz title" maxLength={200} />
+        <div className="qz-titlebox">
+          <input className={`inp qz-title ${titleError ? 'err' : ''}`} value={form.title} onChange={e => set({ title: e.target.value })} placeholder="Quiz title, e.g. Networks · Phase 2 test" aria-label="Quiz title" aria-invalid={!!titleError} aria-describedby={titleError ? 'qz-title-err' : undefined} maxLength={200} required />
+          {titleError && <small id="qz-title-err" className="qz-err" role="alert">{titleError}</small>}
+        </div>
         <div className="qz-bar-acts">
           <button type="button" className="btn o sm" onClick={() => setShowAnswers(v => !v)}><Ic as={showAnswers ? EyeOff : Eye} />{showAnswers ? 'Hide answers' : 'Show answers'}</button>
           {!locked && <button type="button" className="btn o sm" onClick={openBank}><Ic as={Plus} />Add from bank</button>}
@@ -459,11 +474,16 @@ function PublishStep({ form, set, setDurationTouched, audience, setAudience, ite
   const online = form.mode === 'online';
   return (
     <div className="qz-step qz-publish">
-      <header className="qz-h"><h2>How will students take it?</h2><p>Online quizzes are marked automatically; paper quizzes are printed and you key the marks in afterwards.</p></header>
+      <header className="qz-h"><h2>How will students take it?</h2><p>Choose below whether online quizzes are corrected automatically or by you; paper quizzes are printed and you key the marks in afterwards.</p></header>
       <div className="qz-modes">
         <button type="button" disabled={locked} className={online ? 'on' : ''} aria-pressed={online} onClick={() => set({ mode: 'online' })}><b>In the portal</b><small>Students answer on the website. Ticks, drag and drop and typing. Auto-marked, with a report at the end.</small></button>
         <button type="button" disabled={locked} className={!online ? 'on' : ''} aria-pressed={!online} onClick={() => set({ mode: 'paper' })}><b>On paper / iPad</b><small>Export a PDF to print or annotate with a pencil. You enter each student’s marks in the portal.</small></button>
       </div>
+      <fieldset className="qz-modes qz-grading">
+        <legend>How should it be corrected?</legend>
+        <button type="button" className={form.grading === 'manual' ? 'on' : ''} aria-pressed={form.grading === 'manual'} onClick={() => set({ grading: 'manual' })}><b>Manually (recommended while testing)</b><small>Answers are marked in the background but students see nothing until you check and confirm each attempt.</small></button>
+        <button type="button" className={form.grading === 'auto' ? 'on' : ''} aria-pressed={form.grading === 'auto'} onClick={() => set({ grading: 'auto' })}><b>Automatically</b><small>Tick, fill and match questions are marked at once. Written answers still wait for you.</small></button>
+      </fieldset>
       <div className="qz-export">
         <button type="button" className="btn o" onClick={() => paper(false)}><Ic as={Printer} />Student paper (PDF)</button>
         <button type="button" className="btn o" onClick={() => paper(true)}><Ic as={FileText} />Mark scheme (PDF)</button>

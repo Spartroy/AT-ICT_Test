@@ -88,6 +88,12 @@
 /* ---------- step 3: arrange (a paper like the study guide) ---------- */
 .qz-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .qz-title { flex: 1 1 320px; font-weight: 700; font-size: 1.05rem; }
+.qz-titlebox { flex: 1 1 320px; display: grid; gap: 4px; }
+.qz-titlebox .qz-title { width: 100%; }
+.qz-title.err { border-color: var(--rd, #e5484d); box-shadow: 0 0 0 3px rgb(229 72 77 / 0.18); }
+.qz-err { color: var(--rd, #e5484d); font-weight: 600; }
+.qz-grading { border: 0; padding: 0; margin: 0 0 14px; }
+.qz-grading legend { font-weight: 700; margin-bottom: 8px; }
 .qz-bar-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .qz-lock { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgb(var(--gold-rgb) / 0.12); color: var(--gold-300); font-size: 0.88rem; }
 .qz-mini { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; color: var(--mu); font-size: 0.85rem; }
@@ -517,7 +523,7 @@ body.sg-sorting { cursor: grabbing; user-select: none; -webkit-user-select: none
 .qz-ring.r1 { width: 25%; height: 25%; } .qz-ring.r2 { width: 50%; height: 50%; } .qz-ring.r3 { width: 75%; height: 75%; } .qz-ring.r4 { width: 98%; height: 98%; }
 .qz-cross { position: absolute; background: rgb(52 224 138 / 0.22); }
 .qz-cross.h { left: 0; right: 0; top: 50%; height: 1px; } .qz-cross.v { top: 0; bottom: 0; left: 50%; width: 1px; }
-.qz-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgb(52 224 138 / 0) 0deg, rgb(52 224 138 / 0) 270deg, rgb(52 224 138 / 0.35) 358deg, rgb(120 255 190 / 0.75) 360deg); animation: qz-spin-sweep 4s linear infinite; }
+.qz-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgb(52 224 138 / 0) 0deg, rgb(52 224 138 / 0) 270deg, rgb(52 224 138 / 0.35) 358deg, rgb(120 255 190 / 0.75) 360deg); animation: qz-spin-sweep 10s linear infinite; }
 @keyframes qz-spin-sweep { to { transform: rotate(360deg); } }
 .qz-core { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--rd); box-shadow: 0 0 10px var(--rd); }
 .qz-scope-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20%; color: rgb(160 255 210 / 0.7); font-size: 0.88rem; margin: 0; }

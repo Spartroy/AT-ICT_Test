@@ -42,10 +42,10 @@ function ActMark({ acts, tried, count = false }) {
  * Contents: the three phases, their chapters, and the sections of the chapter being read.
  * On a phone it folds into a single "Contents" bar so the page keeps its width.
  */
-export default function GuideNav({ chapters, current, onSelect, onSection }) {
+export default function GuideNav({ chapters, current, onSelect, onSection, groupTitle }) {
   const [open, setOpen] = useState(false);
   const tried = useTried();
-  const groups = groupChapters(chapters);
+  const groups = groupChapters(chapters, groupTitle);
   const ch = chapters[current];
   const ids = ch ? ch.secs.map(s => s.id) : [];
   const active = useActiveSection(ids);

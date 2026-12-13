@@ -60,6 +60,8 @@ async function finalizeAttempt(quiz, attempt, { auto = false } = {}) {
   const grades = gradeAttempt(quiz.items, attempt.answers);
   let aiCount = 0;
   try { aiCount = await ai.applySuggestions(quiz.items, grades); } catch (err) { console.error('AI marking failed:', err.message); }
+  // Manual marking: even the instantly-marked items wait until the teacher confirms the attempt
+  if (quiz.settings?.grading === 'manual') grades.forEach(g => { g.final = false; });
   const d = cheat.discipline(attempt.events);
   attempt.penalty = d.penalty;
   attempt.sentOff = d.sentOff;

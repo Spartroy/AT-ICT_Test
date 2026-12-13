@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { FlaskConical, Network, NotebookText, ArrowRight, Layers } from 'lucide-react';
+import { FlaskConical, Network, NotebookText, ArrowRight, Layers, ClipboardList } from 'lucide-react';
 import { Ic } from '../../../components/portal/kit';
 import ResourceViewer from '../../../components/portal/viewer/ResourceViewer';
 import Flashcards from './Flashcards';
@@ -11,6 +11,7 @@ const LABS = [
   { id: 'mindmap', title: 'ICT Mindmap', text: 'The whole syllabus at a glance. Tap a topic to branch into what you need to revise.', src: '/ict-mindmap.html', icon: Network, tag: 'Visual revision' },
   // These two open inside the portal: the revision guide (written by the teacher) and decks of cards per phase.
   { id: 'guide', title: 'Complete IGCSE ICT Revision', text: 'Every chapter in one place: clear notes, practical activities to try, and a quick quiz after each chapter.', icon: NotebookText, tag: 'Revision notes', inline: true },
+  { id: 'practical', title: 'Practical Guidance', text: 'Every Word, PowerPoint, Access, Excel and SharePoint task with the skills it practises, laid out like the revision guide.', icon: ClipboardList, tag: 'Practical', inline: true },
   { id: 'flashcards', title: 'Flashcards', text: 'Decks of question and answer cards for every phase. Flip them to test yourself, or make your own stack.', icon: Layers, tag: 'Memorise', inline: true }
 ];
 
@@ -42,6 +43,7 @@ export default function Labs() {
         ))}
       </div>
       {lab === 'guide' && <StudyGuideReader onBack={() => setLab(null)} />}
+      {lab === 'practical' && <StudyGuideReader kind="practical" onBack={() => setLab(null)} />}
       {open && <ResourceViewer kind="web" src={open.src} title={open.title} backLabel="Back to Labs" onClose={() => setOpen(null)} />}
     </>
   );

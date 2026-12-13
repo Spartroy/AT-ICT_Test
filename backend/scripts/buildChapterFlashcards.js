@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Builds backend/data/chapterFlashcards.json (one flashcard stack per chapter) from the revision study guide
- * (client/public/study-guide.html, a "bundler" page whose chapter data is packed inside).
+ * Builds backend/data/chapterFlashcards.json (one flashcard stack per chapter) from the revision study guide.
+ * By default it reads the guide that ships with the app (backend/data/studyGuideDefault.json, the Prezi-aligned
+ * theory chapters). An older bundled guide page (client/public/study-guide.html) can still be passed in.
  *
- *   node backend/scripts/buildChapterFlashcards.js [path/to/study-guide.html]
+ *   node backend/scripts/buildChapterFlashcards.js [path/to/studyGuideDefault.json | path/to/study-guide.html]
  *
  * Re-run it whenever the study guide changes, then use Library > Flashcards > "Import chapter flashcards".
  */
@@ -11,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const SRC = process.argv[2] || path.join(__dirname, '..', '..', 'client', 'public', 'study-guide.html');
+const SRC = process.argv[2] || path.join(__dirname, '..', 'data', 'studyGuideDefault.json');
 const OUT = path.join(__dirname, '..', 'data', 'chapterFlashcards.json');
 const MAX = 1000; // model limit for a card side
 
@@ -22,6 +23,11 @@ const readBlock = (html, type) => {
 };
 
 function loadChapters(file) {
+  if (/\.json$/i.test(file)) {
+    // The editable guide document: { chapters: [{ key, title, hl, blurb, secs }] } -> { [key]: chapter }
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Object.fromEntries((doc.chapters || []).map(ch => [String(ch.key), ch]));
+  }
   const html = fs.readFileSync(file, 'utf8');
   const manifest = readBlock(html, 'manifest');
   if (!manifest) throw new Error('This does not look like the bundled study guide (no manifest).');

@@ -20,7 +20,7 @@ function nextOccurrence(day, startTime) {
   const now = new Date();
   const d = new Date(now);
   d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
-  const today = (now.getDay() + 6) % 7;
+  const today = now.getDay();
   let ahead = (idx - today + 7) % 7;
   if (ahead === 0 && d <= now) ahead = 7;
   d.setDate(d.getDate() + ahead);

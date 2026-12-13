@@ -6,47 +6,63 @@
     "cards": [
       {
         "front": "Define: Computer",
-        "back": "A device that receives input, processes it, then produces output."
+        "back": "A device that receives an input, then processes it to produce an output."
       },
       {
         "front": "The basic cycle: what are the steps, in order?",
         "back": "1. Input – Data goes in\n2. Process – The CPU works on it\n3. Output – Results come out"
       },
       {
-        "front": "A computer has two components: what are the parts?",
-        "back": "Hardware:\n• Anything you can physically touch\nSoftware:\n• Any program or set of instructions"
+        "front": "A computer is made of two things: what are the parts?",
+        "back": "Hardware:\n• The hardware components\nSoftware:\n• Operating systems\n• Application software"
       },
       {
         "front": "Define: Hardware",
-        "back": "The physical components that make up a computer system."
+        "back": "The physical components that make up the computer system. It can be external or internal."
       },
       {
         "front": "Hardware: what are the parts?",
-        "back": "External — visible to the user:\n• Mouse\n• Keyboard\n• Monitor\n• Printer\n• Scanner\n• Speakers\n• Webcam\nInternal — inside the computer:\n• CPU / Processor\n• Motherboard — lets hardware communicate\n• RAM and ROM\n• Graphics card (GPU) — visual output\n• Sound card — audio in and out\n• Internal HDD / SSD — stores OS and files"
+        "back": "External hardware:\n• Hardware that can normally be seen by the user\n• Monitor\n• Mouse\n• Keyboard\n• Printer\nInternal hardware:\n• Hardware that cannot normally be seen by the user, as it exists inside the computer\n• HDD\n• SSD\n• RAM\n• Sound card\n• Network interface card (NIC)\n• Video card\n• Motherboard"
+      },
+      {
+        "front": "Three internal components",
+        "back": "Video card: Allows the computer to send graphical information to a video display device.\nSound card: Allows the computer to produce sounds.\nMotherboard: A printed circuit board found in all computers. It allows the processor and other computer hardware to communicate with each other."
+      },
+      {
+        "front": "The main components of a computer",
+        "back": "Input devices: Enter data into the computer\nCPU: Processes the data\nOutput devices: Obtain the results\nMain memory: Directly accessible by the CPU\nSecondary storage: Stores data permanently"
+      },
+      {
+        "front": "Define: Input devices",
+        "back": "Devices used to enter data into the computer for processing. They are under the user's control and have a more complex design than output devices."
       },
       {
         "front": "Define: CPU",
-        "back": "Hardware that processes instructions to produce an output."
+        "back": "Hardware that interprets and executes commands and instructions from software and hardware to produce an output. It has 2 components."
       },
       {
-        "front": "What the CPU does",
-        "back": "Controls: all computer operations\nControls: input and output devices\nControls: movement of data\nExecutes: instructions from hardware and software\nCarries out: calculations\nMakes: logical decisions"
+        "front": "The CPU controls",
+        "back": "Controls: Computer operations\nControls: Input and output devices\nControls: Movement of data within the computer"
       },
       {
-        "front": "CPU: what are the parts?",
-        "back": "Control Unit (CU):\n• Controls interactions between CPU parts\n• Fetches, decodes and manages execution of instructions\nArithmetic Logic Unit (ALU):\n• Performs calculations: + − × ÷\n• Makes logical decisions: =, >, <"
+        "front": "The 2 components of the CPU: what are the parts?",
+        "back": "Arithmetic and Logic Unit (ALU):\n• Arithmetic and logical operations are carried out\n• Arithmetic: calculations + − × ÷\n• Logical: decisions, answered True or False (=, >, <)\nControl Unit (CU) — \"the leader\":\n• Controls interactions between the different parts inside the CPU"
+      },
+      {
+        "front": "Define: Output devices",
+        "back": "Devices used to obtain output from the computer. They are under the computer's control and have a less complex design than input devices."
       },
       {
         "front": "Define: Main memory",
-        "back": "Internal memory directly accessible by the CPU. Also called primary or internal memory."
+        "back": "Memory which is directly accessible by the CPU. It is also called primary memory or main memory, and it has 2 components: RAM and ROM."
       },
       {
         "front": "Main memory: what are the parts?",
-        "back": "RAM — Random Access Memory:\n• Volatile · temporary\n• Can be read and written\n• Stores instructions, software, data and OS parts currently in use\nROM — Read Only Memory:\n• Non-volatile · permanent\n• Can only be read\n• Stores start-up instructions (e.g. BIOS)"
+        "back": "RAM — Random Access Memory:\n• Stores running programs, currently used data and currently used software\n• Volatile: if the computer is turned off, all the contents of RAM disappear\nROM — Read Only Memory:\n• Stores permanent data and start-up instructions such as the BIOS\n• Non-volatile"
       },
       {
         "front": "Does it survive a power cut?",
-        "back": "RAM: Contents lost\nROM: Contents kept\nBacking storage: Contents kept"
+        "back": "RAM: Contents lost\nROM: Contents kept\nSecondary storage: Contents kept"
       },
       {
         "front": "RAM vs ROM: Volatility",
@@ -62,7 +78,7 @@
       },
       {
         "front": "RAM vs ROM: Purpose",
-        "back": "RAM: Data, software, instructions and OS parts in use\nROM: Start-up instructions when switched on"
+        "back": "RAM: Running programs, data in use and software in use\nROM: Permanent data and start-up instructions (BIOS)"
       },
       {
         "front": "RAM vs ROM: Capacity",
@@ -70,79 +86,107 @@
       },
       {
         "front": "Define: BIOS · Basic Input/Output System",
-        "back": "A program that carries out a hardware check to find out whether all devices are present and functional."
-      },
-      {
-        "front": "Backing storage",
-        "back": "Non-volatile: Stores data permanently\nNot CPU-direct: So slower than main memory\nUsed for: Files, software, moving data to another computer"
+        "back": "A program stored in ROM that carries out a hardware check at start-up to find out whether all devices are present and functional."
       },
       {
         "front": "Your laptop loses an unsaved document in a power cut. Which memory held it?",
         "back": "RAM — it's volatile, so everything in it vanishes without power."
       },
       {
+        "front": "Define: Secondary storage",
+        "back": "Non-volatile devices which store data permanently. They are not directly accessible by the CPU, so they are slower in access."
+      },
+      {
+        "front": "What secondary storage is used for",
+        "back": "Files & folders: Used to store files and folders\nTransfer: Allows transfer of data to other computers"
+      },
+      {
         "front": "Define: Software",
-        "back": "Programs for controlling the operation of a computer and for processing electronic data."
+        "back": "Programs that control the operations of the computer system and process the data. There are 2 types: application software and system software."
       },
       {
         "front": "Software: what are the parts?",
-        "back": "Application — for the user:\n• Word processor\n• Spreadsheet\n• Database management system\n• Graphics / video / audio editing\n• Apps and applets\nSystem — for the computer:\n• Operating system\n• Device driver\n• Compiler\n• Linker\n• Utilities (antivirus, disk repair…)"
+        "back": "Application software — provides a service to the user:\n• Programs that provide the user a service to do a specific task\nSystem software — keeps the computer running:\n• Programs that allow hardware and software to run properly\n• Compiler\n• Linker\n• Device driver\n• Utilities"
       },
       {
-        "front": "System software, explained: Software vs What it does",
-        "back": "• Device driver | Lets hardware devices communicate with the OS\n• Compiler | Translates high-level code into computer language\n• Linker | Combines modules into a single program\n• Utilities | Manage and maintain computer resources"
+        "front": "Application software: Software vs What it is used for",
+        "back": "• Word processor | Create and edit documents\n• Spreadsheet | Manipulate and organise numerical data\n• Database | Store and manipulate data\n• Graphics editing | Create and edit images\n• Video editing | Create and edit videos"
+      },
+      {
+        "front": "Define: Compiler",
+        "back": "A computer program that translates a program written in a high-level language (source code) into machine code (object code)."
+      },
+      {
+        "front": "Define: Linker",
+        "back": "A program that takes multiple object files produced by a compiler and combines them into a single program."
+      },
+      {
+        "front": "Define: Device driver",
+        "back": "Software that enables hardware devices to communicate with the computer's operating system."
+      },
+      {
+        "front": "Utilities",
+        "back": "Utilities: Software designed to do specific tasks on a computer\nAntivirus: Protects the computer from malware\nFile management: Organises files and folders\nScreensavers: Protect or decorate the screen\nDisk repair: Fixes problems on a disk"
       },
       {
         "front": "Define: Operating system",
-        "back": "System software that lets the user communicate with the hardware and perform many basic tasks."
+        "back": "Software that allows the user to control the computer hardware, as it manages and performs the general tasks of the computer."
       },
       {
-        "front": "Functions of the OS",
-        "back": "User interface: Lets you interact with the computer\nUser accounts: Manages who can log in\nPeripherals: Manages connected devices\nMemory: Allocates RAM to running programs\nSecurity: Protects the system\nFiles & folders: Create, rename, delete, move"
+        "front": "The operating system manages",
+        "back": "Memory: Computer memory\nSecurity: Computer security\nUser accounts: Who can log in\nFiles & folders: Create, rename, delete, move\nPeripherals: Inputs and outputs\nUser interface: Provides a way to interact with the computer"
+      },
+      {
+        "front": "User interface (UI): what are the parts?",
+        "back": "2 default types:\n• CLI — Command Line Interface\n• GUI — Graphical User Interface\nNew high-tech types:\n• Dialogue-based\n• Gesture-based"
       },
       {
         "front": "User Interfaces: CLI",
-        "back": "Command Line Interface — the user types commands to interact with the computer.\nAdvantages:\n• Uses less memory than a GUI\n• Needs less processing power\n• Not limited to pre-set options\n• More direct control of settings\nDisadvantages:\n• Commands must be learned and memorised\n• Must be typed in exactly\n• More prone to data-entry errors\n• Not user-friendly for non-experts"
+        "back": "Command Line Interface — an interface where the user needs to learn commands and type them in to interact with the computer.\nAdvantages:\n• The user has a direct communication with the computer\n• Less processing power required\n• The user has no limitations in modifying settings and options\nDisadvantages:\n• Commands must be learned and memorised by the user\n• Commands must be typed, so it takes much time\n• Typed commands could have errors\n• Commands must be typed exactly with the correct syntax"
       },
       {
         "front": "User Interfaces: GUI",
-        "back": "Graphical User Interface — built around graphical items, using the WIMP system.\nAdvantages:\n• No commands to memorise\n• User-friendly for non-experts\n• No typing, so fewer errors\n• Pointer and icons are quicker than typing\nDisadvantages:\n• Consumes more memory (graphics)\n• Needs more processing power\n• Limited to the icons and menus provided\n• Settings are protected from the user"
+        "back": "Graphical User Interface — an interface that uses graphical components, built around the WIMP system.\nAdvantages:\n• The user does not need to learn any commands\n• The use of pointer and icons is faster\n• User-friendly\nDisadvantages:\n• Consumes more memory than a CLI\n• Requires high processing power\n• The user is limited to the icons and menus provided"
       },
       {
         "front": "User Interfaces: Dialogue",
-        "back": "Dialogue-based (voice) interface — speech recognition; spoken words carry out actions.\nAdvantages:\n• Hands-free (driver keeps hands on wheel)\n• Safer than a standard interface\n• Useful for people with disabilities\n• Voice can identify a person (security)\nDisadvantages:\n• Complex to set up\n• Expensive to develop\n• Unreliable — commands often not recognised\n• Must be trained; limited commands stored"
+        "back": "Dialogue-based interface — the system allows the user to interact with the device through speech recognition, by speaking certain commands.\nAdvantages:\n• Useful for people with disabilities, and at home\n• Safer driving — the driver does not need to take their hands off the steering wheel\n• Possible to use as a security feature — voice recognition can identify a person\nDisadvantages:\n• The user needs to learn the commands to be said\n• Hard to set up\n• Expensive to develop\n• Commands could be unrecognised, so they may need to be repeated several times\n• Could be distracting if commands are not understood"
       },
       {
         "front": "User Interfaces: Gesture",
-        "back": "Gesture-based interface — the body gives commands without keyboard or mouse, using computer vision and image processing.\nAdvantages:\n• Replaces mechanical input devices\n• No physical contact needed\n• Very natural for a human\n• No training needed\nDisadvantages:\n• Can be activated by accident\n• Less accurate than other interfaces\n• Only works near the camera or sensor\n• Gestures must be learned; may exclude users with physical disabilities"
+        "back": "Gesture-based interface — the human interacts with the device using their own hand movements, so no mechanical device is needed. It uses 2 technologies: computer vision and image processing.\nAdvantages:\n• Replaces mechanical input devices\n• No training needed\n• Usage is very natural\nDisadvantages:\n• Works only at a small distance from the camera or sensor\n• Gestures must be remembered\n• Accepts a limited number of movements\n• Could pick up a movement by accident\n• Not as accurate as other user interfaces"
       },
       {
-        "front": "Types of computers: what are the parts?",
-        "back": "Desktop (PC):\n• Non-portable\nMobile computers:\n• Laptop\n• Tablet\n• Smartphone\n• Phablet"
+        "front": "How a dialogue-based interface works: what are the steps, in order?",
+        "back": "1. Ask – A human asks the smart device a question, e.g. \"Hey Alexa, when is the next flight to Paphos?\"\n2. Convert – The human voice is converted into a binary stream\n3. Process – The smart device processes the human command\n4. Reply – It outputs a verbal response"
       },
       {
-        "front": "Main uses of mobile computers",
-        "back": "Communication: calls, messaging, video calls, email\nOffice: business work\nEducation: learning on the go\nGaming: mobile games\nEntertainment: streaming music and video\nRemote control: of other devices"
+        "front": "There are 2 types of computers: what are the parts?",
+        "back": "Desktop computers:\n• Not portable\nMobile computers:\n• Laptops\n• Tablets\n• Smartphones\n• Phablets"
+      },
+      {
+        "front": "Define: Footprint",
+        "back": "The physical space consumed by a device."
       },
       {
         "front": "Types of Computers: Desktop",
-        "back": "Desktop — large, non-portable computer designed to sit on a desk. Uses: office, education, gaming, entertainment.\nAdvantages:\n• Less chance of being stolen\n• Better specification for the price\n• Easier to upgrade\n• More stable wired internet\nDisadvantages:\n• Not very portable\n• Larger footprint (physical space used)\n• Needs constant power — no use in a power cut"
+        "back": "Used for: Office and business work · educational use · gaming device · entertainment\nAdvantages:\n• Less chance of being damaged, as it is usually fixed in its place\n• Easier to upgrade\n• Less expensive to upgrade\n• The internet connection is more stable\nDisadvantages:\n• Not portable\n• Larger footprint\n• Needs a constant power supply"
       },
       {
         "front": "Types of Computers: Laptop",
-        "back": "Laptop — portable, battery-powered, with built-in keyboard, screen and touchpad.\nAdvantages:\n• Lightweight, portable\n• Smaller footprint than desktop\n• Low power use and heat\n• Built-in battery for power cuts\n• No trailing wires\nDisadvantages:\n• Easier to lose or steal\n• Not always possible to upgrade\n• More expensive than a similar desktop"
+        "back": "Used for: Office and business work · educational use · gaming device · entertainment\nAdvantages:\n• More portable\n• Smaller footprint than a desktop\n• Lightweight\n• No trailing wires\n• Can be used in a power cut, due to the presence of a battery\nDisadvantages:\n• Easier to steal, as they are portable\n• Limited battery life\n• Not always possible to upgrade them"
       },
       {
         "front": "Types of Computers: Tablet",
-        "back": "Tablet — touchscreen portable device with no physical keyboard (optional external one).\nAdvantages:\n• Very fast to switch on\n• Lighter and smaller than laptops\n• Simple touchscreen\n• Battery, low power, low heat\nDisadvantages:\n• Less storage than laptops/desktops\n• Easier to lose\n• Typing on a touchscreen is slower\n• Supports fewer file formats"
+        "back": "Used for: Office and business work · educational use · gaming device · entertainment\nAdvantages:\n• More portable\n• Battery life is longer than a laptop\n• Fast to switch on\n• Lower power consumption\n• Less heat generated\nDisadvantages:\n• Less storage capacity\n• Easier to lose and to be stolen\n• Typing on a touchscreen can be slower than on a standard keyboard\n• Supports fewer types of file formats"
       },
       {
         "front": "Types of Computers: Smartphone",
-        "back": "Smartphone — handheld device combining phone, internet, camera, GPS and computing. The most portable computer.\nAdvantages:\n• Most portable of all\n• Easy to use on the move\n• Can use 3G/4G/5G\n• Battery for power cuts\n• Usually always with you\nDisadvantages:\n• Easiest to lose\n• Less storage than laptops/desktops\n• Small keyboard slows typing"
+        "back": "Used for: Entertainment · gaming · phone calls · video calls · GPS · access to social media · VOIP · surfing the internet\nAdvantages:\n• Extremely portable\n• Extremely lightweight\n• Better battery life than laptops\n• Small footprint\n• Can make use of 3G/4G/5G communication\nDisadvantages:\n• Much easier to lose\n• Small keyboards make typing slower and harder\n• Small storage compared with laptops"
       },
       {
         "front": "Types of Computers: Phablet",
-        "back": "Phablet — a tablet that works as a smartphone; size sits between the two.\nAdvantages:\n• Makes phone calls like a smartphone\n• Supports 3G/4G/5G\n• Larger screen than a phone\nDisadvantages:\n• Bigger to carry than a phone\n• Less portable than a smartphone"
+        "back": "Phablet — a hybrid between a tablet and a smartphone.\nAdvantages:\n• Has a larger screen than a smartphone\nDisadvantages:\n• Has a smaller screen than a tablet"
       },
       {
         "front": "Portability",
@@ -181,107 +225,235 @@
     "cards": [
       {
         "front": "Define: Input device",
-        "back": "A device that sends data to a computer for processing, turning input into a form the computer can understand. Under the control of the user."
+        "back": "A device that sends data to a computer for processing, turning the input into a form the computer can understand. It is under the control of the user."
       },
       {
-        "front": "Data: what are the parts?",
-        "back": "Analogue:\n• Continuous, in waveform\n• Must be converted to be processed\n• Temperature, sound, light, weight, human voice\nDigital:\n• Discrete 1s and 0s (binary)\n• Processed without conversion\n• Barcode, digital watch, light switch"
-      },
-      {
-        "front": "Microphone → computer (ADC): what are the steps, in order?",
-        "back": "1. Sound – Analogue waves\n2. ADC – Analogue → digital\n3. Computer – Processes digital data"
-      },
-      {
-        "front": "Computer → speakers (DAC): what are the steps, in order?",
-        "back": "1. Computer – Digital data\n2. DAC – Digital → analogue\n3. Speaker – Makes sound"
-      },
-      {
-        "front": "Define: ADC / DAC",
-        "back": "ADC converts analogue to digital so a computer can read it. DAC converts digital to analogue — to control an external device or send to an actuator."
+        "front": "Types of input device: what are the parts?",
+        "back": "Pointing devices:\n• Mouse\n• Touchpad\n• Tracker ball\nData-entry devices:\n• Keyboard\n• Numeric keypad\nControllers:\n• Remote control\n• Joystick\n• Driving wheel\nCameras:\n• Digital camera\n• Video camera\n• Webcam\nScanner:\n• Scans hard copy images\nDirect data entry:\n• OCR\n• OMR\n• Barcode reader\n• QR code reader\n• RFID reader\n• Magnetic stripe reader\n• Chip & PIN reader\n• Contactless card reader\nSensors:\n• Temperature\n• Sound\n• pH\n• Pressure\n• Light\nOther:\n• Microphone\n• Touchscreen\n• Light pen"
       },
       {
         "front": "Define: Pointing device",
-        "back": "A device used to move and control the on-screen pointer (cursor)."
+        "back": "Devices used to move and control the on-screen pointer. There are 3: the mouse, the touchpad and the tracker ball."
       },
       {
         "front": "Pointing Devices: Mouse",
-        "back": "Used for: Moving the pointer · opening, closing, minimising software · moving and deleting files\nAdvantages:\n• Needs less desk area than a keyboard\n• Faster way to choose an option than a keyboard\nDisadvantages:\n• Hard for people with restricted hand/wrist movement\n• Needs a flat surface\n• Excessive use can cause RSI"
+        "back": "Used for: Opening and closing software windows · controlling the pointer · selecting icons · dragging components\nAdvantages:\n• Fast navigation\n• Fast entry while choosing options\n• No need for a large desk space like a keyboard\nDisadvantages:\n• Difficult to use for people with disabilities\n• Not suitable for entering text\n• Hard to use on a non-flat surface\n• Excessive use can cause RSI"
       },
       {
         "front": "Pointing Devices: Touchpad",
-        "back": "Used for: Moving the pointer · opening, closing, minimising software · moving and deleting files\nAdvantages:\n• Faster than a keyboard for choosing options\n• Takes less space than a mouse\n• Works with no flat surface\nDisadvantages:\n• Harder to control than a mouse\n• Hard for restricted hand/wrist movement\n• Drag and drop is difficult"
+        "back": "Used for: Opening and closing software windows · controlling the pointer · selecting icons · dragging components\nAdvantages:\n• Takes less space than a mouse\n• Fast navigation\n• A suitable choice if there is no flat surface available\nDisadvantages:\n• Hard to use for people with disabilities\n• Harder to control than the mouse\n• Harder to use for drag and drop"
       },
       {
         "front": "Pointing Devices: Tracker ball",
-        "back": "Used for: Alternative to a mouse for restricted hand/wrist movement · some luxury cars\nAdvantages:\n• Easier for disabled users\n• More accurate pointer than a mouse\n• More robust (fewer moving parts)\n• Needs less desk space\nDisadvantages:\n• Needs training — not standard\n• More expensive than a mouse"
-      },
-      {
-        "front": "Pointing Devices: Joystick",
-        "back": "Used for: Racing and flying games · simulators · remote control of drones and vehicles\nAdvantages:\n• More realistic than a mouse\n• Easier than a keyboard to navigate\n• Easier to steer in games\nDisadvantages:\n• Harder to control a pointer than other devices"
-      },
-      {
-        "front": "Pointing Devices: Driving wheel",
-        "back": "Like a joystick, used whenever steering is required.\nUsed for: Video games · simulators\nAdvantages:\n• Easier than keyboard or joystick for steering\nDisadvantages:\n• More expensive than a mouse or joystick\n• Steering can be too sensitive — unrealistic feel"
+        "back": "Used for: An alternative to a mouse for people with restricted hand or wrist movement · used in luxury cars\nAdvantages:\n• Easier to use for people with disabilities\n• More robust\n• Less desk space needed\nDisadvantages:\n• Slower to use\n• Needs training, as it is not a standard device\n• More expensive than a mouse"
       },
       {
         "front": "Pointing Devices: Graphics tablet",
         "back": "Used for: Inputting freehand drawings\nAdvantages:\n• More accurate for drawing than other pointing devices\nDisadvantages:\n• More expensive\n• Slower than pen and paper"
       },
       {
-        "front": "Pointing Devices: Remote control",
-        "back": "Used for: TVs, projectors and home appliances from a distance\nAdvantages:\n• Operates devices from a distance\n• Useful for people with walking difficulties\nDisadvantages:\n• Objects in between block it\n• Hard with hand-movement disabilities"
+        "front": "Define: Data-entry devices",
+        "back": "Devices used to enter data: the keyboard and the numeric keypad."
       },
       {
-        "front": "Keyboard Devices: Keyboard",
-        "back": "Used for: Inputting data into applications · typing commands\nAdvantages:\n• Fast entry of new text\n• Easy way to input data\n• Inputs text, numbers and symbols\nDisadvantages:\n• Must learn to type for speed\n• Slower than direct data entry\n• Excessive use can cause RSI\n• Large — uses desk space"
+        "front": "Data-entry Devices: Keyboard",
+        "back": "Used for: Input of data · typing in commands\nAdvantages:\n• Allows entry of text, numbers and symbols\n• Quick entry of text\nDisadvantages:\n• You need to learn how to type fast to get a high input speed\n• Uses up desk space\n• Excessive use causes RSI"
       },
       {
-        "front": "Keyboard Devices: Numeric keypad",
-        "back": "Used for: ATMs (PIN) · POS terminals if the barcode fails · Chip and PIN devices · numeric data in spreadsheets\nAdvantages:\n• Very easy to carry\n• Faster than keyboards for numbers\nDisadvantages:\n• Small keys can make input difficult\n• Not used to enter text"
+        "front": "Data-entry Devices: Numeric keypad",
+        "back": "It only enters numeric characters.\nUsed for: ATMs · point of sale (POS) terminals, if the barcode fails in scanning · Chip and PIN devices\nAdvantages:\n• Small and compact, so it is easy to carry\n• Faster in entering numeric data\nDisadvantages:\n• It is impossible to enter text\n• It could have small keys, which makes inputting harder\n• The order of the numbers could be not intuitive"
+      },
+      {
+        "front": "How a keyboard works: what are the steps, in order?",
+        "back": "1. Circuit board – There is a circuit board at the base of the keys\n2. Key pressed – The key is pressed and this completes a circuit\n3. Signal – A signal is sent to the CPU, showing that key \"H\" is pressed\n4. Index file – The CPU compares the signal with an index file to identify which character the key press represents"
+      },
+      {
+        "front": "Define: Controllers",
+        "back": "Devices used to enter operations: the remote control, the joystick and the driving wheel."
+      },
+      {
+        "front": "Controllers: Remote control",
+        "back": "Used for: TVs, projectors and home appliances from a distance\nAdvantages:\n• Operates devices from a distance\n• Useful for people with disabilities, especially walking difficulties\nDisadvantages:\n• Objects can block the signal between the device and the remote, which can prevent the operation\n• Hard to use for people with hand disabilities"
+      },
+      {
+        "front": "Controllers: Joystick",
+        "back": "Used for: Racing and flying games · simulators · remote control of drones and vehicles\nAdvantages:\n• Easier to navigate the screen than with a keyboard\n• Controlling is more realistic\nDisadvantages:\n• Harder to control a pointer"
+      },
+      {
+        "front": "Controllers: Driving wheel",
+        "back": "Used for: Simulated race games, for steering movements\nAdvantages:\n• Easier to control steering movements\nDisadvantages:\n• More expensive than a joystick\n• Movements could be too sensitive, which gives an unrealistic feel"
+      },
+      {
+        "front": "Define: Cameras",
+        "back": "Input devices that capture images and video: the digital camera, the video camera and the webcam."
+      },
+      {
+        "front": "Cameras: Digital camera",
+        "back": "Used for: Photography · scanning documents · security cameras\nAdvantages:\n• Better quality than a traditional camera\n• Memory cards hold hundreds of photos\nDisadvantages:\n• More expensive than traditional cameras"
+      },
+      {
+        "front": "Cameras: Video camera",
+        "back": "Used for: Recording video\nAdvantages:\n• Very high quality video output\nDisadvantages:\n• High initial cost, including memory cards\n• Videos produced consume a large storage capacity"
+      },
+      {
+        "front": "Cameras: Webcam",
+        "back": "Used for: Video conferencing · security recording · streaming\nAdvantages:\n• Can be used in online web conferences\nDisadvantages:\n• Lack of features (for example, no zoom)\n• Poor quality"
+      },
+      {
+        "front": "Define: Scanner",
+        "back": "A device used to input hard copy images into the computer."
+      },
+      {
+        "front": "Scanners: Scanner",
+        "back": "Used for: Converting documents and photographs to digital format\nAdvantages:\n• Allows images to be stored for further editing\n• OCR can be used with a scanner for more accuracy\n• Can recover damaged documents\nDisadvantages:\n• They could be slow\n• The quality depends on the scanner's resolution"
       },
       {
         "front": "Define: Direct data entry (DDE)",
-        "back": "Devices that input data with minimal human interaction. Faster than typing, and errors are reduced (no manual input)."
+        "back": "Devices that input data with minimal human interaction. They are faster than typing, and errors are reduced because there is no manual input."
       },
       {
         "front": "DDE devices: what are the parts?",
-        "back": "Marks and text:\n• OMR\n• OCR\nCodes:\n• Barcode reader\n• QR code reader\n• RFID reader\nCards:\n• Magnetic stripe reader\n• Chip and PIN reader\n• Contactless / NFC reader"
+        "back": "Marks and text:\n• OCR\n• OMR\nCodes:\n• Barcode reader\n• QR code reader\n• RFID reader\nCards:\n• Magnetic stripe reader\n• Chip and PIN reader\n• Contactless card reader"
       },
       {
-        "front": "Scanning & Recognition (DDE): OMR",
-        "back": "Optical Mark Reader — reads the position of marks on hard-copy forms.\nUsed for: Multiple-choice exam papers · school registers · surveys · lottery tickets\nAdvantages:\n• Fast for large amounts of data\n• More accurate — no manual entry\nDisadvantages:\n• Cannot recognise printed or handwritten characters\n• Marks must be in a specific area\n• Faint marks may not be read\n• Forms may need manual checks — slow and costly"
+        "front": "Direct Data Entry (DDE): OCR",
+        "back": "Optical Character Reader — a device that scans text from hard copy paper.\nUsed for: Processing passports and IDs · converting hard copy documents into digital form · number plate recognition (ANPR)\nAdvantages:\n• Faster data entry than manual typing\n• Errors are reduced, as there is no manual input\nDisadvantages:\n• The device has difficulty reading handwriting, so it is not very accurate in this case"
       },
       {
-        "front": "Scanning & Recognition (DDE): OCR",
-        "back": "Optical Character Reader — scans text from a hard-copy document and converts it to digital text.\nUsed for: Passports and ID cards · digitising documents · number plate recognition (ANPR)\nAdvantages:\n• More accurate than OMR for detailed data\n• Faster than typing; fewer errors\nDisadvantages:\n• Not accurate for handwriting"
+        "front": "Direct Data Entry (DDE): OMR",
+        "back": "Optical Mark Reader — a device that reads the position of marks written on forms.\nUsed for: Multiple-choice question (MCQ) papers · lottery tickets · reading questionnaires\nAdvantages:\n• A fast way to input data\n• More accurate\nDisadvantages:\n• It can't read correctly if the mark doesn't fill the space completely, or isn't dark enough\n• Sometimes it needs manual checking, so it is time consuming"
       },
       {
-        "front": "Scanning & Recognition (DDE): Barcode",
-        "back": "Barcode — black and white lines of varying thickness representing digits or characters. A barcode reader scans them.\nUsed for: Supermarket checkouts · automatic stock control · library loans\nAdvantages:\n• Faster than typing product codes\n• Lower error rate\nDisadvantages:\n• More expensive than a keyboard\n• Must be close to the barcode\n• Scratched barcodes cause read errors"
+        "front": "Direct Data Entry (DDE): Barcode",
+        "back": "Barcode reader — a device that scans the barcode on supermarket products.\nUsed for: Supermarkets and shops · libraries, to keep track of lent books\nAdvantages:\n• Faster than manual typing\n• Errors are reduced\nDisadvantages:\n• The system is expensive to set up\n• A barcode is damaged easily"
       },
       {
-        "front": "Scanning & Recognition (DDE): QR code",
-        "back": "QR code — a matrix of black and white squares that can link to websites, videos or text. Three big corner squares help alignment.\nUsed for: Advertising · linking to email, website or phone number · electronic boarding passes\nAdvantages:\n• Holds more data than a barcode\n• Read from many angles\n• Any camera device can scan it\n• Faster to scan; can be small\n• Can be encrypted\nDisadvantages:\n• Can be used to transmit malicious code\n• More than one QR format exists"
+        "front": "Direct Data Entry (DDE): QR code",
+        "back": "Quick Response (QR) code — a matrix of black and white squares. The phone camera reads it and the app converts the squares into data.\nUsed for: Advertisement of products · links to an email, contact number or website · storing a boarding pass at an airport\nAdvantages:\n• Holds more information than a barcode\n• Can be read from any angle\n• Easy and fast to scan\n• Possible to encrypt, which gives more protection\nDisadvantages:\n• Can be used to transmit malicious codes"
       },
       {
-        "front": "Scanning & Recognition (DDE): RFID",
-        "back": "RFID reader — reads RFID tags using radio waves, with no contact or line-of-sight. A tag has a microchip (stores data) and an antenna (receives/transmits).\nUsed for: Stock control · tracking livestock · libraries · passports (biometrics) · car parks · contactless payment · access cards\nAdvantages:\n• No line-of-sight needed\n• Very fast read rate\n• Read and write\n• Scans many items at once\n• Reads scratched tags\nDisadvantages:\n• Tag collision may occur\n• Easy to jam (radio waves)\n• Signals can be hacked\n• Tags more expensive than barcodes"
+        "front": "Direct Data Entry (DDE): RFID",
+        "back": "Radio Frequency Identification (RFID) reader — reads the information stored on an RFID tag. A tag has a microchip, which stores the data, and an antenna, which receives and transmits it.\nUsed for: Livestock tracking (farm animals) · libraries · retail stores · passports\nAdvantages:\n• Faster in reading\n• Can be updated easily and reused\n• Larger storage capacity\n• No line of sight needed\n• Robust\nDisadvantages:\n• More expensive than a barcode system\n• Tag collision could occur\n• Easy to be hacked"
       },
       {
         "front": "How a QR code is read: what are the steps, in order?",
-        "back": "1. Point – Aim the phone camera at the code\n2. Decode – The app converts squares into data\n3. Result – Data shown or website opens"
+        "back": "1. Point – Point the phone camera at the QR code\n2. Process – The app processes the image, converting the squares into data\n3. Result – The data is shown or the website opens"
       },
       {
-        "front": "Scanning & Recognition (DDE): Magnetic stripe",
-        "back": "Magnetic stripe reader — reads the stripe on a card (credit/debit, hotel key).\nAdvantages:\n• No typing — no shoulder surfing\n• Faster than manual entry; fewer errors\nDisadvantages:\n• No PIN needed — less secure if lost\n• Does not work at a distance\n• Easily copied by a skimmer\n• Damaged by strong magnetic fields"
+        "front": "Direct Data Entry (DDE): Magnetic stripe",
+        "back": "Magnetic stripe reader — reads the stripe on a card (credit/debit card, hotel key).\nAdvantages:\n• Faster input\n• Reduced errors\n• Removes the risk of shoulder surfing\nDisadvantages:\n• If the stripe is damaged, the data is lost\n• Can be affected by magnetic fields\n• No PIN is required, so it is less secure"
       },
       {
-        "front": "Scanning & Recognition (DDE): Chip & PIN",
-        "back": "Chip and PIN reader — compares the PIN entered with the PIN stored on the chip.\nAdvantages:\n• More secure — PIN must match\n• More robust — no magnetic damage\n• Chip data is encrypted\nDisadvantages:\n• Typing a PIN risks shoulder surfing\n• Does not work at a distance"
+        "front": "Direct Data Entry (DDE): Chip & PIN",
+        "back": "Chip and PIN reader — a device used to read the information stored on a chip and PIN card.\nAdvantages:\n• More secure\n• More robust\nDisadvantages:\n• The PIN could be stolen or guessed"
       },
       {
-        "front": "Scanning & Recognition (DDE): Contactless",
-        "back": "Contactless / NFC reader — reads a card or phone held close, using Near Field Communication. No PIN for small amounts.\nAdvantages:\n• Much faster payments\n• Shorter queues\n• Retailers never see card details\nDisadvantages:\n• Only small amounts\n• Fraud risk — no PIN\n• Can be read accidentally or from a distance"
+        "front": "Direct Data Entry (DDE): Contactless",
+        "back": "Contactless card reader — reads a card or phone held close to it, using Near Field Communication.\nAdvantages:\n• Faster transactions\n• Customers don't have to remember PINs\n• Retailers no longer have access to customer information\nDisadvantages:\n• Limited to small-value transactions\n• More expensive\n• Less secure"
+      },
+      {
+        "front": "Which DDE device marks multiple-choice exam papers?",
+        "back": "An OMR — it reads the position of marks on the form."
+      },
+      {
+        "front": "Define: Sensor",
+        "back": "An input device which takes measurements from the surroundings. It gives analogue data."
+      },
+      {
+        "front": "Data: what are the parts?",
+        "back": "Analogue:\n• A continuous, variable value\n• Length, weight, human voice\n• Needs to be converted, using an ADC, to be understood and processed by the computer\nDigital:\n• Fixed values: 0s and 1s (binary)\n• Processed without conversion\n• Barcode, digital watch, light switch"
+      },
+      {
+        "front": "ADC: Analogue to Digital Converter: what are the steps, in order?",
+        "back": "1. Sensor / microphone – Analogue data\n2. ADC – Converts analogue to digital (binary)\n3. Computer – Processes the digital data"
+      },
+      {
+        "front": "Define: ADC",
+        "back": "The Analogue to Digital Converter converts analogue data into digital, so the computer can understand it and process it."
+      },
+      {
+        "front": "Types of sensor and where they are used: Sensor vs Used in",
+        "back": "• Temperature | Automatic washing machines · central heating system · greenhouse / glasshouse · ovens · chemical processes · pollution monitoring in rivers\n• Sound | Burglar alarms · monitoring liquid flow in pipes\n• pH | Pollution monitoring · greenhouse / glasshouse · chemical processes\n• Pressure | Burglar alarms · environmental monitoring · weighing things · robotics\n• Light | Greenhouse · automatic doors · automatic street lights"
+      },
+      {
+        "front": "Sensors: Sensors",
+        "back": "Advantages:\n• More accurate readings\n• More frequent readings\n• The reading is continuous\nDisadvantages:\n• Faulty sensors can give false results"
+      },
+      {
+        "front": "Define: Other input devices",
+        "back": "The microphone, the touchscreen and the light pen."
+      },
+      {
+        "front": "Other Input Devices: Microphone",
+        "back": "A device used to input sound or voice into the PC.\nUsed for: Voice recognition systems · speech to text · inputting sound to the computer\nAdvantages:\n• Can be used online\n• Faster to read in text than to type\n• Used in voice activation systems\nDisadvantages:\n• Sound takes lots of computer memory\n• Voice recognition is not as accurate as typing"
+      },
+      {
+        "front": "Other Input Devices: Touchscreen",
+        "back": "Can be considered as an input AND output device.\nUsed for: ATMs · public information systems · mobile phones and tablets\nAdvantages:\n• Easier to select options than using a mouse\n• Faster entry of options\n• User friendly\nDisadvantages:\n• More expensive\n• Gets dirty with frequent touching\n• Frequent use causes RSI\n• Hard to read in strong sunlight"
+      },
+      {
+        "front": "Other Input Devices: Light pen",
+        "back": "Used for: Selecting objects and drawing on CRT screens (CAD)\nAdvantages:\n• Greater accuracy than touchscreens\n• Small, thus easy to carry\n• Easy to use\nDisadvantages:\n• Only works with CRT monitors\n• Outdated technology"
+      },
+      {
+        "front": "Mouse vs touchpad: Space",
+        "back": "Mouse: Needs a flat surface and desk space\nTouchpad: Takes less space; works with no flat surface"
+      },
+      {
+        "front": "Mouse vs touchpad: Control",
+        "back": "Mouse: Easier to control\nTouchpad: Harder to control"
+      },
+      {
+        "front": "Mouse vs touchpad: Drag and drop",
+        "back": "Mouse: Easier\nTouchpad: Harder"
+      },
+      {
+        "front": "Mouse vs tracker ball: Disabilities",
+        "back": "Mouse: Difficult to use\nTracker ball: Easier to use"
+      },
+      {
+        "front": "Mouse vs tracker ball: Robustness",
+        "back": "Mouse: Less robust\nTracker ball: More robust"
+      },
+      {
+        "front": "Mouse vs tracker ball: Desk space",
+        "back": "Mouse: More needed\nTracker ball: Less needed"
+      },
+      {
+        "front": "Mouse vs tracker ball: Speed",
+        "back": "Mouse: Faster\nTracker ball: Slower; needs training"
+      },
+      {
+        "front": "Mouse vs tracker ball: Cost",
+        "back": "Mouse: Cheaper\nTracker ball: More expensive"
+      },
+      {
+        "front": "Barcode vs RFID: Reading speed",
+        "back": "Barcode: Slower\nRFID: Faster"
+      },
+      {
+        "front": "Barcode vs RFID: Line of sight",
+        "back": "Barcode: Needed\nRFID: Not needed"
+      },
+      {
+        "front": "Barcode vs RFID: Update / reuse",
+        "back": "Barcode: Cannot be updated\nRFID: Can be updated easily and reused"
+      },
+      {
+        "front": "Barcode vs RFID: Storage",
+        "back": "Barcode: Smaller\nRFID: Larger"
+      },
+      {
+        "front": "Barcode vs RFID: Robustness",
+        "back": "Barcode: Damaged easily\nRFID: Robust"
+      },
+      {
+        "front": "Barcode vs RFID: Security",
+        "back": "Barcode: Safer from hackers\nRFID: Easy to hack; tag collision could occur"
+      },
+      {
+        "front": "Barcode vs RFID: Cost",
+        "back": "Barcode: Cheaper\nRFID: More expensive"
       },
       {
         "front": "QR code vs barcode: Data held",
@@ -300,40 +472,56 @@
         "back": "Barcode: Special reader\nQR code: Any camera + software"
       },
       {
-        "front": "Which DDE device marks multiple-choice exam papers?",
-        "back": "An OMR — it reads the position of marks on the form."
+        "front": "Magnetic stripe vs chip and PIN: Security",
+        "back": "Magnetic stripe: Less secure — no PIN required\nChip and PIN: More secure — the PIN must match the chip"
       },
       {
-        "front": "Image Capture Devices: Digital camera",
-        "back": "Used for: Photography · scanning documents · security cameras\nAdvantages:\n• Cards hold hundreds of photos\n• Image seen immediately\n• Stored for further editing\n• Can recover damaged documents\nDisadvantages:\n• Images often need compressing\n• Resolution not as good as expensive traditional cameras"
+        "front": "Magnetic stripe vs chip and PIN: Robustness",
+        "back": "Magnetic stripe: Data lost if the stripe is damaged; affected by magnetic fields\nChip and PIN: More robust"
       },
       {
-        "front": "Image Capture Devices: Webcam",
-        "back": "Used for: Video conferencing · security recording · streaming\nAdvantages:\n• Very high quality video\n• Used for online conferencing"
+        "front": "Magnetic stripe vs chip and PIN: Shoulder surfing",
+        "back": "Magnetic stripe: No risk — no PIN typed\nChip and PIN: The PIN could be stolen or guessed"
       },
       {
-        "front": "Image Capture Devices: Scanner",
-        "back": "Used for: Converting documents and photographs to digital format\nAdvantages:\n• Images stored for further editing\nDisadvantages:\n• Can be slow\n• Quality depends on scanner resolution"
+        "front": "Scanner vs OCR: Input",
+        "back": "Scanner: Hard copy images\nOCR: Text from hard copy paper"
       },
       {
-        "front": "Define: Microphone",
-        "back": "Inputs sound or voice into a computer. It uses an ADC to convert analogue sound waves into digital data."
+        "front": "Scanner vs OCR: Result",
+        "back": "Scanner: An image stored for further editing\nOCR: Digital text; more accurate when used with a scanner"
       },
       {
-        "front": "Audio Input: Microphone",
-        "back": "Used for: Speech in presentations · voice-activation systems · speech-to-text software\nAdvantages:\n• Faster to speak than type\n• Improves safety in cars\n• Used for VoIP and conferencing\nDisadvantages:\n• Sound files use a lot of memory\n• Speech recognition is prone to errors"
+        "front": "Scanner vs OCR: Weakness",
+        "back": "Scanner: Slow; quality depends on resolution\nOCR: Not accurate with handwriting"
       },
       {
-        "front": "Define: Touchscreen",
-        "back": "An input AND output device — input by touching the screen with a finger or stylus. It is not a pointing device."
+        "front": "Human vs sensors: Accuracy",
+        "back": "Human: Less accurate\nSensors: More accurate"
       },
       {
-        "front": "Touch and Stylus: Touchscreen",
-        "back": "Used for: ATMs · public information systems · phones, tablets and phablets\nAdvantages:\n• Quick way to select options\n• Small footprint\n• Improves hand coordination\n• No training needed\nDisadvantages:\n• Limited number of options\n• Excessive use can cause RSI\n• Screen gets dirty and less responsive"
+        "front": "Human vs sensors: Frequency",
+        "back": "Human: Less frequent readings\nSensors: More frequent readings"
       },
       {
-        "front": "Touch and Stylus: Light pen",
-        "back": "Used for: Selecting objects and drawing on CRT screens (CAD)\nAdvantages:\n• More accurate than touchscreens\n• Small — good where space is tight\n• Easy to use\nDisadvantages:\n• Lag when drawing\n• Only works with CRT monitors\n• Outdated technology"
+        "front": "Human vs sensors: Continuity",
+        "back": "Human: Not continuous\nSensors: The reading is continuous"
+      },
+      {
+        "front": "Human vs sensors: Faults",
+        "back": "Human: Human error\nSensors: Faulty sensors can give false results"
+      },
+      {
+        "front": "Touchscreen vs pointing devices: Type",
+        "back": "Touchscreen: Input AND output device\nPointing devices: Input device that moves the on-screen pointer"
+      },
+      {
+        "front": "Touchscreen vs pointing devices: Selecting options",
+        "back": "Touchscreen: Easier and faster\nPointing devices: Fast navigation"
+      },
+      {
+        "front": "Touchscreen vs pointing devices: Cost",
+        "back": "Touchscreen: More expensive\nPointing devices: Mouse and touchpad are cheaper"
       }
     ]
   },
@@ -344,23 +532,31 @@
     "cards": [
       {
         "front": "Define: Output device",
-        "back": "A device that receives data from the computer and displays the results of processed data."
+        "back": "A device used to obtain output from the computer: it receives data from the computer and displays the results of processed data."
+      },
+      {
+        "front": "Output devices: what are the parts?",
+        "back": "Monitors:\n• CRT\n• LCD / LED\nPrinters:\n• Laser\n• Inkjet\n• Dot matrix\n• 3D printer\n• Graph plotter\nPresenting devices:\n• Projector\n• Speaker\nActuators:\n• Motor\n• Buzzer\n• Light bulb\n• Heater"
       },
       {
         "front": "Input vs output: Input devices vs Output devices",
         "back": "• Send data to a computer for processing | Receive data from the computer\n• Turn input into a form the computer understands | Display the results of processed data\n• Under the control of the user | Under the control of the computer\n• Design is more complex | Design is less complex"
       },
       {
+        "front": "Define: Monitor",
+        "back": "An output device that displays information in a picture form. There are 2 types: CRT and LCD / LED."
+      },
+      {
         "front": "Monitors: CRT",
-        "back": "Cathode Ray Tube — the oldest type, large and bulky, uses an electron beam to display images.\nUsed for: Specialist areas such as CAD · used with light pens\nAdvantages:\n• Wider viewing angle than most LCDs\n• Allow light pens\n• Least expensive to buy\nDisadvantages:\n• Heavy\n• Large footprint\n• More power than LCD\n• Run very hot — fire risk\n• Flicker — headaches and eyestrain\n• Higher electromagnetic fields"
+        "back": "Cathode Ray Tube — the oldest type, large and bulky.\nUsed for: Specialist areas such as CAD · used with light pens\nAdvantages:\n• The cheapest type of monitor\n• Has a wider angle of view than LCD monitors\n• Allows the use of light pens\nDisadvantages:\n• Consumes more power\n• Runs very hot\n• Produces harmful radiation and flicker (which cause headaches and eyestrain)\n• Big and bulky\n• Large footprint"
       },
       {
         "front": "Monitors: LCD",
-        "back": "Liquid Crystal Display — thin, flat screen using liquid crystals and a backlight. Often called TFT.\nUsed for: Main output device of modern computers · phones, tablets, laptops, portable games · many offer touch input\nAdvantages:\n• Lighter than CRT\n• Smaller footprint\n• Less power\n• Runs cooler\n• No flicker\n• Lower electromagnetic fields\n• Sharper images\nDisadvantages:\n• More expensive than CRT\n• Narrower viewing angle"
+        "back": "Liquid Crystal Display — a thin, flat screen using liquid crystals and a backlight. Often called TFT.\nUsed for: Main output device of modern computers · phones, tablets, laptops, portable games · many offer touch input\nAdvantages:\n• Produces better colour definition\n• Gives a sharper image\n• Much thinner\n• Produces less heat\n• Consumes less power\nDisadvantages:\n• More expensive\n• Narrow angle of view"
       },
       {
         "front": "Monitors: LED",
-        "back": "Light Emitting Diode — uses LEDs as the backlight instead of the fluorescent tubes in LCD. Newest display technology.\nAdvantages:\n• Thinner than LCD\n• Lighter\n• Less power\n• Runs cooler\n• Sharper image"
+        "back": "Light Emitting Diode — an LED screen is better than CRT and LCD in all of these attributes. It uses LEDs as the backlight instead of the fluorescent tubes in an LCD.\nAdvantages:\n• Gives a sharper image\n• Thinner\n• Lighter devices\n• Less power consumption\n• Runs cooler\nDisadvantages:\n• More expensive to buy"
       },
       {
         "front": "Power use",
@@ -395,26 +591,6 @@
         "back": "CRT: Yes\nLCD: No\nLED: No"
       },
       {
-        "front": "Printers: Laser",
-        "back": "Uses static electricity and toner (powder). A non-impact printer.\nUsed for: Offices needing low noise · fast, high-quality, high-volume printing\nAdvantages:\n• High quality black and white\n• Duplex (both sides)\n• Handles very large jobs\n• Fastest speed\n• Long-lasting toner\n• Larger paper trays\n• Lower running cost per page\n• Quiet\nDisadvantages:\n• Higher initial cost\n• Coloured laser has high running cost\n• Toner/ozone health hazards\n• Smaller trays than dot matrix"
-      },
-      {
-        "front": "Printers: Inkjet",
-        "back": "Uses liquid ink (thermal bubble or piezoelectric). A non-impact printer.\nUsed for: Low output volumes · printing photographs · inkjet technology is also used in 3D printing\nAdvantages:\n• Best quality coloured output\n• Lower initial cost\n• Lightweight, small footprint\n• No toner/ozone hazard\nDisadvantages:\n• Slower than laser\n• Cannot do large jobs\n• High running cost — ink runs out fast\n• Can smudge\n• Smaller paper trays"
-      },
-      {
-        "front": "Printers: Dot matrix",
-        "back": "Uses a matrix of pins and an inked ribbon. The only impact printer here.\nUsed for: Noisy or dirty places (garage workshops) · quality not important · carbon copies (wage slips) · till receipts\nAdvantages:\n• Best in dusty or dirty places\n• Carbon copies / multi-part output\n• Good for continuous stationery\n• Very cheap to run\nDisadvantages:\n• Very noisy\n• Higher initial cost than inkjet\n• Slowest\n• Lowest print quality"
-      },
-      {
-        "front": "Printers: 3D printer",
-        "back": "Produces solid 3D objects.\nUsed for: Prototypes · customised items (prosthetic limbs that fit exactly, surgical equipment) · parts for items no longer in production\nAdvantages:\n• Easier and faster to make customised items\n• Cheaper manufacturing\n• Can make parts no longer produced\n• Medical uses: organs, prosthetics, tissue engineering\nDisadvantages:\n• Expensive to buy\n• Can infringe copyright\n• Can make dangerous items (weapons)\n• Potential job losses"
-      },
-      {
-        "front": "Printers: Graph plotter",
-        "back": "Uses pens to produce large, very high quality drawings and diagrams.\nUsed for: Architectural and engineering drawings · blueprints · cartoon characters · technical design drawings\nAdvantages:\n• Extremely large output\n• Very precise line drawings\n• Prints on many materials (aluminium, cardboard, plastic, steel, wood)\n• Low running costs\nDisadvantages:\n• Very high initial cost\n• Very slow\n• Very large footprint"
-      },
-      {
         "front": "Printers: what are the parts?",
         "back": "Impact:\n• Dot matrix — pins strike an inked ribbon\nNon-impact:\n• Laser — toner + static electricity\n• Inkjet — liquid ink\n• 3D printer\n• Graph plotter — pens"
       },
@@ -423,16 +599,48 @@
         "back": "The cost of operating a device (ink, toner, ribbon, power) — different from the initial price to buy it."
       },
       {
+        "front": "Printers: Laser",
+        "back": "Uses static electricity and toner (a powder) to produce output.\nUsed for: Offices needing low noise · fast, high-quality, high-volume printing\nAdvantages:\n• High quality output in terms of black and white\n• Fast printing\n• Has the ability to print on both sides\n• Toner cartridge lasts longer\n• Larger paper tray (used in the laser printer comparison)\n• Low running cost\n• Produces low noise (used in the dot matrix comparison)\nDisadvantages:\n• High initial cost\n• Causes ozone irritation\n• Coloured printers have a high running cost"
+      },
+      {
+        "front": "How a laser printer works: what are the steps, in order?",
+        "back": "1. Charge – A rotating printing drum is given a positive charge\n2. Laser – A laser beam is scanned across it, which removes the positive charge in the text areas\n3. Toner – The drum is coated with positively charged toner, which sticks to the negatively charged text areas\n4. Paper – A negatively charged sheet of paper is rolled over the drum\n5. Transfer – The toner on the drum now sticks to the paper\n6. Fuser – The paper goes through a fuser, which melts the ink to fix it permanently to the paper\n7. Discharge – A discharge lamp removes all the electric charge from the drum, ready to print the next page"
+      },
+      {
+        "front": "Printers: Inkjet",
+        "back": "Uses liquid ink to produce output. There are 2 mechanisms: thermal bubble and piezoelectric.\nUsed for: Low output volumes · printing photographs · inkjet technology is also used in 3D printing\nAdvantages:\n• High quality output in terms of colours\n• Low initial cost\n• Lightweight\n• Has a small footprint\n• Doesn't cause ozone irritation\nDisadvantages:\n• Slow printing\n• No ability to do large print jobs\n• Ink cartridges run out too quickly\n• Smaller paper tray (used in the laser printer comparison)\n• High running cost"
+      },
+      {
         "front": "Two inkjet mechanisms",
         "back": "Thermal bubble: Heat vaporises ink into a bubble that pushes ink out\nPiezoelectric: A crystal vibrates to push ink out of the nozzle"
       },
       {
-        "front": "How thermal inkjet works: what are the steps, in order?",
-        "back": "1. Heat – Ink is heated and vaporises into a bubble\n2. Push – The bubble is pushed through a nozzle onto the paper\n3. Collapse – The bubble collapses, creating a vacuum\n4. Refill – The vacuum draws more ink from the cartridge"
+        "front": "Thermal bubble: what are the steps, in order?",
+        "back": "1. Heat – The ink is heated, which makes it vaporise into a bubble\n2. Push – The bubble is pushed through a nozzle onto the paper\n3. Collapse – The bubble then collapses and a vacuum is created\n4. Refill – The vacuum allows ink to be drawn over the print head"
       },
       {
-        "front": "How a 3D printer builds an object: what are the steps, in order?",
-        "back": "1. Model – Make a 3D model in CAD software\n2. Slice – Software slices the model into layers\n3. Print – Prints layer by layer (powder + binder)\n4. Bind – Layers are bound together\n5. Clean – Excess powder is removed"
+        "front": "Piezoelectric: what are the steps, in order?",
+        "back": "1. Current – An electric current is applied to a crystal, which makes it vibrate\n2. Eject – The vibration forces ink droplets to be ejected onto the paper"
+      },
+      {
+        "front": "Printers: Dot matrix",
+        "back": "Uses impact technology: a matrix of pins strikes an inked ribbon.\nUsed for: Noisy or dirty places (garage workshops) · quality not important · carbon copies (wage slips) · till receipts\nAdvantages:\n• Can work in harsh conditions\n• Low running cost\n• Produces multi-part / carbon copies\n• Easy to use with continuous stationery\nDisadvantages:\n• Very noisy\n• High initial cost\n• Very slow\n• Low quality printing"
+      },
+      {
+        "front": "Printers: 3D printer",
+        "back": "Used to produce solid 3D objects.\nUsed for: Prototypes · customised items (prosthetic limbs, surgical equipment) · parts for items no longer in production\nAdvantages:\n• Easy to produce custom items\n• The cost of producing custom items is lower than with other methods\n• Faster in producing custom items\n• Used in medical industries, like prosthetics and artificial organs\nDisadvantages:\n• High initial cost\n• Can be used to produce items which breach other people's copyright\n• Can be used to produce dangerous items, like weapons and knives"
+      },
+      {
+        "front": "How a 3D printer works: what are the steps, in order?",
+        "back": "1. Design – A design is made using CAD software\n2. Slice – The software slices the drawing into layers\n3. Build – The solid object is built up layer by layer\n4. Bind – The layers are bound together\n5. Clean – Excess plastic powder is removed"
+      },
+      {
+        "front": "Types of 3D printing",
+        "back": "Additive: The object is built up layer by layer\nDirect: The print head moves left/right and up/down to build the layer of the object\nBinder: Dry powder is sprayed, then a binder (a glue-like material) is sprayed to make a solid form\nSubtractive: Material is removed to make the object"
+      },
+      {
+        "front": "Printers: Graph plotter",
+        "back": "Uses pens to produce large, very high quality drawings and diagrams.\nUsed for: Producing architectural drawings · producing engineering drawings · drawing animation characters\nAdvantages:\n• Outputs extremely large prints\n• Very high quality printing\nDisadvantages:\n• Very expensive\n• Slow in printing"
       },
       {
         "front": "Printing speed",
@@ -463,12 +671,20 @@
         "back": "Laser: B&W: low · Colour: high\nInkjet: Highest\nDot matrix: Lowest"
       },
       {
+        "front": "Laser vs inkjet vs dot matrix: Noise",
+        "back": "Laser: Low\nInkjet: Low\nDot matrix: Very noisy"
+      },
+      {
         "front": "Which printer for which job?: Printer vs Used when…",
-        "back": "• Laser | Low noise is needed (office) · fast, high-quality, high-volume printing\n• Inkjet | Low volumes · photographs · inkjet technology is used in 3D printing\n• Dot matrix | Noisy or dirty places (garage workshops) · quality not important · carbon copies (wage slips) · till receipts\n• 3D printer | Prototypes · customised items (prosthetic limbs, surgical equipment) · parts no longer in production"
+        "back": "• Laser | Low noise is needed (office) · fast, high-quality, high-volume printing\n• Inkjet | Low volumes · photographs · inkjet technology is used in 3D printing\n• Dot matrix | Noisy or dirty places (garage workshops) · quality not important · carbon copies (wage slips) · till receipts\n• 3D printer | Prototypes · customised items (prosthetic limbs, surgical equipment) · parts no longer in production\n• Graph plotter | Architectural and engineering drawings · animation characters"
       },
       {
         "front": "Which printer can produce carbon copies?",
         "back": "The dot matrix printer — it is an impact printer, so the pins strike through multi-part paper."
+      },
+      {
+        "front": "Define: Presenting devices",
+        "back": "Output devices used to present information to other people: the projector and the speaker."
       },
       {
         "front": "Define: Multimedia projector",
@@ -476,7 +692,7 @@
       },
       {
         "front": "Projectors: Projector",
-        "back": "Used for: Training presentations and meetings · advertising · home cinema\nAdvantages:\n• Many people see a presentation at once\n• Avoids needing several networked computers\nDisadvantages:\n• Expensive\n• Difficult to set up (needs calibration)"
+        "back": "Used for: Training presentations · advertising presentations · home cinema\nAdvantages:\n• Widens the display area\n• Avoids several networked computers having to be used\nDisadvantages:\n• Expensive to buy\n• Hard to set up"
       },
       {
         "front": "Define: Speakers",
@@ -484,27 +700,51 @@
       },
       {
         "front": "How speakers work: what are the steps, in order?",
-        "back": "1. Current – Electric current flows through a coil around an iron core\n2. Vibrate – Changing current makes the core vibrate\n3. Cone – A thin paper cone attached to the core vibrates\n4. Sound – The vibration produces sound waves"
+        "back": "1. Current – Current flows through the coil of wire around an iron core\n2. Vibrate – The electric current varies and makes the iron core vibrate\n3. Paper – A thin sheet of paper attached to the iron core vibrates with it\n4. Sound – A sound wave is produced"
       },
       {
         "front": "Speakers: Speakers",
-        "back": "Used for: Phones and computers · multimedia presentations · reading text aloud for visually impaired users · playing sound files\nAdvantages:\n• Much louder than the original sound\n• Good atmosphere in presentations\n• Help visually impaired people\n• Very simple technology\nDisadvantages:\n• Can disturb others in an office\n• Quality speakers are expensive\n• Can have a large footprint"
+        "back": "Used for: Playing sound files · used in phones and laptops\nAdvantages:\n• The sound is amplified, so it is louder\n• Helps visually disabled people\n• Simple technology\nDisadvantages:\n• Can be disturbing to others\n• Takes up a lot of desk space"
       },
       {
         "front": "Define: Actuator",
-        "back": "A mechanical output device that produces movement — rotate, close, push or pull an object."
+        "back": "A device that takes a mechanical action according to the data provided by sensors. It is an output device that produces movement."
       },
       {
-        "front": "Actuator examples: what are the parts?",
-        "back": "Electric motor:\n• Washing machines\n• Robotics\nHeater:\n• Turns heating on/off\nValve:\n• Controls water flow\nFan:\n• Controls cooling"
+        "front": "Types of actuator: what are the parts?",
+        "back": "Motor:\n• Produces movement\nBuzzer:\n• Provides sound / noise\nLight bulb:\n• Provides light\nHeater:\n• Provides heat"
+      },
+      {
+        "front": "Actuators: function and applications: Motor",
+        "back": "Function: Produces movement: it can rotate, close, push or pull an object\nApplications: Automatic washing machines · greenhouse (opening windows, switching fans on/off) · controlling a robot arm · spinning a fan · pumping water"
+      },
+      {
+        "front": "Actuators: function and applications: Buzzer",
+        "back": "Function: Provides sound / noise\nApplications: Burglar alarms · microwave ovens"
+      },
+      {
+        "front": "Actuators: function and applications: Light bulb",
+        "back": "Function: Provides light\nApplications: Automatic street lighting · greenhouse (turning the light on/off)"
+      },
+      {
+        "front": "Actuators: function and applications: Heater",
+        "back": "Function: Provides heat\nApplications: Central heating system · greenhouse (turning the heater on/off) · automatic washing machines"
+      },
+      {
+        "front": "Actuators: Actuators",
+        "back": "Advantages:\n• Allow remote operations\n• Cheap\nDisadvantages:\n• Signals must be converted to analogue, using a DAC, to be understandable by humans"
+      },
+      {
+        "front": "Define: Digital data",
+        "back": "Data made of fixed values, which are 0 and 1. It is called binary. Examples: a digital watch, a light switch, a barcode. Any electronic device reads digital data."
+      },
+      {
+        "front": "Define: DAC",
+        "back": "The Digital to Analogue Converter converts digital data into analogue, so humans can understand it."
       },
       {
         "front": "Why a DAC is needed: what are the steps, in order?",
         "back": "1. Computer – Digital signal\n2. DAC – Digital → analogue\n3. Actuator – Moves (analogue device)"
-      },
-      {
-        "front": "Actuators: Actuator",
-        "back": "Used for: Robot arm · spinning a fan · pumping water · washing machines · greenhouses (windows, fans)\nAdvantages:\n• Remote operation (e.g. nuclear reactor pumps) — big safety factor\n• Relatively inexpensive\nDisadvantages:\n• Usually analogue, so computer signals need a DAC"
       }
     ]
   },
@@ -514,23 +754,83 @@
     "subject": "IGCSE ICT",
     "cards": [
       {
+        "front": "Storage devices: what are the parts?",
+        "back": "Main memory:\n• RAM\n• ROM\nBacking storage:\n• Backup\n• Data access and transfer speed\nSecondary storage devices:\n• Magnetic\n• Optical\n• Solid state (SSD, memory cards, memory stick)\nCloud storage:\n• Public\n• Private\n• Hybrid"
+      },
+      {
+        "front": "Main Memory: RAM",
+        "back": "Random Access Memory — used to store running programs and the data being processed by the CPU. It is a volatile storage device: if the computer is turned off, all the contents of RAM disappear.\nAdvantages:\n• Can be read and written to\nDisadvantages:\n• Contents are lost when the power is off"
+      },
+      {
+        "front": "Main Memory: ROM",
+        "back": "Read Only Memory — used to store permanent data (the configuration of the PC) and start-up instructions such as the BIOS. It is non-volatile.\nAdvantages:\n• Contents are kept when the power is off\nDisadvantages:\n• Can only be read"
+      },
+      {
+        "front": "Define: BIOS · Basic Input/Output System",
+        "back": "Checks that all the devices are present and whether they are functional or not. The BIOS contains a chip called the CMOS."
+      },
+      {
+        "front": "Define: CMOS · Complementary Metal Oxide Semiconductor",
+        "back": "A non-volatile chip that stores the date, the time and the system configuration."
+      },
+      {
+        "front": "Storage comparison: RAM vs ROM: Stands for",
+        "back": "RAM: Random Access Memory\nROM: Read Only Memory"
+      },
+      {
+        "front": "Storage comparison: RAM vs ROM: Stores",
+        "back": "RAM: Running programs\nROM: Start-up programs like the BIOS"
+      },
+      {
+        "front": "Storage comparison: RAM vs ROM: Access",
+        "back": "RAM: Can be read and written to\nROM: Can only be read"
+      },
+      {
+        "front": "Storage comparison: RAM vs ROM: Volatility",
+        "back": "RAM: Volatile\nROM: Non-volatile"
+      },
+      {
+        "front": "Define: Backup",
+        "back": "The process of making 1 or more copies of data to store them on an alternative device."
+      },
+      {
+        "front": "Why should we back up?",
+        "back": "Loss: Prevent loss of data\nCorruption: Prevent data corruption\nHackers: Prevent damage done by hackers\nOverwriting: Protect files from being overwritten by accident"
+      },
+      {
+        "front": "Why is a backup not stored in main memory?",
+        "back": "Shut down: Data will be lost if the PC shuts down\nCorruption: Data in main memory could be corrupted\nNot portable: Main memory isn't portable, so we can't transfer files"
+      },
+      {
+        "front": "Good practice",
+        "back": "Separate device: Keep the backup apart from the original\nOff-site: Store a copy in another location\nTape: Magnetic tape is commonly used for large-scale backups"
+      },
+      {
         "front": "Define: Backing storage",
-        "back": "Non-volatile storage that stores data permanently. Not directly accessed by the CPU, so slower than main memory."
+        "back": "Non-volatile storage that stores data permanently. It is not directly accessed by the CPU, so it is slower than main memory."
+      },
+      {
+        "front": "Define: Data access speed",
+        "back": "The time it takes to locate data stored on a storage media. There are 2 access types: serial and direct."
       },
       {
         "front": "Data access methods: Serial / sequential",
-        "back": "Definition: Files accessed one by one — must pass every file to reach the target\nSpeed: Very slow"
+        "back": "Definition: Accessing data one by one, in sequence — must pass every file to reach the target\nSpeed: Access speed is very slow"
       },
       {
         "front": "Data access methods: Direct / random",
-        "back": "Definition: Data accessed directly without passing other files\nSpeed: Much faster"
+        "back": "Definition: Accessing data directly — no need to pass a sequence of files\nSpeed: Access speed is much faster than serial"
+      },
+      {
+        "front": "Define: Data transfer speed",
+        "back": "The rate at which data is sent from a storage device to a computer."
       },
       {
         "front": "Factors when comparing backing storage: list them",
         "back": "• Storage capacity\n• Data transfer rate\n• Data access time\n• Durability\n• Portability\n• Price per GB"
       },
       {
-        "front": "Backing storage types: what are the parts?",
+        "front": "Secondary storage devices: what are the parts?",
         "back": "Magnetic:\n• Media: magnetic tape\n• Devices: HDD, portable HDD, tape drive\nOptical:\n• Media: CD, DVD, Blu-ray\n• Devices: CD / DVD / Blu-ray drive\nSolid-state:\n• Media: SD, XD, CFast cards\n• Devices: SSD, flash / pen drive, card reader"
       },
       {
@@ -542,60 +842,96 @@
         "back": "• Directly accessible by the CPU | Not directly accessible\n• Faster access | Slower access\n• Tends to be smaller | Tends to be greater\n• RAM and ROM fixed inside | Fixed or removable\n• RAM volatile, ROM non-volatile | Non-volatile\n• More expensive per unit | Cheaper per unit\n• Start-up instructions (ROM), data in use (RAM) | Files and software permanently"
       },
       {
+        "front": "Define: Magnetic storage",
+        "back": "Magnetic storage media depend on the magnetic properties of certain materials. There are 3 types: the fixed HDD, the portable HDD and magnetic tape."
+      },
+      {
         "front": "Magnetic Storage: Fixed HDD",
-        "back": "Fixed hard disk drive — magnetic storage inside the computer using platters, a read/write arm and heads.\nUsed for: Storing the OS · system software and working files · real-time systems · file servers\nAdvantages:\n• Large capacity\n• Fast data transfer\n• Fast access\n• Great read/write longevity\nDisadvantages:\n• Incorrect shutdown can lose data\n• Many moving parts affect reliability\n• Noisy compared to SSD"
+        "back": "Fixed Hard Disk Drive — data is read using direct access.\nUsed for: Storing the OS · system software and working files · real-time systems · file servers\nAdvantages:\n• Large memory capacity\n• Fast data transfer rate\n• Fast data access speed\nDisadvantages:\n• Can be damaged easily, as they have internal moving parts\n• Incorrect shutdown could cause data loss\n• Noisier than an SSD"
+      },
+      {
+        "front": "How a hard disk drive reads data: what are the steps, in order?",
+        "back": "1. Move – Actuators move the read/write arm\n2. Swing – The read/write arm swings the read/write head back and forth across the platter\n3. Read – Each read/write head contains a tiny magnet which reads the data on the platter"
+      },
+      {
+        "front": "Define: Platter",
+        "back": "The platter is divided into tracks. Each track is broken up into sectors."
       },
       {
         "front": "Magnetic Storage: Portable HDD",
-        "back": "Portable hard disk drive — an external magnetic drive.\nUsed for: Storing backups · transferring large amounts of data between computers\nAdvantages:\n• Large capacity\n• Fast transfer and access\n• Portable\nDisadvantages:\n• Incorrect shutdown can lose data\n• Many moving parts\n• Transfer rate not as fast as fixed HDD"
+        "back": "Portable Hard Disk Drive — data is read using direct access.\nUsed for: Storing backups · transferring large amounts of data between computers\nAdvantages:\n• Large memory capacity\n• Fast data transfer rate\n• Fast data access speed\n• Portable, so data can be transferred\nDisadvantages:\n• Can be damaged easily, as they have internal moving parts\n• Incorrect shutdown could cause data loss\n• Noisier than an SSD"
       },
       {
         "front": "Magnetic Storage: Magnetic tape",
-        "back": "Magnetic tape drive — accesses data serially. Very high capacity, very slow access.\nUsed for: Backups of large databases · long-term archiving\nAdvantages:\n• Huge capacity\n• Very robust — lasts long\n• Fast data transfer\n• Cheaper per unit than HDD\nDisadvantages:\n• Very slow access (serial)\n• Affected by magnetic fields"
+        "back": "Magnetic tape is used for storing backups. Data is read using serial access.\nUsed for: Backups of large databases · long-term archiving\nAdvantages:\n• Huge data storage capacity\n• Very robust\n• Fast data transfer\n• Less expensive\nDisadvantages:\n• Slow data access speed, as it uses serial data access\n• Affected by magnetic fields"
       },
       {
         "front": "Define: Optical media",
-        "back": "All optical media use laser light to read and write data."
+        "back": "Data is read using direct access. All optical media are portable and use laser light to read and write data."
       },
       {
-        "front": "Optical media overall",
-        "back": "Advantage: Cheaper to buy\nAdvantage: Portable\nDisadvantage: Lower storage space\nDisadvantage: Slow transfer and access\nDisadvantage: Not compatible with all computers"
+        "front": "How optical media work",
+        "back": "Pits and lands: Data is stored in pits and lands on a spiral track\nLaser: A laser beam is shone onto the disc\nDepth and length: Each pit has a certain depth and each land a certain length\nInterference: The change of depth and length causes interference, which is converted into binary"
       },
       {
-        "front": "CD and DVD types: ROM",
-        "back": "Read?: Yes\nWrite?: No\nNotes: Prevents deletion or overwriting of important data"
+        "front": "Types of optical media: what are the parts?",
+        "back": "CD:\n• Compact Disc\nDVD:\n• Digital Versatile Disc\nBlu-ray:\n• High-definition disc\nDVD-RAM:\n• Rewritable disc"
       },
       {
-        "front": "CD and DVD types: R",
-        "back": "Read?: Yes\nWrite?: Once only\nNotes: Cheaper than RW; once burned behaves like ROM"
+        "front": "Define: CD · Compact Disc",
+        "back": "Used for smaller files than 700 MB. A CD has 3 categories: ROM, R and RW."
       },
       {
-        "front": "CD and DVD types: RW",
-        "back": "Read?: Yes\nWrite?: Many times\nNotes: Not wasteful, but dearer and can be accidentally overwritten"
+        "front": "Optical Storage: CD-ROM",
+        "back": "Can read only. It prevents the deletion or overwriting of important data.\nAdvantages:\n• Prevents deletion or overwriting of important data"
+      },
+      {
+        "front": "Optical Storage: CD-R",
+        "back": "Can be written only once.\nAdvantages:\n• Cheaper version\n• Once burned, it is like a ROM\nDisadvantages:\n• Data can only be added once; if an error occurs, the disc is useless\n• Some CD drives cannot read it"
+      },
+      {
+        "front": "Optical Storage: CD-RW",
+        "back": "Can be read and written many times.\nAdvantages:\n• Can be written over many times\n• Not as wasteful as a CD-R\nDisadvantages:\n• More expensive\n• Possible to overwrite data by accident"
+      },
+      {
+        "front": "Define: DVD · Digital Versatile Disc",
+        "back": "Used for large files — it stores several gigabytes. It has dual layering, which increases the capacity compared with a normal CD: the laser reads layer 1, then layer 2. A DVD has the same categories as a CD (ROM, R, RW)."
+      },
+      {
+        "front": "Optical Storage: DVD-RAM",
+        "back": "Can be written over several times.\nUsed for: Backups · file transfer between computers\nAdvantages:\n• Can read and write at the same time\n• Long lasting\n• Fast data access speed\n• Large capacity\nDisadvantages:\n• More expensive than CDs / DVDs"
+      },
+      {
+        "front": "Optical Storage: Blu-ray",
+        "back": "Used to store HD movies and games. A blue laser is used, so the pits and lands can be much smaller. It has a secure encryption system.\nAdvantages:\n• Large storage capacity\n• High speed access\n• High speed transfer\n• Has an encryption system\nDisadvantages:\n• The most expensive optical device"
+      },
+      {
+        "front": "Optical Storage: Optical media",
+        "back": "Advantages:\n• Cheaper than other storage devices\n• Portable\nDisadvantages:\n• Slow data transfer rate\n• Slow data access speed\n• Not compatible with all computers"
+      },
+      {
+        "front": "Optical comparison: CD",
+        "back": "Laser colour: Red\nWavelength of laser light: 780 nm\nCapacity: 700 MB\nUsed for: Music, software, games"
+      },
+      {
+        "front": "Optical comparison: DVD (dual-layer)",
+        "back": "Laser colour: Red\nWavelength of laser light: 650 nm\nCapacity: Up to 8.5 GB\nUsed for: Movies, advanced games"
+      },
+      {
+        "front": "Optical comparison: Blu-ray (single-layer)",
+        "back": "Laser colour: Blue\nWavelength of laser light: 405 nm\nCapacity: 25–50 GB\nUsed for: HD movies and games"
       },
       {
         "front": "Capacity",
         "back": "CD: 700 MB\nDVD (dual-layer): Up to 8.5 GB\nBlu-ray: 25–50 GB"
       },
       {
-        "front": "Optical comparison: CD",
-        "back": "Laser colour: Red (780 nm)\nCapacity: 700 MB\nUsed for: Music, software, games"
-      },
-      {
-        "front": "Optical comparison: DVD",
-        "back": "Laser colour: Red (650 nm)\nCapacity: Up to 8.5 GB (dual layer)\nUsed for: Movies, advanced games"
-      },
-      {
-        "front": "Optical comparison: Blu-ray",
-        "back": "Laser colour: Blue (405 nm)\nCapacity: 25–50 GB\nUsed for: HD movies and games"
-      },
-      {
-        "front": "Optical Storage: DVD-RAM",
-        "back": "Used for: Backups · file transfer between computers\nAdvantages:\n• Reads and writes at the same time\n• Greater capacity than CDs\nDisadvantages:\n• More expensive than other CDs (and DVDs of the same capacity)"
-      },
-      {
         "front": "Define: Burning",
         "back": "Adding data to an optical disc."
+      },
+      {
+        "front": "Solid state storage: what are the parts?",
+        "back": "SSD:\n• Solid State Drive\nMemory cards:\n• SD\n• XD\n• CFast\nMemory stick:\n• Pen drive / flash drive"
       },
       {
         "front": "Define: SSD · Solid State Drive",
@@ -603,15 +939,31 @@
       },
       {
         "front": "Solid State Storage: SSD",
-        "back": "SSD vs HDD — an SSD beats an HDD in most ways except price and capacity.\nUsed for: OS · system software and working files · real-time systems · main storage in phones and tablets\nAdvantages:\n• Faster access and transfer\n• No moving parts — more reliable, shock-proof\n• Less power\n• Runs cooler and quieter\n• Smaller and lighter\nDisadvantages:\n• More expensive per unit memory\n• HDDs have greater longevity\n• Lower maximum capacity than HDD"
+        "back": "An SSD beats an HDD in most ways except price and capacity.\nUsed for: OS · system software and working files · real-time systems · main storage in phones and tablets\nAdvantages:\n• Data access is faster\n• Data transfer is faster\n• No moving parts\n• Runs much cooler\n• Less power consumption\n• Lighter and thinner\nDisadvantages:\n• Less durable\n• More expensive"
       },
       {
-        "front": "Solid State Storage: Memory card / pen drive",
-        "back": "Flash memory cards and pen drives — small removable solid-state storage.\nUsed for: Backups and file transfer · photos in cameras · phone memory cards · MP3 players · DVRs, tablets, smartphones\nAdvantages:\n• Very portable and compact\n• Very durable\n• Not affected by magnetic fields\n• Easily moved to another device\n• No battery needed — non-volatile\nDisadvantages:\n• Easy to lose\n• More expensive per unit than HDDs\n• Lower capacity than HDDs\n• Not all computers have card readers"
+        "front": "Solid State Storage: SD",
+        "back": "Secure Digital card — very small in size but with a very high capacity.\nUsed for: Digital video recorders · digital cameras · audio players · smartphones · tablets\nAdvantages:\n• Small in size\n• Can be used in another device\n• Very durable and robust\n• Holds large amounts of data\nDisadvantages:\n• More expensive per GB than an HDD\n• Lower storage capacity than an HDD"
+      },
+      {
+        "front": "Solid State Storage: XD",
+        "back": "Extreme Digital card — can be attached to a computer, allowing it to be read directly.\nUsed for: Digital cameras\nAdvantages:\n• Small in size\n• Can be used in another device\n• Very durable and robust\n• Holds large amounts of data\nDisadvantages:\n• More expensive per GB than an HDD\n• Lower storage capacity than an HDD"
+      },
+      {
+        "front": "Solid State Storage: CFast",
+        "back": "CompactFast card — has a format which allows SSD technology to be used in a very small portable device. There is no need for a battery to retain the data.\nUsed for: Expensive digital and video cameras\nAdvantages:\n• Small in size\n• Can be used in another device\n• Very durable and robust\n• Holds large amounts of data\nDisadvantages:\n• More expensive per GB than an HDD\n• Lower storage capacity than an HDD"
+      },
+      {
+        "front": "What memory cards are used for",
+        "back": "Cameras: Storing photos on digital cameras\nPhones: Used as mobile phone memory cards\nMP3 players: Used to store music files"
       },
       {
         "front": "Error messages when saving to a memory card: list them",
-        "back": "• Device not recognised\n• Corrupt card\n• Medium is full\n• Write error\n• Virus found on the card"
+        "back": "• Virus found on the card\n• Corrupt card\n• Storage is full"
+      },
+      {
+        "front": "Solid State Storage: Memory stick",
+        "back": "A memory stick (pen drive) is small removable solid-state storage.\nUsed for: Backups and file transfer · moving files between computers\nAdvantages:\n• Very compact and portable\n• Very robust\nDisadvantages:\n• As it is portable, it is easy to lose\n• Lower storage than an HDD\n• More expensive per GB than an HDD"
       },
       {
         "front": "Magnetic vs optical vs solid-state: Capacity",
@@ -643,39 +995,31 @@
       },
       {
         "front": "Define: Cloud storage",
-        "back": "An online storage platform where data is kept at a remote location on hundreds of interlinked data servers."
+        "back": "A method of data storage where data is stored on a large group of remote networked servers, managed and hosted by a company."
       },
       {
         "front": "Types of cloud: what are the parts?",
-        "back": "Public:\n• Open to the general public\n• e.g. Google Drive, Dropbox\nPrivate:\n• Controlled by one company for its employees\n• More secure\nHybrid:\n• A mix of public and private"
+        "back": "Public:\n• Cloud storage which is available to the general public over the internet\n• e.g. Google Drive, Dropbox\nPrivate:\n• A dedicated cloud for a specific company\n• The cloud computers exist within the company\n• More secure\nHybrid:\n• A combination of private and public cloud\n• Sensitive data is placed in the private cloud\n• Less sensitive data is placed in the public cloud"
       },
       {
         "front": "How data is stored in the cloud: what are the steps, in order?",
         "back": "1. Access – Use the internet from any device\n2. Upload – Send files to a data server\n3. Pay – Monthly or annual fee for the space used"
       },
       {
-        "front": "Home → university using the cloud: what are the steps, in order?",
-        "back": "1. Log in – From the home computer\n2. Check – Enough storage in the account\n3. Upload – Files to the data server\n4. Log in – From the university computer\n5. Download – Files to the university computer"
-      },
-      {
-        "front": "How cloud data is managed",
-        "back": "Provider: Server is managed by the cloud provider\nBackups: Data is automatically backed up\nFailure: If one server fails, others take over"
-      },
-      {
         "front": "Cloud Storage: Cloud storage",
-        "back": "Compared to storing data locally.\nAdvantages:\n• Accessible anytime, anywhere, any device (with internet)\n• More storage; capacity grows without new devices\n• Automatic backups\n• Pay only for what you use\n• No device to carry or lose\n• Team collaboration with tracked changes\nDisadvantages:\n• No internet = no access\n• Needs a reliable connection\n• Ongoing cost for more space\n• Relies on provider to maintain hardware\n• Loss of control over storage\n• May be less secure — many copies kept long-term\n• Staff may access sensitive data\n• Servers damaged by disasters can lose data"
+        "back": "Compared to storing data locally.\nAdvantages:\n• Data can be accessed at any time from any device, if the internet is available\n• No need to buy or carry a storage device\n• More storage than physical storage\n• Allows people to share data together\n• Allows automatic backup\nDisadvantages:\n• If the internet isn't available, the cloud cannot be accessed\n• Loss of control over data\n• Additional storage capacity costs a lot\n• Data is duplicated, which makes it easier to be hacked"
       },
       {
-        "front": "Define: Backup",
-        "back": "A copy of data stored on an alternative device as a precaution against data loss on the main storage."
+        "front": "Cloud security",
+        "back": "Data security: disasters: Natural disasters or power cuts can damage the servers\nData security: treatment: The way the servers are treated — e.g. employees could access clients' sensitive data\nData loss: Sensitive data is lost from the server through a hacker's action"
       },
       {
-        "front": "Why back up?",
-        "back": "Corrupted: Data on main storage can be corrupted\nLost: …or lost\nDeleted: …or accidentally deleted"
+        "front": "Sharing data in the cloud: what are the steps, in order?",
+        "back": "1. Upload – Data is uploaded to the cloud\n2. Link – Team members have an access link to the shared data\n3. Log in – A team member has to log into the cloud\n4. Access – The team member gets access to the data\n5. Edit – If they want to edit something, they update it and the change is synced\n6. Track – Changes can be tracked by the owner"
       },
       {
-        "front": "Good practice",
-        "back": "Separate device: Keep the backup apart from the original\nOff-site: Store a copy in another location\nTape: Magnetic tape is commonly used for large-scale backups"
+        "front": "Storing data in the cloud: home → school: what are the steps, in order?",
+        "back": "1. Log in – The user logs into the cloud from their PC at home, using the internet\n2. Check – Check there is sufficient storage in the cloud\n3. Upload – The user uploads the files to the cloud server\n4. Log in – The user logs into their cloud storage account from the school's computer\n5. Access – The user can access the needed data\n6. Download – Finally, the user downloads the files"
       }
     ]
   },
@@ -689,64 +1033,116 @@
         "back": "An organised collection of data related to each other."
       },
       {
-        "front": "The 7 data types: Integer",
-        "back": "Definition: Positive or negative whole number\nExamples: 12, -3, 1274"
+        "front": "Database topics: what are the parts?",
+        "back": "Data types:\n• Numeric, alphanumeric, Boolean, date/time\nDatabase terminology:\n• Field, record, file, primary key\nDatabase types:\n• Flat-file and relational\nValidation and verification:\n• Checking data when it is entered"
       },
       {
-        "front": "The 7 data types: Real / Decimal",
-        "back": "Definition: Numbers with decimal or fractional parts\nExamples: 1.4, -0.003, 3.142"
+        "front": "Numeric data: Integer",
+        "back": "Definition: +ve / −ve whole numbers\nExamples: 26, 5, −3"
       },
       {
-        "front": "The 7 data types: Currency",
-        "back": "Definition: Real numbers preceded by a currency symbol\nExamples: £12.45, $5500, €999"
+        "front": "Numeric data: Real",
+        "back": "Definition: +ve / −ve numbers with decimal / fractional parts\nExamples: 1.14, 1/2, 1/4"
       },
       {
-        "front": "The 7 data types: Percentage",
-        "back": "Definition: Any number followed by a % symbol\nExamples: 100%, 25%, 95.3%"
+        "front": "Numeric data: Currency",
+        "back": "Definition: Real numbers preceded by a currency symbol\nExamples: $1500, €200"
       },
       {
-        "front": "The 7 data types: Alphanumeric / Text",
-        "back": "Definition: Letters and numbers\nExamples: ABC123, name@email.com"
+        "front": "Numeric data: Percentage",
+        "back": "Definition: Any number followed by a percent sign \"%\"\nExamples: 100%, 95.3%"
       },
       {
-        "front": "The 7 data types: Boolean",
-        "back": "Definition: Only two values\nExamples: True/False, Yes/No, ON/OFF"
+        "front": "Other data types: Alphanumeric / Text",
+        "back": "Definition: Data made of a mix of letters, numbers and symbols\nExamples: Telephone number: 02-245-165-58 · Email: name@gmail.com · Code: EG082"
       },
       {
-        "front": "The 7 data types: Date / Time",
-        "back": "Definition: Formatted by computer setup and user preference\nExamples: 25/10/2007, 15:30:05"
+        "front": "Other data types: Boolean / Logic",
+        "back": "Definition: Data that can only have two values\nExamples: True/False · Yes/No · ON/OFF · Gender"
       },
       {
-        "front": "Choosing a data type: what are the steps, in order?",
-        "back": "1. Ask – Could it be used in arithmetic?\n2. Yes – Numeric (integer, real…)\n3. No – Slashes, dashes or leading 0? Alphanumeric"
+        "front": "Other data types: Date / Time",
+        "back": "Definition: Usually formatted in a specific way\nExamples: Date: 26/May/2003, 27/11/2020, 12-31-2020 · Time: 7:30"
+      },
+      {
+        "front": "Important note",
+        "back": "Alphanumeric: Mix of characters\nInteger: Whole number\nDate: Known format\nBoolean: Only 2 values\nPercentage: Ends with %\nCurrency: Has a currency sign, e.g. $\nReal: Fraction or decimal"
+      },
+      {
+        "front": "How to select the data type: what are the steps, in order?",
+        "back": "1. Ask – If the data seems numeric, ask yourself: could it be used in an arithmetic calculation?\n2. Yes – Numeric (integer, real, currency, percentage)\n3. Starts with 0? – If it starts with 0, it is alphanumeric\n4. Slashes / dashes? – If it contains slashes or dashes, it is alphanumeric"
+      },
+      {
+        "front": "The components of a database: list them",
+        "back": "• Field\n• Record\n• File (table)\n• Primary key"
+      },
+      {
+        "front": "Define: Field",
+        "back": "A column used for one particular item of data. Each field contains 1 type of data. Example: Student Name, StudentID, Mobile number."
+      },
+      {
+        "front": "Define: Field name",
+        "back": "The heading / title given to each field."
+      },
+      {
+        "front": "Example: a Students table — the heading of each column is a field name: 356",
+        "back": "Name: Jess\nD.o.B.: 3 Mar 1995\nPhone: 7564356\nClass: 5B\nTutor: Mr Noggin\nRoom: 56"
+      },
+      {
+        "front": "Example: a Students table — the heading of each column is a field name: 412",
+        "back": "Name: Hamad\nD.o.B.: 12 Nov 1994\nPhone: 7465846\nClass: 5B\nTutor: Mr Noggin\nRoom: 56"
+      },
+      {
+        "front": "Example: a Students table — the heading of each column is a field name: 459",
+        "back": "Name: Sita\nD.o.B.: 9 Jan 1994\nPhone: 8565634\nClass: 6Y\nTutor: Ms Take\nRoom: 18"
+      },
+      {
+        "front": "Example: a Students table — the heading of each column is a field name: 502",
+        "back": "Name: Hamad\nD.o.B.: 3 Mar 1995\nPhone: 6554546\nClass: 5B\nTutor: Mr Noggin\nRoom: 56"
+      },
+      {
+        "front": "Define: Record",
+        "back": "A group of related items of data treated as one unit. Example: all the information about 1 student — one row of the table."
+      },
+      {
+        "front": "Define: File (table)",
+        "back": "A collection of related records. Example: the table of students in a school."
+      },
+      {
+        "front": "Define: Primary key",
+        "back": "A field that uniquely identifies a record. In the table above, ID No. is the primary key: 356 identifies Jess, and no other record."
+      },
+      {
+        "front": "How to identify a primary key",
+        "back": "No duplicates: Can't be duplicated\nUnique look: Has a unique look\nCode-like format: Has a code-like format\nName: The field name has ID or Code in it"
       },
       {
         "front": "Anatomy of a table",
         "back": "Table: A collection of related records\nRecord: A row: all details of one item\nField: A column: one piece of info, one data type\nField name: Title of each field, e.g. StudentID"
       },
       {
-        "front": "Example: Students table: 356",
-        "back": "Name: Mona\nAge: 15\nClass: 10A"
-      },
-      {
-        "front": "Example: Students table: 357",
-        "back": "Name: Omar\nAge: 16\nClass: 10B"
-      },
-      {
-        "front": "Example: Students table: 358",
-        "back": "Name: Salma\nAge: 15\nClass: 10A"
-      },
-      {
-        "front": "Primary key features",
-        "back": "Unique: Every value is different\nIdentifies: Helps identify the record\nNever null: Cannot be left empty\nLinks: Creates relationships"
+        "front": "Define: Database types",
+        "back": "There are only 2 types of database: flat-file and relational."
       },
       {
         "front": "Database Types: Flat-file",
-        "back": "Flat-file database — all data is held in a single table, with no other tables linked.\nAdvantages:\n• Easier to set up\n• Easier to understand\n• Easier to sort and filter data\nDisadvantages:\n• Data duplication — same data in multiple records\n• More difficult to keep data consistent"
+        "back": "Flat-file database — a database where all the data is held in a single table. No other table is linked.\nAdvantages:\n• Easier to set up\n• Easier to understand\n• Easier to sort\n• Easier filtering\nDisadvantages:\n• Data duplication — same data in multiple records\n• More difficult to keep data consistent"
       },
       {
         "front": "Database Types: Relational",
-        "back": "Relational database — more than one table linked to each other, using relationships and a foreign key.\nAdvantages:\n• Data integrity — no inconsistency\n• No duplication, so less data entry\n• Fewer errors, saves time and storage\n• Easier to add / modify / delete data\n• Complex reports and queries possible\n• Better security — tables can be restricted\nDisadvantages:\n• Takes more time to set up\n• More complex to understand\n• Sorting / filtering is more complex\n• Slower extraction of data\n• Needs more processing power\n• Needs specialist personnel"
+        "back": "Relational database — contains 2 or more tables of data, connected by links called relationships. A link is formed between a primary key and a foreign key.\nAdvantages:\n• No duplication\n• Fewer errors\n• Easier to edit data\n• Easier to add / delete data\n• Better security\nDisadvantages:\n• Takes more time to set up\n• More complex to understand\n• Sorting / filtering is more complex\n• Slower extraction of data\n• Needs more processing power\n• Needs specialist personnel"
+      },
+      {
+        "front": "Types of relationship",
+        "back": "One-to-One: One record in A matches exactly one in B\nOne-to-Many: One record in A matches many in B\nMany-to-Many: Many records in A match many in B"
+      },
+      {
+        "front": "Define: Primary key",
+        "back": "A field that uniquely identifies a record."
+      },
+      {
+        "front": "Define: Foreign key",
+        "back": "A primary key in another table."
       },
       {
         "front": "Primary key vs foreign key: How many?",
@@ -769,52 +1165,52 @@
         "back": "1. Customer table – CustomerID is the PRIMARY key\n2. Link – Same field appears in Job table\n3. Job table – CustomerID is a FOREIGN key"
       },
       {
-        "front": "Relationships",
-        "back": "One-to-One: One record in A matches exactly one in B\nOne-to-Many: One record in A matches many in B\nMany-to-Many: Many records in A match many in B"
-      },
-      {
         "front": "Both database types…",
         "back": "Share: A primary key\nCreate: Reports\nStore: Data in records and fields"
       },
       {
         "front": "Define: Validation",
-        "back": "An automated computer check that data entered is sensible, reasonable and fits the set criteria."
+        "back": "Checking if data entered is sensible — an automated computer check that the data is reasonable and fits the set criteria."
+      },
+      {
+        "front": "The validation checks, in the order of the slides: list them",
+        "back": "• Presence\n• Type\n• Format\n• Range\n• Limit\n• Length\n• Character\n• Check digit"
       },
       {
         "front": "Validation checks: Presence",
-        "back": "What it does: Data is present, not blank\nExample: Email cannot be blank"
-      },
-      {
-        "front": "Validation checks: Lookup",
-        "back": "What it does: Value is in a limited list\nExample: Session: June, November or January"
+        "back": "What it does: Checks that data is present and not left empty\nExample: While signing up, if the email is skipped, an error message shows that data should be entered"
       },
       {
         "front": "Validation checks: Type",
-        "back": "What it does: Correct data type\nExample: Age must be an integer"
-      },
-      {
-        "front": "Validation checks: Range",
-        "back": "What it does: Within two boundaries\nExample: Age between 0 and 100"
-      },
-      {
-        "front": "Validation checks: Limit",
-        "back": "What it does: Within one boundary\nExample: Age less than 18"
-      },
-      {
-        "front": "Validation checks: Length",
-        "back": "What it does: Right number of characters\nExample: Password is 8 characters"
+        "back": "What it does: Checks that the inputted data matches the appropriate data type\nExample: Student age should be written as an integer, not alphanumeric"
       },
       {
         "front": "Validation checks: Format",
-        "back": "What it does: Specific pattern\nExample: Date as dd/mm/yyyy"
+        "back": "What it does: Checks that data is in a certain format\nExample: Date should be dd/mm/yyyy"
+      },
+      {
+        "front": "Validation checks: Range",
+        "back": "What it does: Checks whether data is inputted within accepted values. Uses 2 boundaries\nExample: Age is between 0 and 100"
+      },
+      {
+        "front": "Validation checks: Limit",
+        "back": "What it does: Checks whether data is inputted within accepted values. Uses 1 boundary only\nExample: Age is less than 18"
+      },
+      {
+        "front": "Validation checks: Length",
+        "back": "What it does: Checks that the data inputted contains a certain number of characters\nExample: 5 letters: LLLLL · 4 numbers: 0000"
       },
       {
         "front": "Validation checks: Character",
-        "back": "What it does: No invalid symbols\nExample: Username cannot contain %"
+        "back": "What it does: Checks that the text doesn't contain invalid characters or symbols\nExample: A username can't have a \"%\" included"
       },
       {
         "front": "Validation checks: Check digit",
-        "back": "What it does: Extra digit calculated from the others\nExample: Barcodes"
+        "back": "What it does: A check made by adding an additional digit, calculated by a formula using the other digits\nExample: Validates whether a barcode is correct"
+      },
+      {
+        "front": "Validation checks: Lookup",
+        "back": "What it does: Checks that the value is chosen from a limited list\nExample: Session: June, November or January"
       },
       {
         "front": "Range check vs limit check — boundaries used",
@@ -826,15 +1222,19 @@
       },
       {
         "front": "Define: Verification",
-        "back": "Checks the data on the original source document is identical to the data entered — that it was copied correctly."
+        "back": "Checking if the entered data is copied correctly — that the data on the original source document is identical to the data entered."
       },
       {
-        "front": "Verification: Visual verification",
-        "back": "Data is compared visually with the source document by a user.\nAdvantages:\n• User confirms the data matches the original\n• If different, the data is re-entered"
+        "front": "Verification: Visual check",
+        "back": "Compare the entered data with the original source.\nAdvantages:\n• The user confirms the data matches the original\n• If it is different, the data is re-entered"
       },
       {
         "front": "Verification: Double data entry",
-        "back": "Data is entered twice (same person or two people). The computer compares both entries.\nAdvantages:\n• If equal, accepted\n• If not equal, an error asks for re-entry"
+        "back": "Entering the data twice (by the same person or two people), and then the computer compares the 2 versions.\nAdvantages:\n• If both are equal, the data is accepted\n• If they are not equal, an error asks for re-entry"
+      },
+      {
+        "front": "Verification: Proofreading",
+        "back": "Reading the document without referring to the original source.\nAdvantages:\n• Spots spelling and grammar mistakes"
       },
       {
         "front": "Validation vs verification: Purpose",
@@ -842,14 +1242,14 @@
       },
       {
         "front": "Validation vs verification: Performed by",
-        "back": "Validation: Computer automatically\nVerification: User (visual) or computer (double entry)"
+        "back": "Validation: Computer automatically\nVerification: User (visual check) or computer (double entry)"
       },
       {
         "front": "Validation vs verification: Example",
         "back": "Validation: Range check on age\nVerification: Typing a password twice"
       },
       {
-        "front": "Visual vs double entry: Visual verification vs Double data entry",
+        "front": "Visual check vs double data entry: Visual check vs Double data entry",
         "back": "• User compares the data | Computer compares the data\n• Compared with the original source | Compared with the earlier entry\n• Data entered once | Data entered twice"
       }
     ]
@@ -861,27 +1261,47 @@
     "cards": [
       {
         "front": "Define: Network",
-        "back": "A connection of two or more electronic devices."
+        "back": "A connection between 2 or more electronic devices."
       },
       {
-        "front": "Why Network?: Networks",
-        "back": "Connecting devices brings benefits and risks.\nAdvantages:\n• Share hardware and software resources\n• Share data\n• Easy communication\n• Users controlled by a network administrator\nDisadvantages:\n• Viruses spread more easily\n• Higher security risks (hacking) than stand-alone\n• Slower internet access\n• Printer queues"
+        "front": "Methods of connection: list them",
+        "back": "• Cables (Ethernet)\n• Wi-Fi\n• Bluetooth\n• 3G/4G\n• Satellites\n• Telephone lines"
+      },
+      {
+        "front": "What is a Network?: Networks",
+        "back": "Connecting devices brings benefits and risks.\nAdvantages:\n• Sharing hardware resources\n• Sharing of data\n• Easy communication\n• The network administrator can control users\nDisadvantages:\n• Viruses can spread more easily between users\n• Slow access to the internet\n• Printer queues developing\n• The security risk increases"
       },
       {
         "front": "Network types: what are the parts?",
-        "back": "LAN:\n• Cables\n• Small area: school or office\nWLAN:\n• Wireless: Wi-Fi, Bluetooth\n• Small area\nWAN:\n• Large area\n• Satellite technology\n• Internet, bank ATMs"
+        "back": "LAN:\n• Cables\n• Small area: a building\nWLAN:\n• Wireless: Wi-Fi, Bluetooth\n• Small area\nWAN:\n• Wide area\n• Satellites, 3G/4G\n• Internet, ATM network"
       },
       {
-        "front": "Geographic area covered",
-        "back": "LAN: Small\nWLAN: Small\nWAN: Large"
+        "front": "Define: LAN · Local Area Network",
+        "back": "A network that uses cables. It covers a small geographical area, like a building. Clients and printers connect through a hub or switch."
       },
       {
-        "front": "Types of Networks: WLAN",
-        "back": "Connecting to a WLAN rather than a LAN.\nAdvantages:\n• Reduces cost of cables\n• Safer — no tripping on wires\n• Easier to connect other devices\nDisadvantages:\n• Less secure — data can be intercepted\n• Slower transfer rate than wired LAN\n• Obstacles such as walls weaken the signal"
+        "front": "Define: WLAN · Wireless Local Area Network",
+        "back": "A network that uses wireless communication. It covers a small geographical area. It uses either Wi-Fi or Bluetooth."
+      },
+      {
+        "front": "Define: Wi-Fi",
+        "back": "A wireless networking technology."
+      },
+      {
+        "front": "Wi-Fi properties",
+        "back": "Speed: Fast transmission speed\nRange: Larger range\nDevices: Connects to multiple devices\nSecurity: Has better security"
       },
       {
         "front": "How Wi-Fi works: what are the steps, in order?",
-        "back": "1. Computer – Sends data to its wireless adapter\n2. Adapter – Converts data to radio waves\n3. Transmit – Waves go to the wireless router\n4. Router – Converts waves back into data"
+        "back": "1. Computer – Sends data to its wireless adapter\n2. Adapter – Converts the data to radio waves\n3. Transmit – The radio waves are transmitted to the router\n4. Router – Receives the radio waves and converts them back into data"
+      },
+      {
+        "front": "Define: Bluetooth",
+        "back": "A wireless networking technology."
+      },
+      {
+        "front": "Bluetooth properties",
+        "back": "Range: Connects short-ranged devices\nSpeed: Slow transmission\nSetup: Simpler to set up than Wi-Fi\nCost: Cheaper cost\nPower: Energy efficient"
       },
       {
         "front": "How Bluetooth works: what are the steps, in order?",
@@ -890,6 +1310,10 @@
       {
         "front": "Define: Spread-spectrum frequency hopping",
         "back": "Bluetooth constantly changes frequency across a band of 79 radio frequencies to avoid interference."
+      },
+      {
+        "front": "Types of Networks: WLAN",
+        "back": "Connecting to a WLAN rather than a LAN.\nAdvantages:\n• Reduces the cost of wires and cables\n• Safer, as you won't trip over wires\n• Easier to connect new devices to the network\nDisadvantages:\n• Less secure\n• Data transfer is slow\n• Obstacles affect signals"
       },
       {
         "front": "Wi-Fi vs Bluetooth: Range",
@@ -916,28 +1340,56 @@
         "back": "Wi-Fi: More complex\nBluetooth: Simpler"
       },
       {
-        "front": "Similarities",
+        "front": "Wi-Fi and Bluetooth are similar",
         "back": "Wireless: Both use wireless communication\nRadio waves: Both use radio waves\nMany devices: Both connect several devices\nSecurity: Both secure data sent"
       },
       {
+        "front": "Define: WAN · Wide Area Network",
+        "back": "A network that covers a wide geographical area, like an ATM network. It uses either satellites or 3G/4G."
+      },
+      {
+        "front": "Satellites",
+        "back": "Technology: A wireless networking technology\nBroadband: Broadband\nCoverage: Has excellent coverage\nAnywhere: Can be used everywhere\nWeather: Transmission is affected by snow and rain"
+      },
+      {
+        "front": "3G/4G",
+        "back": "Technology: A wireless networking technology\nOn the move: Allows access on the move\nNo Wi-Fi: Allows access even if no Wi-Fi is available\nWeather: Transmission is NOT affected by snow and rain"
+      },
+      {
+        "front": "Geographic area covered",
+        "back": "LAN: Small\nWLAN: Small\nWAN: Large"
+      },
+      {
+        "front": "The 5 network devices: list them",
+        "back": "• Hub\n• NIC\n• Switch\n• Bridge\n• Router"
+      },
+      {
         "front": "Define: NIC · Network Interface Card",
-        "back": "Allows a device to connect to a network. It contains the MAC address, set at the manufacturing stage."
+        "back": "Allows the computer to be connected to a network. It contains the MAC address of the computer."
+      },
+      {
+        "front": "Define: MAC address · Media Access Control",
+        "back": "A computer's unique identifier, hard-coded by the manufacturer. It doesn't normally change. It consists of 6 pairs of hexadecimal digits, separated by colons."
       },
       {
         "front": "MAC address: 6 pairs of hex digits",
         "back": "FF: pair 1\nB3: pair 2\nA4: pair 3\n33: pair 4\n7E: pair 5\nF1: pair 6"
       },
       {
-        "front": "MAC vs IP address",
-        "back": "MAC: Set by manufacturer · normally does not change · identifies the device\nIP: Allocated by the ISP · can change · gives the electronic location"
+        "front": "Define: Hub",
+        "back": "A device that connects a number of computers together to make a LAN. A hub is a \"dumb\" device: if it receives a message, it broadcasts it to every single computer on the network. Thus, it is not secure — everyone can listen to the communications."
       },
       {
-        "front": "IP address: 4 numbers, each 0–255",
-        "back": "192.108: Network ID\n158.1: Host ID"
+        "front": "Define: Bridge",
+        "back": "A network device that links together two similar LANs having the same protocol."
       },
       {
-        "front": "Define: Data packet",
-        "back": "Data sent over a network. Each contains the sender address, receiver address and a piece of the data."
+        "front": "Define: Switch",
+        "back": "Connects a number of computers together to make a LAN, but it is a smarter device: if it receives a message, it checks who it is addressed to and only sends it to that specific computer."
+      },
+      {
+        "front": "How a switch sends data to certain computers: what are the steps, in order?",
+        "back": "1. Store – The switch stores all the MAC addresses of the connected computers in a database\n2. Read – The switch reads the MAC address of the incoming data packets\n3. Send – The switch is then able to send those data packets to the destination computer"
       },
       {
         "front": "Hub vs switch: Purpose",
@@ -960,28 +1412,60 @@
         "back": "Hub: Slower\nSwitch: Faster"
       },
       {
-        "front": "How a switch works: what are the steps, in order?",
-        "back": "1. Store – MAC addresses kept in a look-up table\n2. Read – Reads the MAC of the incoming packet\n3. Send – Sends only to the destination computer"
+        "front": "Define: Data packet",
+        "back": "Any data transmitted over a network. Each packet contains the address of the sender, the address of the receiver and a piece of data."
       },
       {
-        "front": "Network Devices: Bridge",
-        "back": "Bridge — connects one LAN to another LAN that uses the same protocol, so they work as a single LAN.\nAdvantages:\n• Connects parts of a LAN"
+        "front": "Define: Router",
+        "back": "A network device that connects together two or more networks."
       },
       {
-        "front": "Network Devices: Router",
-        "back": "Router — sends data packets to a specific destination on a network.\nAdvantages:\n• Stores addresses (routing table)\n• Connects a LAN to a WAN (internet)\n• Connects multiple LANs to form a WAN\n• Has a built-in firewall"
+        "front": "What a router does",
+        "back": "LAN → internet: Connects a LAN to the internet\nLANs → WAN: Connects multiple LANs to form a WAN\nRoutes: Routes data between different networks\nFirewall: Has a built-in firewall"
       },
       {
-        "front": "How a router sends data between networks: what are the steps, in order?",
-        "back": "1. Switch / hub – Packets go to the router\n2. Check – Router reads the IP address\n3. Look up – Finds paths in its routing table\n4. Choose – Picks the quickest, least busy path\n5. Deliver – Passes to the destination switch / hub"
+        "front": "Define: IP address · Internet Protocol Address",
+        "back": "A unique address assigned by the ISP, used to locate a device on the internet. It can be changed. It consists of 4 numbers separated by dots, e.g. 192.100.124.1."
       },
       {
-        "front": "Routing table stores",
-        "back": "Route information: Where packets will be directed\nIP addresses: Of known destinations"
+        "front": "The IP address splits into",
+        "back": "Network ID: For the network the device is connected to\nHost ID: The device itself"
+      },
+      {
+        "front": "IP address: 4 numbers, each 0–255",
+        "back": "192.108: Network ID\n158.1: Host ID"
+      },
+      {
+        "front": "MAC vs IP address",
+        "back": "MAC: Set by manufacturer · normally does not change · identifies the device\nIP: Allocated by the ISP · can change · gives the electronic location"
+      },
+      {
+        "front": "Define: ISP · Internet Service Provider",
+        "back": "A company which provides access to the internet for a monthly fee."
+      },
+      {
+        "front": "Functions of an ISP",
+        "back": "Email: Provides access to email\nSecurity: Provides security\nStorage: Provides storage space to save to the cloud\nHosting: Provides web-hosting facilities\nIP: Gives the user an IP address\nRouter: Allows the router to connect to the internet\nAccess: Allows internet usage\nMonitor: Monitors internet usage"
+      },
+      {
+        "front": "Routing steps: what are the steps, in order?",
+        "back": "1. Examine – The router examines the IP address of the sent data packets\n2. Look up – The router looks up the paths to get to the address, using the routing table\n3. Choose – The router checks how busy the paths are and finds the quickest available path\n4. Route – The router is then able to route the data packets to the destination computer"
+      },
+      {
+        "front": "Routing table",
+        "back": "Purpose: Determines where data packets will be directed\nRoute information: Stores route information\nIP addresses: Stores IP addresses"
+      },
+      {
+        "front": "Who gives your device its IP address?",
+        "back": "Your ISP allocates it. The MAC address is set by the manufacturer."
       },
       {
         "front": "Define: Firewall",
-        "back": "A device or software between your computer and an external network that filters incoming and outgoing traffic against a set of criteria."
+        "back": "Hardware or software which sits between the user's computer and an external network."
+      },
+      {
+        "front": "Functions of a firewall",
+        "back": "Filter and log: Filters and logs incoming / outgoing network traffic\nUnauthorised access: Prevents unauthorised access to the network\nWebsites: Prevents access to unwanted websites\nHackers: Prevents hackers gaining access to the computer network"
       },
       {
         "front": "What a firewall does: what are the steps, in order?",
@@ -989,23 +1473,31 @@
       },
       {
         "front": "Firewall: Firewall",
-        "back": "Functions and limits.\nAdvantages:\n• Warns and stops unauthorised access\n• Can prevent malware reaching the network\n• Blocks undesirable websites\n• Logs all traffic\n• Keeps hackers out of the network\nDisadvantages:\n• Cannot stop internal users by-passing it\n• Cannot stop employees hacking from within\n• Stops devices hackers use, not the hackers\n• Wrong configuration lets harmful traffic through"
+        "back": "What a firewall cannot do.\nAdvantages:\n• Warns and stops unauthorised access\n• Can prevent malware reaching the network\nDisadvantages:\n• Cannot stop internal users bypassing it\n• Cannot stop employees hacking from within\n• Wrong configuration lets harmful traffic through"
       },
       {
-        "front": "Define: ISP · Internet Service Provider",
-        "back": "A company providing a connection to the internet for a monthly fee."
+        "front": "There are 3 types of net: what are the parts?",
+        "back": "Internet:\n• International Network of Networks\n• Public and global\nIntranet:\n• Internal restricted access network\n• Private network\nExtranet:\n• A network controlled by a company\n• Private, with access for partners, suppliers and customers"
       },
       {
-        "front": "What an ISP does",
-        "back": "Access: Provides internet access\nMonitor: Monitors internet usage\nIP: Gives you an IP address\nSecurity: Spam filters, anti-virus\nEmail: Provides email access\nStorage: Cloud storage space\nHosting: Web hosting facilities"
+        "front": "Internet functions",
+        "back": "Email: Send and receive emails\nSocial: Social networking\nFiles: Transfer files from one computer to another\nWWW: Browsing the WWW"
       },
       {
-        "front": "Who gives your device its IP address?",
-        "back": "Your ISP allocates it. The MAC address is set by the manufacturer."
+        "front": "Define: Intranet",
+        "back": "An internal restricted access network. It is a private network, accessible internally only to the members of a company, and it has limited resources."
       },
       {
-        "front": "Three networks: what are the parts?",
-        "back": "Internet:\n• Public, global\n• Worldwide collection of interconnected networks\nIntranet:\n• Private, internal restricted access\n• Sits behind a firewall\nExtranet:\n• Part of the intranet\n• Customers / suppliers with username + password"
+        "front": "Company uses of an intranet",
+        "back": "Email: Send and receive emails\nFiles: Internal file transfer\nWeb pages: Surf internal web pages\nResources: Sharing of resources"
+      },
+      {
+        "front": "Intranet advantages over the internet",
+        "back": "Hacking: Less chance of external hacking\nPrivate data: Private data stays with the organisation\nAccess: Restricts access to staff only"
+      },
+      {
+        "front": "Define: Extranet",
+        "back": "A network which is controlled by a company. It is private. It allows multiple users to access it separately, for example a company's partners and suppliers, and customers."
       },
       {
         "front": "At a glance: Access",
@@ -1024,84 +1516,64 @@
         "back": "Internet: Optional\nIntranet: Behind a firewall\nExtranet: Behind a firewall"
       },
       {
+        "front": "All 3 types are…: list them",
+        "back": "• Networks\n• Communication systems\n• Written with HTML web pages"
+      },
+      {
         "front": "Internet, Intranet, Extranet: Intranet vs internet",
         "back": "Why a company uses an intranet.\nAdvantages:\n• Less chance of external hacking or viruses\n• Private data stays within the organisation\n• Regulates internet access\n• Can restrict access for certain employees\n• Easier access to company applications\nDisadvantages:\n• Public access, less secure\n• No restrictions on websites\n• Not policed — anyone can post\n• Wider but less reliable information"
       },
       {
         "front": "Internet, Intranet, Extranet: Intranet vs extranet",
-        "back": "An extranet is part of the intranet opened to outsiders.\nAdvantages:\n• Owned by a single organisation\n• Shares data within the organisation\n• Communication inside the organisation\nDisadvantages:\n• Can be used by several organisations\n• Shares content with external users\n• Communication with customers / suppliers\n• Can lead to more security breaches"
+        "back": "Both have shared content and restricted access, and both sit behind a firewall.\nAdvantages:\n• Owned by a single organisation\n• Shares data within the organisation\n• Communication within the organisation\nDisadvantages:\n• Used by several organisations\n• Shares content with external users\n• Allows communication with customers and suppliers\n• Leads to more security breaches"
       },
       {
-        "front": "Company uses of an intranet",
-        "back": "Email: Send and receive emails and attachments\nFiles: Internal file transfer\nWeb pages: Surf internal web pages\nResources: Share applications"
+        "front": "Terms of the internet: list them",
+        "back": "• Web page\n• Web browser\n• Website\n• Web server\n• URL"
       },
       {
-        "front": "Define: Protocol",
-        "back": "A set of rules agreed by the sender and the recipient when data is transferred between devices."
+        "front": "Define: Web page",
+        "back": "A web document which is written in HTML."
       },
       {
-        "front": "Key protocols: HTTP",
-        "back": "Stands for: Hypertext Transfer Protocol\nPurpose: Controls transmission of data to and from web servers"
+        "front": "Define: HTML · Hypertext Markup Language",
+        "back": "A mark-up language used to create web pages. It uses tags to format content."
       },
       {
-        "front": "Key protocols: HTTPS",
-        "back": "Stands for: HTTP Secure\nPurpose: Same, with encryption; uses SSL"
+        "front": "3 layers of web page development",
+        "back": "Structure layer: Enters the information of the web page and specifies its layout and structure — e.g. a \"Contact us\" form\nPresentation layer: The definition of style: it holds the CSS, controls formatting and maintains consistency\nBehaviour layer: Controls elements of the web page, applies interactivity to elements and adds functionality (JavaScript)"
       },
       {
-        "front": "Key protocols: SSL",
-        "back": "Stands for: Secure Socket Layer\nPurpose: Encrypts data between two devices; uses digital certificates"
+        "front": "Define: Website",
+        "back": "A collection of web pages related to each other. It has a domain name and is published on a web server."
       },
       {
-        "front": "Key protocols: FTP",
-        "back": "Stands for: File Transfer Protocol\nPurpose: Transfers files between computers"
+        "front": "Define: WWW · World Wide Web",
+        "back": "An information space that contains a huge collection of web pages connected using hyperlinks. The WWW is the only part of the internet which can be accessed through a browser — the other part is the deep web."
       },
       {
-        "front": "Key protocols: VoIP",
-        "back": "Stands for: Voice over Internet Protocol\nPurpose: Phone calls over the internet"
+        "front": "Define: Hyperlink",
+        "back": "A word, text or image which, when clicked, directs you to (links to) another web page."
       },
       {
-        "front": "Where SSL / HTTPS is used: list them",
-        "back": "• Online banking\n• Online shopping\n• Email\n• Cloud storage\n• Intranets / extranets\n• Instant messaging"
-      },
-      {
-        "front": "Is SSL being applied?: what are the steps, in order?",
-        "back": "1. URL – Starts with HTTPS\n2. Padlock – Locked padlock in the browser\n3. Certificate – The digital certificate is valid"
-      },
-      {
-        "front": "Publishing a website with FTP: what are the steps, in order?",
-        "back": "1. Download – The FTP client program\n2. Connect – To the FTP server\n3. Log in – FTP username and password\n4. Locate – The files on your computer\n5. Upload – Click upload to the folder"
-      },
-      {
-        "front": "Define: URL",
-        "back": "A unique text-based address for a web page."
-      },
-      {
-        "front": "http://www.cie.org.uk/gcseict/giraffe.html",
-        "back": "http://: Protocol\ncie: Domain name\n.org: Domain type\n.uk: Country code\n/gcseict: Folder\n/giraffe.html: Filename"
-      },
-      {
-        "front": "Web terms: what are the parts?",
-        "back": "Web page:\n• A document written in HTML\n• Text, images, video, sound, hyperlinks\nWebsite:\n• Pages related by hyperlinks\nHyperlink:\n• Word, phrase or image that links elsewhere\nHTML:\n• Mark-up language using tags"
-      },
-      {
-        "front": "3 web page development layers",
-        "back": "Content / structure: Information and layout\nPresentation: Formatting and style (CSS)\nBehaviour: Interactivity, scripting (JavaScript)"
+        "front": "Define: Web server",
+        "back": "A computer which contains web pages."
       },
       {
         "front": "WWW vs internet",
         "back": "WWW: Collection of web pages — a service\nInternet: The infrastructure"
       },
       {
-        "front": "HTTP vs FTP uses",
-        "back": "HTTP: Access the WWW · send page to browser · download from web servers\nFTP: Transfer files · download from file servers · very large files"
-      },
-      {
         "front": "Define: Web browser",
-        "back": "Software that displays web pages by rendering HTML."
+        "back": "Software which allows the user to display a web page on the computer screen, by rendering HTML."
       },
       {
         "front": "Browser features: list them",
-        "back": "• Address bar\n• Homepage\n• Navigation tools\n• Multiple tabs\n• Bookmarks / favourites\n• History\n• Hyperlinks\n• HTTP / HTTPS"
+        "back": "• Has a homepage\n• Can save favourite websites\n• Keeps a history of visited websites\n• Allows the use of multiple tabs\n• Allows the use of hyperlinks, for easy navigation between web pages\n• Address bar"
+      },
+      {
+        "front": "How a web browser works: what are the steps, in order?",
+        "back": "1. Retrieve – The code is retrieved from the server\n2. Run – The web browser runs the code\n3. Display – The website is displayed"
       },
       {
         "front": "Web Browsers: Desktop",
@@ -1116,36 +1588,152 @@
         "back": "Advantages:\n• Very portable\n• Easy on the move\nDisadvantages:\n• Small screens — harder to read and type\n• Not all websites accessible\n• Less stable signal than wired"
       },
       {
-        "front": "Three types: Video",
-        "back": "Definition: Real-time two-way, video + audio\nRequirements: Webcam, large monitor, microphone, speakers, CODEC, echo cancellation"
+        "front": "Define: URL · Uniform Resource Locator",
+        "back": "A simpler way to identify a website than using the IP address of the web server. Its parts are the protocol, the domain name, the path, the file name and the domain type."
       },
       {
-        "front": "Three types: Audio",
-        "back": "Definition: Audio call between locations\nRequirements: Microphone, speakers, standard or internet phone"
+        "front": "Define: Protocol",
+        "back": "A set of rules agreed by the sender and the receiver when data is transferred between 2 devices over the internet."
       },
       {
-        "front": "Three types: Web",
-        "back": "Definition: Real-time, two-way or webcast\nRequirements: Computer + webcam, mic, speakers, app"
+        "front": "Protocols: list them",
+        "back": "• HTTP (used in the URL)\n• FTP\n• SSL\n• HTTPS\n• VoIP"
+      },
+      {
+        "front": "Define: HTTP · Hypertext Transfer Protocol",
+        "back": "A communication protocol which allows the transmission of data to and from a web server. Used for accessing the WWW, transferring the contents of a web page to a web browser for viewing, and downloading from a web server."
+      },
+      {
+        "front": "Define: SSL · Secure Socket Layer",
+        "back": "A communication protocol that forms an encrypted link between a web server and a client. It allows data to be encrypted while it is being transmitted over the internet."
+      },
+      {
+        "front": "SSL is used in…: list them",
+        "back": "• Online shopping\n• Online banking\n• Instant messaging\n• Sending and receiving emails"
+      },
+      {
+        "front": "Define: HTTPS · Hypertext Transfer Protocol Secure",
+        "back": "A communication protocol which allows the transmission of data to and from a web server by using encryption. It uses SSL."
+      },
+      {
+        "front": "Is SSL being applied?: what are the steps, in order?",
+        "back": "1. URL – Starts with HTTPS\n2. Padlock – Locked padlock in the browser\n3. Certificate – The digital certificate is valid"
+      },
+      {
+        "front": "Define: FTP · File Transfer Protocol",
+        "back": "Used to transfer files from one PC to another over the internet, and to download from other servers. Used when the file size is very large."
+      },
+      {
+        "front": "Steps of publishing content using FTP: what are the steps, in order?",
+        "back": "1. Download – Download the FTP client program\n2. Connect – Connect to the FTP server\n3. Log in – Log in to the server using a username and password\n4. Locate – Locate the files on your computer\n5. Upload – Click the upload button to upload the files"
+      },
+      {
+        "front": "Define: VoIP · Voice over Internet Protocol",
+        "back": "A set of rules that enables people to use the internet to make phone calls."
+      },
+      {
+        "front": "URLs and Protocols: VoIP",
+        "back": "Advantages:\n• Calls can be free or at a local rate\n• A webcam can be used, so it can easily turn into a video call\nDisadvantages:\n• The quality of the sound relies on the internet connection\n• Security issues"
+      },
+      {
+        "front": "Key protocols: HTTP",
+        "back": "Stands for: Hypertext Transfer Protocol\nPurpose: Controls transmission of data to and from web servers"
+      },
+      {
+        "front": "Key protocols: HTTPS",
+        "back": "Stands for: Hypertext Transfer Protocol Secure\nPurpose: Same, with encryption; uses SSL"
+      },
+      {
+        "front": "Key protocols: SSL",
+        "back": "Stands for: Secure Socket Layer\nPurpose: Encrypts data between two devices; uses digital certificates"
+      },
+      {
+        "front": "Key protocols: FTP",
+        "back": "Stands for: File Transfer Protocol\nPurpose: Transfers files between computers"
+      },
+      {
+        "front": "Key protocols: VoIP",
+        "back": "Stands for: Voice over Internet Protocol\nPurpose: Phone calls over the internet"
+      },
+      {
+        "front": "http://www.cie.org.uk/gcseict/giraffe.html",
+        "back": "http://: Protocol\ncie: Domain name\n.org: Domain type\n.uk: Country code\n/gcseict: Path (folder)\n/giraffe.html: File name"
+      },
+      {
+        "front": "The parts of a URL",
+        "back": "Domain name: The name of the website — e.g. Facebook, Google, WHO, Cambridge\nDomain type: .com, .org, .net\nCountry code: e.g. .uk, .eg, .ly\nPath: The location of the file in the computer\nFile name: The name of the file"
+      },
+      {
+        "front": "HTTP vs FTP uses",
+        "back": "HTTP: Access the WWW · send page to browser · download from web servers\nFTP: Transfer files · download from file servers · very large files"
+      },
+      {
+        "front": "Define: Network communication",
+        "back": "There are 2 ways of communication over a network: emails and conferences."
+      },
+      {
+        "front": "E-mail terms: Term vs Meaning",
+        "back": "• cc | A copy of the email that is sent to people other than the main receiver\n• bcc | Same as cc, but the receiver is not aware that copies have been sent to others\n• Forward | Sending on a message which was received from another email\n• Reply | Sending a message to the email address of the sender\n• Group | A group of email addresses given a group name, which makes it easier for the sender to send the email to all of them at once\n• Attachment | A file sent attached to an email"
+      },
+      {
+        "front": "3 types of conference: list them",
+        "back": "• Video conferencing\n• Audio conference\n• Web conference"
+      },
+      {
+        "front": "Define: Video conferencing",
+        "back": "Simultaneous, two-way communication which uses audio and video streaming."
+      },
+      {
+        "front": "Video conferencing: list them",
+        "back": "• Uses the internet\n• Allows communication over a long distance"
+      },
+      {
+        "front": "Hardware used",
+        "back": "Video cameras: So they can see you\nLarge monitors: So you can see them\nMicrophones: So they can hear you\nSpeakers: So you can hear them\nRouter: Connects the call to the internet"
       },
       {
         "front": "Conferencing: Video",
-        "back": "Video conferencing — real-time two-way video and audio.\nAdvantages:\n• Cuts travel and hotel costs\n• Safer than travelling\n• Saves working time\n• Possible at short notice\n• Helps disabled people\nDisadvantages:\n• Expensive set-up\n• Time lag / lip-sync issues\n• Training cost and time\n• Time zones\n• Hard to manage who talks\n• Difficult to sign documents"
+        "back": "Video conferencing — real-time two-way video and audio.\nAdvantages:\n• No travelling costs, so no need for hotel accommodation\n• Documents won't be lost — workers work at their own offices\n• A great solution for people with disabilities\n• Possible to hold a conference at short notice\nDisadvantages:\n• Hardware costs a lot\n• Time zones should be taken into consideration if it is an international conference\n• Lip-sync problems can occur"
       },
       {
-        "front": "Audio conference steps: what are the steps, in order?",
-        "back": "1. Agree – Date and time\n2. PINs – Organiser gets 2 PINs\n3. Share – Participant PIN is shared\n4. Organiser – Dials, enters organiser PIN\n5. Participants – Dial, enter participant PIN"
+        "front": "Define: Audio conference",
+        "back": "Holding a meeting between people using audio equipment and a telephone line. There are 2 methods."
+      },
+      {
+        "front": "Audio conference: method 1 (PINs): what are the steps, in order?",
+        "back": "1. Agree – Participants agree on a date and time for the conference\n2. PINs – The organiser is given two PINs by an audio conferencing provider: an organiser's PIN and a participant's PIN\n3. Share – The organiser gives the participant's PIN to all participants\n4. Organiser – To start, the organiser dials the conference phone number and enters the organiser's PIN\n5. Participants – Each participant then dials the number and enters the participant's PIN"
+      },
+      {
+        "front": "Audio conference: method 2 (organiser rings): what are the steps, in order?",
+        "back": "1. Set time – Participants set a date and time for the conference\n2. Phone first – The organiser phones the first participant\n3. Phone & hold – The organiser phones each participant and puts them on hold\n4. Join – The organiser joins the participants together"
+      },
+      {
+        "front": "Define: Web conference",
+        "back": "Real-time communication between multiple users over the internet."
       },
       {
         "front": "Web conferencing features",
-        "back": "Instant messages: Chat during the call\nVoIP: Hear each other\nShare: Images, videos, documents\nSame screen: Shared screen view"
+        "back": "Instant messages: Sending instant messages\nMedia: Users can send images / videos\nUpload: Users can upload videos\nShare screen: Users can see the host's screen"
+      },
+      {
+        "front": "Video conference vs web conference: Communication",
+        "back": "Video conference: Provides two-way communication\nWeb conference: Can be two-way or a webcast"
+      },
+      {
+        "front": "Video conference vs web conference: Equipment",
+        "back": "Video conference: Requires a bunch of special hardware\nWeb conference: Requires only a computer"
+      },
+      {
+        "front": "Video conference vs web conference: Set-up",
+        "back": "Video conference: Participants share the same camera and microphone\nWeb conference: Every user has their own computer set-up"
+      },
+      {
+        "front": "Video conference vs web conference: Sound",
+        "back": "Video conference: Poor sound quality\nWeb conference: Good sound quality"
       },
       {
         "front": "Conferencing: Online classes",
         "back": "Compared to attending physical classes.\nAdvantages:\n• Save travel time and cost\n• School saves costs\n• Learn from anywhere\n• Can be recorded\nDisadvantages:\n• Hardware / software costs\n• Needs reliable internet\n• Child protection issues\n• Harder to concentrate\n• Breakdown stops participation"
-      },
-      {
-        "front": "Web vs video conferencing: Video vs Web",
-        "back": "• Two-way only | Two-way or webcast\n• Expensive specialist equipment | Uses an ordinary computer\n• Shared mic and speakers | Own computer each\n• Poorer sound quality | Better sound quality"
       }
     ]
   },
@@ -1183,8 +1771,12 @@
         "back": "Adware — floods the user with unwanted adverts; often signals other malware.\nAdvantages:\n• Unwanted adverts"
       },
       {
+        "front": "Define: Virus",
+        "back": "A program which replicates itself by attaching to files, which causes the computer to be infected and damage it. It requires human interaction to start action."
+      },
+      {
         "front": "Signs of a virus: list them",
-        "back": "• Files deleted\n• Disk full\n• Computer unresponsive\n• Random reboots\n• Random pop-ups\n• Software errors"
+        "back": "• Corruption of files\n• Deletion of files\n• Software errors\n• Random restarts\n• Hard disk storage fills up\n• Anti-virus stops working"
       },
       {
         "front": "Cyber threats: what are the parts?",
@@ -1297,6 +1889,18 @@
       {
         "front": "Antivirus on a downloaded file: what are the steps, in order?",
         "back": "1. Install – Up-to-date antivirus\n2. Check – File compared to a known-virus database\n3. Alert – User is warned\n4. Choose – Delete or quarantine"
+      },
+      {
+        "front": "Define: Antivirus",
+        "back": "A program which detects the presence of a virus on the computer."
+      },
+      {
+        "front": "What an antivirus does",
+        "back": "Checks first: Checks files & software before running\nAlways on: Runs constantly in the background\nAlerts you: Notifies the user of the presence of a virus\nScheduled scan: Can run a scheduled scan"
+      },
+      {
+        "front": "How an antivirus works: what are the steps, in order?",
+        "back": "1. Check – Programs & files are checked before they run\n2. Compare – The file is compared with a database of viruses\n3. Infected? – You have 2 options: delete the file or quarantine it\n4. Quarantine – The file is moved to a hidden folder (the user has no access) and the antivirus starts cleaning it"
       },
       {
         "front": "Delete vs quarantine",

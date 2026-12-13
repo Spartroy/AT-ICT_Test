@@ -61,7 +61,7 @@ export default function Home() {
   const mineRow = myRow(standings.data, me._id);
 
   const week = useMemo(() => weekFromSchedule(schedule.data?.schedule), [schedule.data]);
-  const todayIdx = (new Date().getDay() + 6) % 7;
+  const todayIdx = new Date().getDay();
 
   const upNext = useMemo(() => {
     const sessions = sessionsAhead(schedule.data?.schedule, 2).map(s => ({ kind: 'session', ...s }));

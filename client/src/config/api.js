@@ -90,6 +90,13 @@ export const API_ENDPOINTS = {
     DRAFT: `${API_BASE_URL}/api/guide/draft`,
     PUBLISH: `${API_BASE_URL}/api/guide/publish`,
     RESET: `${API_BASE_URL}/api/guide/reset`,
+    PRACTICAL: {
+      BASE: `${API_BASE_URL}/api/guide/practical`,
+      EDIT: `${API_BASE_URL}/api/guide/practical/edit`,
+      DRAFT: `${API_BASE_URL}/api/guide/practical/draft`,
+      PUBLISH: `${API_BASE_URL}/api/guide/practical/publish`,
+      RESET: `${API_BASE_URL}/api/guide/practical/reset`,
+    },
   },
   PASTPAPERS: `${API_BASE_URL}/api/pastpapers`,
   TEACHER_PASTPAPERS: `${API_BASE_URL}/api/teacher/pastpapers`,

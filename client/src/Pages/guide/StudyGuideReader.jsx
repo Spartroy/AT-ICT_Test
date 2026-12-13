@@ -8,7 +8,7 @@ import { GuideCtx } from './GuideBlocks';
 import GuideScreen from './GuideScreen';
 import ChapterView from './GuideChapter';
 import GuideNav from './GuideNav';
-import { chapterTag, plainText } from './guideLogic';
+import { GUIDE_KINDS, chapterTag, plainText } from './guideLogic';
 
 const READ_ONLY = { editing: false };
 
@@ -18,8 +18,9 @@ export const scrollToSection = (id) => {
 };
 
 /** Learn › Labs › the revision study guide, as students read it: full screen over the portal. */
-export default function StudyGuideReader({ onBack }) {
-  const guide = useApi(API_ENDPOINTS.GUIDE.BASE, (b) => b.data);
+export default function StudyGuideReader({ onBack, kind = 'theory' }) {
+  const info = GUIDE_KINDS[kind];
+  const guide = useApi(kind === 'practical' ? API_ENDPOINTS.GUIDE.PRACTICAL.BASE : API_ENDPOINTS.GUIDE.BASE, (b) => b.data);
   const [params, setParams] = useSearchParams();
   const top = useRef(null);
 
@@ -41,11 +42,11 @@ export default function StudyGuideReader({ onBack }) {
   }, [params.get('ch')]);
 
   const screen = (children, actions) => (
-    <GuideScreen title="Complete IGCSE ICT Revision" backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
+    <GuideScreen title={info.title} backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
   );
-  if (guide.loading && !guide.data) return screen(<Loading label="Opening the study guide…" />);
+  if (guide.loading && !guide.data) return screen(<Loading label="Opening the guide…" />);
   if (guide.error) return screen(<ErrorNote error={guide.error} onRetry={guide.reload} />);
-  if (!chapters.length) return screen(<Empty>The study guide is empty right now.</Empty>);
+  if (!chapters.length) return screen(<Empty>This guide is empty right now.</Empty>);
 
   const ch = chapters[current];
   const prev = chapters[current - 1];
@@ -55,7 +56,7 @@ export default function StudyGuideReader({ onBack }) {
   return screen(
     <div ref={top}>
       <div className="sg-layout">
-        <GuideNav chapters={chapters} current={current} onSelect={select} onSection={scrollToSection} />
+        <GuideNav chapters={chapters} current={current} onSelect={select} onSection={scrollToSection} groupTitle={info.groupTitle} />
         <main className="sg-paper">
           <GuideCtx.Provider value={READ_ONLY}>
             <ChapterView key={ch.id} ch={ch} ci={current} />

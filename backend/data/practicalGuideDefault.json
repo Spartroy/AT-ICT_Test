@@ -1,0 +1,4265 @@
+{
+ "version": 1,
+ "chapters": [
+  {
+   "id": "p-word",
+   "key": "word",
+   "n": "1",
+   "title": "Word",
+   "hl": "Document production.",
+   "blurb": "Step-by-step practical work for Word: 4 tasks, 70 skills.",
+   "secs": [
+    {
+     "id": "p-word-0",
+     "num": "1.0",
+     "title": "Overview",
+     "blocks": [
+      {
+       "id": "p-word-0a",
+       "t": "def",
+       "l": "Word",
+       "h": "Document production. This chapter has <b>4</b> practical tasks that practise <b>70</b> skills from the Practical Skills Checker."
+      },
+      {
+       "id": "p-word-0b",
+       "t": "cards",
+       "title": "Skill groups in this application",
+       "items": [
+        [
+         "Font",
+         "11 skills"
+        ],
+        [
+         "Inserting",
+         "10 skills"
+        ],
+        [
+         "Paragraphing",
+         "16 skills"
+        ],
+        [
+         "Layout",
+         "6 skills"
+        ],
+        [
+         "Table",
+         "9 skills"
+        ],
+        [
+         "Picture Managing",
+         "5 skills"
+        ],
+        [
+         "Designing",
+         "3 skills"
+        ],
+        [
+         "Style",
+         "4 skills"
+        ],
+        [
+         "Other",
+         "6 skills"
+        ]
+       ]
+      },
+      {
+       "id": "p-word-0c",
+       "t": "hint",
+       "h": "Work through the tasks in order. When you finish one, hand in your evidence in <b>Learn › Skill tree › Submissions</b>, then tick the skills you can do yourself."
+      }
+     ]
+    },
+    {
+     "id": "p-word-cg1",
+     "num": "1.1",
+     "title": "Class Guide 1",
+     "blocks": [
+      {
+       "id": "p-word-cg1-a",
+       "t": "def",
+       "l": "Class Guide 1",
+       "h": "Create a folder on your desktop named First Guide.<br>About <b>30 minutes</b> · page 5 of the Practical Guidance book."
+      },
+      {
+       "id": "p-word-cg1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Columns",
+        "Headers & footers",
+        "Page setup",
+        "Images",
+        "Lists"
+       ]
+      },
+      {
+       "id": "p-word-cg1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Font Name",
+         "Font"
+        ],
+        [
+         "Font Size",
+         "Font"
+        ],
+        [
+         "Bold",
+         "Font"
+        ],
+        [
+         "Italic",
+         "Font"
+        ],
+        [
+         "Superscript",
+         "Font"
+        ],
+        [
+         "Blank Page",
+         "Inserting"
+        ],
+        [
+         "Picture",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Page Number",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Date",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — File Name",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Include Path",
+         "Inserting"
+        ],
+        [
+         "Bullets — Unordered",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Left",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Right",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Center",
+         "Paragraphing"
+        ],
+        [
+         "Increase Indentation",
+         "Paragraphing"
+        ],
+        [
+         "Indentation — 1st line",
+         "Paragraphing"
+        ],
+        [
+         "Show / Hide page breaks",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Paragraph",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Line",
+         "Paragraphing"
+        ],
+        [
+         "Margin",
+         "Layout"
+        ],
+        [
+         "Orientation",
+         "Layout"
+        ],
+        [
+         "Page Size",
+         "Layout"
+        ],
+        [
+         "Columns",
+         "Layout"
+        ]
+       ]
+      },
+      {
+       "id": "p-word-cg1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-word-cg2",
+     "num": "1.2",
+     "title": "Class Guide 2",
+     "blocks": [
+      {
+       "id": "p-word-cg2-a",
+       "t": "def",
+       "l": "Class Guide 2",
+       "h": "Using Microsoft Office Word, open the file COLDHOUSE.rtf.<br>About <b>40 minutes</b> · page 8 of the Practical Guidance book."
+      },
+      {
+       "id": "p-word-cg2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Images",
+        "House styles",
+        "Sub/superscript"
+       ]
+      },
+      {
+       "id": "p-word-cg2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Font Name",
+         "Font"
+        ],
+        [
+         "Font Size",
+         "Font"
+        ],
+        [
+         "Bold",
+         "Font"
+        ],
+        [
+         "Italic",
+         "Font"
+        ],
+        [
+         "All Caps",
+         "Font"
+        ],
+        [
+         "Subscript",
+         "Font"
+        ],
+        [
+         "Picture",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Page Number",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Date",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — File Name",
+         "Inserting"
+        ],
+        [
+         "Bullets — Ordered",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Left",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Right",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Center",
+         "Paragraphing"
+        ],
+        [
+         "Justify",
+         "Paragraphing"
+        ],
+        [
+         "Increase Indentation",
+         "Paragraphing"
+        ],
+        [
+         "Indentation — 1st line",
+         "Paragraphing"
+        ],
+        [
+         "Shading",
+         "Paragraphing"
+        ],
+        [
+         "Show / Hide page breaks",
+         "Paragraphing"
+        ],
+        [
+         "Tab Insertions",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Paragraph",
+         "Paragraphing"
+        ],
+        [
+         "Margin",
+         "Layout"
+        ],
+        [
+         "Border weight",
+         "Table"
+        ],
+        [
+         "Merge Cells",
+         "Table"
+        ]
+       ]
+      },
+      {
+       "id": "p-word-cg2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-word-ht1",
+     "num": "1.3",
+     "title": "Home Task 1",
+     "blocks": [
+      {
+       "id": "p-word-ht1-a",
+       "t": "def",
+       "l": "Home Task 1",
+       "h": "Using Microsoft Office Word, open the file COFFEE.rtf.<br>About <b>35 minutes</b> · page 11 of the Practical Guidance book."
+      },
+      {
+       "id": "p-word-ht1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Columns",
+        "Headers & footers",
+        "Page setup",
+        "Images",
+        "Find & replace"
+       ]
+      },
+      {
+       "id": "p-word-ht1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Font Name",
+         "Font"
+        ],
+        [
+         "Font Size",
+         "Font"
+        ],
+        [
+         "Blank Page",
+         "Inserting"
+        ],
+        [
+         "Picture",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — First Page only",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Page Number",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Date",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — File Name",
+         "Inserting"
+        ],
+        [
+         "Bullets — Custom",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Left",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Right",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Center",
+         "Paragraphing"
+        ],
+        [
+         "Increase Indentation",
+         "Paragraphing"
+        ],
+        [
+         "Indentation — 1st line",
+         "Paragraphing"
+        ],
+        [
+         "Show / Hide page breaks",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Paragraph",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Line",
+         "Paragraphing"
+        ],
+        [
+         "Margin",
+         "Layout"
+        ],
+        [
+         "Orientation",
+         "Layout"
+        ],
+        [
+         "Page Size",
+         "Layout"
+        ],
+        [
+         "Columns",
+         "Layout"
+        ],
+        [
+         "Fit to column",
+         "Picture Managing"
+        ],
+        [
+         "Resize",
+         "Picture Managing"
+        ],
+        [
+         "Naming the Style",
+         "Style"
+        ]
+       ]
+      },
+      {
+       "id": "p-word-ht1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-word-ht2",
+     "num": "1.4",
+     "title": "Home Task 2",
+     "blocks": [
+      {
+       "id": "p-word-ht2-a",
+       "t": "def",
+       "l": "Home Task 2",
+       "h": "Using Microsoft Office Word, open the file PizzaStore.rtf.<br>About <b>40 minutes</b> · page 13 of the Practical Guidance book."
+      },
+      {
+       "id": "p-word-ht2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Images",
+        "House styles",
+        "Sub/superscript"
+       ]
+      },
+      {
+       "id": "p-word-ht2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Font Name",
+         "Font"
+        ],
+        [
+         "Font Size",
+         "Font"
+        ],
+        [
+         "Bold",
+         "Font"
+        ],
+        [
+         "Subscript",
+         "Font"
+        ],
+        [
+         "Picture",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Page Number",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — Date",
+         "Inserting"
+        ],
+        [
+         "Header & Footer — File Name",
+         "Inserting"
+        ],
+        [
+         "Bullets — Unordered",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Left",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Right",
+         "Paragraphing"
+        ],
+        [
+         "Alignment — Center",
+         "Paragraphing"
+        ],
+        [
+         "Increase Indentation",
+         "Paragraphing"
+        ],
+        [
+         "Indentation — 1st line",
+         "Paragraphing"
+        ],
+        [
+         "Shading",
+         "Paragraphing"
+        ],
+        [
+         "Show / Hide page breaks",
+         "Paragraphing"
+        ],
+        [
+         "Tab Insertions",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Paragraph",
+         "Paragraphing"
+        ],
+        [
+         "Spacing — Line",
+         "Paragraphing"
+        ],
+        [
+         "Margin",
+         "Layout"
+        ],
+        [
+         "Border weight",
+         "Table"
+        ],
+        [
+         "Merge Cells",
+         "Table"
+        ],
+        [
+         "Insert Col / Row",
+         "Table"
+        ],
+        [
+         "Resize",
+         "Picture Managing"
+        ]
+       ]
+      },
+      {
+       "id": "p-word-ht2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "p-powerpoint",
+   "key": "powerpoint",
+   "n": "2",
+   "title": "PowerPoint",
+   "hl": "Presentation authoring.",
+   "blurb": "Step-by-step practical work for PowerPoint: 4 tasks, 22 skills.",
+   "secs": [
+    {
+     "id": "p-powerpoint-0",
+     "num": "2.0",
+     "title": "Overview",
+     "blocks": [
+      {
+       "id": "p-powerpoint-0a",
+       "t": "def",
+       "l": "PowerPoint",
+       "h": "Presentation authoring. This chapter has <b>4</b> practical tasks that practise <b>22</b> skills from the Practical Skills Checker."
+      },
+      {
+       "id": "p-powerpoint-0b",
+       "t": "cards",
+       "title": "Skill groups in this application",
+       "items": [
+        [
+         "Slides",
+         "3 skills"
+        ],
+        [
+         "Transition",
+         "3 skills"
+        ],
+        [
+         "Animation",
+         "5 skills"
+        ],
+        [
+         "Master Slide",
+         "5 skills"
+        ],
+        [
+         "Other",
+         "6 skills"
+        ]
+       ]
+      },
+      {
+       "id": "p-powerpoint-0c",
+       "t": "hint",
+       "h": "Work through the tasks in order. When you finish one, hand in your evidence in <b>Learn › Skill tree › Submissions</b>, then tick the skills you can do yourself."
+      }
+     ]
+    },
+    {
+     "id": "p-powerpoint-cg1",
+     "num": "2.1",
+     "title": "Class Guide 1",
+     "blocks": [
+      {
+       "id": "p-powerpoint-cg1-a",
+       "t": "def",
+       "l": "Class Guide 1",
+       "h": "Create a new presentation consisting of 3 slides.<br>About <b>25 minutes</b> · page 17 of the Practical Guidance book."
+      },
+      {
+       "id": "p-powerpoint-cg1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "Lists",
+        "Master slides"
+       ]
+      },
+      {
+       "id": "p-powerpoint-cg1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Add New Slide",
+         "Slides"
+        ],
+        [
+         "Selecting the needed layout",
+         "Slides"
+        ],
+        [
+         "Add Slides from the layout",
+         "Slides"
+        ],
+        [
+         "Show Slide Master View",
+         "Master Slide"
+        ],
+        [
+         "Select the correct Slide",
+         "Master Slide"
+        ],
+        [
+         "Add Footer & Header",
+         "Master Slide"
+        ],
+        [
+         "Add Horizontal & Vertical Lines",
+         "Master Slide"
+        ],
+        [
+         "Change Background Color",
+         "Master Slide"
+        ],
+        [
+         "Bullet Demote and Promote",
+         "Other"
+        ],
+        [
+         "Line Position",
+         "Other"
+        ]
+       ]
+      },
+      {
+       "id": "p-powerpoint-cg1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-powerpoint-cg2",
+     "num": "2.2",
+     "title": "Class Guide 2",
+     "blocks": [
+      {
+       "id": "p-powerpoint-cg2-a",
+       "t": "def",
+       "l": "Class Guide 2",
+       "h": "Create a new master slide that includes:<br>About <b>25 minutes</b> · page 19 of the Practical Guidance book."
+      },
+      {
+       "id": "p-powerpoint-cg2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "Lists",
+        "Master slides",
+        "Transitions",
+        "Slide outputs"
+       ]
+      },
+      {
+       "id": "p-powerpoint-cg2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Add New Slide",
+         "Slides"
+        ],
+        [
+         "Selecting the needed layout",
+         "Slides"
+        ],
+        [
+         "Add Slides from the layout",
+         "Slides"
+        ],
+        [
+         "Select the transition",
+         "Transition"
+        ],
+        [
+         "Select the animation",
+         "Animation"
+        ],
+        [
+         "Set animation one at a time",
+         "Animation"
+        ],
+        [
+         "Show Slide Master View",
+         "Master Slide"
+        ],
+        [
+         "Select the correct Slide",
+         "Master Slide"
+        ],
+        [
+         "Add Horizontal & Vertical Lines",
+         "Master Slide"
+        ],
+        [
+         "Change Background Color",
+         "Master Slide"
+        ],
+        [
+         "Looping continuously until Esc",
+         "Other"
+        ],
+        [
+         "Bullet Demote and Promote",
+         "Other"
+        ],
+        [
+         "Insert Hyperlink",
+         "Other"
+        ],
+        [
+         "Line Position",
+         "Other"
+        ]
+       ]
+      },
+      {
+       "id": "p-powerpoint-cg2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-powerpoint-ht1",
+     "num": "2.3",
+     "title": "Home Task 1",
+     "blocks": [
+      {
+       "id": "p-powerpoint-ht1-a",
+       "t": "def",
+       "l": "Home Task 1",
+       "h": "Create a new presentation consisting of 2 slides.<br>About <b>25 minutes</b> · page 22 of the Practical Guidance book."
+      },
+      {
+       "id": "p-powerpoint-ht1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "Lists",
+        "Master slides"
+       ]
+      },
+      {
+       "id": "p-powerpoint-ht1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Add New Slide",
+         "Slides"
+        ],
+        [
+         "Show Slide Master View",
+         "Master Slide"
+        ],
+        [
+         "Select the correct Slide",
+         "Master Slide"
+        ],
+        [
+         "Add Horizontal & Vertical Lines",
+         "Master Slide"
+        ],
+        [
+         "Change Background Color",
+         "Master Slide"
+        ],
+        [
+         "Bullet Demote and Promote",
+         "Other"
+        ],
+        [
+         "Line Position",
+         "Other"
+        ]
+       ]
+      },
+      {
+       "id": "p-powerpoint-ht1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-powerpoint-ht2",
+     "num": "2.4",
+     "title": "Home Task 2",
+     "blocks": [
+      {
+       "id": "p-powerpoint-ht2-a",
+       "t": "def",
+       "l": "Home Task 2",
+       "h": "Create a master slide that includes:<br>About <b>35 minutes</b> · page 24 of the Practical Guidance book."
+      },
+      {
+       "id": "p-powerpoint-ht2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "Lists",
+        "Master slides",
+        "Transitions",
+        "Slide outputs"
+       ]
+      },
+      {
+       "id": "p-powerpoint-ht2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Add New Slide",
+         "Slides"
+        ],
+        [
+         "Select the transition",
+         "Transition"
+        ],
+        [
+         "Select the animation",
+         "Animation"
+        ],
+        [
+         "Set animation one at a time",
+         "Animation"
+        ],
+        [
+         "Show Slide Master View",
+         "Master Slide"
+        ],
+        [
+         "Select the correct Slide",
+         "Master Slide"
+        ],
+        [
+         "Add Horizontal & Vertical Lines",
+         "Master Slide"
+        ],
+        [
+         "Change Background Color",
+         "Master Slide"
+        ],
+        [
+         "Looping continuously until Esc",
+         "Other"
+        ],
+        [
+         "Bullet Demote and Promote",
+         "Other"
+        ],
+        [
+         "Insert Hyperlink",
+         "Other"
+        ]
+       ]
+      },
+      {
+       "id": "p-powerpoint-ht2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "p-access",
+   "key": "access",
+   "n": "3",
+   "title": "Access",
+   "hl": "Database design.",
+   "blurb": "Step-by-step practical work for Access: 9 tasks, 53 skills.",
+   "secs": [
+    {
+     "id": "p-access-0",
+     "num": "3.0",
+     "title": "Overview",
+     "blocks": [
+      {
+       "id": "p-access-0a",
+       "t": "def",
+       "l": "Access",
+       "h": "Database design. This chapter has <b>9</b> practical tasks that practise <b>53</b> skills from the Practical Skills Checker."
+      },
+      {
+       "id": "p-access-0b",
+       "t": "cards",
+       "title": "Skill groups in this application",
+       "items": [
+        [
+         "Table",
+         "12 skills"
+        ],
+        [
+         "Report",
+         "11 skills"
+        ],
+        [
+         "Query",
+         "13 skills"
+        ],
+        [
+         "Data Entry Form",
+         "4 skills"
+        ],
+        [
+         "Labels",
+         "4 skills"
+        ],
+        [
+         "Summary",
+         "3 skills"
+        ],
+        [
+         "Validation",
+         "6 skills"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-0c",
+       "t": "hint",
+       "h": "Work through the tasks in order. When you finish one, hand in your evidence in <b>Learn › Skill tree › Submissions</b>, then tick the skills you can do yourself."
+      }
+     ]
+    },
+    {
+     "id": "p-access-cg1",
+     "num": "3.1",
+     "title": "Class Guide 1",
+     "blocks": [
+      {
+       "id": "p-access-cg1-a",
+       "t": "def",
+       "l": "Class Guide 1",
+       "h": "Using suitable database software, create a new database ca<br>About <b>20 minutes</b> · page 27 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-cg1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Primary keys",
+        "Data types"
+       ]
+      },
+      {
+       "id": "p-access-cg1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Import Table",
+         "Table"
+        ],
+        [
+         "Format — Currency",
+         "Table"
+        ],
+        [
+         "Format — Boolean",
+         "Table"
+        ],
+        [
+         "Setting Primary key",
+         "Table"
+        ],
+        [
+         "Relations between tables",
+         "Table"
+        ],
+        [
+         "Criteria — Don't include",
+         "Query"
+        ],
+        [
+         "Criteria — Dates",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Builder",
+         "Query"
+        ],
+        [
+         "Range",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-cg1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-cg2",
+     "num": "3.2",
+     "title": "Class Guide 2",
+     "blocks": [
+      {
+       "id": "p-access-cg2-a",
+       "t": "def",
+       "l": "Class Guide 2",
+       "h": "Create a new database called Unidots Co, then import the f<br>About <b>25 minutes</b> · page 29 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-cg2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Primary keys",
+        "Forms",
+        "Data import"
+       ]
+      },
+      {
+       "id": "p-access-cg2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Import Table",
+         "Table"
+        ],
+        [
+         "Format — Currency",
+         "Table"
+        ],
+        [
+         "Format — Boolean",
+         "Table"
+        ],
+        [
+         "Setting Primary key",
+         "Table"
+        ],
+        [
+         "Relations between tables",
+         "Table"
+        ],
+        [
+         "Criteria — Include text",
+         "Query"
+        ],
+        [
+         "Criteria — Don't include",
+         "Query"
+        ],
+        [
+         "Criteria — Dates",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Setup Wizard",
+         "Data Entry Form"
+        ],
+        [
+         "Add Dropdown List",
+         "Data Entry Form"
+        ],
+        [
+         "Add Radio Buttons",
+         "Data Entry Form"
+        ],
+        [
+         "Range",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-cg2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-cg3",
+     "num": "3.3",
+     "title": "Class Guide 3",
+     "blocks": [
+      {
+       "id": "p-access-cg3-a",
+       "t": "def",
+       "l": "Class Guide 3",
+       "h": "Open the database saved in Unidots DB.<br>About <b>30 minutes</b> · page 32 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-cg3-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Queries",
+        "Number formats"
+       ]
+      },
+      {
+       "id": "p-access-cg3-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Format — Decimal place",
+         "Table"
+        ],
+        [
+         "Format — Currency",
+         "Table"
+        ],
+        [
+         "Sort",
+         "Report"
+        ],
+        [
+         "Printing",
+         "Report"
+        ],
+        [
+         "Create Query",
+         "Query"
+        ],
+        [
+         "Criteria — Begin with",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Format field decimal place",
+         "Query"
+        ],
+        [
+         "Sorting",
+         "Query"
+        ],
+        [
+         "Range",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-cg3-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-cg4",
+     "num": "3.4",
+     "title": "Class Guide 4",
+     "blocks": [
+      {
+       "id": "p-access-cg4-a",
+       "t": "def",
+       "l": "Class Guide 4",
+       "h": "Open the database saved in Unidots DB.<br>About <b>35 minutes</b> · page 34 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-cg4-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Number formats",
+        "Reports"
+       ]
+      },
+      {
+       "id": "p-access-cg4-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Format — Currency",
+         "Table"
+        ],
+        [
+         "Create a report",
+         "Report"
+        ],
+        [
+         "Sort",
+         "Report"
+        ],
+        [
+         "Add Title",
+         "Report"
+        ],
+        [
+         "Totals",
+         "Report"
+        ],
+        [
+         "Insert Footer & Header",
+         "Report"
+        ],
+        [
+         "Change orientation",
+         "Report"
+        ],
+        [
+         "Printing",
+         "Report"
+        ],
+        [
+         "Criteria — Include text",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Sorting",
+         "Query"
+        ],
+        [
+         "Create label",
+         "Labels"
+        ],
+        [
+         "Use Totals",
+         "Summary"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-cg4-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-cg5",
+     "num": "3.5",
+     "title": "Class Guide 5",
+     "blocks": [
+      {
+       "id": "p-access-cg5-a",
+       "t": "def",
+       "l": "Class Guide 5",
+       "h": "Import the file Car Managing.CSV with appropriate data typ<br>About <b>15 minutes</b> · page 37 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-cg5-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Data import",
+        "Reports",
+        "Validation"
+       ]
+      },
+      {
+       "id": "p-access-cg5-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Import Table",
+         "Table"
+        ],
+        [
+         "Create a report",
+         "Report"
+        ],
+        [
+         "Totals",
+         "Report"
+        ],
+        [
+         "Printing",
+         "Report"
+        ],
+        [
+         "Criteria — Dates",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Use Totals",
+         "Summary"
+        ],
+        [
+         "Count Records",
+         "Summary"
+        ],
+        [
+         "Existence",
+         "Validation"
+        ],
+        [
+         "Text Length",
+         "Validation"
+        ],
+        [
+         "Numeric Length",
+         "Validation"
+        ],
+        [
+         "Range",
+         "Validation"
+        ],
+        [
+         "Presence",
+         "Validation"
+        ],
+        [
+         "Format",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-cg5-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-ht1",
+     "num": "3.6",
+     "title": "Home Task 1",
+     "blocks": [
+      {
+       "id": "p-access-ht1-a",
+       "t": "def",
+       "l": "Home Task 1",
+       "h": "Create a new database called Operational and import the fi<br>About <b>10 minutes</b> · page 39 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-ht1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Primary keys",
+        "Data import"
+       ]
+      },
+      {
+       "id": "p-access-ht1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Import Table",
+         "Table"
+        ],
+        [
+         "Format — Currency",
+         "Table"
+        ],
+        [
+         "Format — Boolean",
+         "Table"
+        ],
+        [
+         "Setting Primary key",
+         "Table"
+        ],
+        [
+         "Relations between tables",
+         "Table"
+        ],
+        [
+         "Printing",
+         "Report"
+        ],
+        [
+         "Criteria — Include text",
+         "Query"
+        ],
+        [
+         "Criteria — Don't include",
+         "Query"
+        ],
+        [
+         "Criteria — Dates",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Count Records",
+         "Summary"
+        ],
+        [
+         "Range",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-ht1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-ht2",
+     "num": "3.7",
+     "title": "Home Task 2",
+     "blocks": [
+      {
+       "id": "p-access-ht2-a",
+       "t": "def",
+       "l": "Home Task 2",
+       "h": "Create a new database called ICTCO DB and import the file<br>About <b>25 minutes</b> · page 41 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-ht2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Primary keys",
+        "Forms",
+        "Data import"
+       ]
+      },
+      {
+       "id": "p-access-ht2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Import Table",
+         "Table"
+        ],
+        [
+         "Format — Currency",
+         "Table"
+        ],
+        [
+         "Format — Boolean",
+         "Table"
+        ],
+        [
+         "Setting Primary key",
+         "Table"
+        ],
+        [
+         "Relations between tables",
+         "Table"
+        ],
+        [
+         "Criteria — Include text",
+         "Query"
+        ],
+        [
+         "Criteria — Dates",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Setup Wizard",
+         "Data Entry Form"
+        ],
+        [
+         "Add Dropdown List",
+         "Data Entry Form"
+        ],
+        [
+         "Add Radio Buttons",
+         "Data Entry Form"
+        ],
+        [
+         "Range",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-ht2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-ht3",
+     "num": "3.8",
+     "title": "Home Task 3",
+     "blocks": [
+      {
+       "id": "p-access-ht3-a",
+       "t": "def",
+       "l": "Home Task 3",
+       "h": "Open the database saved in Task 2 to start selecting data<br>About <b>30 minutes</b> · page 44 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-ht3-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Queries",
+        "Number formats"
+       ]
+      },
+      {
+       "id": "p-access-ht3-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Format — Decimal place",
+         "Table"
+        ],
+        [
+         "Sort",
+         "Report"
+        ],
+        [
+         "Printing",
+         "Report"
+        ],
+        [
+         "Create Query",
+         "Query"
+        ],
+        [
+         "Criteria — Include text",
+         "Query"
+        ],
+        [
+         "Criteria — Begin with",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Format field decimal place",
+         "Query"
+        ],
+        [
+         "Sorting",
+         "Query"
+        ],
+        [
+         "Count Records",
+         "Summary"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-ht3-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-access-ht4",
+     "num": "3.9",
+     "title": "Home Task 4",
+     "blocks": [
+      {
+       "id": "p-access-ht4-a",
+       "t": "def",
+       "l": "Home Task 4",
+       "h": "Open the database saved in Task 2 folder to start working<br>About <b>35 minutes</b> · page 47 of the Practical Guidance book."
+      },
+      {
+       "id": "p-access-ht4-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Database setup",
+        "Reports"
+       ]
+      },
+      {
+       "id": "p-access-ht4-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Create a report",
+         "Report"
+        ],
+        [
+         "Sort",
+         "Report"
+        ],
+        [
+         "Add Title",
+         "Report"
+        ],
+        [
+         "Insert Footer & Header",
+         "Report"
+        ],
+        [
+         "Change orientation",
+         "Report"
+        ],
+        [
+         "Printing",
+         "Report"
+        ],
+        [
+         "Criteria — Include text",
+         "Query"
+        ],
+        [
+         "Criteria — Between",
+         "Query"
+        ],
+        [
+         "Criteria — OR",
+         "Query"
+        ],
+        [
+         "Sorting",
+         "Query"
+        ],
+        [
+         "Create label",
+         "Labels"
+        ],
+        [
+         "Range",
+         "Validation"
+        ]
+       ]
+      },
+      {
+       "id": "p-access-ht4-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "p-excel",
+   "key": "excel",
+   "n": "4",
+   "title": "Excel",
+   "hl": "Spreadsheets & data modelling.",
+   "blurb": "Step-by-step practical work for Excel: 8 tasks, 51 skills.",
+   "secs": [
+    {
+     "id": "p-excel-0",
+     "num": "4.0",
+     "title": "Overview",
+     "blocks": [
+      {
+       "id": "p-excel-0a",
+       "t": "def",
+       "l": "Excel",
+       "h": "Spreadsheets & data modelling. This chapter has <b>8</b> practical tasks that practise <b>51</b> skills from the Practical Skills Checker."
+      },
+      {
+       "id": "p-excel-0b",
+       "t": "cards",
+       "title": "Skill groups in this application",
+       "items": [
+        [
+         "Basic",
+         "10 skills"
+        ],
+        [
+         "Main Concepts",
+         "6 skills"
+        ],
+        [
+         "Excel Functions",
+         "22 skills"
+        ],
+        [
+         "Charts",
+         "13 skills"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-0c",
+       "t": "hint",
+       "h": "Work through the tasks in order. When you finish one, hand in your evidence in <b>Learn › Skill tree › Submissions</b>, then tick the skills you can do yourself."
+      }
+     ]
+    },
+    {
+     "id": "p-excel-cg1",
+     "num": "4.1",
+     "title": "Class Guide 1",
+     "blocks": [
+      {
+       "id": "p-excel-cg1-a",
+       "t": "def",
+       "l": "Class Guide 1",
+       "h": "Open the file Events.csv and save it as Events followed by<br>About <b>30 minutes</b> · page 50 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-cg1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Page setup",
+        "Data import",
+        "Formulas",
+        "Spreadsheets"
+       ]
+      },
+      {
+       "id": "p-excel-cg1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Inserting rows and columns",
+         "Basic"
+        ],
+        [
+         "Hiding",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting header",
+         "Basic"
+        ],
+        [
+         "Scaling to 1 page",
+         "Basic"
+        ],
+        [
+         "Cell naming",
+         "Main Concepts"
+        ],
+        [
+         "Formatting",
+         "Main Concepts"
+        ],
+        [
+         "SUM",
+         "Excel Functions"
+        ],
+        [
+         "MIN",
+         "Excel Functions"
+        ],
+        [
+         "MAX",
+         "Excel Functions"
+        ],
+        [
+         "AVERAGE",
+         "Excel Functions"
+        ],
+        [
+         "ROUND",
+         "Excel Functions"
+        ],
+        [
+         "COUNT",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-cg1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-cg2",
+     "num": "4.2",
+     "title": "Class Guide 2",
+     "blocks": [
+      {
+       "id": "p-excel-cg2-a",
+       "t": "def",
+       "l": "Class Guide 2",
+       "h": "Open the file saved in Guide 1 to continue working on it.<br>About <b>15 minutes</b> · page 52 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-cg2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Formulas",
+        "Spreadsheets",
+        "Sort & filter"
+       ]
+      },
+      {
+       "id": "p-excel-cg2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Hiding",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting header",
+         "Basic"
+        ],
+        [
+         "Print — with / without headings",
+         "Basic"
+        ],
+        [
+         "Print — with / without gridlines",
+         "Basic"
+        ],
+        [
+         "Print selection only",
+         "Basic"
+        ],
+        [
+         "Scaling to 1 page",
+         "Basic"
+        ],
+        [
+         "Cell referencing",
+         "Main Concepts"
+        ],
+        [
+         "Interrogation (Filter)",
+         "Main Concepts"
+        ],
+        [
+         "SUM",
+         "Excel Functions"
+        ],
+        [
+         "AVERAGE",
+         "Excel Functions"
+        ],
+        [
+         "ROUND",
+         "Excel Functions"
+        ],
+        [
+         "COUNTIF",
+         "Excel Functions"
+        ],
+        [
+         "COUNTIFS",
+         "Excel Functions"
+        ],
+        [
+         "SUMIF",
+         "Excel Functions"
+        ],
+        [
+         "AVERAGEIF",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-cg2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-cg3",
+     "num": "4.3",
+     "title": "Class Guide 3",
+     "blocks": [
+      {
+       "id": "p-excel-cg3-a",
+       "t": "def",
+       "l": "Class Guide 3",
+       "h": "Open the file saved in Guide 2.<br>About <b>25 minutes</b> · page 54 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-cg3-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Page setup",
+        "Data import",
+        "Formulas",
+        "Spreadsheets",
+        "Charts"
+       ]
+      },
+      {
+       "id": "p-excel-cg3-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Hiding",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Scaling to 1 page",
+         "Basic"
+        ],
+        [
+         "VLOOKUP",
+         "Excel Functions"
+        ],
+        [
+         "XLOOKUP",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ],
+        [
+         "Bar chart",
+         "Charts"
+        ],
+        [
+         "Pie chart",
+         "Charts"
+        ],
+        [
+         "Combo Chart",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Legend",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Axis titles",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Title",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Increments",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Secondary axis",
+         "Charts"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-cg3-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-cg4",
+     "num": "4.4",
+     "title": "Class Guide 4",
+     "blocks": [
+      {
+       "id": "p-excel-cg4-a",
+       "t": "def",
+       "l": "Class Guide 4",
+       "h": "Open the file saved in Guide 3.<br>About <b>15 minutes</b> · page 56 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-cg4-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Formulas",
+        "Spreadsheets"
+       ]
+      },
+      {
+       "id": "p-excel-cg4-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting header",
+         "Basic"
+        ],
+        [
+         "Conditional Formatting",
+         "Main Concepts"
+        ],
+        [
+         "Formatting",
+         "Main Concepts"
+        ],
+        [
+         "Nested IF",
+         "Main Concepts"
+        ],
+        [
+         "IF",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-cg4-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-ht1",
+     "num": "4.5",
+     "title": "Home Task 1",
+     "blocks": [
+      {
+       "id": "p-excel-ht1-a",
+       "t": "def",
+       "l": "Home Task 1",
+       "h": "Open the file Unidots.csv and save it as Unidots followed<br>About <b>35 minutes</b> · page 58 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-ht1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Data import",
+        "Formulas",
+        "Spreadsheets"
+       ]
+      },
+      {
+       "id": "p-excel-ht1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Inserting rows and columns",
+         "Basic"
+        ],
+        [
+         "Hiding",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting header",
+         "Basic"
+        ],
+        [
+         "Scaling to 1 page",
+         "Basic"
+        ],
+        [
+         "Cell naming",
+         "Main Concepts"
+        ],
+        [
+         "Formatting",
+         "Main Concepts"
+        ],
+        [
+         "SUM",
+         "Excel Functions"
+        ],
+        [
+         "MIN",
+         "Excel Functions"
+        ],
+        [
+         "MAX",
+         "Excel Functions"
+        ],
+        [
+         "AVERAGE",
+         "Excel Functions"
+        ],
+        [
+         "ROUND",
+         "Excel Functions"
+        ],
+        [
+         "COUNT",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ],
+        [
+         "Chart concepts — Min / Max",
+         "Charts"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-ht1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-ht2",
+     "num": "4.6",
+     "title": "Home Task 2",
+     "blocks": [
+      {
+       "id": "p-excel-ht2-a",
+       "t": "def",
+       "l": "Home Task 2",
+       "h": "Open the file saved in Task 1.<br>About <b>15 minutes</b> · page 61 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-ht2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Formulas",
+        "Spreadsheets",
+        "Sort & filter"
+       ]
+      },
+      {
+       "id": "p-excel-ht2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Hiding",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting header",
+         "Basic"
+        ],
+        [
+         "Print — with / without headings",
+         "Basic"
+        ],
+        [
+         "Print — with / without gridlines",
+         "Basic"
+        ],
+        [
+         "Print selection only",
+         "Basic"
+        ],
+        [
+         "Scaling to 1 page",
+         "Basic"
+        ],
+        [
+         "Cell referencing",
+         "Main Concepts"
+        ],
+        [
+         "Interrogation (Filter)",
+         "Main Concepts"
+        ],
+        [
+         "SUM",
+         "Excel Functions"
+        ],
+        [
+         "AVERAGE",
+         "Excel Functions"
+        ],
+        [
+         "ROUND",
+         "Excel Functions"
+        ],
+        [
+         "COUNTIF",
+         "Excel Functions"
+        ],
+        [
+         "SUMIF",
+         "Excel Functions"
+        ],
+        [
+         "AVERAGEIF",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-ht2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-ht3",
+     "num": "4.7",
+     "title": "Home Task 3",
+     "blocks": [
+      {
+       "id": "p-excel-ht3-a",
+       "t": "def",
+       "l": "Home Task 3",
+       "h": "Open the file saved in Task 2 to continue working on it.<br>About <b>25 minutes</b> · page 63 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-ht3-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Page setup",
+        "Data import",
+        "Formulas",
+        "Spreadsheets",
+        "Charts"
+       ]
+      },
+      {
+       "id": "p-excel-ht3-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Hiding",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Scaling to 1 page",
+         "Basic"
+        ],
+        [
+         "SUM",
+         "Excel Functions"
+        ],
+        [
+         "VLOOKUP",
+         "Excel Functions"
+        ],
+        [
+         "XLOOKUP",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ],
+        [
+         "Bar chart",
+         "Charts"
+        ],
+        [
+         "Pie chart",
+         "Charts"
+        ],
+        [
+         "Combo Chart",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Legend",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Axis titles",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Title",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Data labels",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Data labels placement",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Increments",
+         "Charts"
+        ],
+        [
+         "Chart concepts — Secondary axis",
+         "Charts"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-ht3-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-excel-ht4",
+     "num": "4.8",
+     "title": "Home Task 4",
+     "blocks": [
+      {
+       "id": "p-excel-ht4-a",
+       "t": "def",
+       "l": "Home Task 4",
+       "h": "Open the file saved in Task 3 to continue working on it.<br>About <b>20 minutes</b> · page 65 of the Practical Guidance book."
+      },
+      {
+       "id": "p-excel-ht4-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Headers & footers",
+        "Formulas",
+        "Spreadsheets"
+       ]
+      },
+      {
+       "id": "p-excel-ht4-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting header",
+         "Basic"
+        ],
+        [
+         "Cell naming",
+         "Main Concepts"
+        ],
+        [
+         "Conditional Formatting",
+         "Main Concepts"
+        ],
+        [
+         "Formatting",
+         "Main Concepts"
+        ],
+        [
+         "Nested IF",
+         "Main Concepts"
+        ],
+        [
+         "SUM",
+         "Excel Functions"
+        ],
+        [
+         "COUNT",
+         "Excel Functions"
+        ],
+        [
+         "COUNTIFS",
+         "Excel Functions"
+        ],
+        [
+         "IF",
+         "Excel Functions"
+        ],
+        [
+         "Show / Hide Functions",
+         "Excel Functions"
+        ]
+       ]
+      },
+      {
+       "id": "p-excel-ht4-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "p-sharepoint",
+   "key": "sharepoint",
+   "n": "5",
+   "title": "SharePoint",
+   "hl": "Web authoring & integration.",
+   "blurb": "Step-by-step practical work for SharePoint: 8 tasks, 78 skills.",
+   "secs": [
+    {
+     "id": "p-sharepoint-0",
+     "num": "5.0",
+     "title": "Overview",
+     "blocks": [
+      {
+       "id": "p-sharepoint-0a",
+       "t": "def",
+       "l": "SharePoint",
+       "h": "Web authoring & integration. This chapter has <b>8</b> practical tasks that practise <b>78</b> skills from the Practical Skills Checker."
+      },
+      {
+       "id": "p-sharepoint-0b",
+       "t": "cards",
+       "title": "Skill groups in this application",
+       "items": [
+        [
+         "Basic",
+         "6 skills"
+        ],
+        [
+         "Main Selectors",
+         "8 skills"
+        ],
+        [
+         "Font Selectors",
+         "11 skills"
+        ],
+        [
+         "Background",
+         "3 skills"
+        ],
+        [
+         "Table (CSS)",
+         "9 skills"
+        ],
+        [
+         "Styles",
+         "4 skills"
+        ],
+        [
+         "HTML: Tables",
+         "6 skills"
+        ],
+        [
+         "Inserting",
+         "14 skills"
+        ],
+        [
+         "Meta-data",
+         "6 skills"
+        ],
+        [
+         "Image Processing",
+         "11 skills"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-0c",
+       "t": "hint",
+       "h": "Work through the tasks in order. When you finish one, hand in your evidence in <b>Learn › Skill tree › Submissions</b>, then tick the skills you can do yourself."
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-cg1",
+     "num": "5.1",
+     "title": "Class Guide 1",
+     "blocks": [
+      {
+       "id": "p-sharepoint-cg1-a",
+       "t": "def",
+       "l": "Class Guide 1",
+       "h": "Use the following files within your website:<br>About <b>25 minutes</b> · page 68 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-cg1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "CSS",
+        "HTML",
+        "Tables"
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding CSS",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "P selector",
+         "Main Selectors"
+        ],
+        [
+         "H1 to H6",
+         "Main Selectors"
+        ],
+        [
+         "ol (ordered list)",
+         "Main Selectors"
+        ],
+        [
+         "li (list item)",
+         "Main Selectors"
+        ],
+        [
+         "Class selector (.class)",
+         "Main Selectors"
+        ],
+        [
+         "font-family",
+         "Font Selectors"
+        ],
+        [
+         "Default font family",
+         "Font Selectors"
+        ],
+        [
+         "Size units (px, pt, em, %)",
+         "Font Selectors"
+        ],
+        [
+         "text-align",
+         "Font Selectors"
+        ],
+        [
+         "width",
+         "Table (CSS)"
+        ],
+        [
+         "table positioning",
+         "Table (CSS)"
+        ],
+        [
+         "Attaching CSS to HTML",
+         "Styles"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Specify Rows & Columns",
+         "HTML: Tables"
+        ],
+        [
+         "Alignment",
+         "HTML: Tables"
+        ],
+        [
+         "Specifying Width",
+         "HTML: Tables"
+        ],
+        [
+         "Pictures",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing Webpage on Internet",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — New File or Webpage",
+         "Inserting"
+        ],
+        [
+         "Maintain Aspect Ratio",
+         "Image Processing"
+        ],
+        [
+         "Saving in other formats",
+         "Image Processing"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-cg2",
+     "num": "5.2",
+     "title": "Class Guide 2",
+     "blocks": [
+      {
+       "id": "p-sharepoint-cg2-a",
+       "t": "def",
+       "l": "Class Guide 2",
+       "h": "Create a new document called Evidence.<br>About <b>25 minutes</b> · page 71 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-cg2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "HTML",
+        "Tables",
+        "Hyperlinks"
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding HTML",
+         "Basic"
+        ],
+        [
+         "Preview in browser",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Class selector (.class)",
+         "Main Selectors"
+        ],
+        [
+         "width",
+         "Table (CSS)"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Specify Rows & Columns",
+         "HTML: Tables"
+        ],
+        [
+         "Specifying Width",
+         "HTML: Tables"
+        ],
+        [
+         "Applying Header Cell (th)",
+         "HTML: Tables"
+        ],
+        [
+         "Merge Cells (colspan / rowspan)",
+         "HTML: Tables"
+        ],
+        [
+         "Video",
+         "Inserting"
+        ],
+        [
+         "Audio",
+         "Inserting"
+        ],
+        [
+         "Bookmark",
+         "Inserting"
+        ],
+        [
+         "Pictures",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing File",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing Webpage on Internet",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Anchor",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Email",
+         "Inserting"
+        ],
+        [
+         "Target Frame — Same Page",
+         "Inserting"
+        ],
+        [
+         "Target Frame — New Window",
+         "Inserting"
+        ],
+        [
+         "Target Frame — Default Target Frame",
+         "Inserting"
+        ],
+        [
+         "Target Frame — Custom Setting",
+         "Inserting"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-cg3",
+     "num": "5.3",
+     "title": "Class Guide 3",
+     "blocks": [
+      {
+       "id": "p-sharepoint-cg3-a",
+       "t": "def",
+       "l": "Class Guide 3",
+       "h": "Use the following files within your website:<br>About <b>25 minutes</b> · page 73 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-cg3-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "CSS",
+        "HTML",
+        "Tables"
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg3-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding CSS",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "H1 to H6",
+         "Main Selectors"
+        ],
+        [
+         "Class selector (.class)",
+         "Main Selectors"
+        ],
+        [
+         "font-family",
+         "Font Selectors"
+        ],
+        [
+         "Default font family",
+         "Font Selectors"
+        ],
+        [
+         "Size units (px, pt, em, %)",
+         "Font Selectors"
+        ],
+        [
+         "background-color",
+         "Background"
+        ],
+        [
+         "border-style",
+         "Table (CSS)"
+        ],
+        [
+         "border-width",
+         "Table (CSS)"
+        ],
+        [
+         "border-color",
+         "Table (CSS)"
+        ],
+        [
+         "Attaching CSS to HTML",
+         "Styles"
+        ],
+        [
+         "CSS Priority (specificity)",
+         "Styles"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Pictures",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing Webpage on Internet",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — New File or Webpage",
+         "Inserting"
+        ],
+        [
+         "Resizing",
+         "Image Processing"
+        ],
+        [
+         "Maintain Aspect Ratio",
+         "Image Processing"
+        ],
+        [
+         "Saving in other formats",
+         "Image Processing"
+        ],
+        [
+         "16-bit color system",
+         "Image Processing"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg3-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-cg4",
+     "num": "5.4",
+     "title": "Class Guide 4",
+     "blocks": [
+      {
+       "id": "p-sharepoint-cg4-a",
+       "t": "def",
+       "l": "Class Guide 4",
+       "h": "Use the following files within your website:<br>About <b>35 minutes</b> · page 76 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-cg4-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "CSS",
+        "HTML",
+        "Tables",
+        "Hyperlinks"
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg4-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding CSS",
+         "Basic"
+        ],
+        [
+         "Adding HTML",
+         "Basic"
+        ],
+        [
+         "H1 to H6",
+         "Main Selectors"
+        ],
+        [
+         "ul (unordered list)",
+         "Main Selectors"
+        ],
+        [
+         "li (list item)",
+         "Main Selectors"
+        ],
+        [
+         "Class selector (.class)",
+         "Main Selectors"
+        ],
+        [
+         "font-family",
+         "Font Selectors"
+        ],
+        [
+         "Default font family",
+         "Font Selectors"
+        ],
+        [
+         "Size units (px, pt, em, %)",
+         "Font Selectors"
+        ],
+        [
+         "font-weight",
+         "Font Selectors"
+        ],
+        [
+         "text-align",
+         "Font Selectors"
+        ],
+        [
+         "list-style",
+         "Font Selectors"
+        ],
+        [
+         "background-color",
+         "Background"
+        ],
+        [
+         "background-repeat",
+         "Background"
+        ],
+        [
+         "border-style",
+         "Table (CSS)"
+        ],
+        [
+         "border-width",
+         "Table (CSS)"
+        ],
+        [
+         "border-color",
+         "Table (CSS)"
+        ],
+        [
+         "margin (cell)",
+         "Table (CSS)"
+        ],
+        [
+         "padding (cell)",
+         "Table (CSS)"
+        ],
+        [
+         "table positioning",
+         "Table (CSS)"
+        ],
+        [
+         "border-collapse",
+         "Table (CSS)"
+        ],
+        [
+         "border-spacing",
+         "Table (CSS)"
+        ],
+        [
+         "Attaching CSS to HTML",
+         "Styles"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg4-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-ht1",
+     "num": "5.5",
+     "title": "Home Task 1",
+     "blocks": [
+      {
+       "id": "p-sharepoint-ht1-a",
+       "t": "def",
+       "l": "Home Task 1",
+       "h": "Use the following files within your website:<br>About <b>25 minutes</b> · page 80 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-ht1-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "CSS",
+        "HTML",
+        "Tables"
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht1-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding CSS",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "H1 to H6",
+         "Main Selectors"
+        ],
+        [
+         "ol (ordered list)",
+         "Main Selectors"
+        ],
+        [
+         "ul (unordered list)",
+         "Main Selectors"
+        ],
+        [
+         "li (list item)",
+         "Main Selectors"
+        ],
+        [
+         "font-family",
+         "Font Selectors"
+        ],
+        [
+         "Default font family",
+         "Font Selectors"
+        ],
+        [
+         "Size units (px, pt, em, %)",
+         "Font Selectors"
+        ],
+        [
+         "text-align",
+         "Font Selectors"
+        ],
+        [
+         "list-style",
+         "Font Selectors"
+        ],
+        [
+         "width",
+         "Table (CSS)"
+        ],
+        [
+         "table positioning",
+         "Table (CSS)"
+        ],
+        [
+         "Attaching CSS to HTML",
+         "Styles"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Specify Rows & Columns",
+         "HTML: Tables"
+        ],
+        [
+         "Alignment",
+         "HTML: Tables"
+        ],
+        [
+         "Specifying Width",
+         "HTML: Tables"
+        ],
+        [
+         "Pictures",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — New File or Webpage",
+         "Inserting"
+        ],
+        [
+         "Maintain Aspect Ratio",
+         "Image Processing"
+        ],
+        [
+         "Saving in other formats",
+         "Image Processing"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht1-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-ht2",
+     "num": "5.6",
+     "title": "Home Task 2",
+     "blocks": [
+      {
+       "id": "p-sharepoint-ht2-a",
+       "t": "def",
+       "l": "Home Task 2",
+       "h": "Create a new document called Evidence.<br>About <b>20 minutes</b> · page 83 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-ht2-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "HTML",
+        "Tables",
+        "Hyperlinks"
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht2-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding HTML",
+         "Basic"
+        ],
+        [
+         "Preview in browser",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Specify Rows & Columns",
+         "HTML: Tables"
+        ],
+        [
+         "Applying Header Cell (th)",
+         "HTML: Tables"
+        ],
+        [
+         "Bookmark",
+         "Inserting"
+        ],
+        [
+         "Pictures",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing File",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing Webpage on Internet",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Anchor",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Email",
+         "Inserting"
+        ],
+        [
+         "Target Frame — Same Page",
+         "Inserting"
+        ],
+        [
+         "Target Frame — New Window",
+         "Inserting"
+        ],
+        [
+         "Target Frame — Default Target Frame",
+         "Inserting"
+        ],
+        [
+         "Target Frame — Custom Setting",
+         "Inserting"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht2-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-ht3",
+     "num": "5.7",
+     "title": "Home Task 3",
+     "blocks": [
+      {
+       "id": "p-sharepoint-ht3-a",
+       "t": "def",
+       "l": "Home Task 3",
+       "h": "Create a new evidence document and name it Evidence.<br>About <b>20 minutes</b> · page 85 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-ht3-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "CSS",
+        "HTML",
+        "Tables"
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht3-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Open site",
+         "Basic"
+        ],
+        [
+         "Adding CSS",
+         "Basic"
+        ],
+        [
+         "Saving",
+         "Basic"
+        ],
+        [
+         "H1 to H6",
+         "Main Selectors"
+        ],
+        [
+         "font-family",
+         "Font Selectors"
+        ],
+        [
+         "Default font family",
+         "Font Selectors"
+        ],
+        [
+         "Size units (px, pt, em, %)",
+         "Font Selectors"
+        ],
+        [
+         "text-align",
+         "Font Selectors"
+        ],
+        [
+         "background-color",
+         "Background"
+        ],
+        [
+         "width",
+         "Table (CSS)"
+        ],
+        [
+         "border-style",
+         "Table (CSS)"
+        ],
+        [
+         "border-width",
+         "Table (CSS)"
+        ],
+        [
+         "border-color",
+         "Table (CSS)"
+        ],
+        [
+         "table positioning",
+         "Table (CSS)"
+        ],
+        [
+         "Attaching CSS to HTML",
+         "Styles"
+        ],
+        [
+         "CSS Priority (specificity)",
+         "Styles"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Alignment",
+         "HTML: Tables"
+        ],
+        [
+         "Specifying Width",
+         "HTML: Tables"
+        ],
+        [
+         "Pictures",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — Existing Webpage on Internet",
+         "Inserting"
+        ],
+        [
+         "Hyperlink — New File or Webpage",
+         "Inserting"
+        ],
+        [
+         "Resizing",
+         "Image Processing"
+        ],
+        [
+         "Maintain Aspect Ratio",
+         "Image Processing"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht3-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "p-sharepoint-ht4",
+     "num": "5.8",
+     "title": "Home Task 4",
+     "blocks": [
+      {
+       "id": "p-sharepoint-ht4-a",
+       "t": "def",
+       "l": "Home Task 4",
+       "h": "Create a new stylesheet called ST-1907<br>About <b>60 minutes</b> · page 87 of the Practical Guidance book."
+      },
+      {
+       "id": "p-sharepoint-ht4-b",
+       "t": "chips",
+       "title": "What you will practise",
+       "items": [
+        "Images",
+        "CSS",
+        "HTML",
+        "Tables",
+        "Hyperlinks"
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht4-c",
+       "t": "cards",
+       "title": "Skills this task covers",
+       "items": [
+        [
+         "Adding CSS",
+         "Basic"
+        ],
+        [
+         "H1 to H6",
+         "Main Selectors"
+        ],
+        [
+         "Class selector (.class)",
+         "Main Selectors"
+        ],
+        [
+         "font-family",
+         "Font Selectors"
+        ],
+        [
+         "Default font family",
+         "Font Selectors"
+        ],
+        [
+         "Size units (px, pt, em, %)",
+         "Font Selectors"
+        ],
+        [
+         "font-weight",
+         "Font Selectors"
+        ],
+        [
+         "text-align",
+         "Font Selectors"
+        ],
+        [
+         "background-color",
+         "Background"
+        ],
+        [
+         "width",
+         "Table (CSS)"
+        ],
+        [
+         "border-style",
+         "Table (CSS)"
+        ],
+        [
+         "border-width",
+         "Table (CSS)"
+        ],
+        [
+         "border-color",
+         "Table (CSS)"
+        ],
+        [
+         "margin (cell)",
+         "Table (CSS)"
+        ],
+        [
+         "padding (cell)",
+         "Table (CSS)"
+        ],
+        [
+         "table positioning",
+         "Table (CSS)"
+        ],
+        [
+         "border-collapse",
+         "Table (CSS)"
+        ],
+        [
+         "border-spacing",
+         "Table (CSS)"
+        ],
+        [
+         "Attaching CSS to HTML",
+         "Styles"
+        ],
+        [
+         "CSS Priority (specificity)",
+         "Styles"
+        ],
+        [
+         "Inserting Table",
+         "HTML: Tables"
+        ],
+        [
+         "Specify Rows & Columns",
+         "HTML: Tables"
+        ],
+        [
+         "Alignment",
+         "HTML: Tables"
+        ],
+        [
+         "Specifying Width",
+         "HTML: Tables"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht4-d",
+       "t": "flow",
+       "title": "How to work",
+       "steps": [
+        [
+         "Read",
+         "Read the whole task before you start"
+        ],
+        [
+         "Do",
+         "Complete each step on the computer"
+        ],
+        [
+         "Save",
+         "Save your work with the file name in the task"
+        ],
+        [
+         "Hand in",
+         "Upload your evidence in the Skill tree"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "quiz": []
+  }
+ ]
+}

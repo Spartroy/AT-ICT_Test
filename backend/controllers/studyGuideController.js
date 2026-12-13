@@ -1,5 +1,6 @@
 const StudyGuide = require('../models/StudyGuide');
-const defaultGuide = require('../data/studyGuideDefault.json');
+const theoryDefault = require('../data/studyGuideDefault.json');
+const practicalDefault = require('../data/practicalGuideDefault.json');
 const { sanitizeGuide } = require('../validators/studyGuide');
 
 const fail = (res, error, what) => {
@@ -7,6 +8,8 @@ const fail = (res, error, what) => {
   res.status(500).json({ status: 'error', message: `Server error ${what}` });
 };
 
+// One set of handlers per guide: the theory guide ('main') and the practical guidance ('practical').
+function makeGuideController(key, defaultGuide) {
 // The guide as students see it: the published copy, or the one that ships with the app.
 const liveContent = (guide) => guide.published || defaultGuide;
 
@@ -15,7 +18,7 @@ const liveContent = (guide) => guide.published || defaultGuide;
 // @access  Private
 const getGuide = async (req, res) => {
   try {
-    const guide = await StudyGuide.getMain();
+    const guide = await StudyGuide.getMain(key);
     res.status(200).json({ status: 'success', data: { content: liveContent(guide), publishedAt: guide.publishedAt } });
   } catch (error) {
     fail(res, error, 'loading the study guide');
@@ -27,7 +30,7 @@ const getGuide = async (req, res) => {
 // @access  Teacher
 const getEditable = async (req, res) => {
   try {
-    const guide = await StudyGuide.getMain();
+    const guide = await StudyGuide.getMain(key);
     res.status(200).json({
       status: 'success',
       data: {
@@ -51,7 +54,7 @@ const saveDraft = async (req, res) => {
   if (error) return res.status(400).json({ status: 'error', message: error });
   try {
     const guide = await StudyGuide.findOneAndUpdate(
-      { key: 'main' },
+      { key },
       { $set: { draft: doc, draftSavedAt: new Date() } },
       { new: true, upsert: true, setDefaultsOnInsert: true }
     );
@@ -66,7 +69,7 @@ const saveDraft = async (req, res) => {
 // @access  Teacher
 const discardDraft = async (req, res) => {
   try {
-    const guide = await StudyGuide.findOneAndUpdate({ key: 'main' }, { $set: { draft: null, draftSavedAt: null } }, { new: true, upsert: true, setDefaultsOnInsert: true });
+    const guide = await StudyGuide.findOneAndUpdate({ key }, { $set: { draft: null, draftSavedAt: null } }, { new: true, upsert: true, setDefaultsOnInsert: true });
     res.status(200).json({ status: 'success', data: { content: liveContent(guide) } });
   } catch (error) {
     fail(res, error, 'discarding the draft');
@@ -84,12 +87,12 @@ const publish = async (req, res) => {
       if (result.error) return res.status(400).json({ status: 'error', message: result.error });
       doc = result.doc;
     } else {
-      const current = await StudyGuide.getMain();
+      const current = await StudyGuide.getMain(key);
       if (!current.draft) return res.status(400).json({ status: 'error', message: 'There are no changes to publish' });
       doc = current.draft;
     }
     const guide = await StudyGuide.findOneAndUpdate(
-      { key: 'main' },
+      { key },
       { $set: { published: doc, publishedAt: new Date(), publishedBy: req.user.id, draft: null, draftSavedAt: null } },
       { new: true, upsert: true, setDefaultsOnInsert: true }
     );
@@ -105,7 +108,7 @@ const publish = async (req, res) => {
 const resetToOriginal = async (req, res) => {
   try {
     await StudyGuide.findOneAndUpdate(
-      { key: 'main' },
+      { key },
       { $set: { published: null, publishedAt: null, publishedBy: null, draft: null, draftSavedAt: null } },
       { upsert: true, setDefaultsOnInsert: true }
     );
@@ -115,4 +118,10 @@ const resetToOriginal = async (req, res) => {
   }
 };
 
-module.exports = { getGuide, getEditable, saveDraft, discardDraft, publish, resetToOriginal };
+return { getGuide, getEditable, saveDraft, discardDraft, publish, resetToOriginal };
+}
+
+const theory = makeGuideController('main', theoryDefault);
+const practical = makeGuideController('practical', practicalDefault);
+
+module.exports = { ...theory, practical };

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// The revision study guide shown in the student Labs tab. A single document keyed 'main'.
+// The revision study guides shown in the student Labs tab: the theory guide keyed 'main' and the practical guidance keyed 'practical'.
 // `published` is what students read; `draft` is the teacher's work in progress.
 // When `published` is empty students see the guide that ships with the app (data/studyGuideDefault.json).
 

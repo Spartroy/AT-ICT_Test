@@ -26,7 +26,7 @@ export default function Schedule() {
   const week = useMemo(() => WEEK.map((_, i) => schedules.flatMap(s => weekFromSchedule(s)[i].map(x => ({ ...x, schedule: s.title, scheduleId: s._id })))), [schedules]);
   if (tab === 'live') return <Navigate to={`${base}/schedule/week`} replace />;
   if (!['list', 'week'].includes(tab)) return <Navigate to={`${base}/schedule/list`} replace />;
-  const todayIdx = (new Date().getDay() + 6) % 7;
+  const todayIdx = new Date().getDay();
 
   const remove = async (s) => {
     if (!(await confirm({ title: `Delete “${s.title}”?`, body: 'Students assigned to it lose their timetable.', confirmLabel: 'Delete' }))) return;

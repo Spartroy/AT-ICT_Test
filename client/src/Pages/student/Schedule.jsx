@@ -12,7 +12,7 @@ export default function Schedule() {
   const days = res.data?.schedule?.schedule;
   const week = useMemo(() => weekFromSchedule(days), [days]);
   const upcoming = useMemo(() => sessionsAhead(days, 4), [days]);
-  const todayIdx = (new Date().getDay() + 6) % 7;
+  const todayIdx = new Date().getDay();
   const today = week[todayIdx];
 
   if (res.loading && !res.data) return <Loading label="Loading schedule…" />;
