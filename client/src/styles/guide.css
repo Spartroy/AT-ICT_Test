@@ -575,3 +575,26 @@ body.sg-sorting * { cursor: grabbing !important; }
 }
 @media (prefers-reduced-motion: reduce) { .sg-try:not(.open):not(.done) .sg-try-go { animation: none; } }
 @media print { .sg-pill, .sg-acts, .sg-nav-act { display: none !important; } }
+
+/* ---------- Practical Guidance: the layout of the printed book (task strip, pro tip, numbered steps, evidence, mistakes) ---------- */
+.sg-ptask { background: linear-gradient(135deg, #2a0a12, #4a0f1f); color: #fff; border-radius: 20px; padding: 20px 24px; display: grid; gap: 12px; }
+.sg-pt-k { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #ffb3c2; }
+.sg-pt-main { display: flex; gap: 16px; align-items: flex-start; }
+.sg-pt-no { flex: none; width: 56px; height: 56px; border-radius: 16px; background: var(--g-cr); display: grid; place-items: center; font-family: var(--font-numeric); font-size: 1.7rem; font-weight: 800; }
+.sg-pt-label { font-weight: 700; font-size: 1.25rem; }
+.sg-pt-brief { margin: 4px 0 0; font-size: 1.02rem; color: #f5e6ea; }
+.sg-pt-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.sg-pt-time { display: inline-flex; align-items: center; gap: 6px; background: rgb(255 255 255 / 0.14); border-radius: 999px; padding: 4px 14px; font-weight: 700; }
+.sg-pt-min { width: 58px; border-radius: 8px; border: 1px solid #fff5; background: #0003; color: #fff; padding: 2px 6px; font: inherit; }
+.sg-ptask .sg-chips { margin: 0; }
+.sg-ptask .sg-chips li { background: #fff; color: var(--g-ink); border-color: #fff; }
+.sg-ptask .sg-add { color: #ffd0da; }
+.sg-ptask .sg-ed { outline-color: #fff8; }
+.sg-psteps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.sg-pstep { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; padding: 8px 4px; border-bottom: 1px solid var(--g-line); position: relative; }
+.sg-pstep-n { width: 32px; height: 32px; border-radius: 50%; background: var(--g-cr-soft); color: var(--g-cr-ink); display: grid; place-items: center; font-family: var(--font-numeric); font-weight: 800; font-size: 0.95rem; }
+.sg-pstep-t { margin: 4px 0 0; }
+.sg-evid { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; background: var(--g-blue-soft); border: 1.5px dashed var(--g-blue); border-radius: 12px; padding: 8px 12px; color: var(--g-blue); font-weight: 600; font-size: 0.95rem; }
+.sg-pmist ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.sg-pmist .sg-note-k small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--g-mute); }
+@media print { .sg-ptask { background: #fff; color: #000; border: 2px solid #000; } .sg-pt-k, .sg-pt-brief { color: #000; } }

@@ -199,14 +199,14 @@ function QuizEditor({ ch, path }) {
 
 // ---------- a whole chapter ----------
 
-export default function ChapterView({ ch, ci }) {
+export default function ChapterView({ ch, ci, practical = false }) {
   const ctx = useGuide();
   const path = ['chapters', ci];
   const secsPath = [...path, 'secs'];
   return (
     <div className="sg-chapter">
       <header className="sg-ch-head">
-        <span className="sg-kicker">Chapter {ctx.editing ? <T v={ch.n} path={[...path, 'n']} ph="1" /> : ch.n}</span>
+        <span className="sg-kicker">{practical ? 'Module' : 'Chapter'} {ctx.editing ? <T v={ch.n} path={[...path, 'n']} ph="1" /> : ch.n}</span>
         <h1><T v={ch.title} path={[...path, 'title']} ph="Chapter title" /> <em><T v={ch.hl} path={[...path, 'hl']} ph="Highlight" /></em></h1>
         <T as="p" className="sg-lede" v={ch.blurb} path={[...path, 'blurb']} ph="One sentence on what this chapter covers" />
         {!ctx.editing && <ChapterActivities ch={ch} />}
@@ -215,7 +215,7 @@ export default function ChapterView({ ch, ci }) {
       {ctx.editing && (
         <button type="button" className="sg-add sg-add-big" onClick={() => ctx.addSection(ci)}><Icon as={Plus} />Add a section to this chapter</button>
       )}
-      {ctx.editing ? <QuizEditor ch={ch} path={path} /> : <QuizReader key={ch.id} ch={ch} />}
+      {!practical && (ctx.editing ? <QuizEditor ch={ch} path={path} /> : <QuizReader key={ch.id} ch={ch} />)}
     </div>
   );
 }

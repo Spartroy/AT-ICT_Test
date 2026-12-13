@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, BarChart3, BookOpen, Bold, Columns3, Eye, EyeOff, HelpCircle, Italic, LayoutGrid, Lightbulb, ListOrdered, MoreHorizontal, Network, Palette, Play, Plus, Puzzle, Redo2, Search, Send, Table2, Tags, Type, Underline, Undo2 } from 'lucide-react';
+import { AlertTriangle, BarChart3, BookOpen, Bold, ClipboardList, Columns3, Eye, EyeOff, HelpCircle, Italic, LayoutGrid, Lightbulb, ListOrdered, MoreHorizontal, Network, Palette, Play, Plus, Puzzle, Redo2, Search, Send, Table2, Tags, Type, Underline, Undo2 } from 'lucide-react';
 import useApi from '../../hooks/useApi';
 import { api } from '../../lib/api';
 import { API_ENDPOINTS } from '../../config/api';
@@ -45,19 +45,21 @@ const STATUS = {
 };
 
 const KIND_ICONS = {
+  ptask: ClipboardList, ptip: Lightbulb, psteps: ListOrdered, pmist: AlertTriangle,
   def: BookOpen, cards: LayoutGrid, flow: ListOrdered, tree: Network, table: Table2, tabs: Columns3, parts: Puzzle,
   chips: Tags, meter: BarChart3, hint: Lightbulb, mis: AlertTriangle, qc: HelpCircle
 };
 const GROUP_INFO = {
   Notes: 'Explain and organise the content',
   'Exam help': 'Tips, mistakes and quick questions',
-  'Practical activities': 'Interactive demos students can try'
+  'Practical activities': 'Interactive demos students can try',
+  'Task layout': 'Header, pro tip, numbered steps and common mistakes'
 };
 
 /** Picks the kind of block to add: grouped, searchable tiles with an icon each. */
-function BlockPicker({ onPick, onClose }) {
+function BlockPicker({ onPick, onClose, kind }) {
   const [q, setQ] = useState('');
-  const groups = ['Notes', 'Exam help', 'Practical activities'];
+  const groups = kind === 'practical' ? ['Task layout', 'Notes'] : ['Notes', 'Exam help', 'Practical activities'];
   const needle = q.trim().toLowerCase();
   const match = (k) => !needle || `${k.label} ${k.hint}`.toLowerCase().includes(needle);
   const shown = groups.map(g => ({ g, kinds: BLOCK_KINDS.filter(k => k.group === g && match(k)) })).filter(x => x.kinds.length);
@@ -327,11 +329,11 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
         <GuideNav chapters={chapters} current={ci} onSelect={setChapter} onSection={scrollToSection} groupTitle={info.groupTitle} />
         <main className="sg-paper">
           <GuideCtx.Provider value={actions}>
-            <ChapterView key={chapters[ci].id} ch={chapters[ci]} ci={ci} />
+            <ChapterView key={chapters[ci].id} ch={chapters[ci]} ci={ci} practical={kind === 'practical'} />
           </GuideCtx.Provider>
         </main>
       </div>
-      {picker && <BlockPicker onPick={addBlock} onClose={() => setPicker(null)} />}
+      {picker && <BlockPicker kind={kind} onPick={addBlock} onClose={() => setPicker(null)} />}
     </>
   );
 }

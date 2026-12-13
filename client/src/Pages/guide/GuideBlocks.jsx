@@ -1,5 +1,5 @@
 import React, { createContext, forwardRef, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AlertTriangle, ArrowLeftRight, Bug, Phone, ShieldCheck, Video, BookOpen, Calculator, Check, ChevronDown, CircuitBoard, Cpu, Database, Disc, Globe, GripVertical, HardDrive, Keyboard, Lightbulb, Link as LinkIcon, Link2, Lock, Network, Pencil, Play, Plus, Printer, RotateCcw, Router, Trash2, UploadCloud, Volume2, Wifi, X } from 'lucide-react';
+import { AlertTriangle, Camera, Clock, ArrowLeftRight, Bug, Phone, ShieldCheck, Video, BookOpen, Calculator, Check, ChevronDown, CircuitBoard, Cpu, Database, Disc, Globe, GripVertical, HardDrive, Keyboard, Lightbulb, Link as LinkIcon, Link2, Lock, Network, Pencil, Play, Plus, Printer, RotateCcw, Router, Trash2, UploadCloud, Volume2, Wifi, X } from 'lucide-react';
 import { Dialog, DialogHeader } from '../../components/portal/PortalUI';
 import { ACTIVITY_TAGS, cleanHtml, isActivity, kindOf } from './guideLogic';
 import { applyOverrides, collectTexts, loadDemos, watchOverrides } from './activityText';
@@ -397,6 +397,98 @@ function QuickCheck({ b, path }) {
   );
 }
 
+// ---------- practical guidance layout ----------
+
+/** Title strip of a task: "WORD · CLASS GUIDE", its number, the brief, the time and the topics it practises. */
+function PTask({ b, path }) {
+  const { editing, set, remove } = useGuide();
+  const list = [...path, 'tags'];
+  const tags = b.tags || [];
+  return (
+    <header className="sg-ptask">
+      <T as="div" className="sg-pt-k" v={b.kicker} path={[...path, 'kicker']} ph="WORD · CLASS GUIDE" />
+      <div className="sg-pt-main">
+        <T as="span" className="sg-pt-no" v={b.no} path={[...path, 'no']} ph="1" />
+        <div>
+          <T as="div" className="sg-pt-label" v={b.label} path={[...path, 'label']} ph="Class Guide" />
+          <T as="p" className="sg-pt-brief" v={b.brief} path={[...path, 'brief']} ph="What the task asks you to do" />
+        </div>
+      </div>
+      <div className="sg-pt-meta">
+        <span className="sg-pt-time"><Icon as={Clock} />
+          {editing
+            ? <><input type="number" min="0" className="sg-pt-min" aria-label="Minutes" value={b.minutes ?? ''} onChange={(e) => set([...path, 'minutes'], Number(e.target.value) || 0, `min${path.join('.')}`)} /> min</>
+            : <>{b.minutes >= 60 && b.minutes % 60 === 0 ? `${b.minutes / 60} h` : `${b.minutes} min`}</>}
+        </span>
+        <ul className="sg-chips sg-chips-sm">
+          {tags.map((t, i) => (
+            <li key={i}><T v={t} path={[...list, i]} ph="Topic" />
+              {editing && <button type="button" className="sg-chip-x" aria-label="Remove" onClick={() => remove([...list], i)}><Icon as={X} /></button>}
+            </li>
+          ))}
+        </ul>
+        <AddItem list={list} at={tags.length} make={() => 'New topic'} label="topic" />
+      </div>
+    </header>
+  );
+}
+
+function PTip({ b, path }) {
+  return (
+    <div className="sg-note sg-tip sg-ptip">
+      <span className="sg-note-ic"><Icon as={Lightbulb} /></span>
+      <div>
+        <div className="sg-note-k">Pro tip</div>
+        <T as="p" v={b.h} path={[...path, 'h']} ph="Tip" />
+      </div>
+    </div>
+  );
+}
+
+/** The numbered steps. Each step can carry a "take a screenshot" box for the evidence document. */
+function PSteps({ b, path }) {
+  const { editing } = useGuide();
+  const list = [...path, 'items'];
+  const start = Number(b.start) || 1;
+  return (
+    <>
+      <ol className="sg-psteps" start={start}>
+        {b.items.map((s, i) => (
+          <li key={i} className="sg-li sg-pstep" {...sortAttrs(list, i)}>
+            <span className="sg-pstep-n">{start + i}</span>
+            <div className="sg-pstep-b">
+              <T as="p" className="sg-pstep-t" v={s[0]} path={[...list, i, 0]} ph="Step" />
+              {(s[1] || editing) && (
+                <div className="sg-evid"><Icon as={Camera} /><T as="span" v={s[1]} path={[...list, i, 1]} ph="Evidence to screenshot (leave empty if none)" /></div>
+              )}
+            </div>
+            <ItemBar list={list} i={i} />
+          </li>
+        ))}
+      </ol>
+      <AddItem list={list} at={b.items.length} make={() => ['New step', '']} label="step" />
+    </>
+  );
+}
+
+function PMist({ b, path }) {
+  const list = [...path, 'items'];
+  return (
+    <div className="sg-note sg-mis sg-pmist">
+      <span className="sg-note-ic"><Icon as={AlertTriangle} /></span>
+      <div className="sg-mis-body">
+        <div className="sg-note-k"><T v={b.title} path={[...path, 'title']} ph="Common mistakes" /> <small><T v={b.sub} path={[...path, 'sub']} ph="watch out for these" /></small></div>
+        <ul>
+          {b.items.map((x, i) => (
+            <li key={i} className="sg-li" {...sortAttrs(list, i)}><T v={x} path={[...list, i]} ph="A mistake to avoid" /><ItemBar list={list} i={i} /></li>
+          ))}
+        </ul>
+        <AddItem list={list} at={b.items.length} make={() => 'New mistake'} label="mistake" />
+      </div>
+    </div>
+  );
+}
+
 // ---------- practical activities ----------
 
 /** Mounts one activity element and keeps the teacher's reworded labels applied to it. */
@@ -535,7 +627,7 @@ function ActivityWording({ host, value, onClose, onSave }) {
 
 // ---------- one block, with its editing bar ----------
 
-const VIEWS = { def: Def, flow: Flow, tree: Tree, cards: Cards, parts: Parts, chips: Chips, meter: Meter, table: Table, tabs: Tabs, hint: Hint, mis: Mistake, qc: QuickCheck };
+const VIEWS = { def: Def, flow: Flow, tree: Tree, cards: Cards, parts: Parts, chips: Chips, meter: Meter, table: Table, tabs: Tabs, ptask: PTask, ptip: PTip, psteps: PSteps, pmist: PMist, hint: Hint, mis: Mistake, qc: QuickCheck };
 
 export function BlockView({ b, path, index }) {
   const ctx = useGuide();

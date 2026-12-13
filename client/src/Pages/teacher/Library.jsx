@@ -71,11 +71,12 @@ const TABS = [
     remove: id => api.del(`${API_ENDPOINTS.FLASHCARDS}/${id}`)
   },
   { id: 'guide', label: 'Study guide', icon: NotebookText, add: null },
+  { id: 'practical', label: 'Practical guidance', icon: ClipboardList, add: null },
   { id: 'samples', label: 'Free samples', icon: Gift, add: 'sample' },
   { id: 'site', label: 'Website content', icon: Star, add: null }
 ];
 
-const ASSISTANT_TAB_FEATURE = { videos: 'videos', notes: 'notes', materials: 'materials', pastpapers: 'pastPapers', flashcards: 'flashcards', guide: 'guide' };
+const ASSISTANT_TAB_FEATURE = { videos: 'videos', notes: 'notes', materials: 'materials', pastpapers: 'pastPapers', flashcards: 'flashcards', guide: 'guide', practical: 'guide' };
 
 export default function Library() {
   const { tab } = useParams();
@@ -117,7 +118,7 @@ export default function Library() {
         )}
       />
       <Seg tabs={tabs.map(t => ({ id: t.id, label: t.label, icon: t.icon }))} value={tab} onChange={id => navigate(`${base}/library/${id}`)} label="Library sections" />
-      {tab === 'site' ? <SiteContent /> : tab === 'guide' ? <StudyGuideManager /> : tab === 'samples' ? <SamplesManager /> : <LibraryList key={tab} config={current} />}
+      {tab === 'site' ? <SiteContent /> : tab === 'guide' ? <StudyGuideManager /> : tab === 'practical' ? <StudyGuideManager kind="practical" /> : tab === 'samples' ? <SamplesManager /> : <LibraryList key={tab} config={current} />}
     </>
   );
 }

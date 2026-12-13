@@ -189,6 +189,11 @@ export const BLOCK_KINDS = [
   { t: 'parts', group: 'Notes', label: 'Parts', hint: 'Named parts and what each is', make: () => ({ title: 'Parts', items: [['Part', 'What it is']] }) },
   { t: 'chips', group: 'Notes', label: 'Tags', hint: 'A short list shown as pills', make: () => ({ title: 'Key points', items: ['One', 'Two'] }) },
   { t: 'meter', group: 'Notes', label: 'Scale', hint: 'Bars that rank things', make: () => ({ title: 'Scale', items: [['Item', 50, 'Medium']] }) },
+  // The practical guidance layout, the same as the printed book
+  { t: 'ptask', group: 'Task layout', label: 'Task header', hint: 'Number, brief, time and topics', make: () => ({ kicker: 'WORD · CLASS GUIDE', no: '1', label: 'Class Guide', brief: 'What this task asks you to do.', minutes: 30, tags: ['Topic'] }) },
+  { t: 'ptip', group: 'Task layout', label: 'Pro tip', hint: 'A tip before the steps', make: () => ({ h: 'Write the tip here.' }) },
+  { t: 'psteps', group: 'Task layout', label: 'Numbered steps', hint: 'Steps with optional screenshot evidence', make: () => ({ start: 1, items: [['First step', ''], ['Second step', '']] }) },
+  { t: 'pmist', group: 'Task layout', label: 'Common mistakes', hint: 'Things to watch out for', make: () => ({ title: 'Common mistakes', sub: 'watch out for these on this task', items: ['A mistake to avoid'] }) },
   { t: 'hint', group: 'Exam help', label: 'Exam tip', hint: 'A tip to remember', make: () => ({ h: 'Write the tip here.' }) },
   { t: 'mis', group: 'Exam help', label: 'Common mistake', hint: 'What students write vs the correct answer', make: () => ({ w: '"What students often write."', r: 'The correct answer.' }) },
   { t: 'qc', group: 'Exam help', label: 'Quick check', hint: 'A question with a reveal-answer', make: () => ({ q: 'Question?', a: 'Answer.' }) },

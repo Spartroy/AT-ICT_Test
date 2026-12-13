@@ -59,7 +59,7 @@ export default function StudyGuideReader({ onBack, kind = 'theory' }) {
         <GuideNav chapters={chapters} current={current} onSelect={select} onSection={scrollToSection} groupTitle={info.groupTitle} />
         <main className="sg-paper">
           <GuideCtx.Provider value={READ_ONLY}>
-            <ChapterView key={ch.id} ch={ch} ci={current} />
+            <ChapterView key={ch.id} ch={ch} ci={current} practical={kind === 'practical'} />
           </GuideCtx.Provider>
           <div className="sg-pager">
             {prev ? <button type="button" className="sg-btn" onClick={() => select(current - 1)}><Ic as={ArrowLeft} /><span><small>Previous</small>{chapterTag(prev)} · {plainText(prev.title)}</span></button> : <span />}
