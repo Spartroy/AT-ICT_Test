@@ -45,6 +45,7 @@ main{padding:22px 0 150px}
 .tile:active{transform:scale(.97)}
 .tile[aria-pressed="true"]{border-color:var(--crimson);background:var(--soft);box-shadow:0 0 0 3px rgba(202,19,62,.12)}
 .tile[aria-pressed="true"] .bubble{background:var(--crimson);color:#fff}
+.tile.match{align-items:flex-start}.tile.match b{font-weight:700;color:var(--ink)}.tile .need{color:var(--mute);font-size:12.5px}.tile em.best{font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle}
 .tile.row{flex-direction:row;align-items:center;gap:14px;min-height:72px}
 .tile.row .bubble{flex:none}
 .tile.row div{display:flex;flex-direction:column;gap:2px}
@@ -768,8 +769,8 @@ var DESTI={pub:['pub','Public','Egypt'],pri:['pri','Private','Egypt'],abr:['abr'
 var A={medroute:'auto',name:'',school:'',grade:null,prev:[],prevJ:[],prevN:[],asol:false,goals:[],dest:[],fav:[],weak:[],coreMode:'ecm',core:[],ictFirst:'yes',current:[],pphone:'',alroute:'two_as',hours:2,eng:null,pace:'std',style:[],phone:''};
 var steps=[
 {k:'who',eyebrow:'Welcome',t:'Hi! What is your name?',sub:'And which year are you in?'},
-{k:'dream',eyebrow:'Your dream',t:'What do you want to be?',sub:'Pick all that fit, then where you will study.'},
-{k:'fav',eyebrow:'Your passion',t:'Which subjects do you love?',sub:'Pick up to 5.',key:'fav',max:5},
+{k:'fav',eyebrow:'Start with you',t:'Which subjects do you love?',sub:'Pick up to 5. We will show you the careers that fit.',key:'fav',max:5},
+{k:'dream',eyebrow:'Your matches',t:'Careers that fit you',sub:'',matches:1},
 {k:'prev',eyebrow:'First session',t:'What did you take in %s?',sub:'Subjects you already sat. Skip if none.',key:'prevJ',idx:0,max:8,only:[11],optional:1},
 {k:'prev',eyebrow:'Second session',t:'What did you take in %s?',sub:'Subjects you already sat. Skip if none.',key:'prevN',idx:1,max:8,only:[11],optional:1},
 {k:'cur',eyebrow:'Right now',t:'What are you taking now?',sub:'Pick the subjects you study this year.',key:'current',max:8,only:[10,11]},
@@ -1051,20 +1052,51 @@ function unis(a){
 
 /* ===== ui: render steps (in-place toggles, animated step changes) ===== */
 var busy=false,DIR=1;
+/* ===== career matching from favourite subjects ===== */
+var MATCHED=false;
+function careerScores(){
+  var keys=Object.keys(GOALS).filter(function(k){return k!=='unsure'}),freq={};
+  keys.forEach(function(k){GOALS[k].req.forEach(function(id){freq[id]=(freq[id]||0)+1})});
+  return keys.map(function(k){
+    var g=GOALS[k],sc=0,hit=[];
+    A.fav.forEach(function(id){
+      var inAs=g.as.indexOf(id)>-1,inReq=g.req.indexOf(id)>-1,inFill=g.fill.indexOf(id)>-1;
+      if(!inAs&&!inReq&&!inFill)return;
+      var w=(inAs?3:inReq?1.4:0.5)/Math.sqrt(freq[id]||1);
+      sc+=w;hit.push(id);
+    });
+    return {k:k,sc:sc,hit:hit};
+  }).filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc});
+}
+function matchCard(m,rank){
+  var g=GOALS[m.k],loved=m.hit.slice(0,3).map(sn).join(', ');
+  var need=g.req.filter(function(id){return A.fav.indexOf(id)<0&&['eng','ict'].indexOf(id)<0}).slice(0,4).map(sn);
+  var small='You love <b>'+esc(loved)+'</b>.'+(need.length?'<br><span class="need">Also needs: '+esc(need.join(', '))+'. We build it into your plan.</span>':'');
+  var tag=rank===0?'<em class="best">Best match</em>':'';
+  return tile('data-goal',m.k,m.k,SHORT[m.k]+tag,small,A.goals.indexOf(m.k)>-1,'row match');
+}
+function dreamHtml(){
+  var ms=careerScores().slice(0,3),shown=ms.map(function(m){return m.k}),h='';
+  if(!MATCHED&&!A.goals.length&&ms.length){A.goals=[ms[0].k]}
+  MATCHED=true;
+  if(ms.length)h+='<div class="tiles one">'+ms.map(function(m,i){return matchCard(m,i)}).join('')+'</div>';
+  else h+='<div class="note">Your favourites do not point to one career yet, and that is fine. Pick what interests you below, or choose Not sure yet.</div>';
+  var rest=Object.keys(GOALS).filter(function(k){return shown.indexOf(k)<0});
+  h+='<div class="sec">'+(ms.length?'More careers':'All careers')+'</div><div class="tiles">'+rest.map(function(k){return tile('data-goal',k,k,SHORT[k],'',A.goals.indexOf(k)>-1)}).join('')+'</div>';
+  h+='<div class="sec">Where will you study?</div><div class="seg">'+Object.keys(DESTI).map(function(k){var d=DESTI[k];return tile('data-dest',k,d[0],d[1],d[2],A.dest.indexOf(k)>-1)}).join('')+'</div>';
+  return h;
+}
 function render(){
   var s=steps[cur],h='',V=vis(),pos=V.indexOf(cur);
   document.querySelector('.prog i').style.width=((pos+1)/V.length*100)+'%';
   $('steptxt').textContent=(pos+1)+'/'+V.length;
-  h+='<div class="step'+(DIR<0?' back':'')+'"><div class="eyebrow">'+s.eyebrow+'</div><h1 class="q">'+(s.k==='prev'?s.t.replace('%s',sessLbl(s.idx)):s.t)+'</h1>'+(s.sub?'<p class="sub">'+s.sub+'</p>':'');
+  h+='<div class="step'+(DIR<0?' back':'')+'"><div class="eyebrow">'+s.eyebrow+'</div><h1 class="q">'+(s.k==='prev'?s.t.replace('%s',sessLbl(s.idx)):s.t)+'</h1>'+(s.matches?'<p class="sub">'+(A.grade&&A.grade<=10?'These are paths that fit you today. You can change your mind later. Pick all that interest you.':'Based on what you love. Tick the ones you want, then choose where you will study.')+'</p>':(s.sub?'<p class="sub">'+s.sub+'</p>':''));
   if(s.k==='who'){
     h+='<label class="lbl" for="f-name">First name</label><input id="f-name" class="field" type="text" autocomplete="given-name" autocapitalize="words" maxlength="30" value="'+esc(A.name)+'" placeholder="Youssef">';
     h+='<label class="lbl" for="f-school">School</label><input id="f-school" class="field" type="text" autocomplete="organization" autocapitalize="words" maxlength="60" value="'+esc(A.school)+'" placeholder="Your school name">';
     h+='<div class="sec">Your year</div><div class="tiles three">'+[[9,'Y9','Starting soon'],[10,'Y10','In IGCSE'],[11,'Y11','In IGCSE']].map(function(y){return tile('data-grade',y[0],'',y[1],y[2],A.grade===y[0],'yr')}).join('')+'</div>';
   }
-  if(s.k==='dream'){
-    h+='<div class="tiles">'+Object.keys(GOALS).map(function(k){return tile('data-goal',k,k,SHORT[k],'',A.goals.indexOf(k)>-1)}).join('')+'</div>';
-    h+='<div class="sec">Where will you study?</div><div class="seg">'+Object.keys(DESTI).map(function(k){var d=DESTI[k];return tile('data-dest',k,d[0],d[1],d[2],A.dest.indexOf(k)>-1)}).join('')+'</div>';
-  }
+  if(s.k==='dream')h+=dreamHtml();
   if(s.k==='fav'||s.k==='prev'||s.k==='cur'){
     var list=A[s.key],block=s.k==='fav'?null:others(s.key);
     h+='<div class="countw"><span class="count"><b id="cnt">'+list.length+'</b> of '+s.max+'</span></div>'+groupedChips(s.key,list,s.max,block);

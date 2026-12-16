@@ -73,7 +73,6 @@ function Sections() {
     <div ref={rootRef}>
       <Hero />
       <Method />
-      <Planner />
       <Tutor />
       <Samples />
       {fees && <Fees />}
@@ -95,9 +94,101 @@ function Sections() {
   );
 }
 
+/**
+ * The planner hides behind the hero video: it peeks out with a cloud bubble, the video flips up on a swipe (or a tap on
+ * the bubble), then the planner grows to full screen. phase: idle -> flipping -> full -> (closing) -> idle.
+ */
+function usePlannerDeck() {
+  const [phase, setPhase] = useState('idle');
+  const [drag, setDrag] = useState(0);
+  const [mounted, setMounted] = useState(false);
+  const deckRef = useRef(null);
+  const cardRef = useRef(null);
+  const start = useRef(null);
+  const timers = useRef([]);
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.current.push(t); };
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const rect = () => cardRef.current?.getBoundingClientRect();
+  const setBox = (r) => { const el = cardRef.current; if (el && r) Object.assign(el.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' }); };
+  const clearBox = () => { const el = cardRef.current; if (el) ['top', 'left', 'width', 'height'].forEach(k => { el.style[k] = ''; }); };
+
+  const open = () => {
+    if (phase !== 'idle') return;
+    setMounted(true);
+    setDrag(1);
+    setPhase('flipping');
+    // after the video has flipped away, lift the card out of the page and grow it to fill the screen
+    later(() => {
+      setBox(rect());
+      setPhase('growing');
+      document.body.style.overflow = 'hidden';
+      document.body.classList.add('planner-open');
+      later(() => { void cardRef.current?.offsetWidth; setBox({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }); }, 40);
+      later(() => setPhase('full'), 650);
+    }, 650);
+  };
+  const close = () => {
+    if (phase !== 'full') return;
+    setPhase('shrinking');
+    const slot = deckRef.current?.getBoundingClientRect();
+    setBox(slot ? { top: slot.top, left: slot.left, width: slot.width, height: slot.height } : null);
+    later(() => {
+      clearBox();
+      document.body.style.overflow = '';
+      document.body.classList.remove('planner-open');
+      setPhase('flipping');
+      setDrag(0);
+      later(() => setPhase('idle'), 650);
+    }, 600);
+  };
+  useEffect(() => {
+    if (phase !== 'full') return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  useEffect(() => () => { document.body.style.overflow = ''; document.body.classList.remove('planner-open'); }, []);
+
+  const swipe = {
+    onPointerDown: (e) => { if (phase !== 'idle' || e.target.closest('button, a, iframe')) return; start.current = { y: e.clientY, x: e.clientX, id: e.pointerId }; },
+    onPointerMove: (e) => {
+      if (!start.current || phase !== 'idle') return;
+      const dy = start.current.y - e.clientY;
+      if (dy > 6 && dy > Math.abs(start.current.x - e.clientX)) setDrag(Math.min(1, dy / 220));
+    },
+    onPointerUp: () => { if (!start.current) return; const d = drag; start.current = null; if (d > 0.3) open(); else setDrag(0); },
+    onPointerLeave: (e) => { if (start.current && e.pointerType === 'mouse') { const d = drag; start.current = null; if (d > 0.3) open(); else setDrag(0); } },
+    onPointerCancel: () => { start.current = null; setDrag(0); }
+  };
+  return { phase, drag, mounted, deckRef, cardRef, open, close, swipe };
+}
+
+function PlannerCard({ deck }) {
+  const { phase, mounted, cardRef, open, close } = deck;
+  const live = phase === 'growing' || phase === 'full' || phase === 'shrinking';
+  return (
+    <div className={`deck-card${live ? ' lifted' : ''}`} ref={cardRef}>
+      {mounted ? <iframe title="IGCSE Y10 to Y12 Planner" src="/planner.html" /> : (
+        <button type="button" className="deck-ph" onClick={open} aria-label="Plan your future: open the study planner">
+          <b>Y10 → Y12</b><span>Your personal study plan</span>
+        </button>
+      )}
+      {phase === 'full' && <button type="button" className="deck-x" onClick={close} aria-label="Close the planner">Close</button>}
+      {phase === 'idle' && (
+        <button type="button" className="cloud" onClick={open} aria-label="Plan your future: open the study planner">
+          <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M52 104c-22 0-40-14-40-33 0-15 11-27 27-31 1-19 18-33 38-33 12 0 23 5 30 13 6-5 14-8 22-8 18 0 33 12 36 28 22 1 38 14 38 30 0 20-19 34-44 34z" /><circle cx="42" cy="112" r="6" /><circle cx="24" cy="119" r="3.5" /></svg>
+          <span><em>Plan your</em><b>future</b></span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Hero() {
   const { site } = useSite();
   const [playing, setPlaying] = useState(false);
+  const deck = usePlannerDeck();
   return (
     <section id="top" className="hero dark" aria-labelledby="hero-title">
       <div className="wrap">
@@ -114,7 +205,9 @@ function Hero() {
               {['Scoring A*','Interactive Learning', '24/7 support'].map(t => <span key={t}><SI name="cc" />{t}</span>)}
             </div>
           </div>
-          <div className="vid">
+          <div className={`deck ${deck.phase}`} ref={deck.deckRef}>
+            <PlannerCard deck={deck} />
+          <div className="vid" {...deck.swipe} style={{ '--drag': deck.drag }}>
             {playing ? (
               <iframe
                 className="vid-frame"
@@ -131,6 +224,8 @@ function Hero() {
                 </button>
               </>
             )}
+            {deck.phase === 'idle' && !playing && <span className="swipe-hint" aria-hidden="true">Swipe up</span>}
+          </div>
           </div>
         </div>
         <div className="stats">
@@ -140,36 +235,6 @@ function Hero() {
         </div>
       </div>
       <div className="scroll-cue" aria-hidden="true" />
-    </section>
-  );
-}
-
-/** The Y10-Y12 study planner (public/planner.html): a short questionnaire in, a session-by-session plan out. Loaded on demand. */
-function Planner() {
-  const [open, setOpen] = useState(false);
-  return (
-    <section id="planner" className="sec dark planner" aria-labelledby="planner-title">
-      <div className="wrap planner-g">
-        <div className="rv">
-          <span className="eyebrow">Free planning tool</span>
-          <h2 className="h2" id="planner-title">Your IGCSE ICT plan, <em>Y10 to Y12.</em></h2>
-          <p className="lead">Answer a few quick questions and get a session-by-session plan with a weekly timetable. Save it as a PDF or send it on WhatsApp.</p>
-          <ul className="checks">
-            {['Takes about two minutes', 'Built around your exam date', 'Works great on your phone'].map(t => <li key={t}><SI name="cc" />{t}</li>)}
-          </ul>
-          <div className="ctas">
-            {!open && <button type="button" className="btn btn-p" onClick={() => setOpen(true)}><SI name="play" />Build my plan</button>}
-            <a className="btn btn-o" href="/planner.html" target="_blank" rel="noopener noreferrer">Open full screen</a>
-          </div>
-        </div>
-        <div className="planner-frame rv" style={{ '--d': '.12s' }}>
-          {open ? <iframe title="IGCSE Y10 to Y12 Planner" src="/planner.html" loading="lazy" /> : (
-            <button type="button" className="planner-ph" onClick={() => setOpen(true)} aria-label="Start the planner">
-              <b>Y10 → Y12</b><span>Tap to start your plan</span>
-            </button>
-          )}
-        </div>
-      </div>
     </section>
   );
 }
