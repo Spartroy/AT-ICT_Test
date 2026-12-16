@@ -31,17 +31,43 @@ function containsTokens(student, want) {
 
 const stripArticles = (s) => norm(s).replace(/^(a|an|the)\s+/, '');
 
+// Spelling variants that must count as the same word
+const VARIANTS = { analogue: 'analog', programme: 'program', colour: 'color', centre: 'center', modelling: 'modeling', labelled: 'labeled', ise: 'ise' };
+const canon = (w) => VARIANTS[w] || w.replace(/^(.*)(?:ogue)$/, '$1og').replace(/(\w{3,})isation$/, '$1ization').replace(/(\w{3,})ise$/, '$1ize');
+// Words that only say what kind of thing the answer is ("temperature sensor" / "temperature"), not which one
+const GENERIC = new Set(['sensor', 'device', 'data', 'type', 'system', 'software', 'hardware', 'tool', 'method', 'called', 'known', 'term']);
+const compact = (s) => norm(s).replace(/ /g, '');
+const coreTokens = (s) => { const all = tokens(s).map(canon); const core = all.filter(w => !GENERIC.has(w)); return core.length ? core : all; };
+
+/** Every wording a mark-scheme answer can be given in: with and without "(brackets)", and each "a / b" alternative. */
+function wordings(a) {
+  const out = new Set();
+  String(a || '').split(/\s+\/\s+|\s+or\s+/i).forEach(part => {
+    out.add(part);
+    out.add(part.replace(/\([^)]*\)/g, ' '));
+    out.add(part.replace(/[()]/g, ' '));
+  });
+  return [...out].filter(x => norm(x));
+}
+
 /** A short answer (fill-in, name it) against every accepted wording. */
 function fillMatches(given, answers) {
   const g = stripArticles(given);
   if (!g) return false;
-  const gt = tokens(given);
-  return answers.some(a => {
+  const gt = tokens(given).map(canon);
+  const gc = compact(stripArticles(given)).replace(/ogue/g, 'og');
+  return answers.flatMap(wordings).some(a => {
     const na = stripArticles(a);
     if (!na) return false;
     if (na === g) return true;
-    const at = tokens(a);
-    return at.length > 0 && containsTokens(gt, at) && gt.length <= at.length + 2;
+    // spacing / spelling slips: "tracker ball" = "trackerball", "analog" = "analogue"
+    if (compact(na).replace(/ogue/g, 'og') === gc) return true;
+    const at = tokens(a).map(canon);
+    if (at.length > 0 && containsTokens(gt, at) && gt.length <= at.length + 2) return true;
+    // the key word(s) alone: "Temperature" for "a temperature sensor"
+    const core = coreTokens(a);
+    const gcore = coreTokens(given);
+    return core.length > 0 && gcore.length <= core.length + 1 && containsTokens(gcore, core);
   });
 }
 
@@ -143,7 +169,7 @@ function gradeItem(item, res) {
 }
 
 /** Total of an item grade (written items count their parts' marks). */
-const itemScore = (g) => (g.parts ? roundHalf(g.parts.reduce((n, p) => n + (Number(p.awarded) || 0), 0)) : g.awarded);
+const itemScore = (g) => (typeof g.override === 'number' && Number.isFinite(g.override) ? g.override : g.parts ? roundHalf(g.parts.reduce((n, p) => n + (Number(p.awarded) || 0), 0)) : g.awarded);
 
 function gradeAttempt(items, answers) {
   return items.map(item => ({ uid: item.uid, ...gradeItem(item, (answers || {})[item.uid]) }));

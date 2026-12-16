@@ -441,8 +441,22 @@ const reviewAttempt = async (req, res) => {
     const attempt = await TheoryAttempt.findOne({ _id: req.params.aid, quiz: quiz._id });
     if (!attempt) return bad(res, 'Unknown attempt', 404);
     if (attempt.status === 'in_progress') return bad(res, 'The student is still answering this quiz');
+    // Re-run the automatic marking of the instantly-marked questions (after the marking rules improved); drops manual overrides
+    if (req.body.regrade) {
+      const fresh = gradeAttempt(quiz.items, attempt.answers);
+      attempt.grades = attempt.grades.map((g, i) => (g.parts ? g : { ...fresh[i], final: g.final }));
+    }
     Object.entries(req.body.marks || {}).forEach(([key, value]) => {
       const [gi, pi] = key.split(':').map(Number);
+      // "<item>" alone = the teacher sets the whole question's mark (rows, tick tables, fill-ins ...); null/'' clears it
+      if (Number.isNaN(pi) || key.indexOf(':') < 0) {
+        const g = attempt.grades[gi];
+        const it = quiz.items[gi];
+        if (!g || g.parts || !it) return;
+        if (value === null || value === '') delete g.override;
+        else g.override = clamp(roundHalf(Number(value) || 0), 0, it.marks);
+        return;
+      }
       const part = attempt.grades[gi]?.parts?.[pi];
       if (!part) return;
       part.awarded = clamp(roundHalf(Number(value) || 0), 0, part.max);

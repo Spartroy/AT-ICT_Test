@@ -73,6 +73,7 @@ function Sections() {
     <div ref={rootRef}>
       <Hero />
       <Method />
+      <Planner />
       <Tutor />
       <Samples />
       {fees && <Fees />}
@@ -130,8 +131,6 @@ function Hero() {
                 </button>
               </>
             )}
-            <a className="float a" href="/study-guide.html"><em>NEW FOR STUDENTS</em><b>Complete IGCSE ICT Revision</b><span>Every chapter in one place.</span></a>
-            <a className="float b" href="/ict-mindmap.html"><em>VISUAL REVISION</em><b>ICT Mindmap</b><span>The whole syllabus at a glance.</span></a>
           </div>
         </div>
         <div className="stats">
@@ -141,6 +140,36 @@ function Hero() {
         </div>
       </div>
       <div className="scroll-cue" aria-hidden="true" />
+    </section>
+  );
+}
+
+/** The Y10-Y12 study planner (public/planner.html): a short questionnaire in, a session-by-session plan out. Loaded on demand. */
+function Planner() {
+  const [open, setOpen] = useState(false);
+  return (
+    <section id="planner" className="sec dark planner" aria-labelledby="planner-title">
+      <div className="wrap planner-g">
+        <div className="rv">
+          <span className="eyebrow">Free planning tool</span>
+          <h2 className="h2" id="planner-title">Your IGCSE ICT plan, <em>Y10 to Y12.</em></h2>
+          <p className="lead">Answer a few quick questions and get a session-by-session plan with a weekly timetable. Save it as a PDF or send it on WhatsApp.</p>
+          <ul className="checks">
+            {['Takes about two minutes', 'Built around your exam date', 'Works great on your phone'].map(t => <li key={t}><SI name="cc" />{t}</li>)}
+          </ul>
+          <div className="ctas">
+            {!open && <button type="button" className="btn btn-p" onClick={() => setOpen(true)}><SI name="play" />Build my plan</button>}
+            <a className="btn btn-o" href="/planner.html" target="_blank" rel="noopener noreferrer">Open full screen</a>
+          </div>
+        </div>
+        <div className="planner-frame rv" style={{ '--d': '.12s' }}>
+          {open ? <iframe title="IGCSE Y10 to Y12 Planner" src="/planner.html" loading="lazy" /> : (
+            <button type="button" className="planner-ph" onClick={() => setOpen(true)} aria-label="Start the planner">
+              <b>Y10 → Y12</b><span>Tap to start your plan</span>
+            </button>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

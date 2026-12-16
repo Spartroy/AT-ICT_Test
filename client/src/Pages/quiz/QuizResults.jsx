@@ -308,23 +308,26 @@ function AttemptReview({ quizId, attemptId, onClose }) {
     seeded.current = attempt._id + attempt.score;
     const m = {};
     const n = {};
-    attempt.grades.forEach((g, gi) => (g.parts || []).forEach((p, pi) => { m[`${gi}:${pi}`] = p.awarded; if (p.feedback) n[`${gi}:${pi}`] = p.feedback; }));
+    attempt.grades.forEach((g, gi) => { if (!g.parts) m[`${gi}`] = itemMark(g); (g.parts || []).forEach((p, pi) => { m[`${gi}:${pi}`] = p.awarded; if (p.feedback) n[`${gi}:${pi}`] = p.feedback; }); });
     setMarks(m);
     setNotes(n);
   }, [attempt]);
 
   const live = useMemo(() => {
     if (!attempt) return 0;
-    return attempt.grades.reduce((sum, g, gi) => sum + (g.parts ? g.parts.reduce((s, p, pi) => s + (Number(marks[`${gi}:${pi}`] ?? p.awarded) || 0), 0) : (g.awarded || 0)), 0);
+    return attempt.grades.reduce((sum, g, gi) => sum + (g.parts ? g.parts.reduce((s, p, pi) => s + (Number(marks[`${gi}:${pi}`] ?? p.awarded) || 0), 0) : (Number(marks[`${gi}`] ?? itemMark(g)) || 0)), 0);
   }, [attempt, marks]);
 
-  const send = async (confirm) => {
-    setBusy(confirm ? 'confirm' : 'save');
+  // whole-question marks are only sent when they differ from what the automatic marking gave
+  const changed = (all) => Object.fromEntries(Object.entries(all).filter(([k, v]) => k.includes(':') || Number(v) !== Number(itemMark(attempt.grades[Number(k)] || {}))));
+  const send = async (confirm, regrade = false) => {
+    setBusy(regrade ? 'regrade' : confirm ? 'confirm' : 'save');
     try {
-      await api.put(`${T}/quizzes/${quizId}/attempts/${attemptId}/review`, { marks, comments: notes, confirm });
-      toast(confirm ? 'Marked and released to the student' : 'Marks saved');
+      await api.put(`${T}/quizzes/${quizId}/attempts/${attemptId}/review`, { marks: regrade ? {} : changed(marks), comments: notes, confirm, regrade });
+      toast(regrade ? 'Re-marked automatically' : confirm ? 'Marked and released to the student' : 'Marks saved');
+      if (regrade) seeded.current = null;
       announceChange('quiz');
-      if (confirm) onClose(); else data.reload();
+      if (confirm && !regrade) onClose(); else data.reload();
     } catch (err) {
       toast(apiError(err));
     } finally {
@@ -359,6 +362,7 @@ function AttemptReview({ quizId, attemptId, onClose }) {
             <div className="qz-revfoot">
               <div className="qz-total"><b>{Math.round(live * 2) / 2}</b> / {attempt.maxScore}<small>{pct(live, attempt.maxScore)}%</small></div>
               <div>
+                <button type="button" className="btn o" disabled={!!busy} onClick={() => send(false, true)} title="Mark the instant-marked questions again with the latest rules (clears your manual changes to them)">{busy === 'regrade' ? 'Re-marking…' : 'Re-mark automatically'}</button>
                 <button type="button" className="btn o" disabled={!!busy} onClick={askAi}><Ic as={Bot} />{busy === 'ai' ? 'Marking…' : 'Ask AI to re-mark'}</button>
                 <button type="button" className="btn o" disabled={!!busy} onClick={() => send(false)}>{busy === 'save' ? 'Saving…' : 'Save'}</button>
                 <button type="button" className="btn p" disabled={!!busy} onClick={() => send(true)}><Ic as={CheckCircle2} />{attempt.status === 'graded' ? 'Update & release' : 'Confirm & release'}</button>
@@ -387,6 +391,9 @@ function Integrity({ integrity }) {
   );
 }
 
+/** The mark an instantly-marked question currently carries: the teacher's edit, else the automatic mark. */
+const itemMark = (g) => (typeof g.override === 'number' ? g.override : g.awarded || 0);
+
 function ReviewItem({ index, item, grade, answer, marks, setMarks, notes, setNotes }) {
   const written = !!grade?.parts;
   return (
@@ -403,7 +410,11 @@ function ReviewItem({ index, item, grade, answer, marks, setMarks, notes, setNot
             </div>
           ))}
           {grade.note && <small>{grade.note}</small>}
-          <div className="qz-got">{grade.parts ? '' : `${Math.round(((grade.rows || []).filter(r => r.correct).length / Math.max(1, (grade.rows || []).length)) * grade.max * 2) / 2} / ${grade.max}`}</div>
+          <div className="qz-mk">
+            <MarkChips value={marks[`${index}`] ?? ''} max={grade.max} onChange={v => setMarks(m => ({ ...m, [`${index}`]: v }))} label={`Marks for question ${index + 1}`} />
+            <span>out of {grade.max}</span>
+            {grade.override != null && <span className="chip c-pr">Edited by you</span>}
+          </div>
         </div>
       )}
       {written && grade.parts.map((p, pi) => {
