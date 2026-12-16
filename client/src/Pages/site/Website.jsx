@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import { useStories } from '../../context/StoriesContext';
@@ -96,85 +97,114 @@ function Sections() {
 
 /**
  * The planner hides behind the hero video: it peeks out with a cloud bubble, the video flips up on a swipe (or a tap on
- * the bubble), then the planner grows to full screen. phase: idle -> flipping -> full -> (closing) -> idle.
+ * the bubble), then the planner opens full screen. The full-screen layer is always the size of the screen and is only
+ * revealed through a clip-path that grows from the card to the whole viewport, so nothing is re-laid out while animating
+ * (smooth on phones). phase: idle -> flipping -> opening -> open -> closing -> flipping -> idle.
  */
 function usePlannerDeck() {
   const [phase, setPhase] = useState('idle');
-  const [drag, setDrag] = useState(0);
   const [mounted, setMounted] = useState(false);
   const deckRef = useRef(null);
-  const cardRef = useRef(null);
-  const start = useRef(null);
+  const vidRef = useRef(null);
+  const overlayRef = useRef(null);
+  const phaseRef = useRef('idle');
+  const drag = useRef(null);
   const timers = useRef([]);
-  const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.current.push(t); };
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const go = (p) => { phaseRef.current = p; setPhase(p); };
+  const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
+  const flip = (v) => vidRef.current?.style.setProperty('--drag', String(v));
+  const lock = (on) => { document.body.style.overflow = on ? 'hidden' : ''; document.body.classList.toggle('planner-open', on); };
 
-  const rect = () => cardRef.current?.getBoundingClientRect();
-  const setBox = (r) => { const el = cardRef.current; if (el && r) Object.assign(el.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' }); };
-  const clearBox = () => { const el = cardRef.current; if (el) ['top', 'left', 'width', 'height'].forEach(k => { el.style[k] = ''; }); };
+  // the card's rectangle as a clip-path for the full-screen layer
+  const cardClip = () => {
+    const d = deckRef.current?.getBoundingClientRect();
+    const o = overlayRef.current?.getBoundingClientRect();
+    if (!d || !o) return 'inset(50% 50% 50% 50% round 28px)';
+    return `inset(${d.top - o.top}px ${o.right - d.right}px ${o.bottom - d.bottom}px ${d.left - o.left}px round 28px)`;
+  };
+  const clip = (value, animate) => {
+    const el = overlayRef.current;
+    if (!el) return;
+    el.style.transition = animate ? 'clip-path 0.62s cubic-bezier(0.7, 0, 0.2, 1)' : 'none';
+    el.style.clipPath = value;
+    el.style.webkitClipPath = value;
+  };
 
   const open = () => {
-    if (phase !== 'idle') return;
-    setMounted(true);
-    setDrag(1);
-    setPhase('flipping');
-    // after the video has flipped away, lift the card out of the page and grow it to fill the screen
+    if (phaseRef.current !== 'idle') return;
+    setMounted(true);          // starts loading the planner while the video flips away
+    go('flipping');
+    flip(1);
     later(() => {
-      setBox(rect());
-      setPhase('growing');
-      document.body.style.overflow = 'hidden';
-      document.body.classList.add('planner-open');
-      later(() => { void cardRef.current?.offsetWidth; setBox({ top: 0, left: 0, width: window.innerWidth, height: window.innerHeight }); }, 40);
-      later(() => setPhase('full'), 650);
-    }, 650);
+      const el = overlayRef.current;
+      if (!el) return;
+      clip(cardClip(), false);
+      el.classList.add('on');
+      void el.offsetWidth;
+      lock(true);
+      go('opening');
+      clip('inset(0px 0px 0px 0px round 0px)', true);
+      later(() => go('open'), 660);
+    }, 620);
   };
   const close = () => {
-    if (phase !== 'full') return;
-    setPhase('shrinking');
-    const slot = deckRef.current?.getBoundingClientRect();
-    setBox(slot ? { top: slot.top, left: slot.left, width: slot.width, height: slot.height } : null);
+    if (phaseRef.current !== 'open' && phaseRef.current !== 'opening') return;
+    go('closing');
+    clip(cardClip(), true);
     later(() => {
-      clearBox();
-      document.body.style.overflow = '';
-      document.body.classList.remove('planner-open');
-      setPhase('flipping');
-      setDrag(0);
-      later(() => setPhase('idle'), 650);
-    }, 600);
+      overlayRef.current?.classList.remove('on');
+      lock(false);
+      go('flipping');
+      flip(0);
+      later(() => go('idle'), 660);
+    }, 640);
   };
+
   useEffect(() => {
-    if (phase !== 'full') return undefined;
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-  useEffect(() => () => { document.body.style.overflow = ''; document.body.classList.remove('planner-open'); }, []);
+    const t = timers.current;
+    return () => { window.removeEventListener('keydown', onKey); t.forEach(clearTimeout); lock(false); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const swipe = {
-    onPointerDown: (e) => { if (phase !== 'idle' || e.target.closest('button, a, iframe')) return; start.current = { y: e.clientY, x: e.clientX, id: e.pointerId }; },
-    onPointerMove: (e) => {
-      if (!start.current || phase !== 'idle') return;
-      const dy = start.current.y - e.clientY;
-      if (dy > 6 && dy > Math.abs(start.current.x - e.clientX)) setDrag(Math.min(1, dy / 220));
-    },
-    onPointerUp: () => { if (!start.current) return; const d = drag; start.current = null; if (d > 0.3) open(); else setDrag(0); },
-    onPointerLeave: (e) => { if (start.current && e.pointerType === 'mouse') { const d = drag; start.current = null; if (d > 0.3) open(); else setDrag(0); } },
-    onPointerCancel: () => { start.current = null; setDrag(0); }
+  // swipe up on the video: it follows the finger (no React re-render per move), then flips away or springs back
+  const finish = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    vidRef.current?.classList.remove('dragging');
+    if (d.v > 0.3) open(); else flip(0);
   };
-  return { phase, drag, mounted, deckRef, cardRef, open, close, swipe };
+  const swipe = {
+    onPointerDown: (e) => {
+      if (phaseRef.current !== 'idle' || e.target.closest('button, a, iframe')) return;
+      drag.current = { y: e.clientY, x: e.clientX, v: 0 };
+    },
+    onPointerMove: (e) => {
+      const d = drag.current;
+      if (!d || phaseRef.current !== 'idle') return;
+      const dy = d.y - e.clientY;
+      if (dy > 6 && dy > Math.abs(d.x - e.clientX)) {
+        d.v = Math.min(1, dy / 220);
+        vidRef.current?.classList.add('dragging');
+        flip(d.v);
+      }
+    },
+    onPointerUp: finish,
+    onPointerCancel: finish,
+    onPointerLeave: (e) => { if (e.pointerType === 'mouse') finish(); }
+  };
+  return { phase, mounted, deckRef, vidRef, overlayRef, open, close, swipe };
 }
 
+/** The card peeking out behind the video: a tap on it, or on the cloud, opens the planner. */
 function PlannerCard({ deck }) {
-  const { phase, mounted, cardRef, open, close } = deck;
-  const live = phase === 'growing' || phase === 'full' || phase === 'shrinking';
+  const { phase, open } = deck;
   return (
-    <div className={`deck-card${live ? ' lifted' : ''}`} ref={cardRef}>
-      {mounted ? <iframe title="IGCSE Y10 to Y12 Planner" src={`/planner.html?api=${encodeURIComponent(API_ENDPOINTS.BASE_URL)}`} /> : (
-        <button type="button" className="deck-ph" onClick={open} aria-label="Plan your future: open the study planner">
-          <b>Y10 → Y12</b><span>Your personal study plan</span>
-        </button>
-      )}
-      {phase === 'full' && <button type="button" className="deck-x" onClick={close} aria-label="Close the planner">Close</button>}
+    <div className="deck-card">
+      <button type="button" className="deck-ph" onClick={open} aria-label="Plan your future: open the study planner" tabIndex={phase === 'idle' ? 0 : -1}>
+        <b>Y10 → Y12</b><span>Your personal study plan</span>
+      </button>
       {phase === 'idle' && (
         <button type="button" className="cloud" onClick={open} aria-label="Plan your future: open the study planner">
           <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M52 104c-22 0-40-14-40-33 0-15 11-27 27-31 1-19 18-33 38-33 12 0 23 5 30 13 6-5 14-8 22-8 18 0 33 12 36 28 22 1 38 14 38 30 0 20-19 34-44 34z" /><circle cx="42" cy="112" r="6" /><circle cx="24" cy="119" r="3.5" /></svg>
@@ -182,6 +212,19 @@ function PlannerCard({ deck }) {
         </button>
       )}
     </div>
+  );
+}
+
+/** The full-screen layer: always screen-sized, shown through a growing clip-path. */
+function PlannerOverlay({ deck }) {
+  const { mounted, phase, overlayRef, close } = deck;
+  // Rendered on <body>, above the site header and menu button, so nothing can sit on top of Close
+  return createPortal(
+    <div className="deck-full" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Study planner" aria-hidden={phase === 'idle' || phase === 'flipping'}>
+      {mounted && <iframe title="IGCSE Y10 to Y12 Planner" src={`/planner.html?api=${encodeURIComponent(API_ENDPOINTS.BASE_URL)}`} />}
+      <button type="button" className="deck-x" onClick={close} aria-label="Close the planner">Close</button>
+    </div>,
+    document.body
   );
 }
 
@@ -207,7 +250,7 @@ function Hero() {
           </div>
           <div className={`deck ${deck.phase}`} ref={deck.deckRef}>
             <PlannerCard deck={deck} />
-          <div className="vid" {...deck.swipe} style={{ '--drag': deck.drag }}>
+          <div className="vid" ref={deck.vidRef} {...deck.swipe}>
             {playing ? (
               <iframe
                 className="vid-frame"
@@ -228,6 +271,7 @@ function Hero() {
           </div>
           </div>
         </div>
+        <PlannerOverlay deck={deck} />
         <div className="stats">
           {site.heroStats.map(s => (
             <div className="stat" key={s.label}><b><CountUp to={s.n} /><i>{s.suffix}</i></b><span>{s.label}</span></div>
