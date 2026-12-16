@@ -198,7 +198,8 @@ function cleanSettings(s = {}) {
     blockPaste: s.blockPaste !== false,
     pledge: s.pledge !== false,
     passMark: clamp(Math.round(Number(s.passMark) || 50), 0, 100),
-    grading: s.grading === 'manual' ? 'manual' : 'auto'
+    grading: s.grading === 'manual' ? 'manual' : 'auto',
+    showMarkscheme: s.showMarkscheme === true
   };
   if ((out.opensAt && Number.isNaN(out.opensAt.getTime())) || (out.closesAt && Number.isNaN(out.closesAt.getTime()))) return { error: 'Enter valid open and close times' };
   if (out.opensAt && out.closesAt && out.closesAt <= out.opensAt) return { error: 'The quiz must close after it opens' };

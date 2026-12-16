@@ -46,7 +46,7 @@ function Builder({ onClose, quizId }) {
   const [savedId, setSavedId] = useState(quizId);
   const [locked, setLocked] = useState(false);
   const [audience, setAudience] = useState(emptyAudience);
-  const [form, setForm] = useState({ title: '', description: '', mode: 'online', durationMin: 30, opensAt: '', closesAt: '', shuffleQuestions: false, fullscreen: false, warnOnLeave: true, blockPaste: true, pledge: true, passMark: 50, grading: 'manual' });
+  const [form, setForm] = useState({ title: '', description: '', mode: 'online', durationMin: 30, opensAt: '', closesAt: '', shuffleQuestions: false, fullscreen: false, warnOnLeave: true, blockPaste: true, pledge: true, passMark: 50, grading: 'manual', showMarkscheme: false });
   const [durationTouched, setDurationTouched] = useState(false);
   const [titleError, setTitleError] = useState('');
   const bodyRef = useRef(null);
@@ -65,7 +65,7 @@ function Builder({ onClose, quizId }) {
     setForm({
       title: q.title, description: q.description || '', mode: q.mode, durationMin: q.settings.durationMin,
       opensAt: toLocalInput(q.settings.opensAt), closesAt: toLocalInput(q.settings.closesAt), shuffleQuestions: !!q.settings.shuffleQuestions, fullscreen: !!q.settings.fullscreen,
-      warnOnLeave: q.settings.warnOnLeave !== false, blockPaste: q.settings.blockPaste !== false, pledge: q.settings.pledge !== false, passMark: q.settings.passMark ?? 50, grading: q.settings.grading === 'manual' ? 'manual' : 'auto'
+      warnOnLeave: q.settings.warnOnLeave !== false, blockPaste: q.settings.blockPaste !== false, pledge: q.settings.pledge !== false, passMark: q.settings.passMark ?? 50, grading: q.settings.grading === 'manual' ? 'manual' : 'auto', showMarkscheme: q.settings.showMarkscheme === true
     });
     setDurationTouched(true);
     setChapters(new Set(q.scope?.chapters || []));
@@ -158,7 +158,7 @@ function Builder({ onClose, quizId }) {
     mode: form.mode,
     items: items.map(specOf),
     scope: { chapters: [...chapters], topics: [...topics], counts, difficulty },
-    settings: { durationMin: Number(form.durationMin), opensAt: form.opensAt ? new Date(form.opensAt).toISOString() : undefined, closesAt: form.closesAt ? new Date(form.closesAt).toISOString() : undefined, shuffleQuestions: form.shuffleQuestions, fullscreen: form.fullscreen, warnOnLeave: form.warnOnLeave, blockPaste: form.blockPaste, pledge: form.pledge, passMark: Number(form.passMark), grading: form.grading },
+    settings: { durationMin: Number(form.durationMin), opensAt: form.opensAt ? new Date(form.opensAt).toISOString() : undefined, closesAt: form.closesAt ? new Date(form.closesAt).toISOString() : undefined, shuffleQuestions: form.shuffleQuestions, fullscreen: form.fullscreen, warnOnLeave: form.warnOnLeave, blockPaste: form.blockPaste, pledge: form.pledge, passMark: Number(form.passMark), grading: form.grading, showMarkscheme: !!form.showMarkscheme },
     audience: audience.mode === 'groups' ? { mode: 'groups', groups: [...audience.groups] } : audience.mode === 'selected' ? { mode: 'selected', students: [...audience.students] } : { mode: 'all' }
   });
 
@@ -483,6 +483,11 @@ function PublishStep({ form, set, setDurationTouched, audience, setAudience, ite
         <legend>How should it be corrected?</legend>
         <button type="button" className={form.grading === 'manual' ? 'on' : ''} aria-pressed={form.grading === 'manual'} onClick={() => set({ grading: 'manual' })}><b>Manually (recommended while testing)</b><small>Answers are marked in the background but students see nothing until you check and confirm each attempt.</small></button>
         <button type="button" className={form.grading === 'auto' ? 'on' : ''} aria-pressed={form.grading === 'auto'} onClick={() => set({ grading: 'auto' })}><b>Automatically</b><small>Tick, fill and match questions are marked at once. Written answers still wait for you.</small></button>
+      </fieldset>
+      <fieldset className="qz-modes qz-grading">
+        <legend>Show the mark scheme to students with their result?</legend>
+        <button type="button" className={!form.showMarkscheme ? 'on' : ''} aria-pressed={!form.showMarkscheme} onClick={() => set({ showMarkscheme: false })}><b>Hidden</b><small>Students see their marks and the correct answers for tick and fill-in rows, but no model answers or mark-scheme points.</small></button>
+        <button type="button" className={form.showMarkscheme ? 'on' : ''} aria-pressed={!!form.showMarkscheme} onClick={() => set({ showMarkscheme: true })}><b>Shown</b><small>Written answers also show the model answer and which mark-scheme points were hit or missed.</small></button>
       </fieldset>
       <div className="qz-export">
         <button type="button" className="btn o" onClick={() => paper(false)}><Ic as={Printer} />Student paper (PDF)</button>

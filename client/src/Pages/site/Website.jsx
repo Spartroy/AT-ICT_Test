@@ -169,7 +169,7 @@ function PlannerCard({ deck }) {
   const live = phase === 'growing' || phase === 'full' || phase === 'shrinking';
   return (
     <div className={`deck-card${live ? ' lifted' : ''}`} ref={cardRef}>
-      {mounted ? <iframe title="IGCSE Y10 to Y12 Planner" src="/planner.html" /> : (
+      {mounted ? <iframe title="IGCSE Y10 to Y12 Planner" src={`/planner.html?api=${encodeURIComponent(API_ENDPOINTS.BASE_URL)}`} /> : (
         <button type="button" className="deck-ph" onClick={open} aria-label="Plan your future: open the study planner">
           <b>Y10 → Y12</b><span>Your personal study plan</span>
         </button>

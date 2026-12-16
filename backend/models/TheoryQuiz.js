@@ -23,7 +23,9 @@ const schema = new mongoose.Schema({
     pledge: { type: Boolean, default: true },
     passMark: { type: Number, default: 50 },
     // auto = ticks/fills are marked at once and only written answers wait; manual = the teacher confirms every result before students see it
-    grading: { type: String, enum: ['auto', 'manual'], default: 'auto' }
+    grading: { type: String, enum: ['auto', 'manual'], default: 'auto' },
+    // whether students see the mark scheme (model answers, the points they hit and missed) with their result
+    showMarkscheme: { type: Boolean, default: false }
   },
   audience: {
     all: { type: Boolean, default: true },

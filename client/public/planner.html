@@ -45,7 +45,7 @@ main{padding:22px 0 150px}
 .tile:active{transform:scale(.97)}
 .tile[aria-pressed="true"]{border-color:var(--crimson);background:var(--soft);box-shadow:0 0 0 3px rgba(202,19,62,.12)}
 .tile[aria-pressed="true"] .bubble{background:var(--crimson);color:#fff}
-.tile.match{align-items:flex-start}.tile.match b{font-weight:700;color:var(--ink)}.tile .need{color:var(--mute);font-size:12.5px}.tile em.best{font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+details.more{margin-top:6px}details.more>summary{cursor:pointer;color:var(--crimson);font-weight:600;font-size:14px;padding:6px 0}.tile.match{align-items:flex-start}.tile.match b{font-weight:700;color:var(--ink)}.tile .need{color:var(--mute);font-size:12.5px}.tile em.best{font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:var(--ink);border-radius:99px;padding:1px 8px;margin-left:8px;vertical-align:middle}
 .tile.row{flex-direction:row;align-items:center;gap:14px;min-height:72px}
 .tile.row .bubble{flex:none}
 .tile.row div{display:flex;flex-direction:column;gap:2px}
@@ -1192,6 +1192,7 @@ $('next').addEventListener('click',function(){
 function showResult(){
   if(A.grade===9)A.current=[];
   PLAN=makePlan(A);
+  saveLead('plan_shown');
   FOCUS=0;for(var i=0;i<PLAN.S.length;i++){if(!PLAN.S[i].past&&(PLAN.S[i].ol.length||PLAN.S[i].as.length)){FOCUS=i;break}}
   TAB='plan';
   var st=$('stage').firstChild;if(st)st.classList.add('outL');
@@ -1282,11 +1283,14 @@ function weekHTML(){
   return h;
 }
 function infoHTML(){
-  var u=unis(A),T={pub:'Public universities',pri:'Private universities',abr:'Abroad'},order=['pub','pri','abr'];
-  if(A.dest.length)order.sort(function(a,b){return (A.dest.indexOf(b)>-1?1:0)-(A.dest.indexOf(a)>-1?1:0)});
+  var u=unis(A),T={pub:'Public universities',pri:'Private universities',abr:'Abroad'},order=A.dest.length?['pub','pri','abr'].filter(function(k){return A.dest.indexOf(k)>-1}):['pub','pri','abr'];
+  var first=function(t){var m=String(t).match(/^.*?[.!?](?=\s|$)/);return m?m[0]:t};
+  var item=function(x,full){return '<p><b>'+x[0]+'.</b> '+(full?x[1]:first(x[1]))+'</p>'};
   var h='';
   order.forEach(function(k,i){
-    h+='<details class="u"'+(i===0?' open':'')+'><summary>'+T[k]+ico('arrow',18)+'</summary><div class="in">'+u[k].map(function(x){return '<p><b>'+x[0]+'.</b> '+x[1]+'</p>'}).join('')+'</div></details>';
+    var list=u[k],top=list.slice(0,3),more=list.slice(3);
+    h+='<details class="u"'+(i===0?' open':'')+'><summary>'+T[k]+ico('arrow',18)+'</summary><div class="in">'+top.map(function(x){return item(x,0)}).join('')
+      +(more.length?'<details class="more"><summary>More rules</summary>'+list.map(function(x){return item(x,1)}).join('')+'</details>':'')+'</div></details>';
   });
   h+='<p style="font-size:13px;color:var(--mute);margin-top:12px">Rules change every year. Confirm with the university before you lock your subjects.</p>';
   return h;
@@ -1386,6 +1390,15 @@ function buildPDF(){
   footer();
   return d;
 }
+/* ===== lead capture: the student + parent numbers go to the teacher portal ===== */
+var API=(function(){var q=new URLSearchParams(location.search).get('api');if(q)return q.replace(/\/$/,'');return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://localhost:5000':''})();
+function saveLead(action){
+  if(!API||!A.name||!okPhone(A.phone)||!okPhone(A.pphone))return;
+  try{
+    var body={name:A.name,school:A.school,year:A.grade,studentPhone:A.phone,parentPhone:A.pphone,careers:A.goals.map(function(k){return SHORT[k]}),destinations:A.dest.map(function(k){return DESTI[k][1]}),favourites:A.fav.map(sn),hoursPerDay:A.hours,summary:PLAN?planText():'',action:action};
+    fetch(API+'/api/settings/samples/planner-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(function(){});
+  }catch(e){}
+}
 function planText(){
   var t='My IGCSE plan (AT-ICT Planner)\nName: '+titled()+'\nGoal: '+careerNames()+' | '+destNames()+'\nYear: Y'+A.grade+' | '+fmtH(A.hours)+' a day\n';
   PLAN.S.forEach(function(s){if(s.past)return;var l=s.ol.map(sn).concat(s.as.map(function(x){return (x.t==='AL'?'A Level ':x.t+' ')+sn(x.id)}));t+='\n'+MON[s.m]+' '+s.y+': '+(l.length?l.join(', '):'resits')});
@@ -1396,6 +1409,7 @@ function saveBlob(blob,name){var a=document.createElement('a');a.href=URL.create
 function openWA(num,text){var a=document.createElement('a');a.href='https://wa.me/'+num+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function getPlan(){
   var b=$('getpdf');
+  saveLead('pdf_sent');
   if(!window.jspdf){toast('PDF tool did not load. Please try again.');return}
   var d;try{d=buildPDF()}catch(e){toast('Could not make the PDF.');return}
   var blob=d.output('blob'),fname='IGCSE-plan-'+pdfName().replace(/\s+/g,'-')+'.pdf',file=null;
@@ -1416,6 +1430,7 @@ function getPlan(){
   }).catch(function(){viaShare()});
 }
 function sendAhmad(){
+  saveLead('sent_to_ahmad');
   var t=planText()+'\nSchool: '+A.school+'\nStudent WhatsApp: '+A.phone+'\nParent WhatsApp: '+A.pphone+'\n\nI would like to start with AT-ICT';
   openWA('201274584000',t);
 }

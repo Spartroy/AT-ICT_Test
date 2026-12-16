@@ -106,10 +106,10 @@ function Item({ n, it }) {
             <div key={i} className="qz-wpart">
               {p.label && <p className="qz-wq"><b>({p.label})</b> {p.text}</p>}
               <div className="qz-ans">{p.answer || <em>No answer</em>}</div>
-              <div className="qz-pts">{(p.matched || []).map(m => <span key={m} className="hit"><Check size={11} />{m}</span>)}{(p.missed || []).map(m => <span key={m} className="miss">{m}</span>)}</div>
+              {(p.matched || p.missed) && <div className="qz-pts">{(p.matched || []).map(m => <span key={m} className="hit"><Check size={11} />{m}</span>)}{(p.missed || []).map(m => <span key={m} className="miss">{m}</span>)}</div>}
               <p className="qz-score">{p.awarded} / {p.max} marks</p>
               {p.feedback && <p className="qz-fb-note">Teacher: {p.feedback}</p>}
-              <details><summary>Model answer</summary><div className="qz-model"><small>Model answer</small>{String(p.model || '').split('\n').map((l, k) => <p key={k}>{l}</p>)}</div></details>
+              {p.model && <details><summary>Model answer</summary><div className="qz-model"><small>Model answer</small>{String(p.model || '').split('\n').map((l, k) => <p key={k}>{l}</p>)}</div></details>}
             </div>
           ))}
         </div>

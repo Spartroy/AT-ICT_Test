@@ -98,10 +98,11 @@ function resultForStudent(quiz, attempt) {
     const base = { uid: it.uid, type: it.type, category: it.category, topic: it.topic, lead: it.lead, marks: it.marks, pending: !open };
     if (!open) return { ...base, awaiting: true, answer: attempt.answers?.[it.uid] ?? null };
     const out = { ...base, awarded: itemScore(g), max: g.max, rows: g.rows, note: g.note };
-    if (g.parts) out.parts = g.parts.map(p => ({ label: p.label, text: p.text, answer: p.answer, awarded: p.awarded, max: p.max, matched: p.matched, missed: p.missed, feedback: p.feedback, model: p.model }));
+    const showScheme = quiz.settings?.showMarkscheme === true;
+    if (g.parts) out.parts = g.parts.map(p => ({ label: p.label, text: p.text, answer: p.answer, awarded: p.awarded, max: p.max, feedback: p.feedback, ...(showScheme ? { matched: p.matched, missed: p.missed, model: p.model } : {}) }));
     if (it.type === 'tf' || it.type === 'tick' || it.type === 'fill' || it.type === 'match' || it.type === 'pick') {
       out.statements = (it.items || []).map(r => r.text);
-      out.explanation = it.model;
+      if (showScheme) out.explanation = it.model;
     }
     return out;
   });
