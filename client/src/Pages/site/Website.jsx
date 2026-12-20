@@ -96,28 +96,36 @@ function Sections() {
 }
 
 /**
- * The planner hides behind the hero video: it peeks out with a cloud bubble, the video flips up on a swipe (or a tap on
- * the bubble), then the planner opens full screen. The full-screen layer is always the size of the screen and is only
- * revealed through a clip-path that grows from the card to the whole viewport, so nothing is re-laid out while animating
- * (smooth on phones). phase: idle -> flipping -> opening -> open -> closing -> flipping -> idle.
+ * The hero card is a two-sided flip card: the intro video on the front, the study planner on the back. It flips on a
+ * horizontal swipe, a tap on the tabs below it, or by itself now and then as a hint. "Build my plan" on the back opens
+ * the planner full screen: a screen-sized layer on <body> revealed by a clip-path that grows from the card (nothing is
+ * re-laid out while it animates, so it stays smooth on phones). phase: idle -> opening -> open -> closing -> idle.
  */
 function usePlannerDeck() {
   const [phase, setPhase] = useState('idle');
+  const [side, setSide] = useState('front');
   const [mounted, setMounted] = useState(false);
-  const deckRef = useRef(null);
-  const vidRef = useRef(null);
+  const flipRef = useRef(null);
   const overlayRef = useRef(null);
   const phaseRef = useRef('idle');
+  const sideRef = useRef('front');
   const drag = useRef(null);
   const timers = useRef([]);
+  const reduced = useReducedMotion();
   const go = (p) => { phaseRef.current = p; setPhase(p); };
   const later = (fn, ms) => { timers.current.push(setTimeout(fn, ms)); };
-  const flip = (v) => vidRef.current?.style.setProperty('--drag', String(v));
   const lock = (on) => { document.body.style.overflow = on ? 'hidden' : ''; document.body.classList.toggle('planner-open', on); };
+  const setAngle = (deg) => flipRef.current?.style.setProperty('--ry', `${deg}deg`);
 
-  // the card's rectangle as a clip-path for the full-screen layer
+  const showSide = (next) => {
+    sideRef.current = next;
+    setSide(next);
+    setAngle(next === 'back' ? 180 : 0);
+    if (next === 'back') setMounted(true); // start loading the planner behind the scenes
+  };
+
   const cardClip = () => {
-    const d = deckRef.current?.getBoundingClientRect();
+    const d = flipRef.current?.getBoundingClientRect();
     const o = overlayRef.current?.getBoundingClientRect();
     if (!d || !o) return 'inset(50% 50% 50% 50% round 28px)';
     return `inset(${d.top - o.top}px ${o.right - d.right}px ${o.bottom - d.bottom}px ${d.left - o.left}px round 28px)`;
@@ -132,20 +140,16 @@ function usePlannerDeck() {
 
   const open = () => {
     if (phaseRef.current !== 'idle') return;
-    setMounted(true);          // starts loading the planner while the video flips away
-    go('flipping');
-    flip(1);
-    later(() => {
-      const el = overlayRef.current;
-      if (!el) return;
-      clip(cardClip(), false);
-      el.classList.add('on');
-      void el.offsetWidth;
-      lock(true);
-      go('opening');
-      clip('inset(0px 0px 0px 0px round 0px)', true);
-      later(() => go('open'), 660);
-    }, 620);
+    setMounted(true);
+    const el = overlayRef.current;
+    if (!el) return;
+    clip(cardClip(), false);
+    el.classList.add('on');
+    void el.offsetWidth;
+    lock(true);
+    go('opening');
+    clip('inset(0px 0px 0px 0px round 0px)', true);
+    later(() => go('open'), 660);
   };
   const close = () => {
     if (phaseRef.current !== 'open' && phaseRef.current !== 'opening') return;
@@ -154,9 +158,7 @@ function usePlannerDeck() {
     later(() => {
       overlayRef.current?.classList.remove('on');
       lock(false);
-      go('flipping');
-      flip(0);
-      later(() => go('idle'), 660);
+      go('idle');
     }, 640);
   };
 
@@ -167,50 +169,68 @@ function usePlannerDeck() {
     return () => { window.removeEventListener('keydown', onKey); t.forEach(clearTimeout); lock(false); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // swipe up on the video: it follows the finger (no React re-render per move), then flips away or springs back
+  // a little hint: now and then the card tilts toward the planner side, until the visitor has used the card
+  const touched = useRef(false);
+  const [hint, setHint] = useState(false);
+  useEffect(() => {
+    if (reduced) return undefined;
+    const id = setInterval(() => {
+      if (touched.current || phaseRef.current !== 'idle' || sideRef.current !== 'front' || document.hidden) return;
+      setHint(true);
+      setTimeout(() => setHint(false), 1500);
+    }, 7000);
+    return () => clearInterval(id);
+  }, [reduced]);
+
+  const toggle = (next) => { touched.current = true; if (phaseRef.current === 'idle' && next !== sideRef.current) showSide(next); };
+
+  // horizontal swipe: the card follows the finger, then commits to the other side or springs back
   const finish = () => {
     const d = drag.current;
     drag.current = null;
     if (!d) return;
-    vidRef.current?.classList.remove('dragging');
-    if (d.v > 0.3) open(); else flip(0);
+    flipRef.current?.classList.remove('dragging');
+    if (d.moved && Math.abs(d.deg) > 45) showSide(sideRef.current === 'front' ? 'back' : 'front');
+    else setAngle(sideRef.current === 'back' ? 180 : 0);
   };
   const swipe = {
     onPointerDown: (e) => {
       if (phaseRef.current !== 'idle' || e.target.closest('button, a, iframe')) return;
-      drag.current = { y: e.clientY, x: e.clientX, v: 0 };
+      drag.current = { x: e.clientX, y: e.clientY, deg: 0, moved: false, w: e.currentTarget.getBoundingClientRect().width };
     },
     onPointerMove: (e) => {
       const d = drag.current;
-      if (!d || phaseRef.current !== 'idle') return;
-      const dy = d.y - e.clientY;
-      if (dy > 6 && dy > Math.abs(d.x - e.clientX)) {
-        d.v = Math.min(1, dy / 220);
-        vidRef.current?.classList.add('dragging');
-        flip(d.v);
-      }
+      if (!d) return;
+      const dx = e.clientX - d.x;
+      if (!d.moved && (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y))) return;
+      d.moved = true;
+      touched.current = true;
+      flipRef.current?.classList.add('dragging');
+      const base = sideRef.current === 'back' ? 180 : 0;
+      d.deg = Math.max(-180, Math.min(180, (-dx / d.w) * 180));
+      // only towards the other side
+      d.deg = base === 0 ? Math.max(0, d.deg) : Math.min(0, d.deg);
+      setAngle(base + d.deg);
     },
     onPointerUp: finish,
     onPointerCancel: finish,
     onPointerLeave: (e) => { if (e.pointerType === 'mouse') finish(); }
   };
-  return { phase, mounted, deckRef, vidRef, overlayRef, open, close, swipe };
+  return { phase, side, hint, mounted, flipRef, overlayRef, open, close, toggle, swipe };
 }
 
-/** The card peeking out behind the video: a tap on it, or on the cloud, opens the planner. */
-function PlannerCard({ deck }) {
-  const { phase, open } = deck;
+/** The back of the flip card. */
+function PlannerFace({ deck }) {
   return (
-    <div className="deck-card">
-      <button type="button" className="deck-ph" onClick={open} aria-label="Plan your future: open the study planner" tabIndex={phase === 'idle' ? 0 : -1}>
-        <b>Y10 → Y12</b><span>Your personal study plan</span>
-      </button>
-      {phase === 'idle' && (
-        <button type="button" className="cloud" onClick={open} aria-label="Plan your future: open the study planner">
-          <svg viewBox="0 0 220 120" aria-hidden="true"><path d="M52 104c-22 0-40-14-40-33 0-15 11-27 27-31 1-19 18-33 38-33 12 0 23 5 30 13 6-5 14-8 22-8 18 0 33 12 36 28 22 1 38 14 38 30 0 20-19 34-44 34z" /><circle cx="42" cy="112" r="6" /><circle cx="24" cy="119" r="3.5" /></svg>
-          <span><em>Plan your</em><b>future</b></span>
-        </button>
-      )}
+    <div className="face back plan-face" aria-hidden={deck.side !== 'back'}>
+      <span className="eyebrow">Free planning tool</span>
+      <h3>Plan your <span className="hl">future,</span> Y10 to Y12.</h3>
+      <p>Tell us what you love. We match your careers and build a session-by-session plan.</p>
+      <ul className="checks">
+        {['Careers that fit your favourite subjects', 'A weekly timetable you can follow', 'PDF plan and WhatsApp share'].map(t => <li key={t}><SI name="cc" />{t}</li>)}
+      </ul>
+      <button type="button" className="btn btn-p" onClick={deck.open} tabIndex={deck.side === 'back' ? 0 : -1}>Build my plan</button>
+      <small>About 2 minutes. Works on your phone.</small>
     </div>
   );
 }
@@ -220,7 +240,7 @@ function PlannerOverlay({ deck }) {
   const { mounted, phase, overlayRef, close } = deck;
   // Rendered on <body>, above the site header and menu button, so nothing can sit on top of Close
   return createPortal(
-    <div className="deck-full" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Study planner" aria-hidden={phase === 'idle' || phase === 'flipping'}>
+    <div className="deck-full" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Study planner" aria-hidden={phase === 'idle'}>
       {mounted && <iframe title="IGCSE Y10 to Y12 Planner" src={`/planner.html?api=${encodeURIComponent(API_ENDPOINTS.BASE_URL)}`} />}
       <button type="button" className="deck-x" onClick={close} aria-label="Close the planner">Close</button>
     </div>,
@@ -232,6 +252,7 @@ function Hero() {
   const { site } = useSite();
   const [playing, setPlaying] = useState(false);
   const deck = usePlannerDeck();
+  useEffect(() => { if (deck.side === 'back') setPlaying(false); }, [deck.side]);
   return (
     <section id="top" className="hero dark" aria-labelledby="hero-title">
       <div className="wrap">
@@ -248,27 +269,32 @@ function Hero() {
               {['Scoring A*','Interactive Learning', '24/7 support'].map(t => <span key={t}><SI name="cc" />{t}</span>)}
             </div>
           </div>
-          <div className={`deck ${deck.phase}`} ref={deck.deckRef}>
-            <PlannerCard deck={deck} />
-          <div className="vid" ref={deck.vidRef} {...deck.swipe}>
-            {playing ? (
-              <iframe
-                className="vid-frame"
-                title="AT-ICT intro video"
-                src="https://www.instagram.com/reel/DBGr8dvton8/embed"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <>
-                <img className="vid-thumb" src={videoThumbnail} width="467" height="854" loading="lazy" decoding="async" alt="" aria-hidden="true" />
-                <button type="button" className="play" aria-label="Play intro video" onClick={() => setPlaying(true)}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z" /></svg>
-                </button>
-              </>
-            )}
-            {deck.phase === 'idle' && !playing && <span className="swipe-hint" aria-hidden="true">Swipe up</span>}
-          </div>
+          <div className={`deck ${deck.side}${deck.hint ? ' hint' : ''}`}>
+            <div className="flip" ref={deck.flipRef} {...deck.swipe}>
+              <div className="face front vid" aria-hidden={deck.side !== 'front'}>
+                {playing ? (
+                  <iframe
+                    className="vid-frame"
+                    title="AT-ICT intro video"
+                    src="https://www.instagram.com/reel/DBGr8dvton8/embed"
+                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <>
+                    <img className="vid-thumb" src={videoThumbnail} width="467" height="854" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+                    <button type="button" className="play" aria-label="Play intro video" onClick={() => setPlaying(true)}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 13 8-13 8z" /></svg>
+                    </button>
+                  </>
+                )}
+              </div>
+              <PlannerFace deck={deck} />
+            </div>
+            <div className="flip-tabs" role="tablist" aria-label="Show the video or the planner">
+              <button type="button" role="tab" aria-selected={deck.side === 'front'} className={deck.side === 'front' ? 'on' : ''} onClick={() => deck.toggle('front')}>Watch the lesson</button>
+              <button type="button" role="tab" aria-selected={deck.side === 'back'} className={`plan${deck.side === 'back' ? ' on' : ''}`} onClick={() => deck.toggle('back')}>Plan your future</button>
+            </div>
           </div>
         </div>
         <PlannerOverlay deck={deck} />
