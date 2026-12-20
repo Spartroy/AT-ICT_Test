@@ -216,10 +216,8 @@ details.u .in b{color:var(--ink)}
 .seg.two{grid-template-columns:1fr 1fr}
 
 /* ===== AT-ICT site theme: dark surfaces, crimson + gold, Jumper headlines (same tokens as the website) ===== */
-@font-face{font-family:"Jumper";src:url("/fonts/jumper-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Jumper";src:url("/fonts/jumper-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Jumper";src:url("/fonts/Absans-Regular.otf") format("opentype");font-weight:400;font-style:normal;unicode-range:U+0030-0039;font-display:swap}
-@font-face{font-family:"Jumper";src:url("/fonts/Absans-Regular.otf") format("opentype");font-weight:700;font-style:normal;unicode-range:U+0030-0039;font-display:swap}
+@font-face{font-family:"Jumper";src:url("/fonts/jumper-regular.ttf") format("truetype");unicode-range:U+0000-002F,U+003A-FFFF;font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jumper";src:url("/fonts/jumper-bold.ttf") format("truetype");unicode-range:U+0000-002F,U+003A-FFFF;font-weight:700;font-style:normal;font-display:swap}
 :root{--ink:#fff;--paper:#0B0B0C;--card:#141416;--soft:rgba(202,19,62,.16);--line:#2C2C30;--mute:#A3A3AB;--ok:#34D399;--display:"Jumper","Poppins",system-ui,sans-serif}
 body{background:radial-gradient(120% 55% at 50% -10%,rgba(202,19,62,.22),transparent 60%),#0B0B0C;background-attachment:fixed;color:#fff}
 .q,.sh h3,.card h3,.hero h2,.sec,.stat b,.tab,.yr{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
