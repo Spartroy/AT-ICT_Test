@@ -11,7 +11,7 @@ import { clock, startsIn, useFeaturedSession, useLiveActions, useLiveFeed } from
 export default function LiveClassCard({ onNew, onAttendance, scheduleHref }) {
   const { role, now } = useLiveFeed();
   const s = useFeaturedSession();
-  const { busy, join, start, end } = useLiveActions();
+  const { busy, join, open, start, end } = useLiveActions();
   const teacher = role === 'teacher';
   if (!teacher && !s) return null;
   const live = s?.status === 'live';
@@ -41,7 +41,7 @@ export default function LiveClassCard({ onNew, onAttendance, scheduleHref }) {
           s ? (
             live ? (
               <>
-                <button type="button" className="btn p" onClick={() => window.open(s.meetingUrl, '_blank', 'noopener,noreferrer')}><Ic as={ExternalLink} />Open meeting</button>
+                <button type="button" className="btn p" disabled={busy} onClick={() => open(s)}><Ic as={ExternalLink} />{s.delivery === 'embedded' ? 'Open class' : 'Open meeting'}</button>
                 <button type="button" className="btn o" onClick={() => onAttendance?.(s)}><Ic as={ClipboardCheck} />Attendance</button>
                 <button type="button" className="btn o" disabled={busy} onClick={() => end(s)}><Ic as={Square} />End</button>
               </>

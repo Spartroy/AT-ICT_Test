@@ -7,6 +7,8 @@ const studentRouter = express.Router();
 studentRouter.use(protect, studentOnly);
 studentRouter.get('/current', live.current);
 studentRouter.post('/:id/join', live.join);
+studentRouter.post('/:id/heartbeat', live.heartbeat);
+studentRouter.post('/:id/events', live.logEvents);
 
 const teacherRouter = express.Router();
 teacherRouter.use(protect, teacherOnly);
@@ -17,5 +19,7 @@ teacherRouter.post('/:id/start', live.start);
 teacherRouter.post('/:id/end', live.end);
 teacherRouter.delete('/:id', live.remove);
 teacherRouter.get('/:id/attendance', live.attendance);
+teacherRouter.get('/:id/embed', live.teacherEmbed);
+teacherRouter.get('/:id/focus', live.focusBoard);
 
 module.exports = { studentRouter, teacherRouter };

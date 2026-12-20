@@ -9,6 +9,8 @@ import { WEEK, shortTime, toMinutes } from '../../student/scheduleUtils';
 import { ChoiceRow, FormDialog, Fld, announceChange, apiError, toLocalInput } from './form';
 import { GroupChoice } from './AudiencePicker';
 import useGroups from '../../../hooks/useGroups';
+import { FocusList } from '../../../components/portal/LiveMonitor';
+import { fmtAway } from '../../../components/portal/liveFocus';
 
 const TYPES = ['theory', 'practical', 'revision', 'quiz'].map(t => ({ value: t, label: t[0].toUpperCase() + t.slice(1) }));
 
@@ -33,7 +35,12 @@ const LINK_MODES = [
   { value: 'manual', label: 'Paste a link' }
 ];
 
-const blank = (linkMode = 'manual') => ({ title: '', topic: '', type: 'theory', notes: '', meetingUrl: '', linkMode, groups: new Set(), when: 'now', startsAt: '', durationMin: 90, slotKey: '', onlyAssigned: true });
+const DELIVERY = [
+  { value: 'external', label: 'Zoom / Meet link (new tab)' },
+  { value: 'embedded', label: 'Inside the website (focus monitored)' }
+];
+
+const blank = (linkMode = 'manual') => ({ delivery: 'external', title: '', topic: '', type: 'theory', notes: '', meetingUrl: '', linkMode, groups: new Set(), when: 'now', startsAt: '', durationMin: 90, slotKey: '', onlyAssigned: true });
 
 /** Start a class now or schedule one; optionally tie it to a slot of the weekly timetable. */
 const slotKey = (scheduleId, day, startTime, endTime, topic) => [scheduleId, day, startTime, endTime || '', topic || ''].join('|');
@@ -64,7 +71,7 @@ export function LiveSessionModal({ open, onClose, session, slot }) {
     }
     if (!session) { setF(blank(live.mode)); return; }
     setF({
-      title: session.title, topic: session.topic || '', type: session.type, notes: session.notes || '', meetingUrl: session.meetingUrl || '', linkMode: 'manual', groups: new Set(session.groups || []),
+      delivery: session.delivery || 'external', title: session.title, topic: session.topic || '', type: session.type, notes: session.notes || '', meetingUrl: session.meetingUrl || '', linkMode: 'manual', groups: new Set(session.groups || []),
       when: 'later', startsAt: toLocalInput(session.startsAt), durationMin: session.durationMin || 90,
       slotKey: '', onlyAssigned: true
     });
@@ -93,12 +100,12 @@ export function LiveSessionModal({ open, onClose, session, slot }) {
   const submit = async () => {
     if (!f.title.trim()) { setError('Give the session a title'); return; }
     if (f.linkMode === 'manual' && !/^https?:\/\//i.test(f.meetingUrl.trim())) { setError('Paste the meeting link (Zoom, Google Meet…) starting with https://'); return; }
-    if (f.linkMode === 'preset' && !presetUrl) { setError('No saved link yet. Add one in Students › Groups, or paste a link instead.'); return; }
+    if (f.delivery === 'external' && f.linkMode === 'preset' && !presetUrl) { setError('No saved link yet. Add one in Students › Groups, or paste a link instead.'); return; }
     if (f.when === 'later' && !f.startsAt) { setError('Pick when the session starts'); return; }
     const chosen = slots.find(s => s.key === f.slotKey) || (f.slotKey ? f.slotObj : null);
     const body = {
       title: f.title.trim(), topic: f.topic.trim(), type: f.type, notes: f.notes.trim(), durationMin: Number(f.durationMin) || 90,
-      linkMode: f.linkMode, groups: [...f.groups], ...(f.linkMode === 'manual' && { meetingUrl: f.meetingUrl.trim() }),
+      delivery: f.delivery, linkMode: f.linkMode, groups: [...f.groups], ...(f.linkMode === 'manual' && { meetingUrl: f.meetingUrl.trim() }),
       startsAt: f.when === 'later' ? new Date(f.startsAt).toISOString() : undefined,
       ...(chosen ? { scheduleId: chosen.scheduleId, day: chosen.day, startTime: chosen.startTime, slotTopic: chosen.topic, onlyAssigned: f.onlyAssigned } : {})
     };
@@ -141,16 +148,20 @@ export function LiveSessionModal({ open, onClose, session, slot }) {
           </div>
         )}
         <div className="lv-wide">
-          <ChoiceRow title="Meeting link" value={f.linkMode} onChange={linkMode => set({ linkMode })} options={LINK_MODES} />
+          <ChoiceRow title="How the class runs" value={f.delivery} onChange={delivery => set({ delivery, ...(delivery === 'embedded' && f.linkMode === 'preset' ? { linkMode: 'auto' } : {}) })} options={DELIVERY} />
+          {f.delivery === 'embedded' && (
+            <p className="sub lv-link">The class opens inside the website on a Jitsi room. Students must stay in full screen: leaving the tab, the window or full screen is recorded as a foul and covers the class until they return. You see who is focused live, and a report afterwards.</p>
+          )}
+          <ChoiceRow title="Meeting link" value={f.linkMode} onChange={linkMode => set({ linkMode })} options={f.delivery === 'embedded' ? LINK_MODES.filter(m => m.value !== 'preset') : LINK_MODES} />
           {f.linkMode === 'manual' && (
-            <Fld label="Link"><input className="inp" type="url" inputMode="url" value={f.meetingUrl} onChange={e => set({ meetingUrl: e.target.value })} placeholder="https://zoom.us/j/… or https://meet.google.com/…" /></Fld>
+            <Fld label="Link"><input className="inp" type="url" inputMode="url" value={f.meetingUrl} onChange={e => set({ meetingUrl: e.target.value })} placeholder={f.delivery === 'embedded' ? 'https://meet.jit.si/your-room' : 'https://zoom.us/j/… or https://meet.google.com/…'} /></Fld>
           )}
           {f.linkMode === 'preset' && (
             presetUrl
               ? <p className="sub lv-link">Students will join: <a href={presetUrl} target="_blank" rel="noreferrer">{presetUrl}</a></p>
               : <p className="fld-err">No saved link yet. Add one in Students › Groups, then it is filled in for every class.</p>
           )}
-          {f.linkMode === 'auto' && <p className="sub lv-link">A fresh private room is made when you save. Open it yourself first so you are the host.</p>}
+          {f.linkMode === 'auto' && <p className="sub lv-link">{f.delivery === 'embedded' ? 'A fresh private room is made when you save. Open it from the Live tab: you join as the teacher.' : 'A fresh private room is made when you save. Open it yourself first so you are the host.'}</p>}
         </div>
         {f.when === 'later' && (
           <>
@@ -168,12 +179,14 @@ export function LiveSessionModal({ open, onClose, session, slot }) {
 export function AttendanceModal({ open, onClose, session }) {
   const url = open && session ? `${API_ENDPOINTS.TEACHER_LIVE}/${session.id}/attendance` : null;
   const att = useApi(url, b => b.data);
+  const inSite = session?.delivery === 'embedded';
+  const foc = useApi(open && session && inSite ? `${API_ENDPOINTS.TEACHER_LIVE}/${session.id}/focus` : null, b => b.data);
   // Refresh while the class is running so the teacher sees people arrive.
   useEffect(() => {
     if (!open || session?.status !== 'live') return undefined;
-    const t = setInterval(att.reload, 15000);
+    const t = setInterval(() => { att.reload(); if (inSite) foc.reload(); }, 15000);
     return () => clearInterval(t);
-  }, [open, session?.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, session?.status, inSite]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const d = att.data;
   const joined = (d?.students || []).filter(s => s.joined);
@@ -196,6 +209,13 @@ export function AttendanceModal({ open, onClose, session }) {
                 <li className="no" key={s.id}><span className="lv-no"><Ic as={X} /></span><div><b>{s.name}</b><small>Did not enter</small></div></li>
               ))}
             </ul>
+          </>
+        )}
+        {inSite && (
+          <>
+            <h4 className="lv-h" style={{ marginTop: 18 }}>Class focus{foc.data ? ` · ${foc.data.totalFouls} foul${foc.data.totalFouls === 1 ? '' : 's'}, ${fmtAway((foc.data.students || []).reduce((n, x) => n + x.awayMs, 0))} away in total` : ''}</h4>
+            {foc.loading && !foc.data && <Loading label="Loading activity…" />}
+            {foc.data && <FocusList students={foc.data.students} empty="No activity recorded." />}
           </>
         )}
         <div className="mfoot"><button type="button" className="btn o" onClick={onClose}>Close</button></div>

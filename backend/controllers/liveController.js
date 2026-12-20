@@ -5,6 +5,11 @@ const { notify, studentIds } = require('../services/notifications');
 const groupsSvc = require('../services/groups');
 const groupRules = require('../validators/groups');
 const { awardEffort } = require('../utils/pointsHelper');
+const LiveEvent = require('../models/LiveEvent');
+const LivePresence = require('../models/LivePresence');
+const jitsi = require('../services/jitsi');
+const focus = require('../services/liveFocus');
+const crypto = require('crypto');
 
 const EARLY_MS = 15 * 60 * 1000; // students see a class this long before it starts
 const STALE_LIVE_MS = 10 * 60 * 60 * 1000; // a class left "live" this long is closed automatically
@@ -64,13 +69,20 @@ async function readForm(body, existing) {
   // The link is typed by hand, taken from the saved (group) link, or made fresh for this class.
   let meetingUrl;
   const mode = ['manual', 'preset', 'auto'].includes(body.linkMode) ? body.linkMode : 'manual';
-  if (mode === 'manual') {
+  const delivery = ['external', 'embedded'].includes(body.delivery) ? body.delivery : existing?.delivery || 'external';
+  if (delivery === 'embedded' && mode === 'auto') {
+    // In-site classes run on a Jitsi room we make ourselves
+    meetingUrl = jitsi.roomUrl(groups.length === 1 ? groups[0] : 'ALL', crypto.randomBytes(5).toString('hex'));
+  } else if (mode === 'manual') {
     meetingUrl = cleanUrl(body.meetingUrl ?? existing?.meetingUrl);
     if (!meetingUrl) return { error: 'Paste the meeting link (Zoom, Google Meet…) starting with https://' };
   } else {
     const link = groupRules.resolveLiveLink({ mode, groupCodes: groups, config: await groupsSvc.getConfig() });
     if (link.error) return { error: link.error };
     meetingUrl = link.url;
+  }
+  if (delivery === 'embedded' && !jitsi.parseRoom(meetingUrl)) {
+    return { error: 'Classes inside the website run on a Jitsi room. Choose “New room automatically”, or paste a meet.jit.si link.' };
   }
   const type = TYPES.includes(body.type) ? body.type : existing?.type || 'theory';
   const startsAt = body.startsAt ? new Date(body.startsAt) : existing?.startsAt || new Date();
@@ -83,6 +95,7 @@ async function readForm(body, existing) {
     type,
     notes: String(body.notes ?? existing?.notes ?? '').trim().slice(0, 2000),
     meetingUrl,
+    delivery,
     groups,
     startsAt,
     durationMin
@@ -112,6 +125,7 @@ function shape(session, extra = {}) {
     type: o.type,
     notes: o.notes,
     meetingUrl: o.meetingUrl,
+    delivery: o.delivery || 'external',
     startsAt: o.startsAt,
     durationMin: o.durationMin,
     status: o.status,
@@ -274,6 +288,64 @@ exports.attendance = async (req, res) => {
   }
 };
 
+/** GET /api/teacher/live/:id/embed — the teacher's own way into an in-site class (as moderator). */
+exports.teacherEmbed = async (req, res) => {
+  try {
+    const session = await LiveSession.findById(req.params.id);
+    if (!session) return fail(res, 404, 'Session not found');
+    if (session.delivery !== 'embedded') return fail(res, 400, 'This class opens in its own tab');
+    if (session.status === 'ended') return fail(res, 400, 'This session has already ended');
+    const embed = jitsi.embedFor(session.meetingUrl, req.user, { moderator: true });
+    if (!embed) return fail(res, 400, 'This class has no Jitsi room');
+    if (!`${req.user.firstName || ''}${req.user.lastName || ''}`.trim()) embed.displayName = 'Teacher';
+    return ok(res, { embed });
+  } catch (err) {
+    console.error('Live embed error:', err);
+    return fail(res, 500, 'Could not open the room');
+  }
+};
+
+/**
+ * GET /api/teacher/live/:id/focus — everyone who has been in an in-site class: where they are now,
+ * their fouls and time away, and what happened (newest last). Used for the live panel and the report.
+ */
+exports.focusBoard = async (req, res) => {
+  try {
+    const session = await LiveSession.findById(req.params.id);
+    if (!session) return fail(res, 404, 'Session not found');
+    const [events, presence] = await Promise.all([
+      LiveEvent.find({ session: session._id }).sort({ at: 1 }).lean(),
+      LivePresence.find({ session: session._id }).lean()
+    ]);
+    const ids = new Set([...session.attendance.map(a => String(a.student)), ...events.map(e => String(e.student)), ...presence.map(p => String(p.student))]);
+    const users = await User.find({ _id: { $in: [...ids] } }).select('firstName lastName studentInfo.studentId').lean();
+    const now = Date.now();
+    const live = session.status === 'live';
+    const rows = users.map(u => {
+      const mine = events.filter(e => String(e.student) === String(u._id));
+      const p = presence.find(x => String(x.student) === String(u._id));
+      const { fouls, awayMs } = focus.summarise(mine);
+      return {
+        id: u._id,
+        name: `${u.firstName} ${u.lastName}`,
+        studentId: u.studentInfo?.studentId || '',
+        status: live ? focus.statusOf(p, now) : 'offline',
+        fouls,
+        awayMs,
+        lastSeen: p?.lastSeen || null,
+        events: mine.slice(-60).map(e => ({ type: e.type, at: e.at, durationMs: e.durationMs, detail: e.detail }))
+      };
+    });
+    // Anyone who needs attention first, then by fouls, then by name
+    const rank = { away: 0, windowed: 1, lobby: 2, focused: 3, offline: 4 };
+    rows.sort((a, b) => (rank[a.status] - rank[b.status]) || (b.fouls - a.fouls) || a.name.localeCompare(b.name));
+    return ok(res, { session: shape(session), students: rows, totalFouls: rows.reduce((n, r) => n + r.fouls, 0) });
+  } catch (err) {
+    console.error('Live focus error:', err);
+    return fail(res, 500, 'Could not load the class activity');
+  }
+};
+
 // ---------------------------------------------------------------- student
 
 /** Classes meant for me: nobody picked or me picked, and no group set or my group. */
@@ -342,9 +414,86 @@ exports.join = async (req, res) => {
     await session.save();
     // First time in this class: attendance points (rejoining pays nothing more)
     const points = await awardEffort(req.user._id, 'live', { id: session._id }, `Joined: ${session.title}`);
-    return ok(res, { meetingUrl: session.meetingUrl, points });
+    const delivery = session.delivery || 'external';
+    const embed = delivery === 'embedded' ? jitsi.embedFor(session.meetingUrl, req.user) : null;
+    const fouls = delivery === 'embedded' ? await LiveEvent.countDocuments({ session: session._id, student: req.user._id, type: { $in: focus.FOULS } }) : 0;
+    return ok(res, { meetingUrl: session.meetingUrl, delivery, embed, fouls, points });
   } catch (err) {
     console.error('Live join error:', err);
     return fail(res, 500, 'Could not join the session');
+  }
+};
+
+// ---------------------------------------------------------------- in-site class: focus guard
+
+/** A class this student may be in right now, running inside the website. */
+async function myEmbeddedSession(req) {
+  const session = await LiveSession.findOne({ $and: [{ _id: req.params.id }, await visibleTo(req.user)] });
+  if (!session || session.delivery !== 'embedded') return null;
+  return session;
+}
+
+/**
+ * POST /api/live/:id/heartbeat — "I am here, and this is my screen state". Sent every few seconds while the room is open.
+ * A second tab or device with a different clientId is refused while the first is still alive.
+ */
+exports.heartbeat = async (req, res) => {
+  try {
+    const session = await myEmbeddedSession(req);
+    if (!session) return fail(res, 404, 'Session not found');
+    if (session.status !== 'live') return ok(res, { ended: true, duplicate: false, fouls: 0 });
+    const clientId = String(req.body.clientId || '').slice(0, 64);
+    if (!clientId) return fail(res, 400, 'Missing client id');
+    const state = {
+      inRoom: req.body.inRoom === true,
+      hidden: req.body.hidden === true,
+      focused: req.body.focused !== false,
+      fullscreen: typeof req.body.fullscreen === 'boolean' ? req.body.fullscreen : null
+    };
+    const now = new Date();
+    const filter = { session: session._id, student: req.user._id };
+    // Take the slot if it is free, ours, or its owner has gone quiet; otherwise someone else is already in.
+    const stale = new Date(now.getTime() - focus.ONLINE_MS);
+    let duplicate = false;
+    try {
+      await LivePresence.findOneAndUpdate(
+        { ...filter, $or: [{ clientId }, { lastSeen: { $lt: stale } }] },
+        { $set: { ...state, clientId, lastSeen: now } },
+        { upsert: true }
+      );
+    } catch (err) {
+      if (err.code !== 11000) throw err; // the unique (session, student) row exists and belongs to a live tab
+      duplicate = true;
+    }
+    if (duplicate) {
+      // Record the attempt once a minute, not on every heartbeat
+      const recent = await LiveEvent.exists({ ...filter, type: 'duplicate_tab', at: { $gt: new Date(now.getTime() - 60 * 1000) } });
+      if (!recent) await LiveEvent.create({ ...filter, type: 'duplicate_tab', at: now, detail: 'second tab or device' });
+    }
+    const fouls = await LiveEvent.countDocuments({ ...filter, type: { $in: focus.FOULS } });
+    return ok(res, { ended: false, duplicate, fouls });
+  } catch (err) {
+    console.error('Live heartbeat error:', err);
+    return fail(res, 500, 'Could not update your status');
+  }
+};
+
+/** POST /api/live/:id/events — fouls and meeting changes reported by the student's browser. */
+exports.logEvents = async (req, res) => {
+  try {
+    const session = await myEmbeddedSession(req);
+    if (!session) return fail(res, 404, 'Session not found');
+    if (session.status !== 'live') return ok(res, { saved: 0, fouls: 0 });
+    const events = focus.cleanEvents(req.body.events);
+    const filter = { session: session._id, student: req.user._id };
+    const have = await LiveEvent.countDocuments(filter);
+    const room = Math.max(0, focus.MAX_PER_STUDENT - have);
+    const keep = events.slice(0, room);
+    if (keep.length) await LiveEvent.insertMany(keep.map(e => ({ ...filter, ...e })));
+    const fouls = await LiveEvent.countDocuments({ ...filter, type: { $in: focus.FOULS } });
+    return ok(res, { saved: keep.length, fouls });
+  } catch (err) {
+    console.error('Live events error:', err);
+    return fail(res, 500, 'Could not save the activity');
   }
 };

@@ -9,9 +9,7 @@ import { useLiveActions, useLiveFeed } from '../../components/portal/LiveFeed';
 import { useTeacher } from './TeacherPortal';
 import { announceChange, apiError } from './modals/form';
 
-const openMeeting = (url) => window.open(url, '_blank', 'noopener,noreferrer');
-
-function Row({ s, onStart, onEnd, onEdit, onRemove, onAttendance }) {
+function Row({ s, onStart, onEnd, onEdit, onRemove, onAttendance, onOpen }) {
   const live = s.status === 'live';
   const ended = s.status === 'ended';
   return (
@@ -21,6 +19,7 @@ function Row({ s, onStart, onEnd, onEdit, onRemove, onAttendance }) {
           {live && <span className="lv-pill"><i />Live</span>}
           <b>{s.title}</b>
           <span className={`chip ${typeChip(s.type)}`}>{s.type}</span>
+          {s.delivery === 'embedded' && <span className="chip" title="Runs inside the website, with focus monitoring">In-site</span>}
         </div>
         <small className="sub">
           {fmtDateTime(live ? s.startedAt : s.startsAt)}{s.topic ? ` · ${s.topic}` : ''}
@@ -30,7 +29,7 @@ function Row({ s, onStart, onEnd, onEdit, onRemove, onAttendance }) {
       </div>
       <div className="lact lv-act">
         {s.status === 'scheduled' && <button type="button" className="btn p sm" onClick={() => onStart(s)}><Ic as={Play} />Start</button>}
-        {live && <button type="button" className="btn p sm" onClick={() => openMeeting(s.meetingUrl)}><Ic as={ExternalLink} />Open meeting</button>}
+        {live && <button type="button" className="btn p sm" onClick={() => onOpen(s)}><Ic as={ExternalLink} />{s.delivery === 'embedded' ? 'Open class' : 'Open meeting'}</button>}
         {live && <button type="button" className="btn o sm" onClick={() => onEnd(s)}><Ic as={Square} />End</button>}
         <button type="button" className="btn o sm" onClick={() => onAttendance(s)}><Ic as={ClipboardCheck} />Attendance</button>
         {!ended && <button type="button" className="ib sm" aria-label={`Edit ${s.title}`} onClick={() => onEdit(s)}><Ic as={Pencil} /></button>}
@@ -59,7 +58,7 @@ export default function LiveTab() {
       announceChange('live');
     } catch (err) { toast(apiError(err)); }
   };
-  const rowProps = { onStart: actions.start, onEnd: actions.end, onRemove: remove, onEdit: s => openModal('live', { session: s }), onAttendance: s => openModal('attendance', { session: s }) };
+  const rowProps = { onOpen: actions.open, onStart: actions.start, onEnd: actions.end, onRemove: remove, onEdit: s => openModal('live', { session: s }), onAttendance: s => openModal('attendance', { session: s }) };
 
   return (
     <>

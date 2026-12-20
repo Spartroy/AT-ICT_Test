@@ -7,6 +7,8 @@ const liveSessionSchema = new mongoose.Schema({
   type: { type: String, enum: ['theory', 'practical', 'revision', 'quiz'], default: 'theory' },
   notes: { type: String, trim: true, maxlength: 2000, default: '' }, // what the lesson covers, shown in the popup
   meetingUrl: { type: String, required: true, trim: true, maxlength: 600 },
+  // external = the link opens in a new tab (Zoom, Meet…) · embedded = a Jitsi room inside the website, with focus monitoring
+  delivery: { type: String, enum: ['external', 'embedded'], default: 'external' },
   startsAt: { type: Date, required: true },
   durationMin: { type: Number, min: 10, max: 480, default: 90 },
   status: { type: String, enum: ['scheduled', 'live', 'ended'], default: 'scheduled', index: true },
