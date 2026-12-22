@@ -1,6 +1,7 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, LogOut } from 'lucide-react';
+import { Bell, LogOut, MoreHorizontal } from 'lucide-react';
+import useLiquidPill from '../../hooks/useLiquidPill';
 import { PortalUIProvider } from './PortalUI';
 import ChangePasswordDialog from './ChangePasswordDialog';
 import ThemeToggle from '../ThemeToggle';
@@ -32,44 +33,76 @@ function ProfilePill({ user }) {
   );
 }
 
-/**
- * Nav list with a "tap pill glide": one crimson pill that slides (with a little spring) to whichever item is active,
- * instead of each item flashing its own background. Falls back to the plain per-item highlight until measured.
- */
-function GlideNav({ className, style, label, children }) {
-  const ref = useRef(null);
-  const [ready, setReady] = useState(false);
-  const count = React.Children.count(children);
-  const { pathname } = useLocation();
+const MAX_TABS = 5;
 
-  useLayoutEffect(() => {
-    const nav = ref.current;
-    if (!nav) return undefined;
-    const place = () => {
-      const on = nav.querySelector('a.on');
-      if (!on || !on.offsetWidth) { nav.style.setProperty('--gl-o', '0'); return false; }
-      nav.style.setProperty('--gl-x', `${on.offsetLeft}px`);
-      nav.style.setProperty('--gl-y', `${on.offsetTop}px`);
-      nav.style.setProperty('--gl-w', `${on.offsetWidth}px`);
-      nav.style.setProperty('--gl-h', `${on.offsetHeight}px`);
-      nav.style.setProperty('--gl-o', '1');
-      return true;
-    };
-    const ok = place();
-    // Start gliding only after the first placement so the pill does not fly in from the corner
-    const raf = ok ? requestAnimationFrame(() => setReady(true)) : 0;
-    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(place) : null;
-    if (ro) { ro.observe(nav); nav.querySelectorAll('a').forEach(a => ro.observe(a)); }
-    window.addEventListener('resize', place);
-    if (document.fonts?.ready) document.fonts.ready.then(place);
-    return () => { cancelAnimationFrame(raf); if (ro) ro.disconnect(); window.removeEventListener('resize', place); };
-  }, [pathname, count]);
+/** Sidebar link list with the liquid pill. */
+function SideNav({ label, children }) {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  useLiquidPill(ref, 'a.on', [pathname, React.Children.count(children)]);
+  return <nav ref={ref} aria-label={label}>{children}</nav>;
+}
+
+/**
+ * Mobile bottom bar: floats above the page. With more than five destinations the first four stay as tabs and the rest
+ * move into a "More" sheet (bottom-nav best practice: 3-5 tabs, everything else one tap away).
+ */
+function TabBar({ nav, t }) {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  const [sheet, setSheet] = useState(false);
+  const split = nav.length > MAX_TABS;
+  const tabs = split ? nav.slice(0, MAX_TABS - 1) : nav;
+  const rest = split ? nav.slice(MAX_TABS - 1) : [];
+  const moreOn = rest.some(n => (n.end ? pathname === n.to : pathname === n.to || pathname.startsWith(`${n.to}/`)));
+  const moreBadge = rest.reduce((sum, n) => sum + (Number(n.badge) || 0), 0);
+  const cols = tabs.length + (split ? 1 : 0);
+
+  useLiquidPill(ref, '.on', [pathname, cols, moreOn, sheet]);
+  useEffect(() => { setSheet(false); }, [pathname]);
+  useEffect(() => {
+    if (!sheet) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setSheet(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [sheet]);
 
   return (
-    <nav ref={ref} className={`${className || ""} glide-nav ${ready ? 'glide-ready' : ''}`} style={style} aria-label={label}>
-      <span className="glide" aria-hidden="true" />
-      {children}
-    </nav>
+    <>
+      <nav ref={ref} className="tabbar" aria-label={t('Main (mobile)')} style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
+        {tabs.map(n => (
+          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive && !sheet ? 'on' : '')} data-tour={n.tour}>
+            <n.icon className="i" aria-hidden="true" />
+            <span>{t(n.label)}</span>
+            {!!n.badge && <span className="bd" aria-label={`${n.badge} ${t('new')}`}>{n.badge}</span>}
+          </NavLink>
+        ))}
+        {split && (
+          <button type="button" className={moreOn || sheet ? 'on' : ''} aria-haspopup="dialog" aria-expanded={sheet} onClick={() => setSheet(o => !o)}>
+            <MoreHorizontal className="i" aria-hidden="true" />
+            <span>{t('More')}</span>
+            {moreBadge > 0 && <span className="bd" aria-label={`${moreBadge} ${t('new')}`}>{moreBadge}</span>}
+          </button>
+        )}
+      </nav>
+      {split && sheet && (
+        <div className="more-wrap" role="presentation">
+          <button type="button" className="more-bd" aria-label={t('Close')} tabIndex={-1} onClick={() => setSheet(false)} />
+          <div className="more-sheet" role="dialog" aria-modal="true" aria-label={t('More')}>
+            <span className="more-grab" aria-hidden="true" />
+            <div className="more-grid">
+              {rest.map(n => (
+                <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `more-i ${isActive ? 'on' : ''}`} onClick={() => setSheet(false)}>
+                  <n.icon className="i" aria-hidden="true" />
+                  <span>{t(n.label)}</span>
+                  {!!n.badge && <span className="bd" aria-label={`${n.badge} ${t('new')}`}>{n.badge}</span>}
+                </NavLink>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -97,7 +130,7 @@ export default function PortalShell({ variant, nav, user, tagline, aside, bell, 
           <aside className="side" aria-label={t('Sidebar')}>
             <div className="brand"><LogoTile /></div>
             {tagline && <small className="tp">{t(tagline)}</small>}
-            <GlideNav label={t('Main')}>
+            <SideNav label={t('Main')}>
               {nav.map(n => (
                 <NavLink key={n.to} to={n.to} end={n.end} className={navClass('nv')} data-tour={n.tour}>
                   <n.icon className="i" aria-hidden="true" />
@@ -105,7 +138,7 @@ export default function PortalShell({ variant, nav, user, tagline, aside, bell, 
                   {!!n.badge && <span className="bd" aria-label={`${n.badge} ${t('new')}`}>{n.badge}</span>}
                 </NavLink>
               ))}
-            </GlideNav>
+            </SideNav>
             {aside}
           </aside>
           <div className="main">
@@ -136,15 +169,7 @@ export default function PortalShell({ variant, nav, user, tagline, aside, bell, 
             </main>
           </div>
         </div>
-         <GlideNav className="tabbar" label={t('Main (mobile)')} style={{ gridTemplateColumns: `repeat(${nav.length}, 1fr)` }}>
-          {nav.map(n => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={navClass('')} data-tour={n.tour}>
-              <n.icon className="i" aria-hidden="true" />
-              <span>{t(n.label)}</span>
-              {!!n.badge && <span className="bd" aria-label={`${n.badge} ${t('new')}`}>{n.badge}</span>}
-            </NavLink>
-          ))}
-        </GlideNav>
+        <TabBar nav={nav} t={t} />
       </PortalUIProvider>
     </div>
   );

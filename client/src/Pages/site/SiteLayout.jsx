@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import useLiquidPill from '../../hooks/useLiquidPill';
 import { Link } from 'react-router-dom';
 import {
   Award, CheckCircle2, Play, BookOpen, CalendarDays, Video, BarChart3, FileText, Check, Star, Users, Clock,
@@ -123,6 +124,8 @@ function SiteChrome({ home = false, children }) {
   const [progress, setProgress] = useState(0);
   const [stuck, setStuck] = useState(false);
   const [active, setActive] = useState('top');
+  const linksRef = useRef(null);
+  useLiquidPill(linksRef, 'a.on', [active, home], { line: true });
   const [menu, setMenu] = useState(false);
   const [waTip, setWaTip] = useState(true);
   const burgerRef = useRef(null);
@@ -187,7 +190,7 @@ function SiteChrome({ home = false, children }) {
       <header className={`nav ${stuck ? 'stuck' : ''}`}>
         <div className="nav-in">
           <SectionLink id="top" home={home} className="lg" aria-label="AT-ICT home"><img className="lgi" src={logoFull} alt="Ahmad Tamer — AT-ICT" /></SectionLink>
-          <nav className="links" aria-label="Main">
+          <nav ref={linksRef} className="links" aria-label="Main">
             {NAV_LINKS.map(l => (
               <SectionLink key={l.id} id={l.id} home={home} className={home && active === l.id ? 'on' : ''} aria-current={home && active === l.id ? 'location' : undefined}>{l.label}</SectionLink>
             ))}

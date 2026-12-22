@@ -471,28 +471,23 @@
   .pn-act .ib { width: 44px; height: 44px; margin: 0; }
 }
 
-/* ---- Tap pill glide: one pill slides to the active item (sidebar + mobile tab bar) ---- */
-.atp .glide-nav { position: relative; }
-.atp .glide-nav > a { position: relative; z-index: 1; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.atp .glide {
-  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
-  width: var(--gl-w, 0); height: var(--gl-h, 0);
-  transform: translate(var(--gl-x, 0), var(--gl-y, 0));
-  opacity: var(--gl-o, 0);
-  border-radius: 14px; background: var(--cr);
-  box-shadow: 0 12px 30px -10px rgba(202, 19, 62, 0.7);
+/* ---- Mobile "More" sheet (teacher and assistant bottom bar) ---- */
+.atp .more-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; }
+.atp .more-bd { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px); animation: more-fade 0.25s ease both; cursor: default; }
+.atp .more-sheet {
+  position: relative; width: 100%; padding: 10px 16px calc(96px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0;
+  background: var(--s1); border: 1px solid var(--bd2); border-bottom: 0;
+  animation: more-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.atp .tabbar .glide { border-radius: 16px; box-shadow: 0 8px 20px -8px rgba(202, 19, 62, 0.7); }
-html[data-theme="light"] .atp .glide { box-shadow: 0 12px 30px -10px rgba(202, 19, 62, 0.45); }
-.atp .glide-ready .glide {
-  transition: transform 0.5s cubic-bezier(0.34, 1.45, 0.5, 1), width 0.5s cubic-bezier(0.34, 1.45, 0.5, 1), height 0.5s cubic-bezier(0.34, 1.45, 0.5, 1), opacity 0.2s;
-}
-/* the pill carries the colour, so the active item itself goes transparent */
-.atp .glide-ready .nv.on, .atp .glide-nav.glide-ready a.on { background: transparent !important; box-shadow: none !important; }
-.atp .glide-nav > a { transition: color 0.3s ease, background-color 0.25s, transform 0.18s ease; }
-.atp .glide-nav > a:active { transform: scale(0.95); }
-.atp .glide-nav > a .i, .atp .glide-nav > a svg { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.atp .glide-nav > a.on .i, .atp .glide-nav > a.on svg { transform: scale(1.12); }
-@media (prefers-reduced-motion: reduce) {
-  .atp .glide-ready .glide, .atp .glide-nav > a, .atp .glide-nav > a svg { transition: none; }
-}
+.atp .more-grab { display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--bd2); margin: 4px auto 16px; }
+.atp .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.atp .more-i { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 8px; border-radius: 18px; background: var(--s2); border: 1px solid var(--bd); color: var(--tx); font-weight: 600; font-size: 0.82rem; text-decoration: none; transition: transform 0.18s, border-color 0.2s; }
+.atp .more-i svg { width: 24px; height: 24px; color: var(--mu); }
+.atp .more-i:active { transform: scale(0.95); }
+.atp .more-i.on { border-color: var(--cr); } .atp .more-i.on svg { color: var(--cr); }
+.atp .more-i .bd { position: absolute; top: 8px; right: 10px; background: var(--cr); color: var(--white); font-size: 0.64rem; min-width: 18px; height: 18px; border-radius: 99px; display: grid; place-items: center; font-weight: 700; padding: 0 5px; }
+@keyframes more-up { from { transform: translateY(100%); } }
+@keyframes more-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .atp .more-sheet, .atp .more-bd { animation: none; } }
+@media (min-width: 901px) { .atp .more-wrap { display: none; } }
+.atp .tabbar { z-index: 70; }

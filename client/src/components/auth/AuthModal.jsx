@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import useLiquidPill from '../../hooks/useLiquidPill';
 import { Hourglass, X } from 'lucide-react';
 import Modal from '../ui/Modal';
 import Button from '../ui/Button';
@@ -22,6 +23,8 @@ export default function AuthModal({ open, tab = 'in', onTabChange, onClose, sign
   const [popup, setPopup] = useState(false);
   const cardRef = useRef(null);
   const tabRefs = useRef({});
+  const tabsRowRef = useRef(null);
+  useLiquidPill(tabsRowRef, '.is-on', [active]);
 
   useEffect(() => { setActive(tab); }, [tab]);
 
@@ -72,7 +75,7 @@ export default function AuthModal({ open, tab = 'in', onTabChange, onClose, sign
 
         {!registered && (
           <>
-            <div className="auth-tabs" role="tablist" aria-label="Account">
+            <div ref={tabsRowRef} className="auth-tabs" role="tablist" aria-label="Account">
               {TABS.map(t => (
                 <button
                   key={t.id}

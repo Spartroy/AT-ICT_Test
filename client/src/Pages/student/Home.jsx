@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
+import useLiquidPill from '../../hooks/useLiquidPill';
 import { Link } from 'react-router-dom';
 import { ClipboardCheck, GraduationCap, Trophy, Clock, Inbox as InboxIcon, CalendarDays, Megaphone, RefreshCw, Video, Crown, ChevronUp, ChevronDown, Minus, Star } from 'lucide-react';
 import { useStudent } from './StudentPortal';
@@ -46,6 +47,8 @@ function Standings({ rows, loading, meId, empty }) {
 export default function Home() {
   const { base, me, stats, student, group, openPointsGuide } = useStudent();
   const [view, setView] = useState('session');
+  const viewTabsRef = useRef(null);
+  useLiquidPill(viewTabsRef, '[aria-selected="true"]', [view]);
   const standings = useApi(`${API_ENDPOINTS.LEADERBOARD.BASE}?view=${view}`, b => b.data?.leaderboard || []);
   const assignments = useApi(API_ENDPOINTS.STUDENT.ASSIGNMENTS, b => b.data?.assignments || []);
   const schedule = useApi(API_ENDPOINTS.STUDENT.SCHEDULE, b => b.data || {});
@@ -156,7 +159,7 @@ export default function Home() {
         </div>
         <div className="card">
           <h3><Ic as={Trophy} />Leaderboard<button type="button" className="lk" onClick={openPointsGuide}>How points work</button><button type="button" className="lk" aria-label="Refresh leaderboard" onClick={standings.reload}><Ic as={RefreshCw} /></button></h3>
-          <div className="seg fb-tabs" role="tablist" aria-label="Leaderboard view">
+          <div ref={viewTabsRef} className="seg fb-tabs" role="tablist" aria-label="Leaderboard view">
             {VIEWS.map(v => <button key={v.id} type="button" role="tab" aria-selected={view === v.id} className={view === v.id ? 'on' : ''} onClick={() => setView(v.id)}>{v.label}</button>)}
           </div>
           <Standings rows={standings.data || []} loading={standings.loading} meId={me._id}

@@ -1,0 +1,23 @@
+/* Liquid tap pill (hooks/useLiquidPill.js): one pill slides between the items of a menu. */
+.lq-host:not(.tabbar) { position: relative; }
+.lq-host { isolation: isolate; }
+.lq-pill {
+  position: absolute; z-index: 0; pointer-events: none; opacity: 0;
+  background: var(--lq-bg, var(--cr, var(--crimson-500, #ca133e)));
+  box-shadow: 0 10px 26px -10px rgba(202, 19, 62, 0.65);
+  will-change: left, right, top, bottom;
+}
+html[data-theme="light"] .lq-pill { box-shadow: 0 12px 30px -10px rgba(202, 19, 62, 0.45); }
+.lq-host > *:not(.lq-pill) { position: relative; z-index: 1; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* the pill carries the colour, so the active item itself goes transparent */
+.lq-ready > .on, .lq-ready > .is-on, .lq-ready > [aria-selected="true"] { background: transparent !important; box-shadow: none !important; }
+.lq-ready > *:not(.lq-pill):active { transform: scale(0.95); }
+.lq-ready > * .i, .lq-ready > * svg { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.lq-ready > .on .i, .lq-ready > .on > svg { transform: scale(1.12); }
+/* thin underline version for the site header links */
+.lq-line .lq-pill { background: var(--crimson-500); box-shadow: none; border-radius: 2px; }
+.lq-line.lq-ready > a.on::after { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) {
+  .lq-pill { transition: none !important; }
+  .lq-host > * { transition: none !important; }
+}

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import Seo from '../../components/Seo';
+import useLiquidPill from '../../hooks/useLiquidPill';
 import { useStories } from '../../context/StoriesContext';
 import useMediaQuery, { useReducedMotion } from '../../hooks/useMediaQuery';
 import tutorPhoto from '../../assets/PP.jpg';
@@ -252,6 +253,8 @@ function Hero() {
   const { site } = useSite();
   const [playing, setPlaying] = useState(false);
   const deck = usePlannerDeck();
+  const flipTabsRef = useRef(null);
+  useLiquidPill(flipTabsRef, '.on', [deck.side]);
   useEffect(() => { if (deck.side === 'back') setPlaying(false); }, [deck.side]);
   return (
     <section id="top" className="hero dark" aria-labelledby="hero-title">
@@ -291,7 +294,7 @@ function Hero() {
               </div>
               <PlannerFace deck={deck} />
             </div>
-            <div className="flip-tabs" role="tablist" aria-label="Show the video or the planner">
+            <div ref={flipTabsRef} className="flip-tabs" role="tablist" aria-label="Show the video or the planner">
               <button type="button" role="tab" aria-selected={deck.side === 'front'} className={deck.side === 'front' ? 'on' : ''} onClick={() => deck.toggle('front')}>Watch the lesson</button>
               <button type="button" role="tab" aria-selected={deck.side === 'back'} className={`plan${deck.side === 'back' ? ' on' : ''}`} onClick={() => deck.toggle('back')}>Plan your future</button>
             </div>

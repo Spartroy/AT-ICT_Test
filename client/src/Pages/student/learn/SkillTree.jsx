@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import useLiquidPill from '../../../hooks/useLiquidPill';
 import { BookOpen, Check, Clock, FileText, Flag, Lock, Paperclip, Sparkles, Star, Trophy, Upload } from 'lucide-react';
 import { Loading, ErrorNote } from '../../../components/portal/kit';
 import { useToast } from '../../../components/portal/PortalUI';
@@ -20,6 +21,8 @@ export default function SkillTree() {
   const [sel, setSel] = useState(null); // { kind: 'guide' | 'skill', id }
   const [fresh, setFresh] = useState(new Set());
   const [view, setView] = useState('tree'); // tree | submit
+  const viewsRef = useRef(null);
+  useLiquidPill(viewsRef, '.on', [view]);
   const [focusGuide, setFocusGuide] = useState(null);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -74,7 +77,7 @@ export default function SkillTree() {
         </div>
       </header>
 
-      <div className="sk-views" role="tablist" aria-label="Skill tree sections">
+      <div ref={viewsRef} className="sk-views" role="tablist" aria-label="Skill tree sections">
         <button type="button" role="tab" aria-selected={view === 'tree'} className={view === 'tree' ? 'on' : ''} onClick={() => setView('tree')}><Trophy size={15} />Skill tree</button>
         <button type="button" role="tab" aria-selected={view === 'submit'} className={view === 'submit' ? 'on' : ''} onClick={() => setView('submit')}><Upload size={15} />Submissions<small>{prog.submissions.size}/{GUIDES.length}</small></button>
       </div>
