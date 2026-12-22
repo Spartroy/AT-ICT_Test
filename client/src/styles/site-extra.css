@@ -252,3 +252,24 @@ html.site-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 @media (max-width: 1000px) { .site .deck { width: min(100%, 380px); } .site .flip .vid { aspect-ratio: 4/4.4; } }
 @media (prefers-reduced-motion: reduce) { .site .flip { transition-duration: 0.01s; animation: none !important; } .site .flip-tabs button.plan::after { animation: none; } .site .plan-face::after { animation: none !important; } }
 body.planner-open .site .prog, body.planner-open .site header.nav, body.planner-open .site nav.dots, body.planner-open .site .mnav, body.planner-open .site .wa, body.planner-open .site .mbar { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+
+/* "Why AT-ICT" pinned stage: on short desktop windows (100% zoom on laptops) the content was taller than the
+   viewport and got clipped top and bottom. Scale the stage with the viewport height instead. */
+@media (min-width: 1001px) and (max-height: 860px) {
+  .site .m-g { padding-top: 64px; }
+  .site .method .h2 { font-size: clamp(1.7rem, 5.2vh, 2.7rem); margin: 10px 0 8px; }
+  .site .method .lead { font-size: 0.95rem; }
+  .site .m-steps { margin-top: 14px; gap: 2px; }
+  .site .m-step { padding: 10px 14px; gap: 12px; }
+  .site .m-step .chip { width: 36px; height: 36px; font-size: 1rem; }
+  .site .m-step h3 { font-size: 1rem; }
+  .site .m-step p { font-size: 0.84rem; }
+  .site .m-step.on p { max-height: 60px; }
+  .site .m-bar { margin-top: 14px; }
+  .site .m-vis { aspect-ratio: auto; height: min(560px, calc(100svh - 150px)); }
+  .site .m-panel { padding: clamp(14px, 2vh, 24px); overflow: hidden; }
+}
+@media (min-width: 1001px) and (max-height: 660px) {
+  .site .method .lead { display: none; }
+  .site .m-step p { display: none; }
+}

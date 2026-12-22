@@ -470,3 +470,29 @@
   .pn-act { grid-column: 2; grid-row: 2 / 4; display: flex; gap: 8px; align-self: end; }
   .pn-act .ib { width: 44px; height: 44px; margin: 0; }
 }
+
+/* ---- Tap pill glide: one pill slides to the active item (sidebar + mobile tab bar) ---- */
+.atp .glide-nav { position: relative; }
+.atp .glide-nav > a { position: relative; z-index: 1; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.atp .glide {
+  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+  width: var(--gl-w, 0); height: var(--gl-h, 0);
+  transform: translate(var(--gl-x, 0), var(--gl-y, 0));
+  opacity: var(--gl-o, 0);
+  border-radius: 14px; background: var(--cr);
+  box-shadow: 0 12px 30px -10px rgba(202, 19, 62, 0.7);
+}
+.atp .tabbar .glide { border-radius: 16px; box-shadow: 0 8px 20px -8px rgba(202, 19, 62, 0.7); }
+html[data-theme="light"] .atp .glide { box-shadow: 0 12px 30px -10px rgba(202, 19, 62, 0.45); }
+.atp .glide-ready .glide {
+  transition: transform 0.5s cubic-bezier(0.34, 1.45, 0.5, 1), width 0.5s cubic-bezier(0.34, 1.45, 0.5, 1), height 0.5s cubic-bezier(0.34, 1.45, 0.5, 1), opacity 0.2s;
+}
+/* the pill carries the colour, so the active item itself goes transparent */
+.atp .glide-ready .nv.on, .atp .glide-nav.glide-ready a.on { background: transparent !important; box-shadow: none !important; }
+.atp .glide-nav > a { transition: color 0.3s ease, background-color 0.25s, transform 0.18s ease; }
+.atp .glide-nav > a:active { transform: scale(0.95); }
+.atp .glide-nav > a .i, .atp .glide-nav > a svg { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.atp .glide-nav > a.on .i, .atp .glide-nav > a.on svg { transform: scale(1.12); }
+@media (prefers-reduced-motion: reduce) {
+  .atp .glide-ready .glide, .atp .glide-nav > a, .atp .glide-nav > a svg { transition: none; }
+}
