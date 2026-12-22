@@ -30,7 +30,6 @@ function CardView({ student, cardRef, style, className = '', cardProps = {}, gri
       <span className="av" aria-hidden="true">{initials(student.name)}</span>
       <div className="gcard-main">
         <b>{student.name}</b>
-        {student.studentId && <small>{student.studentId}</small>}
       </div>
       {!fine && onMove && (
         <select className="gcard-move" aria-label={`Move ${student.name} to a group`} value={student.group || ''} onChange={e => onMove(student.id, e.target.value || null)}>

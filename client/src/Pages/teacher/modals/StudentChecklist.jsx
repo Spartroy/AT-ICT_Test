@@ -32,7 +32,7 @@ export default function StudentChecklist({ chosen, onChange, error, height = 260
             <label className="asr" key={id}>
               <span className="cb"><input type="checkbox" checked={chosen.has(id)} onChange={() => toggle(id)} /><span /></span>
               <b>{s.fullName}</b>
-              <small className="asr-sub">{s.studentId !== 'Not assigned' ? s.studentId : s.email}</small>
+              <small className="asr-sub">{s.email}</small>
             </label>
           );
         })}

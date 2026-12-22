@@ -138,7 +138,7 @@ export default function Reports() {
               <li key={s._id}>
                 <button type="button" className={`rp-student ${selected === s._id ? 'on' : ''}`} aria-current={selected === s._id ? 'true' : undefined} onClick={() => setSelected(s._id)}>
                   <span className="av" aria-hidden="true" style={s.group ? { '--g': groupColor(s.group) } : undefined}>{initials(s.name)}</span>
-                  <span className="rp-student-main"><b>{s.name}</b><small>{s.studentId || '—'}{s.group ? ` · GRP ${s.group}` : ''}</small></span>
+                  <span className="rp-student-main"><b>{s.name}</b><small>{s.group ? `GRP ${s.group}` : 'No group'}</small></span>
                   {s.report?.possible > 0 && <span className="rp-student-pts">{s.report.gained}<small>/{s.report.possible}</small></span>}
                   <span className={`chip ${st.cls}`}>{st.label}</span>
                 </button>
@@ -261,7 +261,7 @@ function ReportEditor({ studentId, week, onBack, onSaved, next, onNext }) {
         <span className="av" aria-hidden="true">{initials(student.name)}</span>
         <div className="rp-ed-id">
           <h3>{student.name}</h3>
-          <small>{student.studentId || '—'}{student.group ? ` · GRP ${student.group}` : ''}</small>
+          <small>{student.group ? `GRP ${student.group}` : 'No group'}</small>
         </div>
         <span className={`chip ${STATUS[status].cls}`}>{STATUS[status].label}</span>
       </div>

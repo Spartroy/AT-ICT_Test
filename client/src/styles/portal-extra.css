@@ -447,6 +447,7 @@
 .pn-act { white-space: nowrap; text-align: right; }
 .pn-card { padding: 8px; overflow-x: auto; }
 .pn-lvl-m { display: none; }
+.pn-id { display: none; }
 .pn-act .ib { display: inline-grid; place-items: center; margin-left: 6px; vertical-align: middle; padding: 0; }
 .pn-act .ib svg { display: block; margin: 0; }
 .atp .pn-act .pn-copy { color: var(--cr); }
@@ -491,3 +492,36 @@
 @media (prefers-reduced-motion: reduce) { .atp .more-sheet, .atp .more-bd { animation: none; } }
 @media (min-width: 901px) { .atp .more-wrap { display: none; } }
 .atp .tabbar { z-index: 70; }
+
+/* ---- Expanding search: a round icon that opens into the field on focus ---- */
+.atp .search.search-x { flex: 0 0 48px; width: 48px; min-width: 0; margin-bottom: 0; overflow: hidden; border-radius: 14px; transition: flex-basis 0.5s cubic-bezier(0.22, 1, 0.36, 1), width 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s; }
+.atp .search.search-x:focus-within, .atp .search.search-x.has-v { flex: 0 1 340px; width: min(340px, 100%); }
+.atp .search.search-x .search-ic { position: absolute; left: 0; top: 0; z-index: 2; width: 48px; height: 100%; display: grid; place-items: center; color: var(--fa); cursor: pointer; border-radius: 14px; }
+.atp .search.search-x .search-ic svg { position: static; width: 20px; height: 20px; transition: color 0.25s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.atp .search.search-x:focus-within .search-ic svg { color: var(--cr); transform: scale(1.1) rotate(-8deg); }
+.atp .search.search-x input { padding-left: 48px; padding-right: 44px; opacity: 0; cursor: pointer; transition: opacity 0.3s ease 0.08s, border-color 0.2s, box-shadow 0.2s; }
+.atp .search.search-x:not(:focus-within):not(.has-v) input { border-color: var(--bd); }
+.atp .search.search-x:focus-within input, .atp .search.search-x.has-v input { opacity: 1; cursor: text; }
+.atp .search.search-x:not(:focus-within):not(.has-v) { background: var(--s1); border: 1px solid var(--bd); }
+.atp .search.search-x:not(:focus-within):not(.has-v):hover { border-color: var(--bd2); }
+.atp .search.search-x:not(:focus-within):not(.has-v) input { pointer-events: none; }
+.atp .search.search-x .search-clear { z-index: 3; }
+@media (max-width: 700px) { .atp .search.search-x:focus-within, .atp .search.search-x.has-v { flex: 1 1 100%; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .atp .search.search-x, .atp .search.search-x input, .atp .search.search-x .search-ic svg { transition: none; } }
+
+/* ---- Origin-aware menu (components/portal/OriginMenu.jsx) ---- */
+.atp .om-wrap { position: relative; }
+.atp .om-menu { position: absolute; right: 0; z-index: 40; min-width: 250px; padding: 6px; background: var(--s1); border: 1px solid var(--bd2); border-radius: 14px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+.atp .om-down { top: calc(100% + 8px); transform-origin: top right; animation: om-in 0.34s cubic-bezier(0.34, 1.4, 0.5, 1) both; }
+.atp .om-up { bottom: calc(100% + 8px); transform-origin: bottom right; animation: om-in 0.34s cubic-bezier(0.34, 1.4, 0.5, 1) both; }
+.atp .om-closing { animation: om-out 0.15s ease-in both; }
+.atp .om-menu button { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px; font-size: 0.88rem; opacity: 0; animation: om-item 0.3s ease both; animation-delay: calc(var(--i, 0) * 30ms + 90ms); }
+.atp .om-menu button:hover, .atp .om-menu button:focus-visible { background: var(--s3); }
+.atp .om-menu button.dng { color: var(--dark-accent-text, #ff8aa0); }
+.atp[dir="rtl"] .om-menu { right: auto; left: 0; transform-origin: top left; }
+.atp .om-closing button { animation: none; opacity: 1; }
+@keyframes om-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes om-out { to { opacity: 0; transform: scale(0.85); } }
+@keyframes om-item { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .atp .om-down, .atp .om-up, .atp .om-closing, .atp .om-menu button { animation: none; opacity: 1; } }
+.atp[dir="rtl"] .om-up { transform-origin: bottom left; }

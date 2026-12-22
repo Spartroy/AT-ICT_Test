@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Eye, Play, Library as LibIcon, NotebookText, Folder, LayoutGrid, Star, Plus, Search, Pencil, Trash2, Link2, Trophy, MessageSquare, Download, ClipboardList, Gift } from 'lucide-react';
 import useApi from '../../hooks/useApi';
@@ -118,7 +119,9 @@ export default function Library() {
         )}
       />
       <Seg tabs={tabs.map(t => ({ id: t.id, label: t.label, icon: t.icon }))} value={tab} onChange={id => navigate(`${base}/library/${id}`)} label="Library sections" />
-      {tab === 'site' ? <SiteContent /> : tab === 'guide' ? <StudyGuideManager /> : tab === 'practical' ? <StudyGuideManager kind="practical" /> : tab === 'samples' ? <SamplesManager /> : <LibraryList key={tab} config={current} />}
+      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+        {tab === 'site' ? <SiteContent /> : tab === 'guide' ? <StudyGuideManager /> : tab === 'practical' ? <StudyGuideManager kind="practical" /> : tab === 'samples' ? <SamplesManager /> : <LibraryList key={tab} config={current} />}
+      </TabPanel>
     </>
   );
 }

@@ -40,7 +40,7 @@ export default function DeletedPanel() {
           <span className="av" style={{ width: 42, height: 42 }} aria-hidden="true">{initials(s.fullName)}</span>
           <div className="lmain">
             <b>{s.fullName || 'Unnamed student'}</b>
-            <small>{[s.studentId, s.year && `Year ${s.year}`, s.session, `Deleted ${fmtDate(s.deletedAt, { day: 'numeric', month: 'numeric', year: 'numeric' })}`].filter(Boolean).join(' · ')}</small>
+            <small>{[s.year && `Year ${s.year}`, s.session, `Deleted ${fmtDate(s.deletedAt, { day: 'numeric', month: 'numeric', year: 'numeric' })}`].filter(Boolean).join(' · ')}</small>
           </div>
           <div className="sr-a">
             <button type="button" className="btn p sm" disabled={busy === s._id} onClick={() => restore(s)}><Ic as={RotateCcw} />Restore</button>

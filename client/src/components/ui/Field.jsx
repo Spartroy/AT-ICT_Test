@@ -23,7 +23,7 @@ export function TextField({ label, error, hint, className, inputRef, ...inputPro
   const id = useId();
   return (
     <Field label={label} error={error} errorId={`${id}-err`} hint={hint} className={className} htmlFor={id}>
-      <input id={id} ref={inputRef} className="ui-input" aria-invalid={!!error} aria-describedby={describedBy(id, error)} {...inputProps} />
+      <input id={id} ref={inputRef} className="ui-input" placeholder=" " aria-invalid={!!error} aria-describedby={describedBy(id, error)} {...inputProps} />
     </Field>
   );
 }
@@ -43,7 +43,7 @@ export function PhoneField({ label, error, hint, className, inputRef, value, onC
           <option value="">Code</option>
           {DIAL_CODES.map(c => <option key={c.code} value={c.code}>{`+${c.code} ${c.label}`}</option>)}
         </select>
-        <input id={id} ref={inputRef} name={name} className="ui-input" type="tel" inputMode="tel" autoComplete={autoComplete} placeholder={placeholder}
+        <input id={id} ref={inputRef} name={name} className="ui-input" type="tel" inputMode="tel" autoComplete={autoComplete} placeholder={placeholder || ' '}
           aria-invalid={!!error} aria-describedby={describedBy(id, error)} value={local} onChange={e => emit(code, e.target.value)} />
       </div>
     </Field>
@@ -61,6 +61,7 @@ export function PasswordField({ label, error, hint, className, inputRef, childre
           ref={inputRef}
           className="ui-input"
           type={shown ? 'text' : 'password'}
+          placeholder=" "
           aria-invalid={!!error}
           aria-describedby={describedBy(id, error)}
           {...inputProps}
@@ -90,7 +91,7 @@ export function TextAreaField({ label, error, className, inputRef, ...props }) {
   const id = useId();
   return (
     <Field label={label} error={error} errorId={`${id}-err`} className={className} htmlFor={id}>
-      <textarea id={id} ref={inputRef} className="ui-input ui-input--area" aria-invalid={!!error} aria-describedby={describedBy(id, error)} {...props} />
+      <textarea id={id} ref={inputRef} className="ui-input ui-input--area" placeholder=" " aria-invalid={!!error} aria-describedby={describedBy(id, error)} {...props} />
     </Field>
   );
 }

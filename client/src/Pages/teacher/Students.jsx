@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Users, Bell, Gift, Layers, Eye, MoreHorizontal, CheckCircle2, XCircle, GraduationCap, MapPin, Clock, Phone, User, Mail, Copy, Trash2 } from 'lucide-react';
+import { Users, Bell, Gift, Layers, Eye, CheckCircle2, XCircle, GraduationCap, MapPin, Clock, Phone, User, Mail, Copy, Trash2 } from 'lucide-react';
 import useApi from '../../hooks/useApi';
 import { api } from '../../lib/api';
 import { API_ENDPOINTS } from '../../config/api';
 import { Empty, ErrorNote, Ic, Loading, PageHead, SearchBox, Seg, fmtDate, initials } from '../../components/portal/kit';
 import { Dialog, DialogHeader, useConfirm, useToast } from '../../components/portal/PortalUI';
+import OriginMenu from '../../components/portal/OriginMenu';
 import useTeacherSettings from '../../hooks/useTeacherSettings';
 import { useTeacher } from './TeacherPortal';
 import { apiError, useTeacherChange } from './modals/form';
@@ -38,7 +40,9 @@ export default function Students() {
         onChange={id => navigate(`${base}/students/${id}`)}
         label="Student sections"
       />
-      {tab === 'all' ? <StudentList /> : tab === 'groups' ? <GroupsPanel /> : tab === 'parents' ? <ParentNumbersPanel /> : tab === 'leads' ? <LeadsPanel /> : tab === 'deleted' ? <DeletedPanel /> : <Registrations />}
+      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+        {tab === 'all' ? <StudentList /> : tab === 'groups' ? <GroupsPanel /> : tab === 'parents' ? <ParentNumbersPanel /> : tab === 'leads' ? <LeadsPanel /> : tab === 'deleted' ? <DeletedPanel /> : <Registrations />}
+      </TabPanel>
     </>
   );
 }
@@ -69,7 +73,6 @@ function StudentList() {
   const { groups } = useGroups();
   const [debounced, setDebounced] = useState(filters);
   const [limit, setLimit] = useState(PAGE);
-  const [menu, setMenu] = useState(null);
   const [viewing, setViewing] = useState(null);
   const [creds, setCreds] = useState(null);
   const [classifying, setClassifying] = useState(null);
@@ -85,17 +88,7 @@ function StudentList() {
   useTeacherChange(['registration', 'student'], list.reload);
   const set = (k) => (e) => setFilters(f => ({ ...f, [k]: e.target.value }));
 
-  useEffect(() => {
-    if (!menu) return undefined;
-    const close = (e) => { if (!e.target.closest('.mw')) setMenu(null); };
-    const esc = (e) => e.key === 'Escape' && setMenu(null);
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', esc);
-    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
-  }, [menu]);
-
   const act = async (kind, s) => {
-    setMenu(null);
     try {
       if (kind === 'toggle') {
         const on = !s.isActive;
@@ -124,16 +117,10 @@ function StudentList() {
   return (
     <>
       <div className="fbar">
-        <SearchBox value={filters.search} onChange={v => setFilters(f => ({ ...f, search: v }))} placeholder="Search name, ID or email…" style={{ margin: 0, flex: 1, minWidth: 200 }} />
+        <SearchBox expand value={filters.search} onChange={v => setFilters(f => ({ ...f, search: v }))} placeholder="Search by name or email…" />
         <select className="inp sel-s" value={filters.session} onChange={set('session')} aria-label="Session">
           <option value="">All sessions</option>
           {(settings?.examSessions || []).map(s => <option key={s.code} value={s.code}>Session: {s.code}{s.open ? '' : ' (closed)'}</option>)}
-        </select>
-        <select className="inp sel-s" value={filters.year} onChange={set('year')} aria-label="Year">
-          <option value="">All years</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option>
-        </select>
-        <select className="inp sel-s" value={filters.status} onChange={set('status')} aria-label="Status">
-          <option value="">All statuses</option><option value="approved">Status: Approved</option><option value="pending">Status: Pending</option><option value="rejected">Status: Rejected</option>
         </select>
         {groups.length > 0 && (
           <select className="inp sel-s" value={filters.group} onChange={set('group')} aria-label="Group">
@@ -142,35 +129,48 @@ function StudentList() {
             <option value="none">No group</option>
           </select>
         )}
-        <select className="inp sel-s" value={filters.schoolType} onChange={set('schoolType')} aria-label="School type">
-          <option value="">All schools</option><option value="royal">Royal College</option><option value="center">Center / other</option>
+        <select className="inp sel-s" value={filters.year} onChange={set('year')} aria-label="Year">
+          <option value="">All years</option><option value="10">Year 10</option><option value="11">Year 11</option><option value="12">Year 12</option>
         </select>
       </div>
       <div className="card" style={{ padding: 8 }}>
         {list.loading && !list.data && <Loading label="Loading students…" />}
         {list.error && <ErrorNote error={list.error} onRetry={list.reload} />}
         {list.data && !students.length && <Empty icon={Users}>No students match.</Empty>}
+        {students.length > 0 && (
+          <div className="srow2 srow2h" aria-hidden="true">
+            <span className="av-sp" />
+            <span className="lmain">Student</span>
+            <span className="gc-c">Group</span>
+            <span className="sc-c">School</span>
+            <span className="en-c">Enrolled</span>
+            <div className="sr-a"><button type="button" tabIndex={-1} className="btn o sm"><Ic as={Eye} />View</button>{!assistant && <button type="button" tabIndex={-1} className="ib sm"><Ic as={Eye} /></button>}</div>
+          </div>
+        )}
         {students.map(s => (
           <div className="srow2" key={s._id}>
             <span className="av" style={{ width: 42, height: 42 }} aria-hidden="true">{initials(s.fullName)}</span>
             <div className="lmain">
-              <b>{s.fullName} {s.registrationStatus === 'pending' && <span className="chip c-am">Pending</span>}{s.schoolType === 'royal' && <span className="chip c-th">Royal</span>} <GroupChip code={s.group} name={groups.find(g => g.code === s.group)?.name} /></b>
-              <small>{[known(s.studentId) ? s.studentId : null, yearOrClass(s), known(s.session) ? s.session : null].filter(Boolean).join(' · ')}</small>
+              <b>{s.fullName} {s.registrationStatus === 'pending' && <span className="chip c-am">Pending</span>}{s.schoolType === 'royal' && <span className="chip c-th">Royal</span>}</b>
+              <small>{[yearOrClass(s), known(s.session) ? s.session : null].filter(Boolean).join(' · ')}</small>
             </div>
+            <span className="gc-c">{s.group ? <GroupChip code={s.group} name={groups.find(g => g.code === s.group)?.name} /> : <span className="faint">—</span>}</span>
             <span className="sc-c">{known(s.school) ? s.school : '—'}</span>
             <span className="en-c">{fmtDate(s.enrolledDate, { day: 'numeric', month: 'numeric', year: 'numeric' })}</span>
             <div className="sr-a">
               <button type="button" className="btn o sm" onClick={() => setViewing(s._id)}><Ic as={Eye} />View</button>
-              {!assistant && <div className="mw">
-                <button type="button" className="ib sm" aria-label={`More actions for ${s.fullName}`} aria-haspopup="menu" aria-expanded={menu === s._id} onClick={() => setMenu(m => (m === s._id ? null : s._id))}><Ic as={MoreHorizontal} /></button>
-                <div className={`menu ${menu === s._id ? 'on' : ''}`} role="menu" hidden={menu !== s._id}>
-                  <button type="button" role="menuitem" onClick={() => { setMenu(null); setEditing(s); }}>Change group / year / session</button>
-                  <button type="button" role="menuitem" onClick={() => act('toggle', s)}>{s.isActive ? 'Deactivate' : 'Reactivate'}</button>
-                  {!s.schoolType && <button type="button" role="menuitem" onClick={() => { setMenu(null); setClassifying(s); }}>Classify as Royal College</button>}
-                  <button type="button" role="menuitem" onClick={() => act('reset', s)}>Reset password</button>
-                  <button type="button" role="menuitem" className="dng" onClick={() => act('remove', s)}>Remove</button>
-                </div>
-              </div>}
+              {!assistant && (
+                <OriginMenu
+                  label={`More actions for ${s.fullName}`}
+                  items={[
+                    { label: 'Change group / year / session', onClick: () => setEditing(s) },
+                    { label: s.isActive ? 'Deactivate' : 'Reactivate', onClick: () => act('toggle', s) },
+                    { label: 'Classify as Royal College', hidden: !!s.schoolType, onClick: () => setClassifying(s) },
+                    { label: 'Reset password', onClick: () => act('reset', s) },
+                    { label: 'Remove', danger: true, onClick: () => act('remove', s) }
+                  ]}
+                />
+              )}
             </div>
           </div>
         ))}

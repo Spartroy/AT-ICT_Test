@@ -136,7 +136,7 @@ function ParentHome({ child, childName, stats, progress, payments }) {
       <div className="hero">
         <div>
           <h1 className="big">{t("{name}'s progress,", { name: childName.split(' ')[0] })} <em>{t('at a glance.')}</em></h1>
-          <p className="sub">{[child.year && t('Year {n}', { n: child.year }), child.session, child.studentId && `${t('ID')} ${child.studentId}`].filter(Boolean).join(' · ')}</p>
+          <p className="sub">{[child.year && t('Year {n}', { n: child.year }), child.session].filter(Boolean).join(' · ')}</p>
           {child.currentGrade && child.currentGrade !== 'N/A' && <p className="sub">{t('Current grade')} <b className="tx">{child.currentGrade}</b></p>}
         </div>
         <Ring p={child.overallProgress || 0} size={140} fs="1.7rem" w={12} label={`${t('Overall progress')} ${child.overallProgress || 0}%`} />

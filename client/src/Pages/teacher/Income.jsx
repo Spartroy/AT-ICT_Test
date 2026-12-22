@@ -1,4 +1,5 @@
 import React from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { BookOpen, LineChart, Receipt } from 'lucide-react';
 import { PageHead, Seg } from '../../components/portal/kit';
@@ -23,9 +24,11 @@ export default function Income() {
     <>
       <PageHead title="Income"><p className="sub">What comes in, what goes out and what is left.</p></PageHead>
       <Seg tabs={tabs} value={tab} onChange={id => navigate(`${base}/income/${id}`)} label="Income sections" />
-      {tab === 'overview' && <Overview />}
-      {tab === 'proofs' && <Proofs />}
-      {tab === 'entries' && <Entries />}
+      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+        {tab === 'overview' && <Overview />}
+        {tab === 'proofs' && <Proofs />}
+        {tab === 'entries' && <Entries />}
+      </TabPanel>
     </>
   );
 }

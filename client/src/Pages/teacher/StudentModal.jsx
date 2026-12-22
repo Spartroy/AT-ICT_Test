@@ -205,7 +205,7 @@ function Summary({ d }) {
   const q = d.stats?.quizzes || {};
   const graded = (d.assignments || []).map(x => ({ x, e: (x.assignedTo || []).find(e => String(e.student?._id || e.student) === String(s._id)) })).filter(({ x, e }) => e?.status === 'graded' && x.maxScore);
   const avg = graded.length ? Math.round(graded.reduce((n, { x, e }) => n + e.score / x.maxScore, 0) / graded.length * 100) : 0;
-  const academic = [['Student ID', s.studentId], ['School type', s.schoolType === 'royal' ? 'Royal College' : known(s.schoolType) ? 'Center / other' : 'N/A'], [s.schoolType === 'royal' ? 'Class' : 'Year', s.schoolType === 'royal' ? s.royalClass : s.year], ['Session', s.session], ['School', s.school]];
+  const academic = [['School type', s.schoolType === 'royal' ? 'Royal College' : known(s.schoolType) ? 'Center / other' : 'N/A'], [s.schoolType === 'royal' ? 'Class' : 'Year', s.schoolType === 'royal' ? s.royalClass : s.year], ['Session', s.session], ['School', s.school]];
   return (
     <>
       <div className="g4" style={{ marginBottom: 14 }}>

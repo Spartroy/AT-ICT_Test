@@ -198,3 +198,13 @@
 .atp-teacher .pv-bar-l { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; }
 .atp-teacher .pv-bar-l span { color: var(--mu); }
 .atp-teacher .pv-bar .btn { text-decoration: none; }
+
+/* Student list: titled columns, group in its own column */
+.atp-teacher .srow2h { padding-top: 4px; padding-bottom: 8px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--fa); pointer-events: none; }
+.atp-teacher .srow2h:hover { background: none; }
+.atp-teacher .srow2h .av-sp { width: 42px; flex: none; }
+.atp-teacher .srow2h .sr-a { visibility: hidden; }
+.atp-teacher .gc-c { width: 120px; flex: none; display: flex; align-items: center; }
+.atp-teacher .gc-c .faint { color: var(--fa); }
+@media (max-width: 900px) { .atp-teacher .srow2h { display: none; } .atp-teacher .gc-c { width: auto; } }
+.atp-teacher .srow2h .sc-c, .atp-teacher .srow2h .en-c { font-size: inherit; color: inherit; }

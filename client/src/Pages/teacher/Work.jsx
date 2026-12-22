@@ -1,4 +1,5 @@
 import React from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Download, ClipboardCheck, GraduationCap, FileBarChart, Plus, ChevronRight, Trash2, Trophy } from 'lucide-react';
 import useApi from '../../hooks/useApi';
@@ -49,11 +50,13 @@ export default function Work() {
         onChange={id => navigate(`${base}/work/${id}`)}
         label="Work sections"
       />
-      {tab === 'submissions' && <Submissions />}
-      {tab === 'practicals' && <PracticalSubmissions />}
-      {tab === 'assignments' && <AssignmentTable />}
-      {tab === 'quizzes' && <QuizLibrary canEdit={can('quizzes', 'edit')} />}
-      {tab === 'reports' && <Reports />}
+      <TabPanel value={tab} order={['submissions', 'assignments', 'quizzes', 'practicals', 'reports']}>
+        {tab === 'submissions' && <Submissions />}
+        {tab === 'practicals' && <PracticalSubmissions />}
+        {tab === 'assignments' && <AssignmentTable />}
+        {tab === 'quizzes' && <QuizLibrary canEdit={can('quizzes', 'edit')} />}
+        {tab === 'reports' && <Reports />}
+      </TabPanel>
     </>
   );
 }

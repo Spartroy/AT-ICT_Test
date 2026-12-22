@@ -4,6 +4,7 @@ import logoFull from '../../assets/brand/logo-full-light.png';
 import logoMark from '../../assets/brand/logo-mark-light.png';
 import { useLang } from '../../i18n/context';
 import useLiquidPill from '../../hooks/useLiquidPill';
+import { useTabHold } from './TabPanel';
 
 /** Lucide icon with the portal's `.i` sizing. */
 export const Ic = ({ as: Icon, ...props }) => <Icon className="i" aria-hidden="true" {...props} />;
@@ -108,14 +109,26 @@ export function Accordion({ head, count, defaultOpen = false, open: openProp, on
   );
 }
 
-export function SearchBox({ value, onChange, placeholder, label, className = '', style, inputRef }) {
+export function SearchBox({ value, onChange, placeholder, label, className = '', style, inputRef, expand = false }) {
   const { t } = useLang();
+  const own = useRef(null);
+  const ref = inputRef || own;
   return (
-    <div className={`search ${className}`} style={style}>
-      <SearchIcon className="i" aria-hidden="true" />
-      <input ref={inputRef} type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={label || placeholder} />
+    <div className={`search ${expand ? `search-x ${value ? 'has-v' : ''}` : ''} ${className}`} style={style}>
+      {expand ? (
+        <button type="button" className="search-ic" aria-label={label || placeholder} tabIndex={-1} onClick={() => ref.current?.focus()}><SearchIcon className="i" aria-hidden="true" /></button>
+      ) : <SearchIcon className="i" aria-hidden="true" />}
+      <input
+        ref={ref}
+        type="search"
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        onKeyDown={expand ? (e => { if (e.key === 'Escape') { onChange(''); e.currentTarget.blur(); } }) : undefined}
+        placeholder={placeholder}
+        aria-label={label || placeholder}
+      />
       {value && (
-        <button type="button" className="search-clear" aria-label={t('Clear search')} onClick={() => onChange('')}><X className="i" aria-hidden="true" /></button>
+        <button type="button" className="search-clear" aria-label={t('Clear search')} onClick={() => { onChange(''); ref.current?.focus(); }}><X className="i" aria-hidden="true" /></button>
       )}
     </div>
   );
@@ -164,6 +177,7 @@ export function BookLoader({ size = 'md', children }) {
 
 export function Loading({ label = 'Loading…' }) {
   const { t } = useLang();
+  useTabHold(); // a surrounding TabPanel keeps the previous tab on screen while this shows
   return <div className="pt-loading" role="status"><BookLoader size="sm" />{t(label)}</div>;
 }
 

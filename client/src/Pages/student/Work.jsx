@@ -1,4 +1,5 @@
 import React, { useId, useState } from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ClipboardCheck, GraduationCap, FileBarChart, CheckCircle2, XCircle, RefreshCw, ChevronDown, Clock, Upload, Paperclip, FileText, Pencil, RotateCcw, X } from 'lucide-react';
 import useApi from '../../hooks/useApi';
@@ -50,9 +51,11 @@ export default function Work() {
     <>
       <PageHead title="Your work" />
       <Seg tabs={TABS} value={tab} onChange={id => navigate(`${base}/work/${id}`)} label="Work sections" slide />
-      {tab === 'assignments' && <AssignmentList onChange={dashboard.reload} />}
-      {tab === 'quizzes' && <StudentQuizzes onChange={dashboard.reload} />}
-      {tab === 'reports' && <MyReports />}
+      <TabPanel value={tab} order={TABS.map(t => t.id)}>
+        {tab === 'assignments' && <AssignmentList onChange={dashboard.reload} />}
+        {tab === 'quizzes' && <StudentQuizzes onChange={dashboard.reload} />}
+        {tab === 'reports' && <MyReports />}
+      </TabPanel>
     </>
   );
 }

@@ -45,12 +45,12 @@ describe('answering a quiz in the portal', () => {
   test('pick N stops at the limit', () => {
     const item = { uid: 'd', type: 'pick', marks: 2, n: 2, options: ['Mouse', 'Speaker', 'Touch screen'] };
     render(<Harness item={item} />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Mouse' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Touch screen' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Speaker' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Mouse' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Touch screen' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Speaker' }));
     expect(read()).toEqual(['Mouse', 'Touch screen']);
-    fireEvent.click(screen.getByRole('radio', { name: 'Mouse' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Speaker' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Mouse' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Speaker' }));
     expect(read()).toEqual(['Touch screen', 'Speaker']);
   });
 

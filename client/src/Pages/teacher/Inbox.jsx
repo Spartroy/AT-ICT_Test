@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Megaphone, MessageSquare, Wifi, Plus, CheckCircle2, Pin, AlertTriangle, CalendarDays, Users, Eye, Pencil, Trash2, LogOut, Ban } from 'lucide-react';
 import useApi from '../../hooks/useApi';
@@ -35,9 +36,11 @@ export default function Inbox() {
         onChange={id => navigate(`${base}/inbox/${id}`)}
         label="Inbox sections"
       />
-      {tab === 'announcements' && <Announcements />}
-      {tab === 'chat' && <TeacherChat />}
-      {tab === 'sessions' && <Sessions />}
+      <TabPanel value={tab} order={['announcements', 'chat', 'sessions']}>
+        {tab === 'announcements' && <Announcements />}
+        {tab === 'chat' && <TeacherChat />}
+        {tab === 'sessions' && <Sessions />}
+      </TabPanel>
     </>
   );
 }

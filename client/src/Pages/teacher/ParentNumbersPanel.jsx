@@ -30,7 +30,7 @@ export default function ParentNumbersPanel() {
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
     return (list.data || [])
-      .filter(s => !q || [s.fullName, s.studentId, s.parentNumber, s.parentNumberIntl].some(v => String(v || '').toLowerCase().includes(q)))
+      .filter(s => !q || [s.fullName, s.parentNumber, s.parentNumberIntl].some(v => String(v || '').toLowerCase().includes(q)))
       .sort((a, b) => a.fullName.localeCompare(b.fullName));
   }, [list.data, search]);
 
@@ -42,7 +42,7 @@ export default function ParentNumbersPanel() {
   return (
     <>
       <div className="fbar">
-        <SearchBox value={search} onChange={setSearch} placeholder="Search name, ID or number…" style={{ margin: 0, flex: 1, minWidth: 200 }} />
+        <SearchBox expand value={search} onChange={setSearch} placeholder="Search name or number…" />
         <select className="inp sel-s" value={template?._id} onChange={e => setTemplateId(e.target.value)} aria-label="Message template">
           {allTemplates.map(t => <option key={t._id} value={t._id}>{t.title}</option>)}
         </select>
@@ -55,7 +55,7 @@ export default function ParentNumbersPanel() {
         {rows.length > 0 && (
           <table className="pn-table">
             <caption className="sr-only">Students and their parent phone numbers</caption>
-            <thead><tr><th scope="col">Student</th><th scope="col">ID</th><th scope="col">Level</th><th scope="col">Parent number</th><th scope="col"><span className="sr-only">Contact</span></th></tr></thead>
+            <thead><tr><th scope="col">Student</th><th scope="col">Level</th><th scope="col">Parent number</th><th scope="col"><span className="sr-only">Contact</span></th></tr></thead>
             <tbody>
               {rows.map(s => {
                 const number = s.parentNumberIntl || s.parentNumber;
@@ -68,7 +68,7 @@ export default function ParentNumbersPanel() {
                       {s.fullName}
                       {s.siblings?.length > 0 && <small className="pn-sib" title={`Same parent number as ${s.siblings.join(', ')}`}> · siblings: {s.siblings.join(', ')}</small>}
                     </th>
-                    <td className="pn-id">{known(s.studentId) && s.studentId !== 'Not assigned' ? s.studentId : '—'}<span className="pn-lvl-m"> · {level(s)}</span></td>
+                    <td className="pn-id"><span className="pn-lvl-m">{level(s)}</span></td>
                     <td className="pn-lvl">{level(s)}</td>
                     <td className="mono pn-num">{has ? number : <span className="sub">Not provided</span>}</td>
                     <td className="pn-act">

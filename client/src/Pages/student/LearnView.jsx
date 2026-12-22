@@ -1,4 +1,5 @@
 import React from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Folder, Play, BookOpen, FlaskConical, FileClock, Trophy } from 'lucide-react';
 import { Seg } from '../../components/portal/kit';
@@ -32,9 +33,9 @@ export default function LearnView({ base, learnPath = '/learn' }) {
     <>
       <div className="ph"><h1>Everything you study, in one place</h1></div>
       <Seg tabs={LEARN_TABS} value={tab} onChange={id => navigate(`${root}/${id}`)} label="Learning sections" slide />
-      <div className="sub-v on" key={tab}>
+      <TabPanel value={tab} order={LEARN_TABS.map(t => t.id)}>
         <Component />
-      </div>
+      </TabPanel>
     </>
   );
 }

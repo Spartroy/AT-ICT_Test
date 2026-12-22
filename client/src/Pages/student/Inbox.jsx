@@ -1,4 +1,5 @@
 import React from 'react';
+import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Inbox as InboxIcon, MessageSquare } from 'lucide-react';
 import useApi from '../../hooks/useApi';
@@ -24,7 +25,9 @@ export default function Inbox() {
     <>
       <PageHead title="Inbox" />
       <Seg tabs={tabs} value={tab} onChange={id => navigate(`${base}/inbox/${id}`)} label="Inbox sections" slide />
-      {tab === 'announcements' ? <AnnouncementFeed /> : <StudentChat onRead={dashboard.reload} />}
+      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+        {tab === 'announcements' ? <AnnouncementFeed /> : <StudentChat onRead={dashboard.reload} />}
+      </TabPanel>
     </>
   );
 }
