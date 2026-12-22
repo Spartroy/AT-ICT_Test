@@ -6,7 +6,7 @@ import { PREVIEW, PREVIEW_NOTE } from '../../../lib/learnPreview';
 import { API_ENDPOINTS } from '../../../config/api';
 import { APPS, GUIDES } from './practicalSkills';
 import usePracticalProgress from './usePracticalProgress';
-import { GUIDE_BY_ID, SKILL_BY_ID, TREE, XP_GUIDE, XP_SKILL, appStats, guideState, guidesOfApp, isBonus, labelLines, layoutTree, newlyUnlocked, overall, skillState, skillsOfGuide } from './skillTreeLogic';
+import { GUIDE_BY_ID, SKILL_BY_ID, TREE, XP_GUIDE, XP_SKILL, appStats, guideState, guidesOfApp, isBonus, labelLines, layoutTree, overall, skillState, skillsOfGuide } from './skillTreeLogic';
 import '../../../styles/skilltree.css';
 
 /**

@@ -1,5 +1,5 @@
 import React, { createContext, forwardRef, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AlertTriangle, Camera, Clock, ArrowLeftRight, Bug, Phone, ShieldCheck, Video, BookOpen, Calculator, Check, ChevronDown, CircuitBoard, Cpu, Database, Disc, Globe, GripVertical, HardDrive, Keyboard, Lightbulb, Link as LinkIcon, Link2, Lock, Network, Pencil, Play, Plus, Printer, RotateCcw, Router, Trash2, UploadCloud, Volume2, Wifi, X } from 'lucide-react';
+import { AlertTriangle, Camera, Clock, ArrowLeftRight, Bug, Phone, ShieldCheck, Video, BookOpen, Calculator, ChevronDown, CircuitBoard, Cpu, Database, Disc, Globe, GripVertical, HardDrive, Keyboard, Lightbulb, Link as LinkIcon, Link2, Lock, Network, Pencil, Play, Plus, Printer, RotateCcw, Router, Trash2, UploadCloud, Volume2, Wifi, X } from 'lucide-react';
 import { Dialog, DialogHeader } from '../../components/portal/PortalUI';
 import { ACTIVITY_TAGS, cleanHtml, isActivity, kindOf } from './guideLogic';
 import { applyOverrides, collectTexts, loadDemos, watchOverrides } from './activityText';

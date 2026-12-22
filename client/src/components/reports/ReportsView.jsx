@@ -14,7 +14,8 @@ export default function ReportsView({ state, name, t = plain, locale }) {
   const reports = state.data?.reports || [];
   const [picked, setPicked] = useState(null);
   // Follow the newest report until the reader chooses another week
-  useEffect(() => { setPicked(null); }, [reports[0]?._id]);
+  const newestId = reports[0]?._id;
+  useEffect(() => { setPicked(null); }, [newestId]);
 
   if (state.loading && !state.data) return <Loading label={t('Loading reports…')} />;
   if (state.error) return <ErrorNote error={state.error} onRetry={state.reload} />;

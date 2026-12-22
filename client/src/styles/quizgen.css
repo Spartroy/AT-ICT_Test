@@ -115,7 +115,7 @@
 .qz-grip:hover { background: #f1f1f3; }
 .qz-marks { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #6b6b73; }
 .qz-marks input { width: 62px; padding: 5px 8px; border-radius: 9px; border: 1.5px solid #c9c9ce; background: #fff; color: #1a1a1a; font-weight: 700; text-align: center; }
-.qz-marks input:focus { outline: none; border-color: #ca133e; }
+.qz-marks input:focus { outline: none; border-color: #ca133e; box-shadow: 0 0 0 3px rgb(202 19 62 / 0.25); }
 .qz-marks button { color: #a01030; font-size: 0.75rem; font-weight: 700; }
 .qz-q .ib { background: #f1f1f3; border: 1px solid #e0e0e4; color: #44444b; }
 .qz-q .ib:hover { background: #e7e7e9; }
@@ -340,7 +340,7 @@ body.sg-sorting { cursor: grabbing; user-select: none; -webkit-user-select: none
 .qz-hint { margin: 2px 0 8px; color: #6b6b73; font-size: 0.82rem; }
 .qz-take.qz-pick li span { cursor: pointer; }
 .qz-gap { min-width: 150px; width: 190px; max-width: 100%; border: 0; border-bottom: 2px solid #1a1a1a; background: #f7f9fd; padding: 3px 8px; margin: 0 4px; font: inherit; font-family: "Patrick Hand", "Segoe Print", cursive; font-size: 1.1rem; color: #1d3a6b; border-radius: 6px 6px 0 0; }
-.qz-gap:focus { outline: none; border-color: #ca133e; background: #fde8ec; }
+.qz-gap:focus { outline: none; border-color: #ca133e; background: #fde8ec; box-shadow: 0 0 0 3px rgb(202 19 62 / 0.25); }
 .qz-dnd { display: grid; gap: 4px; }
 .qz-bankbox { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; min-height: 56px; border-radius: 14px; border: 2px dashed #c9c9ce; background: #fafafb; align-items: center; }
 .qz-bankbox em { color: #6b6b73; font-size: 0.85rem; }
@@ -356,7 +356,7 @@ body.sg-sorting { cursor: grabbing; user-select: none; -webkit-user-select: none
 .qz-dndlist li { line-height: 2.4; }
 .qz-writ { display: grid; gap: 4px; }
 .qz-area { width: 100%; background: #f7f9fd !important; color: #1d3a6b !important; border: 1.5px solid #cfd8e6 !important; border-left: 3px solid #ca133e !important; border-radius: 10px; padding: 12px 14px !important; resize: vertical; font-family: "Patrick Hand", "Segoe Print", cursive; font-size: 1.15rem; line-height: 1.6; }
-.qz-area:focus { outline: none; border-color: #ca133e !important; }
+.qz-area:focus { outline: none; border-color: #ca133e !important; box-shadow: 0 0 0 3px rgb(202 19 62 / 0.25); }
 .qz-writ small { color: #6b6b73; text-align: right; }
 
 /* student report */

@@ -21,6 +21,8 @@ const ParentPortal = lazy(() => import("./Pages/parent/ParentPortal"));
 // Old standalone pages now live as sections of the one-page site.
 const SECTION_REDIRECTS = { '/about': 'about', '/fees': 'fees', '/samples': 'samples', '/faq': 'faq', '/contact': 'contact', '/curriculum': 'method' };
 
+const PORTAL_ALIASES = { '/student': '/student-dashboard', '/teacher': '/teacher-dashboard', '/parent': '/parent-dashboard', '/assistant': '/assistant-dashboard' };
+
 const RouteFallback = () => (
   <div
     style={{ minHeight: '100vh', background: 'var(--ink-950)', display: 'grid', placeItems: 'center' }}
@@ -51,6 +53,10 @@ function App() {
               <Route path="/terms" element={<Terms />} />
               {Object.entries(SECTION_REDIRECTS).map(([path, id]) => (
                 <Route key={path} path={path} element={<Navigate to={`/#${id}`} replace />} />
+              ))}
+
+              {Object.entries(PORTAL_ALIASES).map(([path, to]) => (
+                <Route key={path} path={path} element={<Navigate to={to} replace />} />
               ))}
 
               {/* Portals */}

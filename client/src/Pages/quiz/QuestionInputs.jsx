@@ -6,9 +6,9 @@ import { answerLayout, blankCount, composeGaps, composeLayout, gapJoins, splitBl
 // Value shapes match what the server marks: tf [true|false|null...], tick [column...], fill [text...],
 // pick [option...], match [term...], written 'text', multi [text...].
 
-function TickBox({ on, label, onClick, shape = 'box' }) {
+function TickBox({ on, label, onClick, shape = 'box', role = 'radio' }) {
   return (
-    <button type="button" role="radio" aria-checked={on} aria-label={label} className={`qz-tickbox ${shape} ${on ? 'on' : ''}`} onClick={onClick}>
+    <button type="button" role={role} aria-checked={on} aria-label={label} className={`qz-tickbox ${shape} ${on ? 'on' : ''}`} onClick={onClick}>
       {on && <Check size={15} strokeWidth={3} />}
     </button>
   );
@@ -55,7 +55,7 @@ function Pick({ item, value = [], onChange }) {
     <div>
       <p className="qz-hint">Choose {item.n}. {value.length}/{item.n} chosen.</p>
       <ul className="qz-pick qz-take">{item.options.map(o => (
-        <li key={o}><TickBox on={value.includes(o)} label={o} onClick={() => toggle(o)} /><span onClick={() => toggle(o)}>{o}</span></li>
+        <li key={o}><TickBox role="checkbox" on={value.includes(o)} label={o} onClick={() => toggle(o)} /><span aria-hidden="true" onClick={() => toggle(o)}>{o}</span></li>
       ))}</ul>
     </div>
   );

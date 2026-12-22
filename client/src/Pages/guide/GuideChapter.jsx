@@ -3,7 +3,7 @@ import { Check, Play, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import { useConfirm } from '../../components/portal/PortalUI';
 import { BlockView, AddItem, Grip, ItemBar, T, useGuide } from './GuideBlocks';
 import { sortAttrs } from './sortable';
-import { chapterActivities, cleanHtml, newQuestion, plainText, scoreQuiz, sectionActivities, sectionNum, verdict } from './guideLogic';
+import { chapterActivities, cleanHtml, newQuestion, plainText, scoreQuiz, sectionNum, verdict } from './guideLogic';
 import { useTried } from './triedStore';
 
 const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;

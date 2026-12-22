@@ -258,8 +258,8 @@ function Hero() {
       <div className="wrap">
         <div className="hero-g">
           <div>
-            <span className="badge"><SI name="award" />92% average across students.an A*? It's Our standard.</span>
-            <h1 id="hero-title">Struggling with <span className="hl">ICT</span> ? Let's fix that — <span className="hl">fast.</span></h1>
+            <span className="badge"><SI name="award" />92% average across students. An A* is our standard.</span>
+            <h1 id="hero-title">Struggling with <span className="hl">ICT?</span> Let's fix that — <span className="hl">fast.</span></h1>
             <p className="lead">The only ICT tutoring course built on interactive sessions. No boring sessions. No memorizing.</p>
             <div className="ctas">
               <a className="btn btn-p" href="#samples"><SI name="play" />Watch a free lesson</a>
@@ -604,12 +604,12 @@ function Contact() {
           <form className="card rv" onSubmit={submit} noValidate>
             <h3>Send us a message</h3>
             <div className="row2">
-              {fld('n', 'Full name', <input value={v.n} onChange={set('n')} autoComplete="name" required aria-invalid={!!errors.n} />)}
-              {fld('e', 'Email', <input type="email" value={v.e} onChange={set('e')} autoComplete="email" required aria-invalid={!!errors.e} />)}
+              {fld('n', 'Full name', <input name="name" value={v.n} onChange={set('n')} autoComplete="name" required aria-invalid={!!errors.n} />)}
+              {fld('e', 'Email', <input name="email" type="email" value={v.e} onChange={set('e')} autoComplete="email" required aria-invalid={!!errors.e} />)}
             </div>
-            {fld('s', 'Subject', <input value={v.s} onChange={set('s')} placeholder="What is this about?" />)}
-            {fld('p', 'Phone', <><input type="tel" value={v.p} onChange={set('p')} placeholder="01012345678" autoComplete="tel" aria-invalid={!!errors.p} /><small>Egyptian mobile — e.g. 01012345678 or +201012345678</small></>)}
-            {fld('m', 'Message', <textarea value={v.m} onChange={set('m')} placeholder="Tell us how we can help you…" />)}
+            {fld('s', 'Subject', <input name="subject" autoComplete="off" value={v.s} onChange={set('s')} placeholder="What is this about?" />)}
+            {fld('p', 'Phone', <><input name="phone" type="tel" value={v.p} onChange={set('p')} placeholder="01012345678" autoComplete="tel" aria-invalid={!!errors.p} /><small>Egyptian mobile — e.g. 01012345678 or +201012345678</small></>)}
+            {fld('m', 'Message', <textarea name="message" autoComplete="off" value={v.m} onChange={set('m')} placeholder="Tell us how we can help you…" />)}
             <button className="btn btn-wa btn-block"><SI name="msg" />Send via WhatsApp</button>
           </form>
           <div className="card rv" style={{ '--d': '.12s' }}>

@@ -17,7 +17,7 @@
 .site .hof-count b { font-family: var(--font-numeric); font-size: 1.6rem; color: var(--gold-300); margin-right: 4px; }
 .site .hof-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; margin-top: 36px; }
 .site .hof-search { display: flex; align-items: center; gap: 10px; min-width: min(320px, 100%); padding: 0 16px; border-radius: 14px; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14); color: var(--dark-text-soft); }
-.site .hof-search:focus-within { border-color: var(--crimson-500); }
+.site .hof-search:focus-within { border-color: var(--crimson-500); box-shadow: 0 0 0 3px rgb(202 19 62 / 0.3); }
 .site .hof-search input { flex: 1; min-height: 46px; background: transparent; border: 0; outline: 0; color: var(--white); font: inherit; }
 .site .hof-years { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .site .hof-years button { padding: 9px 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.18); background: transparent; color: var(--dark-text-soft); font: inherit; font-size: 0.85rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s, width 0.2s, height 0.2s, max-height 0.2s, filter 0.2s; }
