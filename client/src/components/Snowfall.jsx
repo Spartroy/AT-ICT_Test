@@ -13,7 +13,22 @@ export default function Snowfall() {
   const { pathname } = useLocation();
   const canvasRef = useRef(null);
 
-  useEffect(() => (on && canvasRef.current ? createSnow(canvasRef.current) : undefined), [on]);
+  // the canvas outlives the switch being turned off, so the snow can melt away first
+  const [alive, setAlive] = useState(on);
+  const snowRef = useRef(null);
+  if (on && !alive) setAlive(true);
+
+  useEffect(() => {
+    if (!alive || !canvasRef.current) return undefined;
+    const snow = createSnow(canvasRef.current);
+    snowRef.current = snow;
+    return () => { snow.stop(); snowRef.current = null; };
+  }, [alive]);
+
+  useEffect(() => {
+    if (on) snowRef.current?.unmelt();
+    else snowRef.current?.melt(() => setAlive(false));
+  }, [on]);
 
   // tell people once what they can do with the snow
   const [tip, setTip] = useState(false);
@@ -32,7 +47,7 @@ export default function Snowfall() {
 
   return (
     <>
-      {on && <canvas ref={canvasRef} className="snow-canvas" aria-hidden="true" />}
+      {alive && <canvas ref={canvasRef} className="snow-canvas" aria-hidden="true" />}
       {on && tip && <div className="snow-tip" role="status">Let it snow: drag snow to make a snowball, then stack two or three for a snowman.</div>}
       {!PORTAL.test(pathname) && <SnowToggle className="snow-toggle" />}
     </>
