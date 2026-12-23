@@ -6,6 +6,7 @@ import { StoriesProvider } from "./context/StoriesContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import AnalyticsTracker from "./components/AnalyticsTracker";
 import ScrollToTop from "./components/ScrollToTop";
+import Snowfall from "./components/Snowfall";
 
 // The public home page; /signin and /register are the same page with the auth modal open.
 const AuthPage = lazy(() => import("./Pages/auth/AuthPage"));
@@ -42,6 +43,7 @@ function App() {
         <ScrollToTop />
         <div className="App">
           <AnalyticsTracker />
+          <Snowfall />
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               {/* Public site */}
