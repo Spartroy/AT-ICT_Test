@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import SnowToggle, { useSnow } from './SnowToggle';
 import './snowfall.css';
@@ -15,9 +15,25 @@ export default function Snowfall() {
 
   useEffect(() => (on && canvasRef.current ? createSnow(canvasRef.current) : undefined), [on]);
 
+  // tell people once what they can do with the snow
+  const [tip, setTip] = useState(false);
+  useEffect(() => {
+    if (!on) { setTip(false); return undefined; }
+    try {
+      if (window.localStorage.getItem('atict.snow.tip')) return undefined;
+    } catch { return undefined; }
+    const show = setTimeout(() => {
+      setTip(true);
+      try { window.localStorage.setItem('atict.snow.tip', '1'); } catch { /* storage blocked */ }
+    }, 9000);
+    const hide = setTimeout(() => setTip(false), 18000);
+    return () => { clearTimeout(show); clearTimeout(hide); };
+  }, [on]);
+
   return (
     <>
       {on && <canvas ref={canvasRef} className="snow-canvas" aria-hidden="true" />}
+      {on && tip && <div className="snow-tip" role="status">Let it snow: drag snow to make a snowball, then stack two or three for a snowman.</div>}
       {!PORTAL.test(pathname) && <SnowToggle className="snow-toggle" />}
     </>
   );

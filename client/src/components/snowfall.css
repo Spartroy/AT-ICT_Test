@@ -11,3 +11,5 @@ body.planner-open .snow-toggle, body.planner-open .snow-canvas { display: none; 
 @media print { .snow-toggle, .snow-canvas { display: none; } }
 /* five buttons now share the portal top bar: keep them round on narrow phones */
 @media (max-width: 420px) { .atp .main header.top { gap: 6px; } .atp .top .ib { flex: none; width: 34px; height: 34px; } }
+.snow-tip { position: fixed; left: 50%; top: calc(96px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 1502; width: max-content; max-width: min(92vw, 420px); padding: 10px 16px; border-radius: 999px; background: rgba(20, 20, 22, 0.92); color: #fff; font: 600 0.82rem/1.4 "Poppins", system-ui, sans-serif; text-align: center; pointer-events: none; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); }
+body.planner-open .snow-tip { display: none; }
