@@ -36,6 +36,8 @@ export function createSnow(canvas) {
   let flakes = [];
   let balls = [];
   let shots = [];       // snowballs in flight between snowmen
+  let piles = [];       // what is left of destroyed snowmen
+  let tap = null;       // last press on a snowman, to spot a double-click
   let lunge = null;     // a snowball flying at the screen
   let splat = null;     // the mess it leaves on the screen
   let nextLunge = 0;
@@ -176,6 +178,8 @@ export function createSnow(canvas) {
 
   const physics = (b, dt) => {
     if (b === held) {
+      if (!b.moved) b.moved = Math.hypot(pointer.x - b.grabX, pointer.y - b.grabY) > 5;
+      if (!b.moved) return;
       const px = b.x;
       const py = b.y;
       b.x = pointer.x;
@@ -192,7 +196,7 @@ export function createSnow(canvas) {
     if (b.on) {
       if (b.on.ball) {
         const base = b.on.ball;
-        if (balls.includes(base) && base !== held && Math.hypot(base.vx, base.vy) < 260) {
+        if (balls.includes(base) && !(base === held && held.moved) && Math.hypot(base.vx, base.vy) < 260) {
           const tx = base.x + b.on.dx;
           const ty = base.y - (base.r + b.r) * 0.86;
           b.settle = Math.min(1, (b.settle ?? 1) + dt / 0.45);
@@ -233,6 +237,10 @@ export function createSnow(canvas) {
       const nx = dx / d;
       const ny = dy / d;
       const hit = (b.vx - o.vx) * nx + (b.vy - o.vy) * ny;
+      if (b.thrown && hit < -350) {
+        const man = stackOf(o);
+        if (man.length && !man.includes(b)) { collapse(man); burst(b); return; }
+      }
       b.x += nx * (min - d);
       b.y += ny * (min - d);
       if (hit < 0) {
@@ -253,6 +261,7 @@ export function createSnow(canvas) {
       if (b.vy > 170) { b.vy *= -0.22; b.vx *= 0.75; }
       else {
         b.vy = 0;
+        b.thrown = false;
         b.vx *= 1 - 3.2 * dt;
         if (Math.abs(b.vx) > 40) grow(b, carve(s, b.x, b.r * 0.5, 1.5)); // rolling picks up snow
         else { b.vx = 0; b.on = { el, dx: b.x - s.rect.left }; }
@@ -449,21 +458,111 @@ export function createSnow(canvas) {
       ctx.fill();
     });
     for (let k = -2; k <= 2; k += 1) at(head.x + k * r * 0.17, head.y + r * (0.55 - Math.abs(k) * 0.07), pop(0.3 + (k + 2) * 0.05), () => dot(ctx, 0, 0, Math.max(1, r * 0.06), '#1a1a1a'));
-    if (stack.length >= 3) { // the full three-ball snowman earns an AT-ICT crimson hat, dropped on from above
-      const p = clamp((age - 0.5) / 0.6, 0, 1);
-      if (p > 0) {
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, p * 2);
-        ctx.translate(head.x, head.y - (1 - backOut(p)) * r * 3);
-        ctx.fillStyle = '#ca133e';
-        ctx.fillRect(-r * 0.62, -r * 1.65, r * 1.24, r * 0.82);
-        ctx.fillRect(-r, -r * 0.92, r * 2, r * 0.2);
-        ctx.fillStyle = '#f1c44f';
-        ctx.fillRect(-r * 0.62, -r * 1.12, r * 1.24, r * 0.16);
-        ctx.restore();
-      }
+    const p = clamp((age - 0.5) / 0.6, 0, 1); // a knit winter cap, dropped on from above
+    if (p > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, p * 2);
+      drawCap(head.x, head.y - r * 0.55 - (1 - backOut(p)) * r * 3, r);
+      ctx.restore();
     }
   };
+
+  const drawCap = (x, y, r, tilt = 0) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(tilt);
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.9, 0);
+    ctx.bezierCurveTo(-r * 0.95, -r * 1.25, r * 0.95, -r * 1.25, r * 0.9, 0);
+    ctx.fillStyle = '#ca133e';
+    ctx.fill();
+    ctx.fillStyle = '#f1c44f'; // stripe
+    ctx.fillRect(-r * 0.76, -r * 0.46, r * 1.52, r * 0.14);
+    ctx.fillStyle = '#a80f33'; // folded ribbed edge
+    ctx.fillRect(-r * 0.96, -r * 0.2, r * 1.92, r * 0.3);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = Math.max(1, r * 0.05);
+    ctx.beginPath();
+    for (let k = -3; k <= 3; k += 1) { ctx.moveTo(k * r * 0.26, -r * 0.18); ctx.lineTo(k * r * 0.26, r * 0.08); }
+    ctx.stroke();
+    dot(ctx, 0, -r * 0.98, r * 0.27, '#f4f8fc'); // pom-pom
+    for (let k = 0; k < 9; k += 1) dot(ctx, Math.cos(k * 0.7) * r * 0.23, -r * 0.98 + Math.sin(k * 0.7) * r * 0.23, r * 0.08, '#fff');
+    ctx.restore();
+  };
+
+  // ---------------------------------------------------------------- destroyed snowmen
+  /** The whole stack a ball belongs to, bottom first; empty if it is a lone ball. */
+  const stackOf = (ball) => {
+    let base = ball;
+    while (base.on?.ball && balls.includes(base.on.ball)) base = base.on.ball;
+    const stack = [base];
+    for (;;) {
+      const next = balls.find(k => k.on?.ball === stack[stack.length - 1]);
+      if (!next || stack.includes(next)) return stack.length > 1 ? stack : [];
+      stack.push(next);
+    }
+  };
+
+  const collapse = (stack) => {
+    const base = stack[0];
+    const el = base.on && !base.on.ball ? base.on.el : null;
+    const sf = el ? ledges.get(el) : ground;
+    stack.forEach(b => spray(b.x, b.y, b.r, Math.min(22, b.r)));
+    balls = balls.filter(b => !stack.includes(b));
+    piles.push({ el: sf ? el : null, dx: base.x - (sf || ground).rect.left, half: base.r * 2.1, tall: base.r * (1.1 + stack.length * 0.18), head: stack[stack.length - 1].r, seed: base.seed, age: 0, from: base.y - stack[stack.length - 1].y });
+    if (piles.length > 6) piles.shift();
+  };
+
+  /** Where a pile sits right now, following the card it is on. */
+  const pileSpot = (p) => {
+    const sf = p.el ? ledges.get(p.el) : ground;
+    if (!sf || sf.hidden) return null;
+    const x = sf.rect.left + p.dx;
+    return { x, y: baseAt(sf, x) - heightAt(sf, x) * 0.5 + 2 };
+  };
+
+  const drawPile = (p, dt) => {
+    p.age += dt;
+    const at = pileSpot(p);
+    if (!at) return;
+    if (!p.art) { // a heap of the same lumpy snow the balls are made of
+      const next = seeded(p.seed % 2147483646 || 1);
+      const c = document.createElement('canvas');
+      const wide = Math.ceil(p.half * 2 + 12);
+      const high = Math.ceil(p.tall + 8);
+      c.width = wide * dpr;
+      c.height = high * dpr;
+      const g = c.getContext('2d');
+      g.scale(dpr, dpr);
+      for (let i = 0; i < 11; i += 1) {
+        const off = i < 1 ? 0 : (next() - 0.5) * 2;
+        const r = i < 1 ? p.tall * 0.8 : p.tall * (0.3 + next() * 0.35) * (1 - Math.abs(off) * 0.4);
+        const lump = sprite(r, Math.floor(next() * 2e9) + 1);
+        g.drawImage(lump.c, wide / 2 + off * (p.half - r) - lump.size / 2, high - r * 0.55 - lump.size / 2, lump.size, lump.size);
+      }
+      p.art = { c, wide, high };
+    }
+    const k = backOut(clamp(p.age / 0.55, 0, 1)); // slumps out and settles
+    const { c, wide, high } = p.art;
+    const sx = 0.55 + 0.45 * k;
+    const tall = p.shrink ?? 1;
+    ctx.drawImage(c, at.x - (wide * sx) / 2, at.y - high * k * tall, wide * sx, high * k * tall);
+    const fall = clamp(p.age / 0.5, 0, 1) ** 2; // the cap and carrot drop onto the heap
+    const top = at.y - p.tall * tall * 0.92;
+    const y = top - p.from * (1 - fall);
+    drawCap(at.x - p.half * 0.2, y + 3, p.head * 0.9, -0.35 * fall);
+    ctx.beginPath();
+    ctx.moveTo(at.x + p.half * 0.2, y + 2);
+    ctx.lineTo(at.x + p.half * 0.2 + p.head * 0.95, y + p.head * 0.28);
+    ctx.lineTo(at.x + p.half * 0.2, y + p.head * 0.26);
+    ctx.fillStyle = '#f08a24';
+    ctx.fill();
+  };
+
+  const pileUnder = (x, y) => piles.find(p => {
+    const at = pileSpot(p);
+    return at && Math.abs(x - at.x) < p.half && y > at.y - p.tall * (p.shrink ?? 1) - 6 && y < at.y + 4;
+  });
 
   // ---------------------------------------------------------------- the throw at the screen
   const makeSplat = (x, y) => {
@@ -515,6 +614,8 @@ export function createSnow(canvas) {
     });
     balls.forEach(b => { b.r = Math.max(0, b.r - (8 + b.r * 0.7) * dt); });
     balls = balls.filter(b => b.r > 3);
+    piles.forEach(p => { p.shrink = (p.shrink ?? 1) - dt * 0.5; });
+    piles = piles.filter(p => p.shrink > 0.05);
     shots = [];
     lunge = null;
     if (splat && splat.age < 3) splat.age = 3;
@@ -582,6 +683,7 @@ export function createSnow(canvas) {
     if (!melting && falling < want && Math.random() < dt * want * 0.15) flakes.push(flake(false));
 
     surfaces().forEach(drawDrift);
+    piles.forEach(p => drawPile(p, dt));
     balls.slice().forEach(b => physics(b, dt));
     balls.forEach(b => drawBall(b));
     const men = snowmen();
@@ -610,16 +712,36 @@ export function createSnow(canvas) {
     pointer.vx = 0;
     pointer.vy = 0;
     let b = ballUnder(e.clientX, e.clientY);
-    if (!b) {
-      const s = driftUnder(e.clientX, e.clientY);
-      if (!s) return;
+    if (b) {
+      const now = performance.now();
+      if (tap && tap.ball === b && now - tap.t < 450 && tap.man.every(k => balls.includes(k))) {
+        collapse(tap.man);
+        tap = null;
+        swallowClick = true;
+        e.preventDefault();
+        e.stopPropagation();
+        setTimeout(() => { swallowClick = false; }, 80);
+        return;
+      }
+      const man = stackOf(b);
+      tap = man.length ? { ball: b, man, t: now } : null;
+    } else {
+      const pile = pileUnder(e.clientX, e.clientY);
+      const s = !pile && driftUnder(e.clientX, e.clientY);
+      if (!pile && !s) return;
       b = newBall(e.clientX, e.clientY, 8);
-      grow(b, carve(s, e.clientX, 18, 7));
+      if (pile) {
+        b.r = 14;
+        pile.shrink = (pile.shrink ?? 1) - 0.25;
+        if (pile.shrink < 0.3) piles = piles.filter(p => p !== pile);
+      } else grow(b, carve(s, e.clientX, 18, 7));
       balls.push(b);
       if (balls.length > BALLS_MAX) burst(balls[0]);
     }
-    b.on = null;
-    balls = balls.filter(o => o !== b).concat(b);
+    b.grabX = e.clientX;
+    b.grabY = e.clientY;
+    b.moved = false;
+    b.thrown = false;
     held = b;
     swallowClick = true;
     e.preventDefault();
@@ -628,6 +750,14 @@ export function createSnow(canvas) {
   };
   const up = () => {
     if (!held) return;
+    if (!held.moved && Math.hypot(pointer.x - held.grabX, pointer.y - held.grabY) <= 5) { // just a click
+      held = null;
+      document.body.style.cursor = '';
+      setTimeout(() => { swallowClick = false; }, 80);
+      return;
+    }
+    held.on = null;
+    tap = null;
     const fresh = performance.now() - pointer.t < 90;
     if (pointer.x > -900) { held.x = pointer.x; held.y = pointer.y; } // released between two frames
     held.vx = fresh ? pointer.vx * 0.8 : 0;
@@ -641,6 +771,7 @@ export function createSnow(canvas) {
       && !balls.some(k => k !== held && k.on?.ball === o) && held.r <= o.r * 1.25
       && Math.abs(held.x - o.x) < o.r * 0.85 && held.y < o.y && o.y - held.y < (held.r + o.r) * 1.25);
     if (under) stackOn(held, under);
+    held.thrown = !under && Math.hypot(held.vx, held.vy) > 450;
     held = null;
     document.body.style.cursor = '';
     setTimeout(() => { swallowClick = false; }, 80);
