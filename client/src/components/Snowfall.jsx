@@ -30,6 +30,12 @@ export default function Snowfall() {
     else snowRef.current?.melt(() => setAlive(false));
   }, [on]);
 
+  // the logo hat is drawn by CSS wherever a logo appears
+  useEffect(() => {
+    document.body.classList.toggle('festive', on);
+    return () => document.body.classList.remove('festive');
+  }, [on]);
+
   // tell people once what they can do with the snow
   const [tip, setTip] = useState(false);
   useEffect(() => {
@@ -47,6 +53,7 @@ export default function Snowfall() {
 
   return (
     <>
+      {alive && <div className={`snow-lights${on ? '' : ' off'}`} aria-hidden="true" />}
       {alive && <canvas ref={canvasRef} className="snow-canvas" aria-hidden="true" />}
       {on && tip && <div className="snow-tip" role="status">Let it snow: drag snow to make a snowball, then stack two or three for a snowman.</div>}
       {!PORTAL.test(pathname) && <SnowToggle className="snow-toggle" />}
