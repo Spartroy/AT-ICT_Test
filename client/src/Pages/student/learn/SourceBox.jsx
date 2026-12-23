@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLearnEndpoints } from '../../../lib/learnPreview';
 import { downloadFile } from '../../../lib/api';
 import { usePortalUI } from '../../../components/portal/PortalUI';
-import { directDownload, startDownload } from '../../../lib/directDownload';
+import { directDownload, startDownload, openInNewTab, isDriveFolder } from '../../../lib/directDownload';
 import logoCircle from '../../../assets/brand/logo-circle.png';
 
 /** Downloads a source-file material: uploaded file, direct-download link, or a link opened in a new tab. */
@@ -27,7 +27,8 @@ export function useSourceDownload(m) {
         startDownload(url);
         toast('Your download is starting…');
       } else {
-        window.open(url, '_blank', 'noopener,noreferrer');
+        openInNewTab(url);
+        toast(isDriveFolder(url) ? 'Opening the source files folder. Download the files you need from there.' : 'Opening the files in a new tab…');
       }
     } else {
       toast('The download link for these files is coming soon.');

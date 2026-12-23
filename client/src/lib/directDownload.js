@@ -49,3 +49,15 @@ export function startDownload(href) {
   a.click();
   a.remove();
 }
+
+/** Opens a link in a new tab through a real anchor click (more reliable than window.open, which popup rules can swallow silently). */
+export function openInNewTab(href) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
