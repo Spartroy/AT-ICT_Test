@@ -26,25 +26,36 @@ const readSummary = (body) => ({
 function Nav({ chapters, items, item, gulf, times, onOpen }) {
   const [open, setOpen] = useState(false);
   const go = (next) => { onOpen(next); setOpen(false); };
-  const mine = items.filter(i => i.ci === item.ci);
-  const group = (title, list, cls) => list.length > 0 && (
-    <div className={`sg-pn-group ${cls}`}>
-      <div className="sg-pn-h"><Icon as={cls === 'task' ? Flag : BookOpen} />{title}</div>
-      <ul>
-        {list.map(i => {
-          const t = times[guideId(i.sec)];
-          return (
-            <li key={i.sec.id}>
-              <button type="button" className={i.sec.id === item.sec.id ? 'on' : ''} aria-current={i.sec.id === item.sec.id ? 'page' : undefined} onClick={() => go(i)}>
-                <i>{sectionNum(i.sec)}</i><span>{plainText(i.sec.title)}</span>
-                {t?.grade && <em title={`Your grade: ${t.grade}`}>{t.grade}</em>}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
+  // One of Guides / Tasks is open at a time; moving to another page opens the list it is in.
+  const kind = item.task ? 'task' : 'guide';
+  const [shown, setShown] = useState({ id: item.sec.id, kind });
+  if (shown.id !== item.sec.id) setShown({ id: item.sec.id, kind });
+  const group = (ci, title, cls) => {
+    const list = items.filter(i => i.ci === ci && (i.task ? 'task' : 'guide') === cls);
+    const expanded = shown.kind === cls;
+    return list.length > 0 && (
+      <div className={`sg-pn-group ${cls} ${expanded ? 'open' : ''}`}>
+        <button type="button" className="sg-pn-h" aria-expanded={expanded} onClick={() => setShown(v => ({ ...v, kind: expanded ? null : cls }))}>
+          <Icon as={cls === 'task' ? Flag : BookOpen} />{title}<Icon as={ChevronDown} />
+        </button>
+        <div className="sg-fold">
+          <ul>
+            {list.map(i => {
+              const t = times[guideId(i.sec)];
+              return (
+                <li key={i.sec.id}>
+                  <button type="button" className={i.sec.id === item.sec.id ? 'on' : ''} aria-current={i.sec.id === item.sec.id ? 'page' : undefined} onClick={() => go(i)}>
+                    <i>{sectionNum(i.sec)}</i><span>{plainText(i.sec.title)}</span>
+                    {t?.grade && <em title={`Your grade: ${t.grade}`}>{t.grade}</em>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    );
+  };
   return (
     <nav className={`sg-nav sg-pn ${open ? 'open' : ''}`} aria-label="Guides and tasks">
       <button type="button" className="sg-nav-toggle" onClick={() => setOpen(o => !o)} aria-expanded={open}>
@@ -54,11 +65,13 @@ function Nav({ chapters, items, item, gulf, times, onOpen }) {
       </button>
       <div className="sg-nav-body">
         {chapters.map((ch, ci) => (
-          <div key={ch.id}>
-            <button type="button" className={`sg-nav-ch ${ci === item.ci ? 'on' : ''}`} onClick={() => go(items.find(i => i.ci === ci))}>
+          <div key={ch.id} className={`sg-app-${ch.key}`}>
+            <button type="button" className={`sg-nav-ch ${ci === item.ci ? 'on' : ''}`} aria-expanded={ci === item.ci} onClick={() => go(items.find(i => i.ci === ci))}>
               <span>{programName(ch, gulf)}</span>
             </button>
-            {ci === item.ci && <>{group('Guides', mine.filter(i => !i.task), 'guide')}{group('Tasks', mine.filter(i => i.task), 'task')}</>}
+            <div className={`sg-fold sg-prog ${ci === item.ci ? 'open' : ''}`}>
+              <div>{group(ci, 'Guides', 'guide')}{group(ci, 'Tasks', 'task')}</div>
+            </div>
           </div>
         ))}
       </div>
@@ -93,11 +106,11 @@ function Item({ item, summary, preview }) {
     return undefined;
   };
 
-  const submit = async (files, note) => {
+  const submit = async (files, note, onProgress) => {
     const fd = new FormData();
     files.forEach(f => fd.append('homework', f));
     fd.append('note', note);
-    const res = await api.post(`${URL}/${guide}/submit`, fd);
+    const res = await api.upload(`${URL}/${guide}/submit`, fd, onProgress);
     board.setData(res.data.board);
     patch({ ...(res.data.result ? { timer: stamp(IDLE) } : {}), grade: res.data.board.grade, best: res.data.board.best });
     return res.data;
@@ -134,7 +147,8 @@ function Item({ item, summary, preview }) {
   const ctx = { editing: false, ticks: ready ? ticks : undefined };
   return (
     <>
-      <GuideCtx.Provider value={timed ? { ...ctx, timer: <TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} /> } : ctx}>
+      {timed && <div className="sg-dock"><TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} /></div>}
+      <GuideCtx.Provider value={ctx}>
         <div className="sg-chapter">
           <SectionView sec={item.sec} path={['chapters', item.ci, 'secs', item.si]} index={item.si} />
         </div>
@@ -186,6 +200,10 @@ export default function PracticalReader({ content }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.get('s')]);
 
+  // Pages slide in from the side they are on in the list.
+  const [trail, setTrail] = useState({ at, dir: '' });
+  if (trail.at !== at) setTrail({ at, dir: at > trail.at ? 'from-right' : 'from-left' });
+
   if (!item) return null;
   const prev = items[at - 1];
   const next = items[at + 1];
@@ -195,9 +213,11 @@ export default function PracticalReader({ content }) {
     <div ref={top}>
       <div className="sg-layout">
         <Nav chapters={chapters} items={items} item={item} gulf={gulf} times={summary.data?.times || {}} onOpen={open} />
-        <main className={`sg-paper sg-kind-${item.task ? 'task' : 'guide'}`}>
-          <div className="sg-crumb"><b>{programName(item.ch, gulf)}</b><span>{item.task ? 'Task' : 'Guide'}</span></div>
-          <Item key={item.sec.id} item={item} summary={summary} preview={preview} />
+        <main className={`sg-paper sg-app-${item.ch.key} sg-kind-${item.task ? 'task' : 'guide'}`}>
+          <div key={item.sec.id} className={`sg-slide ${trail.dir}`}>
+            <div className="sg-crumb"><b>{programName(item.ch, gulf)}</b><span>{item.task ? 'Task' : 'Guide'}</span></div>
+            <Item item={item} summary={summary} preview={preview} />
+          </div>
           <div className="sg-pager">
             {prev ? <button type="button" className="sg-btn" onClick={() => open(prev)}><Icon as={ArrowLeft} /><span><small>Previous {kindOf(prev)}</small>{plainText(prev.sec.title)}</span></button> : <span />}
             {next ? <button type="button" className="sg-btn pri" onClick={() => open(next)}><span><small>Next {kindOf(next)}</small>{plainText(next.sec.title)}</span><Icon as={ArrowRight} /></button> : <span />}

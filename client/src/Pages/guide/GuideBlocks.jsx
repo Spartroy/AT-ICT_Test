@@ -414,12 +414,11 @@ function QuickCheck({ b, path }) {
 
 /** Title strip of a task: "WORD · CLASS GUIDE", its number, the brief, the time and the topics it practises. */
 function PTask({ b, path }) {
-  const { editing, set, remove, timer } = useGuide();
+  const { editing, set, remove } = useGuide();
   const list = [...path, 'tags'];
   const tags = b.tags || [];
   return (
-    <header className={`sg-ptask ${timer ? 'timed' : ''}`}>
-      {timer}
+    <header className="sg-ptask">
       <T as="div" className="sg-pt-k" v={b.kicker} path={[...path, 'kicker']} ph="WORD · CLASS GUIDE" />
       <div className="sg-pt-main">
         <T as="span" className="sg-pt-no" v={b.no} path={[...path, 'no']} ph="1" />
@@ -429,11 +428,11 @@ function PTask({ b, path }) {
         </div>
       </div>
       <div className="sg-pt-meta">
-        {!timer && <span className="sg-pt-time"><Icon as={Clock} />
+        <span className="sg-pt-time"><Icon as={Clock} />
           {editing
             ? <><input type="number" min="0" className="sg-pt-min" aria-label="Minutes" value={b.minutes ?? ''} onChange={(e) => set([...path, 'minutes'], Number(e.target.value) || 0, `min${path.join('.')}`)} /> min</>
             : <>{b.minutes >= 60 && b.minutes % 60 === 0 ? `${b.minutes / 60} h` : `${b.minutes} min`}</>}
-        </span>}
+        </span>
         <ul className="sg-chips sg-chips-sm">
           {tags.map((t, i) => (
             <li key={i}><T v={t} path={[...list, i]} ph="Topic" />

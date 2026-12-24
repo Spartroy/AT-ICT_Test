@@ -37,9 +37,32 @@ async function send(url, { method = 'GET', body, headers, raw = false } = {}) {
   return data;
 }
 
+/** A form upload that reports how far it has got (0–1), which fetch cannot. */
+function upload(url, form, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url.startsWith('http') ? url : `${API}${url}`);
+    Object.entries(authHeaders()).forEach(([k, v]) => xhr.setRequestHeader(k, v));
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress?.(e.loaded / e.total); };
+    xhr.onerror = () => reject(new ApiError(0, { message: "Couldn't reach the server. Check your connection." }));
+    xhr.onload = () => {
+      let data = {};
+      try { data = JSON.parse(xhr.responseText); } catch { /* not JSON */ }
+      if (xhr.status === 401) {
+        clearAuth();
+        window.location.assign('/signin?error=session_expired');
+      }
+      if (xhr.status >= 200 && xhr.status < 300) resolve(data);
+      else reject(new ApiError(xhr.status, data));
+    };
+    xhr.send(form);
+  });
+}
+
 /** Thin fetch wrapper: JSON in/out, bearer token, 401 → sign-in. Paths may be relative to the API base. */
 export const api = {
   get: (url) => send(url),
+  upload,
   post: (url, body) => send(url, { method: 'POST', body }),
   put: (url, body) => send(url, { method: 'PUT', body }),
   patch: (url, body) => send(url, { method: 'PATCH', body }),

@@ -16,20 +16,37 @@ function useClock(timer) {
   return timer.seconds + (timer.state === 'running' ? Math.max(0, (now - (timer.at || now)) / 1000) : 0);
 }
 
-/** Top right of a task: the book's time, then Start / Pause (twice only) / Finish. */
+/**
+ * Start sits at the top right of the page. Once solving it floats there as a small pill; hovering, tapping or
+ * tabbing to it opens it to show the round Pause and Finish buttons.
+ */
 export default function TaskTimer({ minutes, timer, onAction, busy }) {
   const seconds = useClock(timer);
+  const [open, setOpen] = useState(false);
   const { state, pausesLeft } = timer;
+  const round = (label, icon, action, extra = {}) => (
+    <button type="button" className={`sg-round ${action}`} aria-label={label} title={label} disabled={busy} onClick={() => { setOpen(false); onAction(action); }} {...extra}><Icon as={icon} /></button>
+  );
+
+  if (state === 'idle') {
+    return (
+      <div className="sg-island idle" role="group" aria-label="Task timer">
+        <button type="button" className="sg-go" disabled={busy} title={`Book time ${minutes} min`} onClick={() => onAction('start')}><Icon as={Play} />Start</button>
+      </div>
+    );
+  }
+  const label = state === 'paused' ? 'Paused' : state === 'finished' ? 'Your time' : 'Solving';
   return (
-    <div className={`sg-timer ${state}`} role="group" aria-label="Task timer">
-      <small><Icon as={Timer} />{state === 'idle' ? 'Book time' : state === 'paused' ? 'Paused' : state === 'finished' ? 'Your time' : 'Solving'}</small>
-      <b>{state === 'idle' ? `${minutes} min` : fmtClock(seconds)}</b>
-      <div>
-        {state === 'idle' && <button type="button" className="go" disabled={busy} onClick={() => onAction('start')}><Icon as={Play} />Start</button>}
-        {state === 'running' && <button type="button" disabled={busy || !pausesLeft} onClick={() => onAction('pause')}><Icon as={Pause} />Pause ({pausesLeft} left)</button>}
-        {state === 'paused' && <button type="button" disabled={busy} onClick={() => onAction('resume')}><Icon as={Play} />Resume</button>}
-        {(state === 'running' || state === 'paused') && <button type="button" className="go" disabled={busy} onClick={() => onAction('finish')}><Icon as={Flag} />Finish</button>}
-        {state !== 'idle' && <button type="button" className="ghost" disabled={busy} title="Throw this attempt away" aria-label="Throw this attempt away" onClick={() => onAction('reset')}><Icon as={RotateCcw} /></button>}
+    <div className={`sg-island ${state} ${open ? 'open' : ''}`} role="group" aria-label="Task timer">
+      <button type="button" className="sg-face" aria-expanded={open} onClick={() => setOpen(o => !o)}>
+        <i aria-hidden="true" />
+        <span><small>{state === 'running' && open ? `${pausesLeft} ${pausesLeft === 1 ? 'pause' : 'pauses'} left` : label}</small><b>{fmtClock(seconds)}</b></span>
+      </button>
+      <div className="sg-tacts">
+        {state === 'running' && round(`Pause (${pausesLeft} left)`, Pause, 'pause', { disabled: busy || !pausesLeft })}
+        {state === 'paused' && round('Resume', Play, 'resume')}
+        {state !== 'finished' && round('Finish', Flag, 'finish')}
+        {state === 'finished' && round('Throw this attempt away', RotateCcw, 'reset')}
       </div>
     </div>
   );

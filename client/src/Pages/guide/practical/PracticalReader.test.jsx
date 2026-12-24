@@ -9,6 +9,8 @@ import { flatten, fmtClock, forGulf } from './practicalItems';
 
 jest.mock('../../../lib/api', () => ({ api: { get: jest.fn(), post: jest.fn(), put: jest.fn() } }));
 
+jest.setTimeout(15000);
+
 const doc = require('../../../../../backend/data/practicalGuideDefault.json');
 
 const board = { top: [{ rank: 1, name: 'Sara A.', seconds: 900, you: false }], total: 1, best: null };

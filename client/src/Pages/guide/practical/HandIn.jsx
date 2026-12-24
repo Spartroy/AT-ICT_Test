@@ -12,6 +12,7 @@ export const GRADE_WORDS = { 'A*': 'Legendary speed', A: 'Brilliant', B: 'Solid 
 export function HandIn({ timer, onSubmit, preview, note = '' }) {
   const [files, setFiles] = useState([]);
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(0);
   const [error, setError] = useState('');
   const [done, setDone] = useState(null);
   const card = useRef(null);
@@ -21,8 +22,9 @@ export function HandIn({ timer, onSubmit, preview, note = '' }) {
   const send = async () => {
     setBusy(true);
     setError('');
+    setSent(0);
     try {
-      const res = await onSubmit(files, note);
+      const res = await onSubmit(files, note, setSent);
       setDone(res);
       setFiles([]);
       if (input.current) input.current.value = '';
@@ -50,12 +52,14 @@ export function HandIn({ timer, onSubmit, preview, note = '' }) {
           </div>
         </div>
       )}
-      <label className="sg-drop"><Icon as={Upload} /><span>{files.length ? files.map(f => f.name).join(', ') : 'Choose your files (up to 5)'}</span>
+      <label className="sg-filebox"><Icon as={Upload} /><span>{files.length ? files.map(f => f.name).join(', ') : 'Choose your files (up to 5)'}</span>
         <input ref={input} type="file" multiple accept={ACCEPT} disabled={solving || preview} onChange={(e) => setFiles(Array.from(e.target.files || []).slice(0, 5))} />
       </label>
       {error && <p className="sg-handin-err" role="alert">{error}</p>}
       {preview && <p className="sg-muted">You are previewing as a student, so nothing can be uploaded.</p>}
-      <button type="button" className="sg-btn pri" disabled={busy || solving || preview || !files.length} onClick={send}><Icon as={Upload} />{busy ? 'Uploading…' : 'Hand in'}</button>
+      <button type="button" className={`sg-btn pri sg-send ${busy ? 'busy' : ''}`} style={{ '--sent': busy ? Math.min(0.95, sent) : 0 }} disabled={busy || solving || preview || !files.length} onClick={send}>
+        <span><Icon as={Upload} />{busy ? (sent < 1 ? `Uploading ${Math.round(sent * 100)}%` : 'Saving…') : 'Hand in'}</span>
+      </button>
     </section>
   );
 }

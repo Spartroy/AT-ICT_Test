@@ -55,7 +55,9 @@ export default function Snowfall() {
     <>
       {alive && <div className={`snow-lights${on ? '' : ' off'}`} aria-hidden="true" />}
       {alive && <canvas ref={canvasRef} className="snow-canvas" aria-hidden="true" />}
-      {on && tip && <div className="snow-tip" role="status">Let it snow: drag snow to make a snowball, then stack two or three for a snowman.</div>}
+      {on && tip && <div className="snow-tip" role="status">{window.matchMedia?.('(hover: hover)').matches
+        ? 'Let it snow: move sideways along the snow to roll a snowball, then click and drag to stack two or three for a snowman.'
+        : 'Let it snow: drag snow to make a snowball, then stack two or three for a snowman.'}</div>}
       {!PORTAL.test(pathname) && <SnowToggle className="snow-toggle" />}
     </>
   );

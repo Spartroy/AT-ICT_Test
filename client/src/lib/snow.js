@@ -1,8 +1,10 @@
 /**
  * "Let it snow" on a fixed canvas.
  *  - light snowfall that piles up on large surfaces (cards, panels) and along the bottom, following rounded corners
- *  - sweeping the pointer through a drift brushes snow off
- *  - pressing on a drift scoops a grainy snowball; rolling it grows it; letting go throws it
+ *  - moving the mouse sideways along a drift sets a snowball rolling that way; it has weight, so it speeds up,
+ *    brakes before turning back, and coasts to a stop when the mouse stops or goes up; it grows as it rolls
+ *  - click and drag a ball to carry, stack or throw it; press and drag through a drift to sweep it away
+ *    (touch screens have no hover, so a finger on a drift scoops a ball and drags it)
  *  - stack a smaller ball on a bigger one for a snowman; snowmen fight each other, and big ones hit the screen
  *  - hard landings and knocked-down snowmen slump back into the drift, where the snow can be scooped again
  *  - melt() melts everything away
@@ -14,10 +16,13 @@ const BIN = 6;                  // px width of one column of a drift
 const BALL_MAX = 44;            // biggest snowball radius
 const BALLS_MAX = 14;
 const GRAVITY = 1300;      // loose crumbs
-const BALL_GRAVITY = 1200; // snowballs drop gently
+const BALL_GRAVITY = 1550; // measured from the reference recording (about 2300 video px/s² at 150% scaling)
 const SHOT_GRAVITY = 900;
-const SMASH = 700;         // landing speed that breaks a ball into the drift
+const SMASH = 800;         // landing speed that breaks a ball into the drift
 const FOLLOW = 18;         // how tightly a carried ball trails the hand (higher is tighter)
+const PUSH = 1100;         // how hard the mouse can speed up or brake a rolling ball (px/s²), less for big ones
+const FRICTION = 330;      // how fast a ball nobody is pushing slows down (px/s²)
+const ROLL_MAX = 520;      // fastest a ball rolls
 const SNOW = '#e9eef4';
 const SPRITE_R = 48;       // balls are drawn once at this size and scaled, so growing never flickers
 
@@ -54,12 +59,15 @@ export function createSnow(canvas) {
   let melting = null;   // { time, done }
   let held = null;
   let swallowClick = false;
+  let sweeping = false; // mouse button down, brushing snow away
+  let scoop = 0;        // how far the mouse has travelled through a drift towards a new ball
+  let roller = null;    // the ball the mouse is pushing along
   const memory = new WeakMap(); // element -> drift, kept through scrolling so snow never starts over
   let ledges = new Map();
   const ground = { rect: { left: 0, right: 0, top: 0 }, bins: [], max: 20, radius: 0 };
   const pointer = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
 
-  const flake = (anywhere) => ({ x: rand(0, w), y: anywhere ? rand(-h, 0) : rand(-60, -8), r: rand(0.8, 2), speed: rand(24, 52), sway: rand(8, 26), phase: rand(0, 6.28), loose: false, vx: 0, vy: 0, life: 1 });
+  const flake = (anywhere) => ({ x: rand(0, w), y: anywhere ? rand(-h, 0) : rand(-60, -8), r: rand(0.8, 2), speed: rand(34, 70), sway: rand(8, 26), phase: rand(0, 6.28), loose: false, vx: 0, vy: 0, life: 1 });
   const chunk = (x, y, vx, vy, r = rand(1.5, 3.2)) => { if (flakes.length < 320) flakes.push({ ...flake(false), x, y, vx, vy, r, loose: true }); };
 
   // ---------------------------------------------------------------- drifts
@@ -151,7 +159,7 @@ export function createSnow(canvas) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    want = clamp(Math.round((w * h) / 20000), 24, 80);
+    want = clamp(Math.round((w * h) / 12000), 40, 130);
     floor = h;
     // phones resize while scrolling (the address bar), so what has fallen is kept
     const bins = binsFor(w);
@@ -214,9 +222,13 @@ export function createSnow(canvas) {
     slump(el, b.x - s.rect.left, [[0, 0, b.r * 2], [0.09, b.r * 1.05, b.r * 3], [0.3, b.r * 0.8, b.r * 3.8]], true);
   };
   const grow = (b, amount) => { b.r = Math.min(BALL_MAX, Math.sqrt(b.r * b.r + amount * 2.2)); };
-  const newBall = (x, y, r) => ({ x, y, r, vx: 0, vy: 0, on: null, seed: Math.floor(rand(1, 2e9)), spin: 0 });
+  const newBall = (x, y, r) => ({ x, y, r, vx: 0, vy: 0, vr: 0, on: null, seed: Math.floor(rand(1, 2e9)), spin: 0 });
 
   const stackOn = (b, o) => {
+    let bottom = o;
+    while (bottom.on?.ball) bottom = bottom.on.ball;
+    bottom.built = 0; // greet again
+    b.vr = 0;
     b.on = { ball: o, dx: clamp(b.x - o.x, -o.r * 0.15, o.r * 0.15) };
     // a third ball becomes the head, so an oversized one is packed down to fit
     b.fit = o.on?.ball ? Math.min(b.r, o.r * 0.85) : b.r;
@@ -257,6 +269,33 @@ export function createSnow(canvas) {
     b.spin += (b.x - px) / b.r;
   };
 
+  /** A ball on a surface: the mouse pushes it, momentum carries it, friction stops it. */
+  const roll = (b, s, dt) => {
+    let drive = 0;
+    if (b === roller && !sweeping && Math.abs(pointer.vx) > 40 && Math.abs(pointer.vx) > Math.abs(pointer.vy) * 1.2) {
+      const near = pointer.y > baseAt(s, b.x) - b.r * 2 - 60 && pointer.y < baseAt(s, b.x) + 40;
+      if (near) drive = clamp(pointer.vx, -ROLL_MAX, ROLL_MAX);
+    }
+    const change = (drive ? PUSH * (1 - b.r / 110) : FRICTION) * dt;
+    b.vr = (b.vr || 0) + clamp(drive - (b.vr || 0), -change, change);
+    if (!b.vr) return;
+    let step = b.vr * dt;
+    for (const o of balls) { // bumping into another ball on the way
+      if (o === b || o === held || o.on?.ball) continue;
+      const gap = o.x - b.x;
+      if (Math.sign(gap) !== Math.sign(step) || Math.abs(gap) > (b.r + o.r) * 0.9 || Math.abs(o.y - b.y) > b.r + o.r) continue;
+      if (stackOf(o).length) b.vr *= -0.25; // a snowman stands firm
+      else { o.vr = b.vr * 0.7; b.vr *= 0.2; }
+      step = 0;
+    }
+    b.x += step;
+    if (s === ground && (b.x < b.r || b.x > w - b.r)) { b.x = clamp(b.x, b.r, w - b.r); b.vr *= -0.35; }
+    if (b.on.el) b.on.dx = b.x - s.rect.left;
+    b.spin += step / b.r;
+    grow(b, carve(s, b.x, b.r * 0.5, Math.min(3, Math.abs(step) * 0.6)));
+    if (!over(s, b.x)) { b.on = null; b.vx = b.vr; b.vr = 0; } // off the end: it drops
+  };
+
   const physics = (b, dt) => {
     if (b === held) { carry(b, dt); return; }
     b.wob = Math.max(0, (b.wob || 0) - dt);
@@ -280,8 +319,10 @@ export function createSnow(canvas) {
         const x = s && (b.on.el ? s.rect.left + b.on.dx : b.x);
         if (s && !s.hidden && x >= s.rect.left && x <= s.rect.right) {
           b.x = x;
+          roll(b, s, dt);
+          if (!b.on) return;
           b.sink = lerp(b.sink ?? heightAt(s, x), heightAt(s, x), Math.min(1, dt * 10)); // ease over new snow
-          b.y = baseAt(s, x) - b.sink * 0.5 - b.r;
+          b.y = baseAt(s, b.x) - b.sink * 0.5 - b.r;
           return;
         }
         if (s && s.hidden) return;
@@ -334,12 +375,13 @@ export function createSnow(canvas) {
       b.y = top - b.r;
       if (el && curve(s, b.x) > 1) b.vx += (b.x < s.rect.left + s.radius ? -1 : 1) * GRAVITY * 0.5 * dt; // rolls off a rounded corner
       if (b.vy > 260) { b.vy *= -0.14; b.vx *= 0.75; }
-      else {
+      else { // landed: what is left of the throw carries on as a roll
+        b.vr = b.vx * 0.45;
+        b.vx = 0;
         b.vy = 0;
         b.thrown = false;
-        b.vx *= 1 - 3.2 * dt;
-        if (Math.abs(b.vx) > 40) grow(b, carve(s, b.x, b.r * 0.5, 1.5)); // rolling picks up snow
-        else { b.vx = 0; b.sink = heightAt(s, b.x); b.on = { el, dx: b.x - s.rect.left }; }
+        b.sink = heightAt(s, b.x);
+        b.on = { el, dx: b.x - s.rect.left };
       }
       return;
     }
@@ -360,7 +402,7 @@ export function createSnow(canvas) {
   const think = (men) => {
     men.forEach(stack => {
       const base = stack[0];
-      if (base.built !== stack.length) { base.built = stack.length; base.builtAt = clock; base.nextThrow = clock + rand(1500, 3000); base.lungeAt = clock + 3500; }
+      if (base.built !== stack.length) { base.built = stack.length; base.builtAt = clock; base.nextThrow = clock + rand(3200, 4500); base.lungeAt = clock + 3500; }
       const head = stack[stack.length - 1];
       const body = stack[stack.length - 2];
       if (clock - base.builtAt < 900 || head.settle < 1) return;
@@ -589,15 +631,25 @@ export function createSnow(canvas) {
     const at = (x, y, s, paint) => { if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); paint(); ctx.restore(); };
     const r = head.r;
     const swing = Math.max(0, 1 - (clock - (base.swingAt || -1e9)) / 420);
-    // watch the pointer when it is around, otherwise whoever was last thrown at
-    const aim = swing > 0 || pointer.x < -900 ? (base.side || 0) : clamp((pointer.x - head.x) / 140, -1, 1);
-    head.look = lerp(head.look || 0, aim, 0.12);
+    // watch the pointer all round when it is about, otherwise whoever was last thrown at
+    const free = swing <= 0 && pointer.x > -900;
+    const dx = pointer.x - head.x;
+    const dy = pointer.y - head.y;
+    const far = Math.max(140, Math.hypot(dx, dy));
+    head.look = lerp(head.look || 0, free ? dx / far : (base.side || 0), 0.12);
+    head.lookY = lerp(head.lookY || 0, free ? dy / far : 0, 0.12);
     const look = head.look;
+    const tilt = head.lookY;
+
+    // a wave hello with the arm nearest the mouse, just after it is built
+    base.waveSide = age < 0.4 ? (pointer.x >= head.x ? 1 : -1) : base.waveSide || 1;
+    const hello = clamp((age - 0.4) / 0.25, 0, 1) * clamp((3 - age) / 0.35, 0, 1);
+    const wave = hello * (0.85 + 0.4 * Math.sin((age - 0.4) * 11));
 
     [-1, 1].forEach(side => at(body.x, body.y, pop(0.25), () => { // twig arms
       const R = body.r;
       ctx.translate(side * R * 0.8, -R * 0.1);
-      ctx.rotate(-side * (side === base.side ? Math.sin(swing * 3.1416) * 1.1 : 0));
+      ctx.rotate(-side * ((side === base.side ? Math.sin(swing * 3.1416) * 1.1 : 0) + (side === base.waveSide ? wave : 0)));
       ctx.strokeStyle = '#7a4a24';
       ctx.lineCap = 'round';
       ctx.lineWidth = Math.max(2, R * 0.1);
@@ -606,6 +658,10 @@ export function createSnow(canvas) {
       ctx.lineTo(side * R * 0.95, -R * 0.45);
       ctx.moveTo(side * R * 0.6, -R * 0.29);
       ctx.lineTo(side * R * 0.75, -R * 0.62);
+      ctx.moveTo(side * R * 0.95, -R * 0.45); // twig fingers
+      ctx.lineTo(side * R * 1.18, -R * 0.48);
+      ctx.moveTo(side * R * 0.95, -R * 0.45);
+      ctx.lineTo(side * R * 1.06, -R * 0.68);
       ctx.stroke();
     }));
     [-0.3, 0.05, 0.4].forEach((f, i) => at(body.x, body.y + body.r * f, pop(0.35 + i * 0.07), () => dot(ctx, 0, 0, Math.max(1.4, body.r * 0.09), clothes.buttons)));
@@ -613,17 +669,22 @@ export function createSnow(canvas) {
     ctx.globalAlpha = clamp((age - 0.15) / 0.2, 0, 1);
     drawScarf(head, body, look, clothes);
     ctx.restore();
-    [-1, 1].forEach(side => at(head.x + side * r * 0.3 + look * r * 0.2, head.y - r * 0.18, pop(0.05), () => dot(ctx, 0, 0, Math.max(1.6, r * 0.11), '#1a1a1a')));
-    at(head.x + look * r * 0.2, head.y, pop(0.08), () => { // carrot nose: a stub head-on, long in profile
-      dot(ctx, 0, r * 0.1, r * 0.12, '#f08a24');
-      ctx.beginPath();
-      ctx.moveTo(0, -r * 0.02);
-      ctx.lineTo(look * r * 0.9, r * 0.16);
-      ctx.lineTo(0, r * 0.22);
+    [-1, 1].forEach(side => at(head.x + side * r * 0.3 + look * r * 0.22, head.y - r * 0.18 + tilt * r * 0.16, pop(0.05), () => dot(ctx, 0, 0, Math.max(1.6, r * 0.11), '#1a1a1a')));
+    for (let k = -2; k <= 2; k += 1) at(head.x + look * r * 0.16 + k * r * 0.17, head.y + r * (0.55 - Math.abs(k) * 0.07) + tilt * r * 0.14, pop(0.3 + (k + 2) * 0.05), () => dot(ctx, 0, 0, Math.max(1, r * 0.06), '#1a1a1a'));
+    at(head.x + look * r * 0.2, head.y + tilt * r * 0.16, pop(0.08), () => { // carrot nose: a stub head-on, long when turned
+      const tx = look * r * 0.9;
+      const ty = tilt * r * 0.8;
+      const len = Math.hypot(tx, ty) || 1;
+      const nx = (-ty / len) * r * 0.12;
+      const ny = (tx / len) * r * 0.12;
       ctx.fillStyle = '#f08a24';
+      ctx.beginPath();
+      ctx.moveTo(nx, r * 0.1 + ny);
+      ctx.lineTo(tx, r * 0.1 + ty);
+      ctx.lineTo(-nx, r * 0.1 - ny);
       ctx.fill();
+      dot(ctx, 0, r * 0.1, r * 0.12, '#f08a24');
     });
-    for (let k = -2; k <= 2; k += 1) at(head.x + look * r * 0.14 + k * r * 0.17, head.y + r * (0.55 - Math.abs(k) * 0.07), pop(0.3 + (k + 2) * 0.05), () => dot(ctx, 0, 0, Math.max(1, r * 0.06), '#1a1a1a'));
     const p = clamp((age - 0.5) / 0.6, 0, 1); // a knit winter cap, dropped on from above
     if (p > 0) {
       ctx.save();
@@ -792,19 +853,12 @@ export function createSnow(canvas) {
 
     surfaces().forEach(s => {
       const width = s.rect.right - s.rect.left;
-      if (!melting && Math.random() < dt * width * 0.018) deposit(s, s.rect.left + rand(0, width), rand(1.5, 3.5));
+      if (!melting && Math.random() < dt * width * 0.055) deposit(s, s.rect.left + rand(0, width), rand(1.5, 3.5));
       if (!slumps.some(m => (m.el ? ledges.get(m.el) : ground) === s)) relax(s, dt);
     });
 
-    // a quick sweep through a drift brushes it off
-    const speed = Math.hypot(pointer.vx, pointer.vy);
-    if (!held && !melting && speed > 110) {
-      const s = driftUnder(pointer.x, pointer.y);
-      if (s) {
-        const taken = carve(s, pointer.x, 14, 6);
-        for (let i = 0; i < Math.min(5, taken / 4); i += 1) chunk(pointer.x + rand(-10, 10), pointer.y, pointer.vx * 0.2 + rand(-60, 60), rand(-150, -30));
-      }
-    }
+    if (roller && !balls.includes(roller)) roller = null;
+    if (roller && roller.r < 11 && !roller.vr && Math.hypot(roller.x - pointer.x, roller.y - pointer.y) > 70) burst(roller); // too small to keep
 
     let falling = 0;
     flakes = flakes.filter(f => {
@@ -835,7 +889,7 @@ export function createSnow(canvas) {
       return true;
     });
     ctx.globalAlpha = 1;
-    if (!melting && falling < want && Math.random() < dt * want * 0.15) flakes.push(flake(false));
+    if (!melting && falling < want && Math.random() < dt * want * 0.3) flakes.push(flake(false));
 
     balls.slice().forEach(b => physics(b, dt));
     drawSinkers(dt);
@@ -863,26 +917,101 @@ export function createSnow(canvas) {
   const driftUnder = (x, y) => surfaces().find(s => over(s, x) && heightAt(s, x) >= 2.5 && y >= topAt(s, x) - 8 && y <= baseAt(s, x) + 3);
   const ballUnder = (x, y) => [...balls].reverse().find(b => Math.hypot(b.x - x, b.y - y) <= b.r + 6);
 
+  const take = (b) => {
+    Object.assign(b, { grabX: pointer.x, grabY: pointer.y, moved: false, thrown: false, vr: 0 });
+    held = b;
+    document.body.style.cursor = 'grabbing';
+  };
+
+  /** Lets go of the carried ball with the hand's speed: it is thrown, stacked, or dropped. */
+  const release = () => {
+    const b = held;
+    held = null;
+    document.body.style.cursor = '';
+    b.on = null;
+    tap = null;
+    const fresh = performance.now() - pointer.t < 90;
+    if (pointer.x > -900) { b.x = lerp(b.x, pointer.x, 0.5); b.y = lerp(b.y, pointer.y, 0.5); } // catch up with the hand
+    b.vx = fresh ? pointer.vx : 0;
+    b.vy = fresh ? pointer.vy : 0;
+    surfaces().forEach(s => {
+      const top = baseAt(s, b.x) - heightAt(s, b.x) * 0.5;
+      if (over(s, b.x) && b.y <= s.rect.top + 4 && b.y + b.r > top) b.y = top - b.r;
+    });
+    // let go just above a ball or a snowman: snap on, even if a card edge is behind them
+    const under = Math.hypot(b.vx, b.vy) < 750 && seatFor(b, 0.25);
+    if (under) stackOn(b, under);
+    b.thrown = !under && Math.hypot(b.vx, b.vy) > 450;
+  };
+
+  /** Mouse moving with no button down: choose the ball to push, scooping a new one if there is none. */
+  const hover = (fromX) => {
+    const { x, y } = pointer;
+    const sideways = Math.abs(pointer.vx) > Math.abs(pointer.vy) * 1.2;
+    const under = ballUnder(x, y);
+    if (under?.on && !under.on.ball && !stackOf(under).length) { roller = under; scoop = 0; return; }
+    // keep the one already going while the mouse stays by it
+    if (roller && (Math.abs(roller.vr) > 30 || Math.abs(roller.x - x) < 90) && Math.abs(roller.y - y) < roller.r + 60) { scoop = 0; return; }
+    const s = !under && sideways && fromX > -900 && driftUnder(x, y);
+    if (!s) { scoop = 0; return; }
+    scoop += Math.min(30, Math.abs(x - fromX));
+    if (scoop < 28) return;
+    scoop = 0;
+    const b = newBall(x, topAt(s, x) - 8, 8);
+    grow(b, carve(s, x, 18, 7));
+    b.sink = heightAt(s, x);
+    b.on = { el: s === ground ? null : [...ledges].find(([, v]) => v === s)[0], dx: x - s.rect.left };
+    balls.push(b);
+    if (balls.length > BALLS_MAX) burst(balls[0]);
+    roller = b;
+  };
+
+  /** Brushes away everything between the last pointer position and this one. */
+  const sweep = (fromX, fromY) => {
+    const { x, y } = pointer;
+    const steps = fromX < -900 ? 1 : Math.max(1, Math.ceil(Math.hypot(x - fromX, y - fromY) / 12));
+    for (let i = 1; i <= steps; i += 1) {
+      const px = lerp(fromX, x, i / steps);
+      const py = lerp(fromY, y, i / steps);
+      const s = driftUnder(px, py);
+      if (!s) continue;
+      const taken = carve(s, px, 18, 10);
+      for (let k = 0; k < Math.min(4, taken / 8); k += 1) chunk(px + rand(-12, 12), py, pointer.vx * 0.2 + rand(-80, 80), rand(-190, -40));
+    }
+  };
+
+  const claim = (e) => { // the press belongs to the snow, not to whatever is underneath
+    swallowClick = true;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  const settleClick = () => setTimeout(() => { swallowClick = false; }, 80);
+
   const down = (e) => {
-    if (e.button > 0 || held || melting) return;
+    if (e.button > 0 || melting) return;
+    const touch = e.pointerType === 'touch';
+    if (held) return;
     move(e.clientX, e.clientY);
     pointer.vx = 0;
     pointer.vy = 0;
     let b = ballUnder(e.clientX, e.clientY);
-    if (b) {
-      const now = performance.now();
-      if (tap && tap.ball === b && now - tap.t < 450 && tap.man.every(k => balls.includes(k))) {
-        collapse(tap.man);
-        tap = null;
-        swallowClick = true;
-        e.preventDefault();
-        e.stopPropagation();
-        setTimeout(() => { swallowClick = false; }, 80);
-        return;
-      }
-      const man = stackOf(b);
-      tap = man.length ? { ball: b, man, t: now } : null;
-    } else {
+    const man = b ? stackOf(b) : [];
+    if (b && tap && tap.ball === b && performance.now() - tap.t < 450 && tap.man.every(k => balls.includes(k))) {
+      collapse(tap.man);
+      tap = null;
+      claim(e);
+      settleClick();
+      return;
+    }
+    tap = man.length ? { ball: b, man, t: performance.now() } : null;
+    if (!b && !touch) { // bare snow: sweep it
+      if (!driftUnder(e.clientX, e.clientY)) return;
+      sweeping = true;
+      claim(e);
+      sweep(e.clientX, e.clientY);
+      return;
+    }
+    if (!b) {
       const s = driftUnder(e.clientX, e.clientY);
       if (!s) return;
       b = newBall(e.clientX, e.clientY, 8);
@@ -890,43 +1019,31 @@ export function createSnow(canvas) {
       balls.push(b);
       if (balls.length > BALLS_MAX) burst(balls[0]);
     }
-    b.grabX = e.clientX;
-    b.grabY = e.clientY;
-    b.moved = false;
-    b.thrown = false;
-    held = b;
-    swallowClick = true;
-    e.preventDefault();
-    e.stopPropagation();
-    document.body.style.cursor = 'grabbing';
+    take(b);
+    claim(e);
   };
   const up = () => {
-    if (!held) return;
-    if (!held.moved && Math.hypot(pointer.x - held.grabX, pointer.y - held.grabY) <= 5) { // just a click
-      held = null;
-      document.body.style.cursor = '';
-      setTimeout(() => { swallowClick = false; }, 80);
+    if (sweeping) {
+      sweeping = false;
+      scoop = 0;
+      settleClick();
       return;
     }
-    held.on = null;
-    tap = null;
-    const fresh = performance.now() - pointer.t < 90;
-    if (pointer.x > -900) { held.x = lerp(held.x, pointer.x, 0.5); held.y = lerp(held.y, pointer.y, 0.5); } // catch up with the hand
-    held.vx = fresh ? pointer.vx : 0;
-    held.vy = fresh ? pointer.vy : 0;
-    surfaces().forEach(s => {
-      const top = baseAt(s, held.x) - heightAt(s, held.x) * 0.5;
-      if (over(s, held.x) && held.y <= s.rect.top + 4 && held.y + held.r > top) held.y = top - held.r;
-    });
-    // let go just above a ball or a snowman: snap on, even if a card edge is behind them
-    const under = Math.hypot(held.vx, held.vy) < 750 && seatFor(held, 0.25);
-    if (under) stackOn(held, under);
-    held.thrown = !under && Math.hypot(held.vx, held.vy) > 450;
-    held = null;
-    document.body.style.cursor = '';
-    setTimeout(() => { swallowClick = false; }, 80);
+    if (!held) return;
+    if (!held.moved && Math.hypot(pointer.x - held.grabX, pointer.y - held.grabY) <= 5) { // just a tap
+      held = null;
+      document.body.style.cursor = '';
+    } else release();
+    settleClick();
   };
-  const onMove = (e) => move(e.clientX, e.clientY);
+  const onMove = (e) => {
+    const fromX = pointer.x;
+    const fromY = pointer.y;
+    move(e.clientX, e.clientY);
+    if (melting || e.pointerType === 'touch') return;
+    if (sweeping) sweep(fromX, fromY);
+    else if (!e.buttons) hover(fromX);
+  };
   const onTouchMove = (e) => {
     const t = e.touches[0];
     if (t) move(t.clientX, t.clientY);
@@ -934,7 +1051,9 @@ export function createSnow(canvas) {
   };
   const onTouchStart = (e) => { if (held && e.cancelable) e.preventDefault(); };
   const onClick = (e) => { if (swallowClick) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } };
-  const away = () => { if (!held) { pointer.x = -999; pointer.y = -999; } };
+  const away = () => {
+    if (!held) { pointer.x = -999; pointer.y = -999; }
+  };
 
   const passive = { passive: true };
   const active = { passive: false };
@@ -955,6 +1074,7 @@ export function createSnow(canvas) {
   return {
     melt(done) {
       up();
+      if (held) release();
       melting = { time: 0, done };
     },
     unmelt() {
