@@ -212,7 +212,7 @@ const practicalTime = require('../controllers/practicalTimeController');
 router.get('/practical-times', protect, studentOnly, practicalTime.getSummary);
 router.put('/practical-times/:guide/notes', protect, studentOnly, practicalTime.saveNotes);
 router.get('/practical-times/:guide/board', protect, studentOnly, practicalTime.getBoard);
-router.post('/practical-times/:guide/submit', protect, studentOnly, upload.array('homework', 5), handleMulterError, practicalTime.submit);
+router.post('/practical-times/:guide/submit', protect, studentOnly, require('../middleware/upload').uploadMany.array('homework', 20), handleMulterError, practicalTime.submit);
 router.post('/practical-times/:guide/:action', protect, studentOnly, practicalTime.timerAction);
 
 module.exports = router; 

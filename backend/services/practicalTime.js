@@ -75,3 +75,11 @@ const GULF_CODES = ['+966', '+971', '+974', '+965', '+973', '+968'];
 const isGulfNumber = (international) => GULF_CODES.some(c => String(international || '').startsWith(c));
 
 module.exports = { MAX_PAUSES, parseGuide, bookMinutes, timerView, step, ranks, standing, isGulfNumber };
+
+/** The items a guide asks students to upload, as listed on its title card. */
+function requiredFiles(content, guide) {
+  const sec = content?.chapters?.flatMap(c => c.secs).find(s => s.id === `p-${guide}`);
+  const files = sec?.blocks.find(b => b.t === 'ptask')?.files?.filter(Boolean) || [];
+  return files.length ? files : ['Evidence document'];
+}
+module.exports.requiredFiles = requiredFiles;

@@ -413,6 +413,17 @@ function QuickCheck({ b, path }) {
 // ---------- practical guidance layout ----------
 
 /** Title strip of a task: "WORD · CLASS GUIDE", its number, the brief, the time and the topics it practises. */
+/** The skills a guide practises: a stack of cards that fans out on hover and lays out side by side when pressed. */
+function SkillStack({ tags }) {
+  const [open, setOpen] = useState(false);
+  if (!tags.length) return null;
+  return (
+    <button type="button" className={`sg-skills ${open ? 'open' : ''}`} aria-expanded={open} title={open ? 'Stack the skills' : 'Show all skills'} onClick={() => setOpen(o => !o)}>
+      {tags.map((t, i) => <span key={i} style={{ zIndex: tags.length - i }} dangerouslySetInnerHTML={{ __html: cleanHtml(t) }} />)}
+    </button>
+  );
+}
+
 function PTask({ b, path }) {
   const { editing, set, remove } = useGuide();
   const list = [...path, 'tags'];
@@ -424,7 +435,6 @@ function PTask({ b, path }) {
         <T as="span" className="sg-pt-no" v={b.no} path={[...path, 'no']} ph="1" />
         <div>
           <T as="div" className="sg-pt-label" v={b.label} path={[...path, 'label']} ph="Class Guide" />
-          <T as="p" className="sg-pt-brief" v={b.brief} path={[...path, 'brief']} ph="What the task asks you to do" />
         </div>
       </div>
       <div className="sg-pt-meta">
@@ -433,15 +443,30 @@ function PTask({ b, path }) {
             ? <><input type="number" min="0" className="sg-pt-min" aria-label="Minutes" value={b.minutes ?? ''} onChange={(e) => set([...path, 'minutes'], Number(e.target.value) || 0, `min${path.join('.')}`)} /> min</>
             : <>{b.minutes >= 60 && b.minutes % 60 === 0 ? `${b.minutes / 60} h` : `${b.minutes} min`}</>}
         </span>
-        <ul className="sg-chips sg-chips-sm">
-          {tags.map((t, i) => (
-            <li key={i}><T v={t} path={[...list, i]} ph="Topic" />
-              {editing && <button type="button" className="sg-chip-x" aria-label="Remove" onClick={() => remove([...list], i)}><Icon as={X} /></button>}
-            </li>
-          ))}
-        </ul>
+        {editing ? (
+          <ul className="sg-chips sg-chips-sm">
+            {tags.map((t, i) => (
+              <li key={i}><T v={t} path={[...list, i]} ph="Topic" />
+                <button type="button" className="sg-chip-x" aria-label="Remove" onClick={() => remove([...list], i)}><Icon as={X} /></button>
+              </li>
+            ))}
+          </ul>
+        ) : <SkillStack tags={tags} />}
         <AddItem list={list} at={tags.length} make={() => 'New topic'} label="topic" />
       </div>
+      {editing && (
+        <div className="sg-pt-files">
+          <b>Files to hand in</b>
+          <ul className="sg-chips sg-chips-sm">
+            {(b.files || []).map((t, i) => (
+              <li key={i}><T v={t} path={[...path, 'files', i]} ph="Evidence document" />
+                <button type="button" className="sg-chip-x" aria-label="Remove required file" onClick={() => remove([...path, 'files'], i)}><Icon as={X} /></button>
+              </li>
+            ))}
+          </ul>
+          <AddItem list={[...path, 'files']} at={(b.files || []).length} make={() => 'New file'} label="file" />
+        </div>
+      )}
     </header>
   );
 }
@@ -467,17 +492,17 @@ export const stepKey = (block, text) => {
 };
 
 function PSteps({ b, path }) {
-  const { editing, ticks } = useGuide();
+  const { editing, ticks, flags } = useGuide();
   const list = [...path, 'items'];
   const start = Number(b.start) || 1;
   return (
     <>
       <ol className="sg-psteps" start={start}>
         {b.items.map((s, i) => (
-          <li key={i} className={`sg-li sg-pstep ${ticks ? 'tickable' : ''} ${ticks?.has(stepKey(b.id, s[0])) ? 'done' : ''}`} {...sortAttrs(list, i)}>
+          <li key={i} className={`sg-li sg-pstep ${ticks ? 'tickable' : ''} ${ticks?.has(stepKey(b.id, s[0])) ? 'done' : ''} ${flags?.has(start + i) ? 'flagged' : ''}`} {...sortAttrs(list, i)}>
             <span className="sg-pstep-n">{start + i}</span>
             <div className="sg-pstep-b">
-              <T as="p" className="sg-pstep-t" v={s[0]} path={[...list, i, 0]} ph="Step" />
+              {flags?.has(start + i) && <small className="sg-flag">Your teacher asked you to check this step again</small>}<T as="p" className="sg-pstep-t" v={s[0]} path={[...list, i, 0]} ph="Step" />
               {(s[1] || editing) && (
                 <div className="sg-evid"><Icon as={Camera} /><T as="span" v={s[1]} path={[...list, i, 1]} ph="Evidence to screenshot (leave empty if none)" /></div>
               )}

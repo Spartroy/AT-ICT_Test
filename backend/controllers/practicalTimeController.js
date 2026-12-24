@@ -1,9 +1,10 @@
 const PracticalTime = require('../models/PracticalTime');
+const PracticalProgress = require('../models/PracticalProgress');
 const StudyGuide = require('../models/StudyGuide');
 const Assignment = require('../models/Assignment');
 const User = require('../models/User');
 const practicalDefault = require('../data/practicalGuideDefault.json');
-const { saveEvidence } = require('./practicalProgressController');
+const { saveEvidence, shape } = require('./practicalProgressController');
 const { recordSubmission } = require('../services/homeworkSubmit');
 const { toInternational } = require('../utils/phone');
 const rules = require('../services/practicalTime');
@@ -42,15 +43,20 @@ async function boardOf(guide, me) {
 // @route GET /api/student/practical-times   every timer and best time of the signed-in student
 const getSummary = async (req, res) => {
   try {
-    const [rows, me] = await Promise.all([
+    const [rows, me, progress] = await Promise.all([
       PracticalTime.find({ student: req.user.id }).lean(),
-      User.findById(req.user.id).select('contactNumber address.country studentInfo.royalNationality').lean()
+      User.findById(req.user.id).select('contactNumber address.country studentInfo.royalNationality').lean(),
+      PracticalProgress.findOne({ student: req.user.id }).lean()
     ]);
     const all = await timesFor(rows.filter(r => r.best != null).map(r => r.guide));
     const times = Object.fromEntries(rows.map(r => {
       const same = all.filter(x => x.guide === r.guide).map(x => x.seconds);
       return [r.guide, { timer: rules.timerView(r.run), best: r.best, done: r.done || [], hard: r.hard || '', ...(rules.standing(same, r.best) || {}) }];
     }));
+    // What has been handed in, and what the teacher said about it
+    for (const s of shape(progress).submissions) {
+      times[s.guide] = { timer: rules.timerView(), ...times[s.guide], submission: { files: s.files, missing: s.missing, review: s.review } };
+    }
     const phone = toInternational(me?.contactNumber, { country: me?.address?.country, nationality: me?.studentInfo?.royalNationality });
     res.json({ status: 'success', data: { times, gulf: rules.isGulfNumber(phone) } });
   } catch (err) {
@@ -120,13 +126,17 @@ async function handInHomework(guide, student, attachments, note) {
   return done;
 }
 
-// @route POST /api/student/practical-times/:guide/submit   multipart: homework (files) + note
+// @route POST /api/student/practical-times/:guide/submit   multipart: homework (files) + slots + note
 const submit = async (req, res) => {
   try {
     const { guide } = req.params;
-    const minutes = rules.bookMinutes(await liveGuide(), guide);
+    const content = await liveGuide();
+    const minutes = rules.bookMinutes(content, guide);
     if (minutes === null) return res.status(400).json({ status: 'error', message: 'Unknown practical guide' });
-    const attachments = (req.files || []).map(f => ({ filename: f.filename, originalName: f.originalname, path: f.path, size: f.size, mimetype: f.mimetype }));
+    const required = rules.requiredFiles(content, guide);
+    let slots = [];
+    try { slots = JSON.parse(req.body.slots || '[]'); } catch { /* no boxes named */ }
+    const attachments = (req.files || []).map((f, i) => ({ filename: f.filename, originalName: f.originalname, path: f.path, size: f.size, mimetype: f.mimetype, slot: required.includes(slots?.[i]) ? slots[i] : '' }));
     if (!attachments.length) return res.status(400).json({ status: 'error', message: 'Attach your evidence document or output files' });
     const row = await PracticalTime.findOne({ student: req.user.id, guide });
     const timer = rules.timerView(row?.run);
@@ -134,11 +144,14 @@ const submit = async (req, res) => {
 
     const note = String(req.body.note || row?.hard || '').trim().slice(0, 1000);
     const student = await User.findById(req.user.id);
-    await saveEvidence(req.user.id, guide, attachments, note);
-    const homework = await handInHomework(guide, student, attachments, note);
+    const saved = await saveEvidence(req.user.id, guide, attachments, note, required);
+    const missing = saved.missing;
+    const homework = await handInHomework(guide, student, saved.files, note);
 
     let result = null;
-    if (row && timer.state === 'finished') {
+    // The time counts once every box is filled; until then the finished clock is kept.
+    if (row && timer.state === 'finished' && missing.length) result = { seconds: timer.seconds, counted: false, incomplete: true };
+    else if (row && timer.state === 'finished') {
       const counted = rules.ranks(timer.seconds, minutes);
       const record = counted && (row.best == null || timer.seconds < row.best);
       row.last = timer.seconds;
@@ -149,7 +162,7 @@ const submit = async (req, res) => {
       await row.save();
       result = { seconds: timer.seconds, counted, record };
     }
-    res.json({ status: 'success', data: { result, homework, board: await boardOf(guide, String(req.user.id)) } });
+    res.json({ status: 'success', data: { result, homework, missing, files: saved.files.map(x => ({ name: x.originalName, slot: x.slot })), board: await boardOf(guide, String(req.user.id)) } });
   } catch (err) {
     fail(res, err, 'saving your submission');
   }

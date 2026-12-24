@@ -774,7 +774,7 @@ body.sg-sorting * { cursor: grabbing !important; }
 
 /* ---------- timer: Start on the page, then a floating pill ---------- */
 .sg-dock { position: sticky; top: 8px; z-index: 20; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; }
-.sg-island { display: flex; align-items: center; margin: 58px 52px 0 0; transition: margin 0.3s; }
+.sg-island { display: flex; align-items: center; margin: 14px 32px 0 0; transition: margin 0.3s; }
 .sg-dock:has(.sg-island.idle) { position: relative; top: 0; }
 @media (max-width: 960px) { .sg-dock { top: 76px; } }
 .sg .sg-go { display: inline-flex; align-items: center; gap: 6px; padding: 10px 22px; border-radius: 999px; font-weight: 800; color: #fff; background: var(--g-cr, #111); box-shadow: 0 6px 18px -6px rgb(0 0 0 / 0.55); transition: transform 0.2s; }
@@ -810,3 +810,36 @@ body.sg-sorting * { cursor: grabbing !important; }
   .sg-slide.from-right, .sg-slide.from-left, .sg-island:not(.idle) { animation: none; }
   .sg-fold, .sg-island, .sg .sg-round, .sg-send::before { transition: none; }
 }
+.sg-paper[class*="sg-app-"] .sg-pager { background: none; padding: 4px 0; }
+.sg .sg-paper[class*="sg-app-"] .sg-pager .sg-btn:not(.pri) { background: #fff; color: var(--g-ink); }
+
+/* Headings: digits in Jumper are a light face, so take them from a bold one. */
+.sg-paper[class*="sg-app-"] .sg-sec-h h2, .sg-paper[class*="sg-app-"] .sg-pt-no { font-family: "Jumper Text", "Poppins", system-ui, sans-serif; font-weight: 800; }
+.sg .sg-pn-group button i { font-weight: 800; opacity: 1; font-size: 0.8rem; }
+
+/* ---------- skills: a stack that opens ---------- */
+.sg .sg-skills { display: flex; flex-wrap: wrap; align-items: center; padding: 2px 0; text-align: left; }
+.sg-skills span { position: relative; background: #fff; color: var(--g-ink); border: 1px solid #d4d4da; border-radius: 999px; padding: 5px 16px; font-size: 0.92rem; box-shadow: 4px 0 8px -4px rgb(0 0 0 / 0.45); white-space: nowrap; transition: margin 0.4s cubic-bezier(0.3, 1.4, 0.5, 1), transform 0.3s; }
+.sg-skills span + span { margin-left: -58px; }
+.sg-skills:hover span + span, .sg-skills:focus-visible span + span { margin-left: -36px; }
+.sg-skills:hover span:nth-child(even) { transform: translateY(-3px); }
+.sg-skills.open { gap: 8px; }
+.sg-skills.open span, .sg-skills.open:hover span + span { margin-left: 0; transform: none; }
+.sg-pt-files { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sg-pstep.flagged { outline: 2px solid #dc2626; outline-offset: -2px; border-radius: 10px; background: #fef2f2; }
+.sg-flag { display: block; color: #b91c1c; font-weight: 800; font-size: 0.78rem; margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { .sg-skills span { transition: none; } }
+
+/* ---------- upload boxes and the teacher's verdict ---------- */
+.sg-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sg-slots label { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 2px dashed var(--g-line); border-radius: 12px; cursor: pointer; }
+.sg-slots label:focus-within { border-color: var(--g-cr); }
+.sg-slots label > span { display: grid; min-width: 0; }
+.sg-slots b { color: var(--g-ink); font-size: 0.95rem; }
+.sg-slots small { color: var(--g-mute); overflow-wrap: anywhere; }
+.sg-slots em { flex: none; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-weight: 700; font-size: 0.85rem; color: var(--g-cr-ink); }
+.sg-slots input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sg-slots li.in label { border-style: solid; border-color: #059669; background: #ecfdf5; }
+.sg-slots li.picked label { border-style: solid; border-color: var(--g-cr); background: var(--g-cr-soft); }
+.sg-review { display: grid; gap: 2px; margin-bottom: 12px; padding: 12px 18px; border-radius: 12px; background: #ecfdf5; color: #065f46; }
+.sg-review.redo { background: #fef2f2; color: #991b1b; }

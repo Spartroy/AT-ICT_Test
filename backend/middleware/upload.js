@@ -101,6 +101,13 @@ const upload = multer({
   fileFilter: fileFilter
 });
 
+// The practical guides ask for one file per item, which can be more than five
+const uploadMany = multer({
+  storage: storage,
+  limits: { fileSize: parseInt(process.env.MAX_FILE_SIZE) || 100 * 1024 * 1024, files: 20 },
+  fileFilter: fileFilter
+});
+
 // Error handling middleware for multer
 const handleMulterError = (err, req, res, next) => {
   if (err instanceof multer.MulterError) {
@@ -114,7 +121,7 @@ const handleMulterError = (err, req, res, next) => {
     if (err.code === 'LIMIT_FILE_COUNT') {
       return res.status(400).json({
         status: 'error',
-        message: 'Too many files. Maximum 5 files allowed.'
+        message: 'Too many files in one upload.'
       });
     }
     return res.status(400).json({
@@ -127,5 +134,6 @@ const handleMulterError = (err, req, res, next) => {
 
 module.exports = {
   upload,
+  uploadMany,
   handleMulterError
 }; 

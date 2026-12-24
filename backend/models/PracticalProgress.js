@@ -10,13 +10,21 @@ const fileSchema = new mongoose.Schema({
   originalName: String,
   path: String,
   size: Number,
-  mimetype: String
+  mimetype: String,
+  slot: { type: String, default: '' } // which required item this file is
 }, { _id: false });
 
 const submissionSchema = new mongoose.Schema({
   guide: { type: String, required: true },
   note: { type: String, default: '', maxlength: 1000 },
   files: { type: [fileSchema], default: [] },
+  missing: { type: [String], default: [] }, // required items not uploaded yet
+  review: { // the teacher's verdict on the latest upload
+    status: { type: String, enum: ['accepted', 'redo'] },
+    comment: { type: String, maxlength: 1000 },
+    steps: { type: [Number], default: undefined }, // step numbers to check again
+    at: Date
+  },
   submittedAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 });

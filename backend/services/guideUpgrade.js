@@ -20,13 +20,19 @@ const isBroken = (sec) => sec.blocks.some(b => b.t === 'table' && b.title === BR
 function upgradeGuide(content, book, old) {
   if (!content?.chapters) return content;
   const current = new Map(book.chapters.flatMap(c => c.secs.map(s => [s.id, s])));
+  // Pages saved before guides listed their files take the book's list.
+  const withFiles = (sec) => {
+    const files = current.get(sec.id)?.blocks.find(b => b.t === 'ptask')?.files;
+    if (!files || !sec.blocks.some(b => b.t === 'ptask' && b.files === undefined)) return sec;
+    return { ...sec, blocks: sec.blocks.map(b => (b.t === 'ptask' && b.files === undefined ? { ...b, files } : b)) };
+  };
   return {
     ...content,
     chapters: content.chapters.map(ch => ({
       ...ch,
       secs: ch.secs.map(sec => {
         const next = current.get(sec.id);
-        return next && (isBroken(sec) || old[sec.id]?.includes(fingerprint(sec))) ? next : sec;
+        return next && (isBroken(sec) || old[sec.id]?.includes(fingerprint(sec))) ? next : withFiles(sec);
       })
     }))
   };

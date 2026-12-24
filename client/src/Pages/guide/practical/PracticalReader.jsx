@@ -106,13 +106,18 @@ function Item({ item, summary, preview }) {
     return undefined;
   };
 
-  const submit = async (files, note, onProgress) => {
+  const submit = async (files, slots, note, onProgress) => {
     const fd = new FormData();
     files.forEach(f => fd.append('homework', f));
+    fd.append('slots', JSON.stringify(slots));
     fd.append('note', note);
     const res = await api.upload(`${URL}/${guide}/submit`, fd, onProgress);
     board.setData(res.data.board);
-    patch({ ...(res.data.result ? { timer: stamp(IDLE) } : {}), grade: res.data.board.grade, best: res.data.board.best });
+    patch({
+      ...(res.data.result && !res.data.result.incomplete ? { timer: stamp(IDLE) } : {}),
+      grade: res.data.board.grade, best: res.data.board.best,
+      submission: { files: res.data.files || [], missing: res.data.missing || [], review: null }
+    });
     return res.data;
   };
 
@@ -144,9 +149,20 @@ function Item({ item, summary, preview }) {
   const ticked = keys.filter(k => done.has(k)).length;
   const ready = preview || !summary.loading;
 
-  const ctx = { editing: false, ticks: ready ? ticks : undefined };
+  const review = saved?.submission?.review;
+  const flags = review?.status === 'redo' ? new Set(review.steps) : undefined;
+  const listed = item.sec.blocks.find(b => b.t === 'ptask')?.files?.filter(Boolean);
+  const required = listed?.length ? listed : ['Evidence document'];
+  const ctx = { editing: false, ticks: ready ? ticks : undefined, flags };
   return (
     <>
+      {review && (
+        <div className={`sg-review ${review.status}`} role="status">
+          <b>{review.status === 'accepted' ? 'Your teacher accepted this work.' : 'Your teacher sent this back to redo.'}</b>
+          {review.status === 'redo' && review.steps.length > 0 && <span>Check step {review.steps.join(', ')} again.</span>}
+          {review.comment && <span>“{review.comment}”</span>}
+        </div>
+      )}
       {timed && <div className="sg-dock"><TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} /></div>}
       <GuideCtx.Provider value={ctx}>
         <div className="sg-chapter">
@@ -163,7 +179,7 @@ function Item({ item, summary, preview }) {
       {timed && (
         <div className="sg-finish">
           {ready && <Struggles value={hard} onSave={(text) => save({ hard: text })} preview={preview} />}
-          <HandIn timer={timer} onSubmit={submit} preview={preview} note={hard} />
+          <HandIn timer={timer} onSubmit={submit} preview={preview} note={hard} required={required} submission={saved?.submission} />
           <Leaderboard board={board.data} />
         </div>
       )}

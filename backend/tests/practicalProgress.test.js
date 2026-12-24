@@ -90,9 +90,33 @@ describe('practical skill tree progress', () => {
     const data = r.json.mock.calls[0][0].data;
     expect(data.submissions.map(s => s.guide)).toEqual(['excel-cg2', 'word-cg1']);
     expect(data.submissions[0]).toMatchObject({ student: { name: 'Sam Ali', group: 'G1' }, skillsTicked: 2 });
-    expect(data.comments).toEqual([expect.objectContaining({ guide: 'word-cg1', text: 'Columns', student: { name: 'Sam Ali', group: 'G1' } })]);
+    expect(data.comments).toEqual([expect.objectContaining({ guide: 'word-cg1', text: 'Columns', student: { _id: 'u1', name: 'Sam Ali', group: 'G1' } })]);
     const r2 = res();
     await listPracticalSubmissions({ query: { app: 'word' } }, r2);
     expect(r2.json.mock.calls[0][0].data.submissions).toHaveLength(1);
+  });
+});
+
+describe('boxes and review', () => {
+  const { saveEvidence, reviewPracticalSubmission } = require('../controllers/practicalProgressController');
+  const box = (slot, name) => ({ ...file, filename: name, originalname: name, originalName: name, slot });
+  const required = ['Evidence document', 'Presentation file'];
+
+  test('a later upload fills the empty box and clears the old verdict', async () => {
+    const sub = { guide: 'powerpoint-cg2', files: [box('Evidence document', 'a.docx')], missing: ['Presentation file'], review: { status: 'redo' } };
+    const row = { submissions: [sub], save: jest.fn() };
+    PracticalProgress.findOne.mockReturnValue(row);
+    const out = await saveEvidence('s1', 'powerpoint-cg2', [box('Presentation file', 'b.pptx')], '', required);
+    expect(out.missing).toEqual([]);
+    expect(out.files.map(f => f.slot)).toEqual(required);
+    expect(sub.review).toBeUndefined();
+  });
+
+  test('sending work back keeps the flagged step numbers', async () => {
+    const sub = { _id: 'b'.repeat(24) };
+    PracticalProgress.findById = jest.fn().mockResolvedValue({ submissions: [sub], save: jest.fn() });
+    const r = res();
+    await reviewPracticalSubmission({ params: { id: `${'a'.repeat(24)}:${'b'.repeat(24)}` }, body: { status: 'redo', comment: 'Fix', steps: [3, 3, -1, 'x'] } }, r);
+    expect(sub.review).toMatchObject({ status: 'redo', comment: 'Fix', steps: [3] });
   });
 });

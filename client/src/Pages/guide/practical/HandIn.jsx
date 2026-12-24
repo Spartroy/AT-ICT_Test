@@ -8,26 +8,27 @@ const ACCEPT = '.doc,.docx,.pdf,.ppt,.pptx,.xls,.xlsx,.csv,.zip,.txt,.png,.jpg,.
 
 export const GRADE_WORDS = { 'A*': 'Legendary speed', A: 'Brilliant', B: 'Solid work', C: 'Getting there', D: 'Keep practising' };
 
-/** Upload right under the task: it also hands in the matching homework and records the time. */
-export function HandIn({ timer, onSubmit, preview, note = '' }) {
-  const [files, setFiles] = useState([]);
+/** One box for each thing the guide asks for, right under it. It also hands in the matching homework. */
+export function HandIn({ timer, onSubmit, preview, note = '', required, submission }) {
+  const [picked, setPicked] = useState({});
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(0);
   const [error, setError] = useState('');
   const [done, setDone] = useState(null);
   const card = useRef(null);
-  const input = useRef(null);
   const solving = timer.state === 'running' || timer.state === 'paused';
+  const uploaded = Object.fromEntries((submission?.files || []).filter(f => f.slot).map(f => [f.slot, f.name]));
+  const chosen = required.filter(r => picked[r]);
+  const filled = required.filter(r => picked[r] || uploaded[r]).length;
 
   const send = async () => {
     setBusy(true);
     setError('');
     setSent(0);
     try {
-      const res = await onSubmit(files, note, setSent);
+      const res = await onSubmit(chosen.map(r => picked[r]), chosen, note, setSent);
       setDone(res);
-      setFiles([]);
-      if (input.current) input.current.value = '';
+      setPicked({});
       if (res.result?.counted) fireConfetti(card.current?.getBoundingClientRect(), { scale: res.result.record ? 1 : 0.5 });
     } catch (err) {
       setError(err?.message || "Couldn't upload that. Check the files and try again.");
@@ -37,28 +38,41 @@ export function HandIn({ timer, onSubmit, preview, note = '' }) {
   };
 
   const grade = done?.board?.grade;
+  const headline = () => {
+    if (done.result?.counted) return `${done.result.record ? 'New personal best! ' : ''}${fmtClock(done.result.seconds)}${grade ? ` · ${GRADE_WORDS[grade]}` : ''}`;
+    return done.missing?.length ? `Handed in, ${done.missing.length} still missing` : 'Handed in';
+  };
   return (
     <section ref={card} className="sg-handin" aria-label="Hand in your work">
       <h3><Icon as={FileUp} />Hand in your work</h3>
-      <p className="sg-muted">{solving ? 'Press Finish on the timer first.' : timer.state === 'finished' ? `Upload your files to record your time of ${fmtClock(timer.seconds)}.` : 'Upload your evidence document and output files. Start the timer before solving to get a grade.'}</p>
+      <p className="sg-muted">{solving ? 'Press Finish on the timer first.' : timer.state === 'finished' ? `Fill every box to record your time of ${fmtClock(timer.seconds)}.` : 'Add a file to each box. Start the timer before solving to get a grade.'}</p>
       {done && (
         <div className="sg-result" role="status">
           {done.result?.counted && grade && <span className={`sg-grade g-${grade.replace('*', 's')}`}>{grade}</span>}
           <div>
-            <b>{done.result?.counted ? `${done.result.record ? 'New personal best! ' : ''}${fmtClock(done.result.seconds)}${grade ? ` · ${GRADE_WORDS[grade]}` : ''}` : 'Handed in'}</b>
-            {done.result && !done.result.counted && <p>That was too quick to count, so it is not on the leaderboard.</p>}
+            <b>{headline()}</b>
+            {done.result?.incomplete && <p>Your time of {fmtClock(done.result.seconds)} is kept. It counts once every box is filled.</p>}
+            {done.result && !done.result.counted && !done.result.incomplete && <p>That was too quick to count, so it is not on the leaderboard.</p>}
             {done.result?.counted && done.board?.rank && <p>Your best puts you number {done.board.rank} of {done.board.total}.</p>}
             {done.homework?.length > 0 && <p>Also submitted to your homework: {done.homework.join(', ')}.</p>}
           </div>
         </div>
       )}
-      <label className="sg-filebox"><Icon as={Upload} /><span>{files.length ? files.map(f => f.name).join(', ') : 'Choose your files (up to 5)'}</span>
-        <input ref={input} type="file" multiple accept={ACCEPT} disabled={solving || preview} onChange={(e) => setFiles(Array.from(e.target.files || []).slice(0, 5))} />
-      </label>
+      <ul className="sg-slots">
+        {required.map(r => (
+          <li key={r} className={picked[r] ? 'picked' : uploaded[r] ? 'in' : ''}>
+            <label>
+              <span><b>{r}</b><small>{picked[r]?.name || uploaded[r] || (submission ? 'Missing' : 'No file yet')}</small></span>
+              <em><Icon as={Upload} />{picked[r] || uploaded[r] ? 'Change' : 'Choose file'}</em>
+              <input type="file" accept={ACCEPT} aria-label={r} disabled={solving || preview} onChange={(e) => { const file = e.target.files?.[0]; setPicked(p => ({ ...p, [r]: file })); e.target.value = ''; }} />
+            </label>
+          </li>
+        ))}
+      </ul>
       {error && <p className="sg-handin-err" role="alert">{error}</p>}
       {preview && <p className="sg-muted">You are previewing as a student, so nothing can be uploaded.</p>}
-      <button type="button" className={`sg-btn pri sg-send ${busy ? 'busy' : ''}`} style={{ '--sent': busy ? Math.min(0.95, sent) : 0 }} disabled={busy || solving || preview || !files.length} onClick={send}>
-        <span><Icon as={Upload} />{busy ? (sent < 1 ? `Uploading ${Math.round(sent * 100)}%` : 'Saving…') : 'Hand in'}</span>
+      <button type="button" className={`sg-btn pri sg-send ${busy ? 'busy' : ''}`} style={{ '--sent': busy ? Math.min(0.95, sent) : 0 }} disabled={busy || solving || preview || !chosen.length} onClick={send}>
+        <span><Icon as={Upload} />{busy ? (sent < 1 ? `Uploading ${Math.round(sent * 100)}%` : 'Saving…') : `Hand in ${filled} of ${required.length}`}</span>
       </button>
     </section>
   );

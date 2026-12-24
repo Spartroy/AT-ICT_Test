@@ -106,6 +106,7 @@ router.get('/submissions/zip', zipSubmissions);
 
 // Evidence students handed in for the practical guides (skill tree)
 router.get('/practical-submissions', require('../controllers/practicalProgressController').listPracticalSubmissions);
+router.put('/practical-submissions/:id/review', require('../controllers/practicalProgressController').reviewPracticalSubmission);
 
 // Quiz grading route
 router.put('/quizzes/:id/students/:studentId', gradeQuiz);

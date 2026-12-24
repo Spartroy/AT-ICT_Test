@@ -28,7 +28,11 @@
         "Images",
         "Lists"
        ],
-       "id": "p-word-cg1-b3"
+       "id": "p-word-cg1-b3",
+       "files": [
+        "Evidence document",
+        "Essay by (your name) document"
+       ]
       },
       {
        "id": "p-word-cg1-p1",
@@ -198,7 +202,11 @@
         "Sub/superscript",
         "Widows &amp; orphans"
        ],
-       "id": "p-word-cg2-b5"
+       "id": "p-word-cg2-b5",
+       "files": [
+        "Evidence document",
+        "Essay made by (your name) document"
+       ]
       },
       {
        "id": "p-word-cg2-p3",
@@ -401,7 +409,11 @@
         "Images",
         "Find &amp; replace"
        ],
-       "id": "p-word-ht1-b2"
+       "id": "p-word-ht1-b2",
+       "files": [
+        "Evidence document",
+        "COFFEEDOC document"
+       ]
       },
       {
        "id": "p-word-ht1-s0",
@@ -538,7 +550,11 @@
         "Sub/superscript",
         "Widows &amp; orphans"
        ],
-       "id": "p-word-ht2-b4"
+       "id": "p-word-ht2-b4",
+       "files": [
+        "Evidence document",
+        "PizzaStore by (your name) document"
+       ]
       },
       {
        "id": "p-word-ht2-s0",
@@ -731,7 +747,10 @@
         "Lists",
         "Master slides"
        ],
-       "id": "p-powerpoint-cg1-b3"
+       "id": "p-powerpoint-cg1-b3",
+       "files": [
+        "Evidence document"
+       ]
       },
       {
        "id": "p-powerpoint-cg1-p1",
@@ -821,7 +840,16 @@
         "Transitions",
         "Slide outputs"
        ],
-       "id": "p-powerpoint-cg2-b3"
+       "id": "p-powerpoint-cg2-b3",
+       "files": [
+        "Evidence document",
+        "Presentation file",
+        "Printout: full-size slides",
+        "Printout: handouts, 2 per page",
+        "Printout: audience notes, 3 per page",
+        "Printout: first slide with presenter notes",
+        "Printout: outline view"
+       ]
       },
       {
        "id": "p-powerpoint-cg2-p1",
@@ -941,7 +969,12 @@
         "Lists",
         "Master slides"
        ],
-       "id": "p-powerpoint-ht1-b2"
+       "id": "p-powerpoint-ht1-b2",
+       "files": [
+        "Evidence document",
+        "Presentation file",
+        "Printout: all slides"
+       ]
       },
       {
        "id": "p-powerpoint-ht1-s0",
@@ -1014,7 +1047,16 @@
         "Transitions",
         "Slide outputs"
        ],
-       "id": "p-powerpoint-ht2-b2"
+       "id": "p-powerpoint-ht2-b2",
+       "files": [
+        "Evidence document",
+        "Presentation file",
+        "Printout: full-size slides",
+        "Printout: handouts, 2 per page",
+        "Printout: audience notes, 3 per page",
+        "Printout: first slide with presenter notes",
+        "Printout: outline view"
+       ]
       },
       {
        "id": "p-powerpoint-ht2-s0",
@@ -1136,7 +1178,11 @@
         "Primary keys",
         "Data types"
        ],
-       "id": "p-access-cg1-b5"
+       "id": "p-access-cg1-b5",
+       "files": [
+        "Evidence document",
+        "Database file (zipped)"
+       ]
       },
       {
        "id": "p-access-cg1-p3",
@@ -1270,7 +1316,11 @@
         "Set each field's data type as you create it fixing it after entering data can corrupt",
         "TIP PRO values."
        ],
-       "id": "p-access-cg2-b6"
+       "id": "p-access-cg2-b6",
+       "files": [
+        "Evidence document",
+        "Database file (zipped)"
+       ]
       },
       {
        "t": "ptip",
@@ -1469,7 +1519,11 @@
         "Queries",
         "Number formats"
        ],
-       "id": "p-access-cg3-b3"
+       "id": "p-access-cg3-b3",
+       "files": [
+        "Evidence document",
+        "Database file (zipped)"
+       ]
       },
       {
        "id": "p-access-cg3-p1",
@@ -1545,7 +1599,12 @@
         "Reports",
         "Number formats"
        ],
-       "id": "p-access-cg4-b3"
+       "id": "p-access-cg4-b3",
+       "files": [
+        "Evidence document",
+        "Printout: report",
+        "Printout: labels"
+       ]
       },
       {
        "id": "p-access-cg4-p1",
@@ -1606,7 +1665,12 @@
         "Data import",
         "Validation"
        ],
-       "id": "p-access-cg5-b5"
+       "id": "p-access-cg5-b5",
+       "files": [
+        "Evidence document",
+        "Exported RTF report (zipped)",
+        "Printout: report"
+       ]
       },
       {
        "id": "p-access-cg5-p3",
@@ -1731,7 +1795,11 @@
         "Primary keys",
         "Data import"
        ],
-       "id": "p-access-ht1-b4"
+       "id": "p-access-ht1-b4",
+       "files": [
+        "Evidence document",
+        "Database file (zipped)"
+       ]
       },
       {
        "id": "p-access-ht1-s0",
@@ -1863,7 +1931,11 @@
         "Forms",
         "Data import"
        ],
-       "id": "p-access-ht2-b6"
+       "id": "p-access-ht2-b6",
+       "files": [
+        "Evidence document",
+        "Database file (zipped)"
+       ]
       },
       {
        "id": "p-access-ht2-s0",
@@ -2061,7 +2133,11 @@
         "Queries",
         "Number formats"
        ],
-       "id": "p-access-ht3-b2"
+       "id": "p-access-ht3-b2",
+       "files": [
+        "Evidence document",
+        "Database file (zipped)"
+       ]
       },
       {
        "id": "p-access-ht3-s0",
@@ -2131,7 +2207,11 @@
         "Database setup",
         "Reports"
        ],
-       "id": "p-access-ht4-b2"
+       "id": "p-access-ht4-b2",
+       "files": [
+        "Printout: report",
+        "Printout: labels"
+       ]
       },
       {
        "id": "p-access-ht4-s0",
@@ -2199,7 +2279,13 @@
         "Formulas",
         "Spreadsheets"
        ],
-       "id": "p-excel-cg1-b3"
+       "id": "p-excel-cg1-b3",
+       "files": [
+        "Evidence document",
+        "Spreadsheet file",
+        "Printout: formulae view",
+        "Printout: values view"
+       ]
       },
       {
        "id": "p-excel-cg1-p1",
@@ -2328,7 +2414,14 @@
         "Sort &amp; filter",
         "Spreadsheets"
        ],
-       "id": "p-excel-cg2-b3"
+       "id": "p-excel-cg2-b3",
+       "files": [
+        "Spreadsheet file",
+        "Printout: values view",
+        "Printout: formulae view",
+        "Printout: FEB and DEC selection",
+        "Printout: profit over 20000 selection"
+       ]
       },
       {
        "id": "p-excel-cg2-p1",
@@ -2418,7 +2511,12 @@
         "Charts",
         "Spreadsheets"
        ],
-       "id": "p-excel-cg3-b3"
+       "id": "p-excel-cg3-b3",
+       "files": [
+        "Spreadsheet file",
+        "Printout: formulae view",
+        "Printout: charts"
+       ]
       },
       {
        "id": "p-excel-cg3-p1",
@@ -2534,7 +2632,12 @@
         "Formulas",
         "Spreadsheets"
        ],
-       "id": "p-excel-cg4-b3"
+       "id": "p-excel-cg4-b3",
+       "files": [
+        "Evidence document",
+        "Spreadsheet file",
+        "Printout: formulae view"
+       ]
       },
       {
        "id": "p-excel-cg4-p1",
@@ -2616,7 +2719,13 @@
         "Spreadsheets",
         "Number formats"
        ],
-       "id": "p-excel-ht1-b2"
+       "id": "p-excel-ht1-b2",
+       "files": [
+        "Evidence document",
+        "Spreadsheet file",
+        "Printout: formulae view",
+        "Printout: values view"
+       ]
       },
       {
        "id": "p-excel-ht1-s0",
@@ -2748,7 +2857,13 @@
         "Sort &amp; filter",
         "Spreadsheets"
        ],
-       "id": "p-excel-ht2-b2"
+       "id": "p-excel-ht2-b2",
+       "files": [
+        "Spreadsheet file",
+        "Printout: values view",
+        "Printout: formulae view",
+        "Printout: filtered selections"
+       ]
       },
       {
        "id": "p-excel-ht2-s0",
@@ -2833,7 +2948,12 @@
         "Charts",
         "Spreadsheets"
        ],
-       "id": "p-excel-ht3-b2"
+       "id": "p-excel-ht3-b2",
+       "files": [
+        "Spreadsheet file",
+        "Printout: formulae view",
+        "Printout: charts"
+       ]
       },
       {
        "id": "p-excel-ht3-s0",
@@ -2948,7 +3068,12 @@
         "Formulas",
         "Spreadsheets"
        ],
-       "id": "p-excel-ht4-b2"
+       "id": "p-excel-ht4-b2",
+       "files": [
+        "Evidence document",
+        "Spreadsheet file",
+        "Printout: formulae view"
+       ]
       },
       {
        "id": "p-excel-ht4-s0",
@@ -3035,7 +3160,11 @@
         "HTML",
         "Tables"
        ],
-       "id": "p-sharepoint-cg1-b5"
+       "id": "p-sharepoint-cg1-b5",
+       "files": [
+        "Website folder (zipped)",
+        "Printout: stylesheet"
+       ]
       },
       {
        "id": "p-sharepoint-cg1-p3",
@@ -3227,7 +3356,12 @@
         "Hyperlinks",
         "Tables"
        ],
-       "id": "p-sharepoint-cg2-b3"
+       "id": "p-sharepoint-cg2-b3",
+       "files": [
+        "Evidence document",
+        "Website folder (zipped)",
+        "Printout: HTML source"
+       ]
       },
       {
        "id": "p-sharepoint-cg2-p1",
@@ -3328,7 +3462,11 @@
         "HTML",
         "Tables"
        ],
-       "id": "p-sharepoint-cg3-b3"
+       "id": "p-sharepoint-cg3-b3",
+       "files": [
+        "Evidence document",
+        "Website folder (zipped)"
+       ]
       },
       {
        "id": "p-sharepoint-cg3-p1",
@@ -3491,7 +3629,10 @@
         "Hyperlinks",
         "Tables"
        ],
-       "id": "p-sharepoint-cg4-b7"
+       "id": "p-sharepoint-cg4-b7",
+       "files": [
+        "Website folder (zipped)"
+       ]
       },
       {
        "id": "p-sharepoint-cg4-p5",
@@ -3766,7 +3907,11 @@
         "HTML",
         "Tables"
        ],
-       "id": "p-sharepoint-ht1-b5"
+       "id": "p-sharepoint-ht1-b5",
+       "files": [
+        "Website folder (zipped)",
+        "Printout: stylesheet"
+       ]
       },
       {
        "id": "p-sharepoint-ht1-s0",
@@ -3962,7 +4107,13 @@
         "Hyperlinks",
         "Tables"
        ],
-       "id": "p-sharepoint-ht2-b2"
+       "id": "p-sharepoint-ht2-b2",
+       "files": [
+        "Evidence document",
+        "Website folder (zipped)",
+        "Printout: HTML source",
+        "Printout: browser view"
+       ]
       },
       {
        "id": "p-sharepoint-ht2-s0",
@@ -4062,7 +4213,11 @@
         "HTML",
         "Tables"
        ],
-       "id": "p-sharepoint-ht3-b4"
+       "id": "p-sharepoint-ht3-b4",
+       "files": [
+        "Evidence document",
+        "Website folder (zipped)"
+       ]
       },
       {
        "id": "p-sharepoint-ht3-s0",
@@ -4234,7 +4389,10 @@
         "Hyperlinks",
         "Tables"
        ],
-       "id": "p-sharepoint-ht4-b7"
+       "id": "p-sharepoint-ht4-b7",
+       "files": [
+        "Website folder (zipped)"
+       ]
       },
       {
        "id": "p-sharepoint-ht4-s0",

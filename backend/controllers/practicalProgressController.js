@@ -7,8 +7,9 @@ const FIELD = { guide: 'guides', skill: 'skills' };
 const MAX = 400;
 
 const urlOf = (f) => `/${String(f.path || `uploads/homework/${f.filename}`).replace(/\\/g, '/').replace(/^\/+/, '')}`;
-const fileOut = (f) => ({ name: f.originalName || f.filename, size: f.size || 0, url: urlOf(f) });
-const submissionOut = (s) => ({ guide: s.guide, note: s.note || '', submittedAt: s.submittedAt, updatedAt: s.updatedAt, files: (s.files || []).map(fileOut) });
+const fileOut = (f) => ({ name: f.originalName || f.filename, size: f.size || 0, url: urlOf(f), ...(f.slot ? { slot: f.slot } : {}) });
+const reviewOut = (r) => (r?.status ? { status: r.status, comment: r.comment || '', steps: [...(r.steps || [])], at: r.at } : null);
+const submissionOut = (s) => ({ guide: s.guide, note: s.note || '', submittedAt: s.submittedAt, updatedAt: s.updatedAt, files: (s.files || []).map(fileOut), missing: [...(s.missing || [])], review: reviewOut(s.review) });
 
 /** What the tree needs: finished guides (submitted, or marked before submissions existed), ticked skills, and the submissions. */
 function shape(row) {
@@ -51,21 +52,32 @@ const setPracticalProgress = async (req, res) => {
   }
 };
 
-/** Stores (or replaces) the evidence for one guide. */
-async function saveEvidence(student, guide, files, note) {
+/**
+ * Stores (or replaces) the evidence for one guide. When the guide lists `required` items, a new file replaces
+ * only the one in the same box, and what is still empty is recorded as missing.
+ */
+async function saveEvidence(student, guide, files, note, required) {
   const row = (await PracticalProgress.findOne({ student })) || new PracticalProgress({ student });
   const existing = row.submissions.find(s => s.guide === guide);
   if (!files.length && !existing) return { error: 'Attach your evidence document or output files to submit this guide' };
+  if (required) {
+    const sent = new Set(files.map(x => x.slot));
+    const kept = (existing?.files || []).filter(x => x.slot && required.includes(x.slot) && !sent.has(x.slot));
+    files = [...kept, ...files];
+  }
+  const missing = required ? required.filter(r => !files.some(x => x.slot === r)) : [];
   if (existing) {
+    existing.missing = missing;
+    existing.review = undefined; // new work is waiting to be looked at
     // A resubmission replaces the files when new ones are sent, otherwise only the note changes
     if (files.length) existing.files = files;
     existing.note = note;
     existing.updatedAt = new Date();
   } else {
-    row.submissions.push({ guide, note, files });
+    row.submissions.push({ guide, note, files, missing });
   }
   await row.save();
-  return { row, existing };
+  return { row, existing, files, missing };
 }
 
 // @route POST /api/student/practical-progress/submit/:guide   multipart: homework (files) + note
@@ -87,7 +99,7 @@ const submitGuide = async (req, res) => {
 // @route GET /api/teacher/practical-submissions?guide=&app=&limit=
 const listPracticalSubmissions = async (req, res) => {
   try {
-    const limit = Math.min(300, Math.max(1, Number(req.query.limit) || 150));
+    const limit = Math.min(2000, Math.max(1, Number(req.query.limit) || 150));
     const rows = await PracticalProgress.find({ 'submissions.0': { $exists: true } }).populate('student', 'firstName lastName studentInfo.group').lean();
     const out = [];
     rows.forEach(r => {
@@ -109,7 +121,7 @@ const listPracticalSubmissions = async (req, res) => {
     const said = await PracticalTime.find(filter).populate('student', 'firstName lastName studentInfo.group').sort({ updatedAt: -1 }).limit(200).lean();
     const comments = said.filter(c => c.student && (!req.query.app || c.guide.startsWith(`${req.query.app}-`))).map(c => ({
       id: String(c._id), guide: c.guide, text: c.hard, at: c.updatedAt,
-      student: { name: `${c.student.firstName || ''} ${c.student.lastName || ''}`.trim(), group: c.student.studentInfo?.group || null }
+      student: { _id: c.student._id, name: `${c.student.firstName || ''} ${c.student.lastName || ''}`.trim(), group: c.student.studentInfo?.group || null }
     }));
     res.json({ status: 'success', data: { submissions: out.slice(0, limit), total: out.length, comments } });
   } catch (err) {
@@ -118,4 +130,23 @@ const listPracticalSubmissions = async (req, res) => {
   }
 };
 
-module.exports = { getPracticalProgress, setPracticalProgress, submitGuide, listPracticalSubmissions, saveEvidence, shape };
+// @route PUT /api/teacher/practical-submissions/:id/review   { status: accepted|redo, comment, steps: [n] }
+const reviewPracticalSubmission = async (req, res) => {
+  try {
+    const [rowId, subId] = String(req.params.id).split(':');
+    const { status } = req.body;
+    if (!/^[a-f0-9]{24}$/i.test(rowId) || !['accepted', 'redo'].includes(status)) return res.status(400).json({ status: 'error', message: 'Choose Accept or Send back' });
+    const row = await PracticalProgress.findById(rowId);
+    const sub = row?.submissions.find(s => String(s._id) === subId);
+    if (!sub) return res.status(404).json({ status: 'error', message: 'That submission no longer exists' });
+    const steps = status === 'redo' && Array.isArray(req.body.steps) ? [...new Set(req.body.steps.map(Number).filter(n => Number.isInteger(n) && n > 0 && n < 500))] : [];
+    sub.review = { status, comment: String(req.body.comment || '').trim().slice(0, 1000), steps, at: new Date() };
+    await row.save();
+    res.json({ status: 'success', data: { review: reviewOut(sub.review) } });
+  } catch (err) {
+    console.error('Practical review error:', err);
+    res.status(500).json({ status: 'error', message: 'Server error saving your review' });
+  }
+};
+
+module.exports = { reviewPracticalSubmission, getPracticalProgress, setPracticalProgress, submitGuide, listPracticalSubmissions, saveEvidence, shape };
