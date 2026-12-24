@@ -200,18 +200,22 @@ select.ui-input option { background: var(--dark-input); }
 .ui-tone-light .ui-field__hint { color: var(--ink-400); }
 .ui-tone-light select.ui-input option { background: var(--white); }
 
-/* ---- Floating labels (Field): the label sits in the box and rises when you focus or type ----
+/* ---- Floating labels (Field): the label sits in the box and rises onto its top border when you focus or type ----
    Default (and the fallback when :has() is missing) is the raised label; the resting position is the enhancement. */
-.ui-field { position: relative; row-gap: 0; }
+.ui-field { position: relative; row-gap: 0; padding-top: 8px; --field-bg: var(--dark-input); }
+.ui-tone-light .ui-field { --field-bg: var(--white); }
 .ui-field > .ui-field__label {
-  position: absolute; left: 16px; top: 8px; z-index: 1; margin: 0; pointer-events: none; transform-origin: left top;
-  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--dark-label);
+  position: absolute; left: 10px; top: 8px; z-index: 1; margin: 0; padding: 0 6px; pointer-events: none;
+  transform: translateY(-50%); line-height: 1.4; max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; color: var(--dark-label);
+  /* The lower half is painted like the box, so the border line stops either side of the words. */
+  background: linear-gradient(transparent calc(50% - 4px), var(--field-bg) calc(50% - 4px));
   transition: top 0.25s cubic-bezier(0.22, 1, 0.36, 1), font-size 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
 }
-.ui-field .ui-input { min-height: 56px; padding: 25px 16px 8px; }
-.ui-field .ui-input--area { padding-top: 28px; min-height: 96px; }
+.ui-field .ui-input { min-height: 54px; padding: 16px; }
+.ui-field .ui-input--area { padding-top: 18px; min-height: 96px; }
 .ui-field .ui-password .ui-input { padding-right: 50px; }
-.ui-field select.ui-input { padding-top: 25px; padding-bottom: 8px; }
+.ui-field select.ui-input { padding-block: 14px; }
 .ui-field .ui-phone__code { padding-inline: 10px; }
 .ui-input::placeholder { color: transparent; transition: color 0.2s; }
 .ui-input:focus::placeholder { color: var(--dark-text-faint); }
@@ -220,7 +224,7 @@ select.ui-input option { background: var(--dark-input); }
 .ui-field__hint, .ui-field__error { margin-top: 6px; }
 @supports selector(:has(*)) {
   .ui-field:not(:has(select)):not(:has(input[type="date"])):has(.ui-input:placeholder-shown:not(:focus)) > .ui-field__label {
-    top: 19px; font-size: 0.95rem; font-weight: 400; letter-spacing: 0; color: var(--dark-text-faint);
+    top: 35px; font-size: 0.95rem; font-weight: 400; letter-spacing: 0; color: var(--dark-text-faint); background: none;
   }
 }
 @media (prefers-reduced-motion: reduce) { .ui-field > .ui-field__label, .ui-input::placeholder { transition: none; } }

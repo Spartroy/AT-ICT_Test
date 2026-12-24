@@ -80,7 +80,8 @@ export default function GuideNav({ chapters, current, onSelect, onSection, group
                         </button>
                       </li>
                     ))}
-                    <li><button type="button" onClick={() => go(() => onSection('quiz'))}><i>MCQ</i><span>Chapter check</span></button></li>
+                    {/* The practical guidance has no quizzes (its group is titled "Applications") */}
+                    {!groupTitle && <li><button type="button" onClick={() => go(() => onSection('quiz'))}><i>MCQ</i><span>Chapter check</span></button></li>}
                   </ul>
                 )}
               </div>

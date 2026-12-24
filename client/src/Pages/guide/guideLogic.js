@@ -15,7 +15,7 @@ export const PHASES = [
 /** Chapters grouped by phase. A chapter the teacher added (key not in any phase) lands in the last group. */
 /** Which guide is open: the theory revision guide or the practical guidance. Each has its own document, endpoints and wording. */
 export const GUIDE_KINDS = {
-  theory: { title: 'Complete IGCSE ICT Revision', editorTitle: 'Study guide editor', noun: 'study guide' },
+  theory: { title: 'Revision Notes', editorTitle: 'Study guide editor', noun: 'study guide' },
   practical: { title: 'Practical Guidance', editorTitle: 'Practical guidance editor', noun: 'practical guidance', groupTitle: 'Applications' }
 };
 
@@ -116,7 +116,7 @@ export function cleanHtml(html) {
 }
 
 /** Text without markup, for labels and sorting. */
-export const plainText = (html) => cleanHtml(html).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+export const plainText = (html) => cleanHtml(html).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 // ---------- immutable updates by path ----------
 

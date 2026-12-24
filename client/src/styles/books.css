@@ -25,7 +25,7 @@
   box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.7);
   transition: transform 0.25s, box-shadow 0.25s;
 }
-.atp-student .bshelf .spine:hover { transform: translateY(-14px); box-shadow: 0 22px 34px -10px rgb(0 0 0 / 0.75), 0 0 22px -4px var(--c); }
+.atp-student .bshelf .spine:hover { transform: translateY(-14px); box-shadow: 0 22px 34px -10px rgb(0 0 0 / 0.75); }
 
 /* Inner hairline frame (replaces the old bright bars) */
 .atp-student .bshelf .spine::before { content: ""; position: absolute; inset: 6px; height: auto; background: none; border: 1px solid var(--c); border-radius: 5px; opacity: 0.4; pointer-events: none; }
@@ -283,17 +283,17 @@
 /* ---------- One accent colour per past-paper variant (V1, V2, …) so the books are never confused ---------- */
 .atp-student {
   --pv-1: var(--crimson-500);
-  --pv-2: var(--phase-1);
-  --pv-3: var(--phase-2);
-  --pv-4: var(--phase-3);
-  --pv-5: #F5B731;
-  --pv-6: #2DD4BF;
-  --pv-7: #F472B6;
-  --pv-8: #FB923C;
-  --pv-9: #A3E635;
+  --pv-2: var(--gold-500);
+  --pv-3: var(--ink-200);
+  --pv-4: var(--crimson-300);
+  --pv-5: var(--gold-300);
+  --pv-6: var(--ink-300);
+  --pv-7: var(--crimson-700);
+  --pv-8: var(--gold-700);
+  --pv-9: var(--ink-100);
 }
 .atp-student .pv-1 { --c: var(--pv-1); } .atp-student .pv-2 { --c: var(--pv-2); } .atp-student .pv-3 { --c: var(--pv-3); }
 .atp-student .pv-4 { --c: var(--pv-4); } .atp-student .pv-5 { --c: var(--pv-5); } .atp-student .pv-6 { --c: var(--pv-6); }
 .atp-student .pv-7 { --c: var(--pv-7); } .atp-student .pv-8 { --c: var(--pv-8); } .atp-student .pv-9 { --c: var(--pv-9); }
-.atp-student .pp-cell .spine--mini { box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.7), 0 0 14px -6px var(--c); }
+.atp-student .pp-cell .spine--mini { box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.7); }
 .atp-student .pp-cell .spine--mini .sp-icon { color: var(--c); }

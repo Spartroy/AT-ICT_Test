@@ -598,3 +598,43 @@ body.sg-sorting * { cursor: grabbing !important; }
 .sg-pmist ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .sg-pmist .sg-note-k small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--g-mute); }
 @media print { .sg-ptask { background: #fff; color: #000; border: 2px solid #000; } .sg-pt-k, .sg-pt-brief { color: #000; } }
+
+/* ---------- editor tools: small while you read down the page, full size on hover or keyboard focus ---------- */
+.sg-ebar { transform-origin: top right; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s; }
+@media (hover: hover) and (min-width: 961px) {
+  .sg-ebar.mini:not(:hover):not(:focus-within):not(:has(details[open])) { transform: scale(0.55); opacity: 0.8; }
+}
+
+/* ---------- PDF view (practical guidance): white pages on a grey desk ---------- */
+.atp .sg-screen.sg-pdf { background: #3f4245; }
+.atp .sg-screen.sg-pdf .sg-screen-top { background: #232527; padding-block: 8px; }
+.atp .sg-screen.sg-pdf .sg-screen-body { padding: 16px; }
+.atp .sg-screen.sg-pdf .sg-screen-inner { max-width: 1500px; }
+.sg-pdf .sg-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 16px; }
+.sg-pdf .sg-paper { width: 100%; max-width: 860px; justify-self: center; padding: 0; background: none; box-shadow: none; border-radius: 0; zoom: var(--sg-zoom, 1); counter-reset: page; }
+.sg-pdf .sg-chapter { gap: 18px; }
+.sg-pdf .sg-ch-head, .sg-pdf .sg-sec { position: relative; background: #fff; padding: 52px 44px 64px; box-shadow: 0 4px 18px rgb(0 0 0 / 0.45); border-radius: 2px; counter-increment: page; }
+.sg-pdf .sg-ch-head { border-bottom: 0; }
+.sg-pdf .sg-sec { align-content: start; min-height: 1160px; }
+.sg-pdf .sg-ch-head::after, .sg-pdf .sg-sec::after { content: counter(page); position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 0.8rem; color: var(--g-mute); }
+.sg-pdf .sg-table { font-size: 0.86rem; min-width: 0; }
+.sg-pdf .sg-th, .sg-pdf .sg-td { padding: 8px 10px; overflow-wrap: anywhere; border-right: 1px solid var(--g-line); }
+.sg-pdf .sg-table-wrap { border-radius: 6px; }
+/* Many columns: a little into the page margins, in smaller type, so words stay whole. */
+.sg-pdf .sg-table-wrap.wide { margin-inline: -30px; }
+.sg-pdf .wide .sg-table { font-size: 0.7rem; }
+.sg-pdf .wide .sg-th, .sg-pdf .wide .sg-td { padding: 6px 4px; overflow-wrap: normal; }
+.sg-pdf .sg-pager { margin-top: 18px; padding: 16px; border: 0; background: #fff; border-radius: 2px; }
+.sg-zoom { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--bd); border-radius: 10px; }
+.sg-zoom button { min-width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--tx); font-size: 0.8rem; font-weight: 600; }
+.sg-zoom .pct { min-width: 52px; }
+.sg-zoom button:hover:not(:disabled) { background: var(--s2); }
+.sg-zoom button:disabled { opacity: 0.35; cursor: default; }
+@media (max-width: 960px) { .sg-pdf .sg-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .atp .sg-screen.sg-pdf .sg-screen-body { padding: 8px; }
+  .sg-pdf .sg-ch-head, .sg-pdf .sg-sec { padding: 24px 16px 48px; }
+  .sg-pdf .sg-sec { min-height: 0; }
+  .sg-pdf .sg-table { min-width: min-content; }
+  .sg-pdf .sg-table-wrap.wide { margin-inline: 0; }
+}

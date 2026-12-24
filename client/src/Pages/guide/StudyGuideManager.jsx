@@ -11,7 +11,7 @@ export default function StudyGuideManager({ kind = 'theory' }) {
       {kind === 'theory' && <div className="card sg-manage">
         <span className="sg-manage-ic"><Ic as={NotebookText} /></span>
         <div className="sg-manage-t">
-          <h3>Complete IGCSE ICT Revision</h3>
+          <h3>Revision Notes</h3>
           <p className="sub">The study guide students read in Labs. Click any text to change it, remove or add cards, tips, common mistakes and quiz questions, and move practical activities. Edits stay a draft until you publish.</p>
         </div>
         <button type="button" className="btn p" onClick={() => setOpen('theory')}><Ic as={Pencil} />Open editor</button>

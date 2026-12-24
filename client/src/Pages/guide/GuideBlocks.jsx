@@ -250,6 +250,14 @@ function Meter({ b, path }) {
   );
 }
 
+/** A cell holding just this arrow is merged into the cell on its left. */
+const MERGE = '←';
+const spanAt = (cells, c) => {
+  let span = 1;
+  while (cells[c + span] === MERGE) span += 1;
+  return span > 1 ? { gridColumn: `span ${span}` } : undefined;
+};
+
 function Table({ b, path }) {
   const { editing, remove, add } = useGuide();
   const cols = b.head.length;
@@ -257,10 +265,10 @@ function Table({ b, path }) {
   return (
     <>
       <BlockTitle b={b} path={path} />
-      <div className="sg-table-wrap">
-        <div className="sg-table" style={{ gridTemplateColumns: `repeat(${cols}, minmax(150px, 1fr))${editing ? ' 84px' : ''}` }} role="table">
-          {b.head.map((h, c) => (
-            <div key={`h${c}`} className="sg-th sg-li" role="columnheader">
+      <div className={`sg-table-wrap ${cols > 6 ? 'wide' : ''}`}>
+        <div className="sg-table" style={{ gridTemplateColumns: `repeat(${cols}, minmax(${cols > 6 ? 'min-content' : '88px'}, 1fr))${editing ? ' 84px' : ''}` }} role="table">
+          {b.head.map((h, c) => (!editing && h === MERGE ? null : (
+            <div key={`h${c}`} className="sg-th sg-li" role="columnheader" style={editing ? undefined : spanAt(b.head, c)}>
               <T v={h} path={[...path, 'head', c]} ph="Column" />
               {editing && cols > 1 && (
                 <button type="button" className="sg-col-x" title="Remove this column" aria-label="Remove this column" onClick={() => {
@@ -269,15 +277,15 @@ function Table({ b, path }) {
                 }}><Icon as={X} /></button>
               )}
             </div>
-          ))}
+          )))}
           {editing && <div className="sg-th" aria-hidden="true" />}
           {b.rows.map((row, r) => (
             <React.Fragment key={r}>
-              {row.map((cell, c) => (
-                <div key={c} className={`sg-td ${r % 2 ? 'alt' : ''} ${c === 0 ? 'first' : ''}`} role="cell" {...sortAttrs(rows, r)}>
+              {row.map((cell, c) => (!editing && cell === MERGE ? null : (
+                <div key={c} className={`sg-td ${r % 2 ? 'alt' : ''} ${c === 0 ? 'first' : ''}`} role="cell" style={editing ? undefined : spanAt(row, c)} {...sortAttrs(rows, r)}>
                   <T v={cell} path={[...rows, r, c]} ph="Cell" />
                 </div>
-              ))}
+              )))}
               {editing && <div className={`sg-td sg-td-bar ${r % 2 ? 'alt' : ''}`} {...sortAttrs(rows, r)}><ItemBar list={rows} i={r} /></div>}
             </React.Fragment>
           ))}

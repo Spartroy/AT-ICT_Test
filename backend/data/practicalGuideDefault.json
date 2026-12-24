@@ -223,31 +223,70 @@
       {
        "id": "p-word-cg2-t1",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "",
        "head": [
-        "Row"
+        "Style Name",
+        "Font Style",
+        "Text Align",
+        "Font Size",
+        "Space Before",
+        "Space After",
+        "Additional"
        ],
        "rows": [
         [
-         "Style Name | Font Style | Text Align | Font Size | Space Before | Space After | Additional"
+         "IT.TITLE",
+         "Serif",
+         "Centre",
+         "34 pt",
+         "0 pt",
+         "0 pt",
+         "-"
         ],
         [
-         "IT.TITLE | Serif | Centre | 34 pt | 0 pt | 0 pt"
+         "IT.SUBTITLE",
+         "Sans-serif",
+         "Right",
+         "20 pt",
+         "0 pt",
+         "12 pt",
+         "-"
         ],
         [
-         "IT.SUBTITLE | Sans-serif | Right | 20 pt | 0 pt | 12 pt | -"
+         "IT.BODY",
+         "Sans-serif",
+         "Left",
+         "12 pt",
+         "0 pt",
+         "6 pt",
+         "-"
         ],
         [
-         "IT.BODY | Sans-serif | Left | 12 pt | 0 pt | 6 pt"
+         "IT-Special",
+         "Calibri",
+         "Justify",
+         "16 pt",
+         "6 pt",
+         "6 pt",
+         "All Caps<br><i>Italic</i><br>Indent Left &amp; Right by 2 cm"
         ],
         [
-         "IT-Special | Calibri | Justify | 16 pt | 6 pt | 6 pt | -"
+         "IT_Table",
+         "Calibri",
+         "Centre",
+         "12 pt",
+         "10 pt",
+         "10 pt",
+         "-"
         ],
         [
-         "IT_Table | Calibri | Centre | 12 pt | 10 pt | 10 pt | -"
-        ],
-        [
-         "IT-List | Sans-serif | Left margin | 14 pt | 0 pt | 0 pt All Caps Italic Indent Left &amp; Right by 2 cm - Numbering: 1., 2., 3."
+         "IT-List",
+         "Sans-serif",
+         "Left margin",
+         "14 pt",
+         "0 pt",
+         "0 pt",
+         "Numbering: 1., 2., 3."
         ]
        ]
       },
@@ -258,7 +297,7 @@
        "items": [
         [
          "Save the document as \"Essay made by\" followed by your name saved as a Word document.",
-         "Take a screenshot showing all settings for the IT.BODY style only Screenshot and place it in your evidence document."
+         "Take a screenshot showing all settings for the IT.BODY style only."
         ],
         [
          "Create a new Word document called Evidence to store your screenshots.",
@@ -549,13 +588,13 @@
        "t": "table",
        "title": "",
        "head": [
-        "Style",
-        "Font",
+        "Style Name",
+        "Font Style",
         "Alignment",
         "Font Size",
-        "Space",
-        "Space",
-        "Additional Name Style Before After"
+        "Space Before",
+        "Space After",
+        "Additional"
        ],
        "rows": [
         [
@@ -602,8 +641,8 @@
        "start": 3,
        "items": [
         [
-         "Save the document as \"PizzaStore by\" followed by your name saved as a Word document. Create a new Word document called Evidence to store your screenshots.",
-         ""
+         "Save the document as \"PizzaStore by\" followed by your name saved as a Word document.",
+         "Create a new Word document called Evidence to store your screenshots."
         ],
         [
          "Create a new Word document called Evidence to store your screenshots.",
@@ -761,11 +800,43 @@
          ""
         ],
         [
-         "Create a master slide that includes all of the following elements: A light green background Your name in 12 pt serif font placed in the bottom left corner An automated slide number placed at the bottom centre Today's date placed in the bottom right corner One horizontal 3 pt thick black line positioned 3 cm from the top A dark blue background area taking up one quarter of the slide from the right The image Logo.jpg placed in the top right corner The title \"Unidots\" in 48 pt black sans-serif font above the horizontal line Headings formatted as 36 pt red, right-aligned Bulleted lists formatted as 14 pt black, left-aligned It Should look like this:",
+         "Create a <b>master slide</b> that includes all of the following elements:<br>• A light green background<br>• Your name in 12 pt serif font placed in the bottom left corner<br>• An automated slide number placed at the bottom centre<br>• Today's date placed in the bottom right corner<br>• One horizontal 3 pt thick black line positioned 3 cm from the top<br>• A dark blue background area taking up one quarter of the slide from the right<br>• The image Logo.jpg placed in the top right corner<br>• The title \"Unidots\" in 48 pt black sans-serif font above the horizontal line<br>• Headings formatted as 36 pt red, right-aligned<br>• Bulleted lists formatted as 14 pt black, left-aligned",
          ""
         ],
         [
-         "Set the layout of the first slide to Title Slide. 5 Add the heading Unidots company on the first slide. 6 Add the text Presentation by: followed by your name as the first bullet point on the first slide. 7 Add the heading Unidots products on the second slide. 8 Add the following items as a bulleted list on the second slide: Software, Hardware, Computers. 9 Add the image Tech.jpg to the right of the bulleted list filling most of the light green background area. 10 Add the heading Unidotsbranches on the third slide. 11 Add the following items as a bulleted list on the third slide: Ain shams, Rehab, Sheraton. 12 Print all the slides.",
+         "Set the layout of the first slide to Title Slide.",
+         ""
+        ],
+        [
+         "Add the heading Unidots company on the first slide.",
+         ""
+        ],
+        [
+         "Add the text Presentation by: followed by your name as the first bullet point on the first slide.",
+         ""
+        ],
+        [
+         "Add the heading Unidots products on the second slide.",
+         ""
+        ],
+        [
+         "Add the following items as a bulleted list on the second slide: Software, Hardware, Computers.",
+         ""
+        ],
+        [
+         "Add the image Tech.jpg to the right of the bulleted list filling most of the light green background area.",
+         ""
+        ],
+        [
+         "Add the heading Unidotsbranches on the third slide.",
+         ""
+        ],
+        [
+         "Add the following items as a bulleted list on the third slide: Ain shams, Rehab, Sheraton.",
+         ""
+        ],
+        [
+         "Print all the slides.",
          ""
         ]
        ]
@@ -1190,7 +1261,7 @@
        "kicker": "ACCESS · CLASS GUIDE",
        "no": "1",
        "label": "Class Guide",
-       "brief": "Using suitable database software, create a new database ca",
+       "brief": "Using suitable database software, create a new database called Sailings and import the file YACHTS.csv as a new table.",
        "minutes": 20,
        "tags": [
         "Database setup",
@@ -1285,12 +1356,12 @@
          ""
         ],
         [
-         "Set the Builder_ID field in the Builders table to be the primary key. names and data types in both tables.",
-         "Create an evidence document and take a screenshot showing the field"
+         "Set the Builder_ID field in the Builders table to be the primary key.",
+         "Create an evidence document and take a screenshot showing the field names and data types in both tables."
         ],
         [
          "Create a one-to-many relationship between the Builder_ID field in the Builders table and the Builder_ID field in the Yacht table.",
-         "Screenshot and place it in your evidence document. \"Showing the Relationship"
+         "Screenshot and place it in your evidence document. \"Showing the Relationship\""
         ],
         [
          "Save the database in the Guide 1 Folder.",
@@ -1321,7 +1392,7 @@
        "kicker": "ACCESS · CLASS GUIDE",
        "no": "2",
        "label": "Class Guide",
-       "brief": "Create a new database called Unidots Co, then import the f",
+       "brief": "Create a new database called Unidots Co, then import the file Unidots_Employees.csv",
        "minutes": 25,
        "tags": [
         "Database setup",
@@ -1361,7 +1432,7 @@
         [
          "Code",
          "Text",
-         ""
+         "-"
         ],
         [
          "Name",
@@ -1371,12 +1442,12 @@
         [
          "Day_of_Employment",
          "Date",
-         "-"
+         "DD/MMM/YY"
         ],
         [
          "Branch",
          "Text",
-         "DD/MMM/YY"
+         "-"
         ],
         [
          "Department",
@@ -1391,27 +1462,22 @@
         [
          "Salary",
          "Currency",
-         "-"
+         "Euro, 0 DP"
         ],
         [
          "Bonus",
          "Numeric",
-         "Euro, 0 DP"
+         "1 DP"
         ],
         [
          "Insurance",
          "Numeric",
-         "1 DP"
-        ],
-        [
-         "Senior",
-         "Boolean",
          "-"
         ],
         [
-         "Employee",
-         "Yes-No",
-         ""
+         "Senior Employee",
+         "Boolean",
+         "Yes-No"
         ]
        ]
       },
@@ -1430,7 +1496,7 @@
         ],
         [
          "Set the Place field to be the primary key in the Areas table.",
-         "Create an evidence document and take a screenshot showing the field names and data types in both tables. Take a screenshot and place it in your evidence document."
+         "Create an evidence document and take a screenshot showing the field names and data types in both tables.<br>Take a screenshot and place it in your evidence document."
         ],
         [
          "Create a one-to-many relationship between the Branch field in the Employees table and the Place field in the Areas table.",
@@ -1438,7 +1504,7 @@
         ],
         [
          "Limit the entries in the Department field so that it only accepts the values A or B.",
-         "Take a screenshot showing how you achieved step 9 Screenshot and place it in your evidence document."
+         "Take a screenshot showing how you achieved step 9.<br>Screenshot and place it in your evidence document."
         ],
         [
          "Set up a data entry form that can be used to enter new employees into the database.",
@@ -1446,28 +1512,46 @@
         ],
         [
          "Using a drop-down list on the form, limit the Branch field so that it only accepts the following values: Merghany, Nasr City, Sheraton, Ain Shams, Roxy.",
-         "Take a screenshot showing the drop-down list setting Screenshot and place it in your evidence document."
+         "Take a screenshot showing the drop-down list setting.<br>Screenshot and place it in your evidence document."
         ],
         [
          "Make sure the form is well-designed and includes radio &amp; navigation buttons.",
          ""
         ],
         [
-         "Use the data entry form to add a new employee record to the database. Data Entry Records Code",
-         "Screenshot and place it in your evidence document. Name Day_of_Employment Branch Department Role Salary Bonus Insurance Senior Employee"
+         "Use the data entry form to add a new employee record to the database.",
+         "Screenshot and place it in your evidence document."
         ]
        ]
       },
       {
        "id": "p-access-cg2-t3",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Data Entry Records",
        "head": [
-        "Row"
+        "Code",
+        "Name",
+        "Day_of_Employment",
+        "Branch",
+        "Department",
+        "Role",
+        "Salary",
+        "Bonus",
+        "Insurance",
+        "Senior Employee"
        ],
        "rows": [
         [
-         "SH027 Nuria 1/12/2018 Sheraton | A | Designer 9700 | 1.5 | 800 | No Amr"
+         "SH027",
+         "Nuria Amr",
+         "1/12/2018",
+         "Sheraton",
+         "A",
+         "Designer",
+         "9700",
+         "1.5",
+         "800",
+         "No"
         ]
        ]
       },
@@ -1606,7 +1690,7 @@
         ],
         [
          "Save the query as Unidots Supervisors.",
-         "Screenshot all the criteria made and place it in your evidence document. Print the evidence document with all screenshots."
+         "Screenshot all the criteria made and place it in your evidence document.<br>Print the evidence document with all screenshots."
         ]
        ]
       },
@@ -1702,7 +1786,7 @@
         ],
         [
          "The total is formatted to currency with 0 DP and has the label Total Salary.",
-         "Screenshot showing how did you made the total Screenshot and place it in your evidence document."
+         "Screenshot showing how did you made the total.<br>Screenshot and place it in your evidence document."
         ],
         [
          "Contains your candidate details in the bottom right in the footer.",
@@ -1773,7 +1857,7 @@
        "kicker": "ACCESS · CLASS GUIDE",
        "no": "5",
        "label": "Class Guide",
-       "brief": "Import the file Car Managing.CSV with appropriate data typ",
+       "brief": "Import the file Car Managing.CSV with appropriate data types.",
        "minutes": 15,
        "tags": [
         "Database setup",
@@ -1799,7 +1883,7 @@
         ],
         [
          "Change the Engine_size field to a Numeric data type.",
-         "Take a screenshot showing the field names and data types Screenshot and place it in your evidence document."
+         "Take a screenshot showing the field names and data types.<br>Screenshot and place it in your evidence document."
         ],
         [
          "Apply the following validation rules to the table:",
@@ -1864,7 +1948,7 @@
         ],
         [
          "- Check your data entry for any errors and save the data.",
-         "Take a screenshot showing how you applied both length check validations Take a screenshot and place it in your evidence document."
+         "Take a screenshot showing how you applied both length check validations.<br>Take a screenshot and place it in your evidence document."
         ],
         [
          "Find only the MicroEco cars that were sold in Madrid or London. Produce a report showing Sales_person, Model, and Price.",
@@ -1899,7 +1983,7 @@
        "kicker": "ACCESS · HOME TASK",
        "no": "1",
        "label": "Home Task",
-       "brief": "Create a new database called Operational and import the fi",
+       "brief": "Create a new database called Operational and import the file Offshore.csv as a new table.",
        "minutes": 10,
        "tags": [
         "Database setup",
@@ -1991,11 +2075,11 @@
         ],
         [
          "Import the file Country.csv as a new table. Set the Country field to be the primary key.",
-         "Create an evidence document and take a screenshot showing the field names and data types in both tables. Screenshot and place it in your evidence document."
+         "Create an evidence document and take a screenshot showing the field names and data types in both tables.<br>Screenshot and place it in your evidence document."
         ],
         [
          "Create a one-to-many relationship between the Country field in the Offshore table and the Country field in the Country table.",
-         "Take a screenshot showing the relationship Print the evidence document. Save the database in the Task 1 Folder. Screenshot and place it in your evidence document."
+         "Take a screenshot showing the relationship.<br>Print the evidence document. Save the database in the Task 1 Folder.<br>Screenshot and place it in your evidence document."
         ]
        ]
       },
@@ -2022,7 +2106,7 @@
        "kicker": "ACCESS · HOME TASK",
        "no": "2",
        "label": "Home Task",
-       "brief": "Create a new database called ICTCO DB and import the file",
+       "brief": "Create a new database called ICTCO DB and import the file ICTCO.csv as a new table.",
        "minutes": 25,
        "tags": [
         "Database setup",
@@ -2123,7 +2207,7 @@
         ],
         [
          "Create one-many relationship between the Learning_Place field in the ICTCO table and the Learning_Place field in the ICTCO_Places table.",
-         "Screenshot evidence showing the relationship between the tables. Screenshot and place it in your evidence document."
+         "Screenshot evidence showing the relationship between the tables.<br>Screenshot and place it in your evidence document."
         ],
         [
          "Limit the Session field so that it only accepts JUN or NOV.",
@@ -2138,25 +2222,52 @@
          ""
         ],
         [
-         "Using a drop down list limit the Learning_Place field to: Rajac IG Core NIS AIS Summits.",
+         "Using a drop down list limit the Learning_Place field to: Rajac, IG Core, NIS, AIS, Summits.",
          ""
         ],
         [
          "Use the data entry form to insert two new records into the database.",
-         "Screenshot and place it in your evidence document. \"Showing the design of the data entry form,\" Make sure that the screenshot contains record data SU002 Place Type RA023 Ahmad 25/5/2021 NOV 8000 750 No Farag 26/6/2021 Summits InClass Omar Karem NOV 4500 750 Yes Rajac InClass"
+         "Screenshot and place it in your evidence document. \"Showing the design of the data entry form.\"<br>Make sure that the screenshot contains record data."
         ]
        ]
       },
       {
        "id": "p-access-ht2-t3",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "",
        "head": [
-        "Row"
+        "Code",
+        "Name",
+        "Day_of _Join",
+        "Learning Place",
+        "Learning Type",
+        "Session",
+        "Fees",
+        "Points",
+        "Retake"
        ],
        "rows": [
         [
-         "Code | Name | Day_of _Join | Learning | Learning | Session Fees Points Retake"
+         "SU002",
+         "Ahmad Farag",
+         "25/5/2021",
+         "Summits",
+         "InClass",
+         "NOV",
+         "8000",
+         "750",
+         "No"
+        ],
+        [
+         "RA023",
+         "Omar Karem",
+         "26/6/2021",
+         "Rajac",
+         "InClass",
+         "NOV",
+         "4500",
+         "750",
+         "Yes"
         ]
        ]
       },
@@ -2194,7 +2305,7 @@
        "kicker": "ACCESS · HOME TASK",
        "no": "3",
        "label": "Home Task",
-       "brief": "Open the database saved in Task 2 to start selecting data",
+       "brief": "Open the database saved in Task 2 to start selecting data from it.",
        "minutes": 30,
        "tags": [
         "Database setup",
@@ -2289,7 +2400,7 @@
        "kicker": "ACCESS · HOME TASK",
        "no": "4",
        "label": "Home Task",
-       "brief": "Open the database saved in Task 2 folder to start working",
+       "brief": "Open the database saved in Task 2 folder to start working on it",
        "minutes": 35,
        "tags": [
         "Database setup",
@@ -2446,7 +2557,7 @@
        "kicker": "EXCEL · CLASS GUIDE",
        "no": "1",
        "label": "Class Guide",
-       "brief": "Open the file Events.csv and save it as Events followed by",
+       "brief": "Open the file Events.csv and save it as Events followed by your candidate number in an appropriate format.",
        "minutes": 30,
        "tags": [
         "Headers &amp; footers",
@@ -2508,8 +2619,52 @@
          ""
         ],
         [
-         "Change the name of cell B5 to Silver. In cell I21 use a formula to calculate the profit for each event The profit is done by subtracting the Costs from the Revenue. 13 In cell B40 use a function to count the number of schools in the list using 14 In cell D40 use a function to determine the longest event duration. rounded to 1 decimal place. profit column and the total to display dollars with 0 decimal places. contents are visible and landscape. Printed on 1 page wide and 1 page tall, and",
-         "Screenshot and place it in your evidence document. Replicate the formula for all events. the Scode column. 15 In cell D41 use a function to determine the shortest event duration. 16 In cell D42 use a function to calculate the average events duration 17 In cell D43 use a function to count the number of Successful events only. 18 \"Hint\" :Do NOT count the cancelled events ! 19 In cell I40 use a function to calculate the total profit across all trips. Format the 20 Hide rows 1 to 19. 21 Print this sheet showing the functions and formulae used, sure that all the contains your name, center number, candidate number in the header. 22 Print this sheet showing the values, make sure that all the contents are visible and portrait. Printed on 1 page wide and 1 page tall and contains your name. center number, candidate number in the header."
+         "Change the name of cell B5 to Silver.",
+         ""
+        ],
+        [
+         "In cell I21 use a formula to calculate the profit for each event. The profit is done by subtracting the Costs from the Revenue. Replicate the formula for all events.",
+         "Screenshot and place it in your evidence document."
+        ],
+        [
+         "In cell B40 use a function to count the number of schools in the list using the Scode column.",
+         ""
+        ],
+        [
+         "In cell D40 use a function to determine the longest event duration.",
+         ""
+        ],
+        [
+         "In cell D41 use a function to determine the shortest event duration.",
+         ""
+        ],
+        [
+         "In cell D42 use a function to calculate the average events duration rounded to 1 decimal place.",
+         ""
+        ],
+        [
+         "In cell D43 use a function to count the number of Successful events only.",
+         ""
+        ],
+        [
+         "<b>Hint:</b> Do NOT count the cancelled events!",
+         ""
+        ],
+        [
+         "In cell I40 use a function to calculate the total profit across all trips. Format the profit column and the total to display dollars with 0 decimal places.",
+         ""
+        ],
+        [
+         "Hide rows 1 to 19.",
+         ""
+        ],
+        [
+         "Print this sheet showing the functions and formulae used, make sure that all the contents are visible and landscape. Printed on 1 page wide and 1 page tall, and contains your name, center number, candidate number in the header.",
+         ""
+        ],
+        [
+         "Print this sheet showing the values, make sure that all the contents are visible and portrait. Printed on 1 page wide and 1 page tall and contains your name, center number, candidate number in the header.",
+         ""
         ]
        ]
       },
@@ -2824,7 +2979,7 @@
        "kicker": "EXCEL · HOME TASK",
        "no": "1",
        "label": "Home Task",
-       "brief": "Open the file Unidots.csv and save it as Unidots followed",
+       "brief": "Open the file Unidots.csv and save it as Unidots followed by your candidate number in an appropriate format.",
        "minutes": 35,
        "tags": [
         "Headers &amp; footers",
@@ -3272,7 +3427,7 @@
        "kicker": "SHAREPOINT · CLASS GUIDE",
        "no": "1",
        "label": "Class Guide",
-       "brief": "Use the following files within your website:",
+       "brief": "Use the following files within your website: Source Files: New Project.htm, Tech.jpg, IT-AUD.mp3, IT-VID.mp4 Required files for this website task.",
        "minutes": 25,
        "tags": [
         "Images",
@@ -3309,28 +3464,56 @@
       {
        "id": "p-sharepoint-cg1-t1",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Formatting",
        "head": [
-        "Row"
+        "Style name",
+        "h1",
+        "h2",
+        "p",
+        "li"
        ],
        "rows": [
         [
-         "Formatting | Style name | h1 | h2 | p | li"
+         "Font",
+         "arial",
+         "Serif",
+         "calibri",
+         "arial"
         ],
         [
-         "Font | arial | Serif | calibri | arial"
+         "Default font",
+         "-",
+         "-",
+         "sans-serif",
+         "Times new roman"
         ],
         [
-         "Default font | - | - | sans-serif | Times new roman"
+         "Alignment",
+         "Center",
+         "Right",
+         "Left",
+         "Left"
         ],
         [
-         "Alignment | Center | Right | Left | Left"
+         "Size",
+         "34 pt",
+         "18 pt",
+         "14 pt",
+         "10 pt"
         ],
         [
-         "Size | 34 pt | 18 pt | 14 pt | 10 pt"
+         "Color",
+         "Red",
+         "Black",
+         "Blue",
+         "Green"
         ],
         [
-         "Color | Red | Black | Blue | Green List Style disc"
+         "List Style",
+         "disc",
+         "←",
+         "←",
+         "←"
         ]
        ]
       },
@@ -3346,7 +3529,31 @@
         [
          "Create a new webpage file called Unicore.htm. This webpage will include heading, subheading, and a table, it should look like this:",
          ""
-        ],
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg1-t3",
+       "t": "table",
+       "title": "The page should look like this",
+       "head": [
+        "A",
+        "B",
+        "C"
+       ],
+       "rows": [
+        [
+         "D",
+         "E",
+         "←"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg1-s4",
+       "t": "psteps",
+       "start": 6,
+       "items": [
         [
          "Attach the stylesheet you created in step 2 and 3 to this webpage.",
          ""
@@ -3428,7 +3635,7 @@
       {
        "id": "p-sharepoint-cg2-p1",
        "t": "ptip",
-       "h": "Video Code: &lt;video height=\"30px\" width=\"40px\" controls&gt; &lt;source src=\"video name.mp4\" type=\"video/.mp4\"&gt; this browser doesn't support previewing videos &lt;/video&gt;"
+       "h": "Video code:<br>&lt;video height=\"30px\" width=\"40px\" controls&gt;<br>&lt;source src=\"video name.mp4\" type=\"video/.mp4\"&gt;<br>this browser doesn't support previewing videos<br>&lt;/video&gt;"
       },
       {
        "id": "p-sharepoint-cg2-s0",
@@ -3496,7 +3703,15 @@
          ""
         ],
         [
-         "Don't Forget the Video embed Code edit 14 Print this webpage showing the HTML source code. 15 Save the webpage in your Guide 2 folder.",
+         "<b>Don't forget the video embed code edit.</b>",
+         ""
+        ],
+        [
+         "Print this webpage showing the HTML source code.",
+         ""
+        ],
+        [
+         "Save the webpage in your Guide 2 folder.",
          ""
         ]
        ]
@@ -3545,9 +3760,70 @@
        "start": 1,
        "items": [
         [
-         "Use the following files within your website: Source Files: Background1.jpg - Logo.jpg - Style3112.css - AT-CO.htm Required files for this website task. -- Create a new stylesheet using the following specifications called Style1505.css: Style name Attribute h1 Color: Blue h2 Color: Green body Background Color: Red:99 / Green:50 / Blue:107 table Internal / External borders: solid , 3 px Table colors all the following colors are in: Internal borders Red: 85 / Green:45 / Blue:19 External borders Red: 146 / Green: 19 / Blue: 20 Table background Red: FF / Green: FF / Blue: FF",
+         "Use the following files within your website.<br><b>Source files:</b> Background1.jpg, Logo.jpg, Style3112.css, AT-CO.htm",
          ""
         ],
+        [
+         "Create a new stylesheet using the following specifications called <b>Style1505.css</b>:",
+         ""
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg3-t1",
+       "t": "table",
+       "title": "",
+       "head": [
+        "Style name",
+        "Attribute"
+       ],
+       "rows": [
+        [
+         "h1",
+         "Color: Blue"
+        ],
+        [
+         "h2",
+         "Color: Green"
+        ],
+        [
+         "body",
+         "Background Color: Red:99 / Green:50 / Blue:107"
+        ],
+        [
+         "table",
+         "Internal / External borders: solid, 3 px"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg3-t2",
+       "t": "table",
+       "title": "Table colors: all the following colors are in",
+       "head": [
+        "Table part",
+        "Color"
+       ],
+       "rows": [
+        [
+         "Internal borders",
+         "Red: 85 / Green: 45 / Blue: 19"
+        ],
+        [
+         "External borders",
+         "Red: 146 / Green: 19 / Blue: 20"
+        ],
+        [
+         "Table background",
+         "Red: FF / Green: FF / Blue: FF"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-cg3-s2",
+       "t": "psteps",
+       "start": 3,
+       "items": [
         [
          "Add your candidate details as a comment at the start of the stylesheet.",
          ""
@@ -3647,7 +3923,7 @@
        "start": 1,
        "items": [
         [
-         "Use the following files within your website: Source Files: Backmun.jpg - Pancakes.jpg - Panworks.htm - PresetStyle.css Required files for this website task.",
+         "Use the following files within your website.<br><b>Source files:</b> Backmun.jpg, Pancakes.jpg, Panworks.htm, PresetStyle.css",
          ""
         ],
         [
@@ -3655,7 +3931,7 @@
          ""
         ],
         [
-         "Assign thefollowing specifications:",
+         "Assign the following specifications:",
          ""
         ]
        ]
@@ -3663,7 +3939,7 @@
       {
        "id": "p-sharepoint-cg4-t1",
        "t": "table",
-       "title": "",
+       "title": "Formatting",
        "head": [
         "Style name",
         "h1",
@@ -3674,7 +3950,7 @@
        ],
        "rows": [
         [
-         "Formatting Font",
+         "Font",
          "sans-serif",
          "Times new roman",
          "sans-serif",
@@ -3682,15 +3958,15 @@
          "Times new roman"
         ],
         [
+         "Alignment",
          "Center",
          "Right",
          "Center",
          "Left",
-         "Left",
-         ""
+         "Left"
         ],
         [
-         "Alignment",
+         "Size",
          "36 pt",
          "15 pt",
          "18 pt",
@@ -3698,12 +3974,28 @@
          "20 pt"
         ],
         [
-         "Size",
+         "Color",
          "Pure Red",
          "234DAF",
          "Dark Green",
          "3927A3",
-         "Black Color White - Background - Bullet shape Square -"
+         "Black"
+        ],
+        [
+         "Background",
+         "White",
+         "-",
+         "←",
+         "←",
+         "←"
+        ],
+        [
+         "Bullet shape",
+         "-",
+         "←",
+         "←",
+         "Square",
+         "-"
         ]
        ]
       },
@@ -3721,27 +4013,27 @@
          ""
         ],
         [
-         "Enter the following text under the subheading: - (Assign as p) \"Pancakes are a beloved breakfast food. Our high-quality pancakes are made fresh every day\"",
+         "Enter the following text under the subheading (Assign as p):<br>\"Pancakes are a beloved breakfast food. Our high-quality pancakes are made fresh every day\"",
          ""
         ],
         [
-         "Enter the following list ( Assign as li )",
+         "Enter the following list (Assign as li):<br>• Eggs<br>• Flour<br>• Baking Powder<br>• Sugar",
          ""
         ],
         [
-         "Eggs",
+         "Add the following text below the bullets (Assign as p):<br>\"They are cooked on a hot griddle or frying pan until golden brown and fluffy\"",
          ""
         ],
         [
-         "Flour",
+         "Attach the style sheet you've made in step 2 to the Panworks.html page",
          ""
         ],
         [
-         "Baking Powder",
+         "Make ST-3112 have a higher priority than the PresetStyle stylesheet.",
          ""
         ],
         [
-         "Sugar 8 Add the following text below the bullets ( Assign as p ) 13 \"They are cooked on a hot griddle or frying pan until golden brown and fluffy\" 9 Attach the style sheet you've made in step-2 to the Panworks.html page 10 Make ST-3112 has a higher priority than the PresetStyle stylesheet. 11 Insert image Pancakes.jpg under the pre-inserted table",
+         "Insert image Pancakes.jpg under the pre-inserted table",
          ""
         ],
         [
@@ -3761,52 +4053,73 @@
       {
        "id": "p-sharepoint-cg4-t3",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Formatting",
        "head": [
-        "Row"
+        "Style name",
+        "table",
+        "body",
+        "Class called Chef"
        ],
        "rows": [
         [
-         "Style name | table | body | Class called"
+         "Font",
+         "arial",
+         "-",
+         "Calibri"
         ],
         [
-         "Font | Chef"
+         "Color",
+         "Black",
+         "",
+         "Purple"
         ],
         [
-         "Color | arial | -"
+         "Alignment (table)",
+         "Center",
+         "",
+         "Center"
         ],
         [
-         "Alignment (table) | Calibri"
+         "Padding",
+         "5 px for all sides",
+         "",
+         "-"
         ],
         [
-         "Padding | Black | Purple"
+         "Margin",
+         "2 px Top - Bottom<br>4 px Right - Left",
+         "",
+         ""
         ],
         [
-         "Margin | Center"
+         "External Borders",
+         "3 px, 2B3467, solid",
+         "",
+         ""
         ],
         [
-         "Center | - External Borders"
+         "Internal Borders",
+         "1 px, 159 - 18 - 29, solid",
+         "",
+         ""
         ],
         [
-         "Internal Borders | 5 px for all sides | Bold &amp; 16pt"
+         "Background",
+         "White",
+         "Backmun.jpg",
+         ""
         ],
         [
-         "Background | -"
+         "Other specs",
+         "Border-collapse [Yes]",
+         "Repeat on x y axis",
+         "<b>Bold</b> &amp; 16pt"
         ],
         [
-         "Formatting | Other specs | 2 px Top - Bottom Internal Border Spacing 4 px Right - Left"
-        ],
-        [
-         "3 px 2B3467 | solid 1 px 159 - 18 - 29 solid"
-        ],
-        [
-         "White | Backmun.jpg"
-        ],
-        [
-         "Border-collapse [Yes] | Repeat on x y axis"
-        ],
-        [
-         "1 px | -"
+         "Internal Border Spacing",
+         "1 px",
+         "-",
+         "-"
         ]
        ]
       },
@@ -3816,11 +4129,11 @@
        "start": 15,
        "items": [
         [
-         "for adding table and background specs 15 Set the cells of the first row to be a header cells",
+         "Set the cells of the first row to be header cells",
          ""
         ],
         [
-         "The text \"Wanna Try ?? \" below the picture you've added, (Assign it as h3)",
+         "The text \"Wanna Try ??\" below the picture you've added (Assign it as h3)",
          ""
         ],
         [
@@ -3832,7 +4145,11 @@
          ""
         ],
         [
-         "Insert an anchor called Top at the top of the page to be linked with the text Go to the top. Go to the top. 26 Go to the top. 18 Add the following Meta-Data tags to the webpage 28 Define the character to be set to UTF-8 29 Include Your name as an Author 30 Set Keywords as: Pancakes, Breakfast, Cook 31 Set the website title to be \"The Perfect Breakfast\"",
+         "Insert an anchor called Top at the top of the page to be linked with the text Go to the top.",
+         ""
+        ],
+        [
+         "Add the following Meta-Data tags to the webpage:<br>• Define the character to be set to UTF-8<br>• Include your name as an Author<br>• Set Keywords as: Pancakes, Breakfast, Cook<br>• Set the website title to be \"The Perfect Breakfast\"",
          ""
         ]
        ]
@@ -3875,7 +4192,7 @@
        "start": 1,
        "items": [
         [
-         "Use the following files within your website: Source Files: New Design.htm - Stat.jpg - IT-AUD.mp3 - IT-VID.mp4 Required files for this website task.",
+         "Use the following files within your website.<br><b>Source files:</b> New Design.htm, Stat.jpg, IT-AUD.mp3, IT-VID.mp4",
          ""
         ],
         [
@@ -3891,28 +4208,56 @@
       {
        "id": "p-sharepoint-ht1-t1",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Formatting",
        "head": [
-        "Row"
+        "Style name",
+        "h1",
+        "h2",
+        "p",
+        "li"
        ],
        "rows": [
         [
-         "Style name | h1 | h2 | p | li"
+         "Font",
+         "Arial",
+         "Serif",
+         "Calibri",
+         "Arial"
         ],
         [
-         "Arial | Serif | Calibri | Arial"
+         "Default font",
+         "-",
+         "-",
+         "Sans-serif",
+         "Times new roman"
         ],
         [
-         "Formatting | Font | - | - | Sans-serif | Times new roman"
+         "Alignment",
+         "Center",
+         "Right",
+         "Left",
+         "Left"
         ],
         [
-         "Default | Center | Right | Left | Left"
+         "Size",
+         "34 pt",
+         "18 pt",
+         "14 pt",
+         "10 pt"
         ],
         [
-         "font | 34 pt | 18 pt | 14 pt | 10 pt"
+         "Color",
+         "Red",
+         "Black",
+         "Blue",
+         "Green"
         ],
         [
-         "Red | Black | Blue | Green Alignment Bulleted Size Color List Style"
+         "List Style",
+         "Bulleted",
+         "←",
+         "←",
+         "←"
         ]
        ]
       },
@@ -3930,7 +4275,7 @@
          ""
         ],
         [
-         "This webpage will include heading, subheading, and a table, itshould look like this: A",
+         "This webpage will include heading, subheading, and a table, it should look like this:",
          ""
         ]
        ]
@@ -3938,16 +4283,69 @@
       {
        "id": "p-sharepoint-ht1-t3",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "",
        "head": [
-        "Row"
+        "A",
+        "←",
+        "←"
        ],
        "rows": [
         [
-         "B | C | D"
+         "B",
+         "C",
+         "D"
         ],
         [
-         "E | F 8 Attach the stylesheet you saved in step 4. 9 Insert the heading Coldhouse design into your webpage and set it to h1 10 Insert the subheading Webpage created by: followed by your name and set it to h2. 11 Insert a new table below the subheading with 3 rows and 3 columns, it should look like this: 12 Add the text Innovating the future in cell A. Our Company in cell B. Learn more in cell C Contact us in cell D, in the table. 14 Set the style of all the text added in the table top. 15 Insert the following text in cell E the table. Set the styles of the text to be as following: WarmHouse is a company which offers: - p Professional designs. li Customer Service li Updates is coming li Features can be added upon your request... p 16 Insert the image Stat.jpg in cell F in the table, set the width of the image to be 300 px wide and maintain the aspect ratio. 17 Before the heading insert the text Go to the bottom of the page and set the style of text top. 18 Save this website in your task 1 folder."
+         "E",
+         "F",
+         "←"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht1-s4",
+       "t": "psteps",
+       "start": 8,
+       "items": [
+        [
+         "Attach the stylesheet you saved in step 4.",
+         ""
+        ],
+        [
+         "Insert the heading Coldhouse design into your webpage and set it to h1",
+         ""
+        ],
+        [
+         "Insert the subheading Webpage created by: followed by your name and set it to h2.",
+         ""
+        ],
+        [
+         "Insert a new table below the subheading with 3 rows and 3 columns, it should look like the one above.",
+         ""
+        ],
+        [
+         "Add the text:<br>• Innovating the future in cell A.<br>• Our Company in cell B.<br>• Learn more in cell C.<br>• Contact us in cell D.",
+         ""
+        ],
+        [
+         "Set the style of all the text added in the table to top.",
+         ""
+        ],
+        [
+         "Insert the following text in cell E of the table. Set the styles of the text to be as following:<br>WarmHouse is a company which offers: (p)<br>• Professional designs. (li)<br>• Customer Service (li)<br>• Updates is coming (li)<br>Features can be added upon your request... (p)",
+         ""
+        ],
+        [
+         "Insert the image Stat.jpg in cell F in the table, set the width of the image to be 300 px wide and maintain the aspect ratio.",
+         ""
+        ],
+        [
+         "Before the heading insert the text Go to the bottom of the page and set the style of text to top.",
+         ""
+        ],
+        [
+         "Save this website in your task 1 folder.",
+         ""
         ]
        ]
       },
@@ -4101,28 +4499,80 @@
       {
        "id": "p-sharepoint-ht3-t1",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Formatting",
        "head": [
-        "Row"
+        "Style name",
+        "h1",
+        "h2",
+        "h3",
+        "Body (background color)"
        ],
        "rows": [
         [
-         "Style name | h1 | h2 | h3 | Body"
+         "Font",
+         "sans-serif",
+         "Times new roman",
+         "Times new roman",
+         "-"
         ],
         [
-         "Times new roman | Times new roman | *Background color*"
+         "Alignment",
+         "-",
+         "←",
+         "←",
+         "←"
         ],
         [
-         "Formatting | Font | sans-serif | -"
+         "Size",
+         "25 pt",
+         "19 pt",
+         "20 pt",
+         "-"
         ],
         [
-         "Alignment | - | 19 pt | 20 pt"
+         "Color",
+         "Pure blue",
+         "Pure red",
+         "black",
+         "Red:105 / Green:0 / Blue:30"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht3-t2",
+       "t": "table",
+       "title": "",
+       "head": [
+        "Position",
+        "Center"
+       ],
+       "rows": [
+        [
+         "Width",
+         "600 px"
         ],
         [
-         "Size | 25 pt | Pure red | black | -"
+         "Internal &amp; External borders",
+         "Solid / 3px"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht3-t3",
+       "t": "table",
+       "title": "",
+       "head": [
+        "Table part",
+        "Color values"
+       ],
+       "rows": [
+        [
+         "External borders",
+         "Red: FF / Green: 9E / Blue: 88"
         ],
         [
-         "Color | Pure blue | Red:105 / Green:0 / Blue:30 Position Center Width 600 px Internal &amp; External borders Solid / 3px Internal borders Color values External borders Red: FF / Green: 9E / Blue: 88 Table background Red: FF / Green: FF / Blue: FF"
+         "Table background",
+         "Red: FF / Green: FF / Blue: FF"
         ]
        ]
       },
@@ -4216,7 +4666,7 @@
          ""
         ],
         [
-         "Assign thefollowing specifications:",
+         "Assign the following specifications:",
          ""
         ]
        ]
@@ -4224,25 +4674,42 @@
       {
        "id": "p-sharepoint-ht4-t1",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Formatting",
        "head": [
-        "Row"
+        "Style name",
+        "h1",
+        "h2",
+        "h3",
+        "p"
        ],
        "rows": [
         [
-         "Style name | h1 | h2 | h3 | p"
+         "Font",
+         "sans-serif",
+         "Times new roman",
+         "sans-serif",
+         "Times new roman"
         ],
         [
-         "sans-serif | Times new roman | sans-serif | Times new roman"
+         "Alignment",
+         "Center",
+         "Right",
+         "Center",
+         "Left"
         ],
         [
-         "Formatting | Font | Center | Right | Center | Left"
+         "Size",
+         "36 pt",
+         "15 pt",
+         "18 pt",
+         "20 pt"
         ],
         [
-         "36 pt | 15 pt | 18 pt | 20 pt"
-        ],
-        [
-         "Alignment | Black | BDD2D2 | Dark Grey | black Size Color"
+         "Color",
+         "Black",
+         "BDD2D2",
+         "Dark Grey",
+         "black"
         ]
        ]
       },
@@ -4321,7 +4788,31 @@
          ""
         ],
         [
-         "Insert each player name under each photo -14 Insert in cell G \"Next Page\" 15 Insert a hyperlink to the page called \"NewPage.htm\" 16 Merge cells H &amp; I and insert text \"Contact us\" 17 Create a hyperlink to send an email to contact@Al-Ahly.com with the subject Hello There. 18 Enter the following text under the table:- ( Assign as p ) 19 \"Al Ahly is an Egyptian team and it's the club of the century, those are my fav Players\" 20 Now assign the following specifications to the same stylesheet for adding table and background specs",
+         "Insert each player name under each photo",
+         ""
+        ],
+        [
+         "Insert in cell G \"Next Page\"",
+         ""
+        ],
+        [
+         "Insert a hyperlink to the page called \"NewPage.htm\"",
+         ""
+        ],
+        [
+         "Merge cells H &amp; I and insert text \"Contact us\"",
+         ""
+        ],
+        [
+         "Create a hyperlink to send an email to contact@Al-Ahly.com with the subject Hello There.",
+         ""
+        ],
+        [
+         "Enter the following text under the table (Assign as p):<br>\"Al Ahly is an Egyptian team and it's the club of the century, those are my fav Players\"",
+         ""
+        ],
+        [
+         "Now assign the following specifications to the same stylesheet for adding table and background specs",
          ""
         ]
        ]
@@ -4329,43 +4820,100 @@
       {
        "id": "p-sharepoint-ht4-t5",
        "t": "table",
-       "title": "Table from the PDF: tidy up the columns",
+       "title": "Formatting",
        "head": [
-        "Row"
+        "Style name",
+        "table",
+        "body",
+        "Class called \"Player\""
        ],
        "rows": [
         [
-         "Style name | table | body | Class called"
+         "Font",
+         "Center",
+         "-",
+         "Sans-serif"
         ],
         [
-         "- | \"Player\""
+         "Color",
+         "",
+         "",
+         "FFFFFF"
         ],
         [
-         "Formatting | Font | Center"
+         "Table Alignment",
+         "",
+         "",
+         "Center"
         ],
         [
-         "Color | Sans-serif"
+         "Padding",
+         "5 px for all sides",
+         "",
+         "-"
         ],
         [
-         "Table Alignment | 5 px for all sides | FFFFFF"
+         "Margin",
+         "2 px Top - Bottom<br>4 px Right - Left",
+         "",
+         ""
         ],
         [
-         "Padding | Center"
+         "External Borders",
+         "3 px, 1D2138, solid",
+         "",
+         ""
         ],
         [
-         "Margin | 2 px Top - Bottom | -"
+         "Internal Borders",
+         "1 px, 5 - 20 - 122, solid",
+         "",
+         ""
         ],
         [
-         "4 px Right - Left | Bold -"
+         "Background",
+         "-",
+         "CC0000",
+         ""
         ],
         [
-         "External Borders | 3 px 1D2138 | solid Internal Borders"
+         "Other specs",
+         "Border-collapse [Yes]",
+         "-",
+         "Bold"
         ],
         [
-         "Background | 1 px 5 - 20 - 122 | solid Other specs"
+         "Internal Border Spacing",
+         "1 px",
+         "",
+         "-"
+        ]
+       ]
+      },
+      {
+       "id": "p-sharepoint-ht4-s6",
+       "t": "psteps",
+       "start": 21,
+       "items": [
+        [
+         "Insert an anchor called Top at the top of the page to be linked with the text Go to the top.",
+         ""
         ],
         [
-         "Internal Border Spacing | - | CC0000 - Border-collapse [Yes] 1 px 21 Insert an anchor called Top at the top of the page to be linked with the text Go to the top. 22 Add Meta-Data to the webpage 23 Define the character to be set to UTF-8 24 Include Your name as an Author 25 Set Keywords as: Football, Al Ahly, Sports"
+         "Add Meta-Data to the webpage",
+         ""
+        ],
+        [
+         "Define the character to be set to UTF-8",
+         ""
+        ],
+        [
+         "Include your name as an Author",
+         ""
+        ],
+        [
+         "Set Keywords as: Football, Al Ahly, Sports",
+         ""
         ]
        ]
       },

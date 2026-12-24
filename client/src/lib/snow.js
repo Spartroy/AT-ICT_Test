@@ -14,12 +14,11 @@ const BIN = 6;                  // px width of one column of a drift
 const BALL_MAX = 44;            // biggest snowball radius
 const BALLS_MAX = 14;
 const GRAVITY = 1300;      // loose crumbs
-const BALL_GRAVITY = 2000; // snowballs fall with a bit of weight
-const SHOT_GRAVITY = 1600;
-const SMASH = 900;         // landing speed that breaks a ball into the drift
+const BALL_GRAVITY = 1200; // snowballs drop gently
+const SHOT_GRAVITY = 900;
+const SMASH = 700;         // landing speed that breaks a ball into the drift
 const FOLLOW = 18;         // how tightly a carried ball trails the hand (higher is tighter)
 const SNOW = '#e9eef4';
-const INK = '#1d1a24';     // cartoon outline of a finished snowman
 const SPRITE_R = 48;       // balls are drawn once at this size and scaled, so growing never flickers
 
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -409,6 +408,30 @@ export function createSnow(canvas) {
 
   const edge = 'rgba(112, 146, 188, 0.4)';
 
+  /** A tile of fine crumbs laid over drifts, so packed snow looks a little grainy. */
+  const grainTile = () => {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 64;
+    const g = c.getContext('2d');
+    const next = seeded(9173);
+    for (let i = 0; i < 260; i += 1) dot(g, next() * 64, next() * 64, 0.5 + next() * 0.6, next() > 0.5 ? 'rgba(255,255,255,0.9)' : 'rgba(150,178,210,0.3)');
+    return ctx.createPattern(c, 'repeat');
+  };
+  let grain = null;
+  /** Grains the current path, anchored at (x, y) so they stay put when the page scrolls. */
+  const grainFill = (x, y) => {
+    grain = grain || grainTile();
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = grain;
+    ctx.translate(-x, -y);
+    ctx.clip();
+    ctx.translate(x, y);
+    ctx.fillRect(-x, -y, w, h);
+    ctx.restore();
+  };
+
   /** A soft, slightly uneven ball of the same snow as the drifts. */
   const sprite = (r, seed) => {
     const size = Math.ceil(r * 2.2 + 8);
@@ -432,10 +455,10 @@ export function createSnow(canvas) {
     g.strokeStyle = edge;
     g.lineWidth = Math.max(0.8, r / 40);
     g.stroke();
-    for (let i = 0; i < 26; i += 1) { // faint speckles, so rolling can be seen
+    for (let i = 0; i < r * 3; i += 1) { // fine grain, which also shows the ball rolling
       const a = next() * 6.2832;
-      const d = Math.sqrt(next()) * r * 0.85;
-      dot(g, m + Math.cos(a) * d, m + Math.sin(a) * d, r * (0.012 + next() * 0.022), 'rgba(150,175,205,0.22)');
+      const d = Math.sqrt(next()) * r * 0.94;
+      dot(g, m + Math.cos(a) * d, m + Math.sin(a) * d, r * (0.011 + next() * 0.017), next() > 0.45 ? 'rgba(255,255,255,0.95)' : 'rgba(150,178,210,0.3)');
     }
     return { c, size };
   };
@@ -469,7 +492,7 @@ export function createSnow(canvas) {
       ctx.restore();
     }
     drawBall(b);
-    if (b.on && !base && b !== held && !balls.some(k => k.on?.ball === b)) {
+    if (b.on && !base && b !== held) {
       const y = b.y + b.r;
       ctx.beginPath();
       ctx.moveTo(b.x - b.r * 1.25, y + 1);
@@ -478,6 +501,7 @@ export function createSnow(canvas) {
       ctx.closePath();
       ctx.fillStyle = SNOW;
       ctx.fill();
+      grainFill(b.x, y);
     }
   };
   /** How high up a stack a ball is, so upper balls are drawn in front. */
@@ -507,6 +531,7 @@ export function createSnow(canvas) {
       ctx.closePath();
       ctx.fillStyle = SNOW;
       ctx.fill();
+      grainFill(rect.left, rect.top);
       ctx.strokeStyle = edge;
       ctx.lineWidth = 0.8;
       ctx.stroke();
@@ -514,104 +539,43 @@ export function createSnow(canvas) {
     }
   };
 
-  // each snowman gets one outfit: santa hat, top hat or beanie, with its own scarf
+  // every new snowman takes the next set of clothes, so neighbours never match
   const OUTFITS = [
-    { hat: 'santa', scarf: ['#d8252f', '#2f9e44'] },
-    { hat: 'top', scarf: ['#1f5fbf', '#f2c52e'] },
-    { hat: 'beanie', scarf: ['#c92a3a', '#2a2530'] },
+    { cap: '#ca133e', fold: '#a80f33', stripe: '#f1c44f', scarf: '#2f9e57', check: '#f4f8fc', buttons: '#1a1a1a' },
+    { cap: '#2563c9', fold: '#1c4a99', stripe: '#f4f8fc', scarf: '#f2b824', check: '#1c4a99', buttons: '#1c4a99' },
+    { cap: '#2f8f5b', fold: '#22684a', stripe: '#f4f8fc', scarf: '#d8303f', check: '#22684a', buttons: '#a82430' },
+    { cap: '#7b46b8', fold: '#5d338f', stripe: '#59d0c4', scarf: '#ee6fa8', check: '#5d338f', buttons: '#5d338f' },
+    { cap: '#e8701c', fold: '#bd5610', stripe: '#2a2a35', scarf: '#1f9fb5', check: '#f4f8fc', buttons: '#14606e' },
+    { cap: '#d94c86', fold: '#ad3668', stripe: '#ffe08a', scarf: '#5b62d6', check: '#ffe08a', buttons: '#383d96' },
   ];
-  const outfit = (seed) => OUTFITS[seed % OUTFITS.length];
+  let dressed = Math.floor(rand(0, OUTFITS.length));
+  const outfit = (base) => { base.outfit = base.outfit ?? OUTFITS[dressed++ % OUTFITS.length]; return base.outfit; };
 
-  const ink = (width) => { ctx.strokeStyle = INK; ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); };
-  const paint = (color, width) => { ctx.fillStyle = color; ctx.fill(); ink(width); };
-
-  /** One ball of a finished snowman: white, shaded down the left, freckled, boldly outlined. */
-  const toonBall = (b) => {
-    const x = b.x + Math.sin((b.wob || 0) * 28) * (b.wob || 0) * 6;
-    const { y, r } = b;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 6.2832);
-    ctx.fillStyle = '#b9c3d1';
-    ctx.fill();
-    ctx.clip();
-    dot(ctx, x + r * 0.22, y - r * 0.1, r * 0.98, '#f6f9fd');
-    const next = seeded(b.seed % 2147483646 || 1);
-    for (let i = 0; i < 7; i += 1) {
-      const a = next() * 6.2832;
-      const d = (0.35 + next() * 0.5) * r;
-      dot(ctx, x + Math.cos(a) * d, y + Math.sin(a) * d, r * (0.03 + next() * 0.05), 'rgba(150, 196, 232, 0.55)');
-    }
-    ctx.restore();
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 6.2832);
-    ink(Math.max(1.6, r * 0.085));
-  };
-
-  /** A jointed stick arm ending in a three-fingered hand. `raise` swings it up. */
-  const arm = (body, side, raise) => {
-    const R = body.r;
-    const line = Math.max(2.2, R * 0.13);
-    const shoulder = [body.x + side * R * 0.62, body.y - R * 0.3];
-    const elbow = [shoulder[0] + side * R * 0.55, shoulder[1] + R * (0.3 - raise * 0.6)];
-    const hand = [elbow[0] + side * R * 0.34, elbow[1] + R * (0.3 - raise * 1.1)];
-    const angle = Math.atan2(hand[1] - elbow[1], hand[0] - elbow[0]);
-    const bones = () => {
-      ctx.beginPath();
-      ctx.moveTo(shoulder[0], shoulder[1]);
-      ctx.lineTo(elbow[0], elbow[1]);
-      ctx.lineTo(hand[0], hand[1]);
-      [-0.75, 0, 0.75].forEach(f => { ctx.moveTo(hand[0], hand[1]); ctx.lineTo(hand[0] + Math.cos(angle + f) * R * 0.24, hand[1] + Math.sin(angle + f) * R * 0.24); });
-    };
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    bones();
-    ink(line + Math.max(2, R * 0.09));
-    bones();
-    ctx.strokeStyle = '#8a5230';
-    ctx.lineWidth = line;
-    ctx.stroke();
-  };
-
-  /** A checked scarf round the neck with one end hanging down. */
-  const scarf = (head, body, look, colors) => {
+  /** A scarf round the neck with one striped end hanging towards where the snowman looks. */
+  const drawScarf = (head, body, look, c) => {
     const r = head.r;
-    const x = head.x;
     const y = (head.y + r * 0.9 + body.y - body.r * 0.9) / 2;
-    const half = r * 0.92;
-    const thick = r * 0.34;
-    const side = look < 0 ? -1 : 1;
-    const line = Math.max(1.4, r * 0.08);
-    const cloth = (shape, stripes) => {
-      shape();
-      ctx.fillStyle = colors[0];
-      ctx.fill();
-      ctx.save();
-      ctx.clip();
-      ctx.fillStyle = colors[1];
-      stripes();
-      ctx.restore();
-      shape();
-      ink(line);
-    };
-    const tx = x + side * r * 0.26;
-    cloth(() => { // the hanging end
-      ctx.beginPath();
-      ctx.moveTo(tx - r * 0.2, y);
-      ctx.lineTo(tx + r * 0.2, y);
-      ctx.lineTo(tx + r * 0.27 + side * r * 0.04, y + r * 0.95);
-      ctx.lineTo(tx - r * 0.2 + side * r * 0.04, y + r * 0.98);
-      ctx.closePath();
-    }, () => { for (let k = 0; k < 2; k += 1) ctx.fillRect(tx - r * 0.4, y + r * (0.3 + k * 0.4), r * 0.8, r * 0.2); });
-    cloth(() => { // the wrap
-      ctx.beginPath();
-      ctx.moveTo(x - half, y - thick * 0.75);
-      ctx.quadraticCurveTo(x, y + thick * 0.1, x + half, y - thick * 0.75);
-      ctx.quadraticCurveTo(x + half * 1.14, y - thick * 0.1, x + half * 0.96, y + thick * 0.35);
-      ctx.quadraticCurveTo(x, y + thick * 1.25, x - half * 0.96, y + thick * 0.35);
-      ctx.quadraticCurveTo(x - half * 1.14, y - thick * 0.1, x - half, y - thick * 0.75);
-      ctx.closePath();
-    }, () => { for (let k = -2; k <= 2; k += 1) ctx.fillRect(x + k * r * 0.44 - r * 0.1, y - thick * 2, r * 0.2, thick * 4); });
+    const half = r * 0.88;
+    const thick = r * 0.3;
+    const tx = head.x + (look < 0 ? -1 : 1) * r * 0.34;
+    ctx.fillStyle = c.scarf;
+    ctx.beginPath();
+    ctx.moveTo(tx - r * 0.18, y);
+    ctx.lineTo(tx + r * 0.18, y);
+    ctx.lineTo(tx + r * 0.23, y + r * 0.9);
+    ctx.lineTo(tx - r * 0.21, y + r * 0.92);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = c.check;
+    [0.4, 0.68].forEach(f => ctx.fillRect(tx - r * 0.2, y + r * f, r * 0.41, r * 0.11));
+    ctx.beginPath();
+    ctx.moveTo(head.x - half, y - thick * 0.7);
+    ctx.quadraticCurveTo(head.x, y + thick * 0.1, head.x + half, y - thick * 0.7);
+    ctx.quadraticCurveTo(head.x + half * 1.15, y, head.x + half * 0.95, y + thick * 0.4);
+    ctx.quadraticCurveTo(head.x, y + thick * 1.3, head.x - half * 0.95, y + thick * 0.4);
+    ctx.quadraticCurveTo(head.x - half * 1.15, y, head.x - half, y - thick * 0.7);
+    ctx.fillStyle = c.scarf;
+    ctx.fill();
   };
 
   /** Faces, scarf, buttons, arms and a hat, popping in when a stack is made. */
@@ -619,115 +583,76 @@ export function createSnow(canvas) {
     const base = stack[0];
     const head = stack[stack.length - 1];
     const body = stack[stack.length - 2];
-    const look0 = outfit(base.seed);
+    const clothes = outfit(base);
     const age = (clock - (base.builtAt || clock)) / 1000;
     const pop = (delay) => { const p = clamp((age - delay * 0.5) / 0.25, 0, 1); return p <= 0 ? 0 : backOut(p); };
-    const at = (x, y, s, draw) => { if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); draw(); ctx.restore(); };
+    const at = (x, y, s, paint) => { if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); paint(); ctx.restore(); };
     const r = head.r;
     const swing = Math.max(0, 1 - (clock - (base.swingAt || -1e9)) / 420);
-    const hurt = stack.some(b => b.wob > 0);
     // watch the pointer when it is around, otherwise whoever was last thrown at
-    const aim = swing > 0 || pointer.x < -900 ? (base.side || 1) : clamp((pointer.x - head.x) / 140, -1, 1);
+    const aim = swing > 0 || pointer.x < -900 ? (base.side || 0) : clamp((pointer.x - head.x) / 140, -1, 1);
     head.look = lerp(head.look || 0, aim, 0.12);
     const look = head.look;
 
+    [-1, 1].forEach(side => at(body.x, body.y, pop(0.25), () => { // twig arms
+      const R = body.r;
+      ctx.translate(side * R * 0.8, -R * 0.1);
+      ctx.rotate(-side * (side === base.side ? Math.sin(swing * 3.1416) * 1.1 : 0));
+      ctx.strokeStyle = '#7a4a24';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = Math.max(2, R * 0.1);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(side * R * 0.95, -R * 0.45);
+      ctx.moveTo(side * R * 0.6, -R * 0.29);
+      ctx.lineTo(side * R * 0.75, -R * 0.62);
+      ctx.stroke();
+    }));
+    [-0.3, 0.05, 0.4].forEach((f, i) => at(body.x, body.y + body.r * f, pop(0.35 + i * 0.07), () => dot(ctx, 0, 0, Math.max(1.4, body.r * 0.09), clothes.buttons)));
     ctx.save();
-    ctx.globalAlpha = clamp(age / 0.25, 0, 1); // the soft balls firm up into the drawn snowman
-    stack.forEach(toonBall);
+    ctx.globalAlpha = clamp((age - 0.15) / 0.2, 0, 1);
+    drawScarf(head, body, look, clothes);
     ctx.restore();
-
-    [-0.15, 0.25, 0.62].forEach((f, i) => at(body.x + look * body.r * 0.3, body.y + body.r * f, pop(0.35 + i * 0.07), () => {
+    [-1, 1].forEach(side => at(head.x + side * r * 0.3 + look * r * 0.2, head.y - r * 0.18, pop(0.05), () => dot(ctx, 0, 0, Math.max(1.6, r * 0.11), '#1a1a1a')));
+    at(head.x + look * r * 0.2, head.y, pop(0.08), () => { // carrot nose: a stub head-on, long in profile
+      dot(ctx, 0, r * 0.1, r * 0.12, '#f08a24');
       ctx.beginPath();
-      ctx.arc(0, 0, Math.max(1.8, body.r * 0.1), 0, 6.2832);
-      paint('#4a4652', Math.max(1, body.r * 0.05));
-    }));
-
-    const fx = head.x + look * r * 0.24;
-    [-1, 1].forEach(side => at(fx + side * r * 0.3, head.y - r * 0.12, pop(0.05), () => {
-      const e = Math.max(1.8, r * 0.12);
-      if (hurt) { // squeezed shut: > <
-        ctx.beginPath();
-        ctx.moveTo(side * e, -e);
-        ctx.lineTo(-side * e * 0.6, 0);
-        ctx.lineTo(side * e, e);
-        ink(Math.max(1.4, r * 0.08));
-        return;
-      }
-      dot(ctx, 0, 0, e, INK);
-      dot(ctx, e * 0.3, -e * 0.3, e * 0.35, '#fff');
-    }));
-
-    at(head.x, head.y, pop(0.3), () => scarfAt(stack, look, look0));
-
-    at(fx, head.y + r * 0.14, pop(0.08), () => { // carrot nose, pointing where it looks
-      const side = look < 0 ? -1 : 1;
-      const len = r * (0.45 + Math.abs(look) * 0.65);
-      ctx.beginPath();
-      ctx.moveTo(0, -r * 0.14);
-      ctx.quadraticCurveTo(side * len * 0.6, -r * 0.1, side * len, r * 0.07);
-      ctx.quadraticCurveTo(side * len * 0.5, r * 0.17, 0, r * 0.14);
-      ctx.quadraticCurveTo(-side * r * 0.1, 0, 0, -r * 0.14);
-      paint('#f5891f', Math.max(1.2, r * 0.07));
+      ctx.moveTo(0, -r * 0.02);
+      ctx.lineTo(look * r * 0.9, r * 0.16);
+      ctx.lineTo(0, r * 0.22);
+      ctx.fillStyle = '#f08a24';
+      ctx.fill();
     });
-
-    ctx.save();
-    ctx.globalAlpha = clamp((age - 0.1) / 0.2, 0, 1);
-    if (pop(0.25) > 0) [-1, 1].forEach(side => arm(body, side, side === (base.side || 1) ? Math.sin(swing * 3.1416) : 0));
-    ctx.restore();
-
-    const p = clamp((age - 0.5) / 0.6, 0, 1); // the hat is dropped on from above
+    for (let k = -2; k <= 2; k += 1) at(head.x + look * r * 0.14 + k * r * 0.17, head.y + r * (0.55 - Math.abs(k) * 0.07), pop(0.3 + (k + 2) * 0.05), () => dot(ctx, 0, 0, Math.max(1, r * 0.06), '#1a1a1a'));
+    const p = clamp((age - 0.5) / 0.6, 0, 1); // a knit winter cap, dropped on from above
     if (p > 0) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, p * 2);
-      drawCap(head.x + look * r * 0.06, head.y - r * 0.6 - (1 - backOut(p)) * r * 3, r, look0.hat, look * 0.06);
+      drawCap(head.x, head.y - r * 0.55 - (1 - backOut(p)) * r * 3, r, clothes);
       ctx.restore();
     }
   };
-  /** The scarf sits in page coordinates, so it is drawn outside the pop transform. */
-  const scarfAt = (stack, look, style) => {
-    const head = stack[stack.length - 1];
-    ctx.translate(-head.x, -head.y);
-    scarf(head, stack[stack.length - 2], look, style.scarf);
-  };
 
-  const drawCap = (x, y, r, kind = 'santa', tilt = 0) => {
-    const line = Math.max(1.4, r * 0.08);
-    const band = (top, height, half, color) => {
-      ctx.beginPath();
-      ctx.moveTo(-half, top);
-      ctx.quadraticCurveTo(0, top - r * 0.12, half, top);
-      ctx.quadraticCurveTo(half + height * 0.6, top + height / 2, half, top + height);
-      ctx.quadraticCurveTo(0, top + height - r * 0.12, -half, top + height);
-      ctx.quadraticCurveTo(-half - height * 0.6, top + height / 2, -half, top);
-      paint(color, line);
-    };
+  const drawCap = (x, y, r, c, tilt = 0) => {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(tilt);
-    if (kind === 'top') {
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.08, r * 0.24, 0, 0, 6.2832);
-      paint('#35313a', line);
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.66, 0);
-      ctx.lineTo(-r * 0.74, -r * 1.02);
-      ctx.quadraticCurveTo(0, -r * 1.22, r * 0.74, -r * 1.02);
-      ctx.lineTo(r * 0.66, 0);
-      ctx.quadraticCurveTo(0, r * 0.16, -r * 0.66, 0);
-      paint('#35313a', line);
-      band(-r * 0.36, r * 0.24, r * 0.66, '#8f1f24');
-    } else {
-      const santa = kind === 'santa';
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.86, 0);
-      ctx.bezierCurveTo(-r * 0.9, -r * (santa ? 1.05 : 1.2), r * (santa ? 0.6 : 0.9), -r * (santa ? 1.25 : 1.2), r * 0.86, 0);
-      ctx.closePath();
-      paint(santa ? '#d3202a' : '#8d2a50', line);
-      band(-r * 0.14, r * 0.34, r * 0.9, santa ? '#f3eee2' : '#73203f');
-      ctx.beginPath();
-      ctx.arc(santa ? -r * 0.92 : -r * 0.3, santa ? r * 0.02 : -r * 0.95, r * 0.24, 0, 6.2832);
-      paint(santa ? '#f3eee2' : '#1f4d78', line);
-    }
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.9, 0);
+    ctx.bezierCurveTo(-r * 0.95, -r * 1.25, r * 0.95, -r * 1.25, r * 0.9, 0);
+    ctx.fillStyle = c.cap;
+    ctx.fill();
+    ctx.fillStyle = c.stripe;
+    ctx.fillRect(-r * 0.76, -r * 0.46, r * 1.52, r * 0.14);
+    ctx.fillStyle = c.fold; // folded ribbed edge
+    ctx.fillRect(-r * 0.96, -r * 0.2, r * 1.92, r * 0.3);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+    ctx.lineWidth = Math.max(1, r * 0.05);
+    ctx.beginPath();
+    for (let k = -3; k <= 3; k += 1) { ctx.moveTo(k * r * 0.26, -r * 0.18); ctx.lineTo(k * r * 0.26, r * 0.08); }
+    ctx.stroke();
+    dot(ctx, 0, -r * 0.98, r * 0.27, '#f4f8fc'); // pom-pom
+    for (let k = 0; k < 9; k += 1) dot(ctx, Math.cos(k * 0.7) * r * 0.23, -r * 0.98 + Math.sin(k * 0.7) * r * 0.23, r * 0.08, '#fff');
     ctx.restore();
   };
 
@@ -759,7 +684,7 @@ export function createSnow(canvas) {
     stack.forEach(b => sinkers.push({ el: where, ball: { ...b, on: null }, dx: b.x - surface.rect.left, up: baseAt(surface, b.x) - b.y, age: 0 }));
     slump(where, dx, [[0, 0, r * 2], [0.16, r * (0.8 + n * 0.2), r * 3.4], [0.65, r * (0.5 + n * 0.1), r * 5.4]]);
     const head = stack[n - 1];
-    caps.push({ el: where, dx: dx - r * 0.4, kind: outfit(base.seed).hat, age: 0, from: baseAt(surface, head.x) - head.y, head: head.r });
+    caps.push({ el: where, dx: dx - r * 0.4, clothes: outfit(base), age: 0, from: baseAt(surface, head.x) - head.y, head: head.r });
     if (caps.length > 6) caps.shift();
   };
 
@@ -787,7 +712,7 @@ export function createSnow(canvas) {
       const rest = baseAt(s, x) - heightAt(s, x) * 0.9;
       ctx.save();
       ctx.globalAlpha = clamp(8 - c.age, 0, 1);
-      drawCap(x, lerp(baseAt(s, x) - c.from - c.head * 0.55, rest, fall), c.head * 0.9, c.kind, -0.35 * fall);
+      drawCap(x, lerp(baseAt(s, x) - c.from - c.head * 0.55, rest, fall), c.head * 0.9, c.clothes, -0.35 * fall);
       ctx.restore();
       return c.age < 8;
     });

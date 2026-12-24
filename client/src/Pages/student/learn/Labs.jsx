@@ -8,11 +8,11 @@ import StudyGuideReader from '../../guide/StudyGuideReader';
 
 // Experiments that are not part of the normal course yet. They are the same pages the public website links to.
 const LABS = [
-  { id: 'mindmap', title: 'ICT Mindmap', text: 'The whole syllabus at a glance. Tap a topic to branch into what you need to revise.', src: '/ict-mindmap.html', icon: Network, tag: 'Visual revision' },
+  { id: 'mindmap', title: 'Mind Map', text: 'The whole syllabus at a glance.', src: '/ict-mindmap.html', icon: Network, tag: 'Visual revision' },
   // These two open inside the portal: the revision guide (written by the teacher) and decks of cards per phase.
-  { id: 'guide', title: 'Complete IGCSE ICT Revision', text: 'Every chapter in one place: clear notes, practical activities to try, and a quick quiz after each chapter.', icon: NotebookText, tag: 'Revision notes', inline: true },
-  { id: 'practical', title: 'Practical Guidance', text: 'Every Word, PowerPoint, Access, Excel and SharePoint task with the skills it practises, laid out like the revision guide.', icon: ClipboardList, tag: 'Practical', inline: true },
-  { id: 'flashcards', title: 'Flashcards', text: 'Decks of question and answer cards for every phase. Flip them to test yourself, or make your own stack.', icon: Layers, tag: 'Memorise', inline: true }
+  { id: 'guide', title: 'Revision Notes', text: 'Notes, activities and quizzes by chapter.', icon: NotebookText, tag: 'Revision notes', inline: true },
+  { id: 'practical', title: 'Practical Guidance', text: 'Step-by-step tasks for every application.', icon: ClipboardList, tag: 'Practical', inline: true },
+  { id: 'flashcards', title: 'Flashcards', text: 'Flip cards to test yourself.', icon: Layers, tag: 'Memorise', inline: true }
 ];
 
 /** Learn › Labs: mind map and study notes, flagged as test-only. */

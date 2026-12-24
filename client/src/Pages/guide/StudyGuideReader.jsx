@@ -42,7 +42,7 @@ export default function StudyGuideReader({ onBack, kind = 'theory' }) {
   }, [params.get('ch')]);
 
   const screen = (children, actions) => (
-    <GuideScreen title={info.title} backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
+    <GuideScreen title={info.title} pdf={kind === 'practical'} backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
   );
   if (guide.loading && !guide.data) return screen(<Loading label="Opening the guide…" />);
   if (guide.error) return screen(<ErrorNote error={guide.error} onRetry={guide.reload} />);

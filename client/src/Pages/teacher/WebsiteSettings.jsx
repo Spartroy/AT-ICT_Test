@@ -116,6 +116,14 @@ export default function WebsiteSettings() {
         ))}
       </section>
 
+      <section className="card set-card" aria-labelledby="web-portal">
+        <h3 id="web-portal"><Ic as={LayoutList} />Student portal</h3>
+        <label className="cbx set-switch">
+          <input type="checkbox" checked={!!form.portal?.skillTree} onChange={e => set({ portal: { ...form.portal, skillTree: e.target.checked } })} />
+          <span><b>Skill tree</b><small className="sub"> The Learn &gt; Skill tree tab. Students' progress is kept while it is off.</small></span>
+        </label>
+      </section>
+
       <section className="card set-card" aria-labelledby="web-banner">
         <h3 id="web-banner"><Ic as={Megaphone} />Announcement banner</h3>
         <p className="sub set-note">A bar above the menu, e.g. "June 27 registration closes Friday". Visitors can dismiss it.</p>

@@ -127,6 +127,7 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
   const [preview, setPreview] = useState(false);
   const [picker, setPicker] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [scrolled, setScrolled] = useState(false); // the tools bar shrinks out of the way once the page moves
   const saved = useRef(null); // the version the server has: when `doc` is a different object, there is something to save
   const latest = useRef(null);
   latest.current = doc;
@@ -169,6 +170,13 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
 
   const edit = commit;
 
+  // Scroll events do not bubble, so listen on the way down.
+  useEffect(() => {
+    const onScroll = (e) => { if (e.target.classList?.contains('sg-screen-body')) setScrolled(e.target.scrollTop > 60); };
+    document.addEventListener('scroll', onScroll, true);
+    return () => document.removeEventListener('scroll', onScroll, true);
+  }, []);
+
   // Ctrl+Z / Ctrl+Y outside of a text box undo and redo the whole document; inside a box the browser handles the text.
   useEffect(() => {
     const onKey = (e) => {
@@ -205,7 +213,7 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
     onClose();
   };
   const screen = (children) => (
-    <GuideScreen title={info.editorTitle} backLabel="Library" onClose={requestClose} escCloses={false} editor>{children}</GuideScreen>
+    <GuideScreen title={info.editorTitle} backLabel="Library" onClose={requestClose} escCloses={false} editor pdf={kind === 'practical'}>{children}</GuideScreen>
   );
 
   if (loaded.loading && !doc) return screen(<Loading label="Opening the guide editor…" />);
@@ -280,7 +288,7 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
 
   return screen(
     <>
-      <div className="sg-ebar">
+      <div className={`sg-ebar ${scrolled ? 'mini' : ''}`}>
         <div className="sg-ebar-l">
           <span className={`sg-status ${status}`} role="status">{STATUS[status]}</span>
           <span className="sg-muted">

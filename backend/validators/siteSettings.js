@@ -17,6 +17,8 @@ const DEFAULT_SITE = Object.freeze({
   emails: ['at.ictofficial@gmail.com', 'ahmad.tamer.ali11@gmail.com'],
   phones: ['(+20) 127 458 4000', '(+20) 107 089 5012'],
   sections: { fees: false, hallOfFame: true, results: true },
+  // Parts of the student portal the teacher can switch off
+  portal: { skillTree: false },
   banner: { enabled: false, text: '', link: '' }
 });
 
@@ -59,6 +61,7 @@ const withDefaults = (stored) => {
     ...DEFAULT_SITE,
     ...s,
     sections: { ...DEFAULT_SITE.sections, ...(isObj(s.sections) ? s.sections : {}) },
+    portal: { ...DEFAULT_SITE.portal, ...(isObj(s.portal) ? s.portal : {}) },
     banner: { ...DEFAULT_SITE.banner, ...(isObj(s.banner) ? s.banner : {}) }
   };
 };
@@ -88,6 +91,15 @@ const normalizeSite = (input, current) => {
     else {
       Object.keys(DEFAULT_SITE.sections).forEach((key) => {
         if (key in body.sections) next.sections[key] = body.sections[key] === true || body.sections[key] === 'true';
+      });
+    }
+  }
+
+  if ('portal' in body) {
+    if (!isObj(body.portal)) errors.push({ path: 'portal', msg: 'Invalid portal settings' });
+    else {
+      Object.keys(DEFAULT_SITE.portal).forEach((key) => {
+        if (key in body.portal) next.portal[key] = body.portal[key] === true || body.portal[key] === 'true';
       });
     }
   }

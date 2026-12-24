@@ -8,6 +8,7 @@
 /* clear the floating bottom bars on phones */
 @media (max-width: 900px) { .snow-toggle { bottom: calc(92px + env(safe-area-inset-bottom)); left: 12px; width: 40px; height: 40px; } }
 body.planner-open .snow-toggle, body.planner-open .snow-canvas { display: none; }
+body.sg-reading .snow-canvas, body.sg-reading .snow-lights, body.sg-reading .snow-toggle, body.sg-reading .snow-tip { display: none; }
 @media print { .snow-toggle, .snow-canvas { display: none; } }
 /* five buttons now share the portal top bar: keep them round on narrow phones */
 @media (max-width: 420px) { .atp .main header.top { gap: 6px; } .atp .top .ib { flex: none; width: 34px; height: 34px; } }

@@ -18,8 +18,9 @@ const studyGuideSchema = new mongoose.Schema({
   draftSavedAt: { type: Date, default: null }
 }, { timestamps: true, minimize: false });
 
-studyGuideSchema.statics.getMain = function getMain() {
-  return this.findOneAndUpdate({ key: 'main' }, { $setOnInsert: { key: 'main' } }, { new: true, upsert: true, setDefaultsOnInsert: true });
+// Returns the guide with this key, creating an empty one on first use.
+studyGuideSchema.statics.getMain = function getMain(key = 'main') {
+  return this.findOneAndUpdate({ key }, { $setOnInsert: { key } }, { new: true, upsert: true, setDefaultsOnInsert: true });
 };
 
 module.exports = mongoose.model('StudyGuide', studyGuideSchema);
