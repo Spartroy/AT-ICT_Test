@@ -8,6 +8,7 @@ import { GuideCtx } from './GuideBlocks';
 import GuideScreen from './GuideScreen';
 import ChapterView from './GuideChapter';
 import GuideNav from './GuideNav';
+import PracticalReader from './practical/PracticalReader';
 import { GUIDE_KINDS, chapterTag, plainText } from './guideLogic';
 
 const READ_ONLY = { editing: false };
@@ -42,7 +43,7 @@ export default function StudyGuideReader({ onBack, kind = 'theory' }) {
   }, [params.get('ch')]);
 
   const screen = (children, actions) => (
-    <GuideScreen title={info.title} pdf={kind === 'practical'} backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
+    <GuideScreen title={info.title} pdf backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
   );
   if (guide.loading && !guide.data) return screen(<Loading label="Opening the guide…" />);
   if (guide.error) return screen(<ErrorNote error={guide.error} onRetry={guide.reload} />);
@@ -53,13 +54,14 @@ export default function StudyGuideReader({ onBack, kind = 'theory' }) {
   const next = chapters[current + 1];
 
   const updated = guide.data.publishedAt && <small className="sg-updated">Updated {fmtDate(guide.data.publishedAt, { day: 'numeric', month: 'short', year: 'numeric' })}</small>;
+  if (kind === 'practical') return screen(<PracticalReader content={guide.data.content} />, updated);
   return screen(
     <div ref={top}>
       <div className="sg-layout">
         <GuideNav chapters={chapters} current={current} onSelect={select} onSection={scrollToSection} groupTitle={info.groupTitle} />
         <main className="sg-paper">
           <GuideCtx.Provider value={READ_ONLY}>
-            <ChapterView key={ch.id} ch={ch} ci={current} practical={kind === 'practical'} />
+            <ChapterView key={ch.id} ch={ch} ci={current} />
           </GuideCtx.Provider>
           <div className="sg-pager">
             {prev ? <button type="button" className="sg-btn" onClick={() => select(current - 1)}><Ic as={ArrowLeft} /><span><small>Previous</small>{chapterTag(prev)} · {plainText(prev.title)}</span></button> : <span />}

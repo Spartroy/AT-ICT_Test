@@ -1,6 +1,6 @@
 // Shape check and clean-up for the study guide the teacher edits. The guide is one JSON document:
 // { version, chapters: [{ id, key, n, title, hl, blurb, secs: [{ id, num, title, blocks: [...] }], quiz: [...] }] }
-// Every string may hold light formatting (<b>, <i>, <u>, <br> and colour/size <span>s); anything else is stripped before it is stored.
+// Every string may hold light formatting (<b>, <i>, <u>, <br>, lists, <blockquote> indents and colour/size <span>s); anything else is stripped before it is stored.
 
 const BLOCK_TYPES = [
   'def', 'flow', 'tree', 'cards', 'parts', 'chips', 'meter', 'table', 'tabs', 'hint', 'mis', 'qc',
@@ -87,6 +87,10 @@ function cleanHtml(html) {
       if (name === 'i' || name === 'em') return closing ? '</i>' : '<i>';
       if (name === 'u') return closing ? '</u>' : '<u>';
       if (name === 'br') return closing ? '' : '<br>';
+      // bullets, numbering and indentation from the editor, with every attribute removed
+      if (name === 'ul' || name === 'ol' || name === 'li' || name === 'blockquote') return closing ? `</${name}>` : `<${name}>`;
+      // the browser starts a new line with a <div> or <p>
+      if (name === 'div' || name === 'p') return closing ? '' : '<br>';
       if (name === 'span' || name === 'font') {
         if (closing) return open.pop() ? '</span>' : '';
         const classes = spanClasses(m[3]);
@@ -94,7 +98,8 @@ function cleanHtml(html) {
         return classes.length ? `<span class="${classes.join(' ')}">` : '';
       }
       return '';
-    });
+    })
+    .replace(/^(<br>)+/, '');
 }
 
 

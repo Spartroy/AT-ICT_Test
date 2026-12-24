@@ -11,7 +11,7 @@ const LETTERS = 'ABCDEFGH';
 
 // ---------- sections ----------
 
-function SectionView({ sec, path, index }) {
+export function SectionView({ sec, path, index }) {
   const ctx = useGuide();
   const confirm = useConfirm();
   const blocksPath = [...path, 'blocks'];

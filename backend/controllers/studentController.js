@@ -1,6 +1,7 @@
 const fs = require('fs');
 const User = require('../models/User');
 const groupsSvc = require('../services/groups');
+const { recordSubmission } = require('../services/homeworkSubmit');
 const { notify, teacherIds } = require('../services/notifications');
 const Assignment = require('../models/Assignment');
 const Quiz = require('../models/Quiz');
@@ -435,38 +436,7 @@ const submitAssignment = async (req, res) => {
       }));
     }
 
-    // Update assignment submission
-    const submissionDate = new Date();
-    const isLate = submissionDate > assignment.dueDate;
-
-    studentAssignment.status = 'submitted';
-    studentAssignment.submissionDate = submissionDate;
-    studentAssignment.isLate = isLate;
-    studentAssignment.submission = {
-      text: req.body.text || '',
-      attachments: attachments
-    };
-
-    await assignment.save();
-
-    teacherIds().then(ids => notify(ids, { type: 't_submission', title: `${student.firstName} ${student.lastName} submitted homework`, body: `${assignment.title}${isLate ? ' (late)' : ''}`, url: '/teacher-dashboard/work/submissions', dedupeKey: `sub:${assignment._id}:${student._id}:${submissionDate.getTime()}` }));
-
-    // Create activity for assignment submission
-    await createActivityFromEvent({
-      type: 'assignment_submission',
-      title: 'Assignment Submitted',
-      description: `${student.firstName} ${student.lastName} submitted assignment: ${assignment.title}`,
-      studentId: student._id,
-      relatedItemId: assignment._id,
-      relatedItemModel: 'Assignment',
-      metadata: {
-        assignmentTitle: assignment.title,
-        isLate: isLate,
-        submissionDate: submissionDate,
-        attachmentsCount: attachments.length
-      },
-      priority: isLate ? 'high' : 'medium'
-    });
+    const { submissionDate, isLate } = await recordSubmission({ assignment, entry: studentAssignment, student, attachments, text: req.body.text || '' });
 
     res.status(200).json({
       status: 'success',

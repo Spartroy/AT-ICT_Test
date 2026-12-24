@@ -2,6 +2,8 @@ const StudyGuide = require('../models/StudyGuide');
 const theoryDefault = require('../data/studyGuideDefault.json');
 const practicalDefault = require('../data/practicalGuideDefault.json');
 const { sanitizeGuide } = require('../validators/studyGuide');
+const { upgradeGuide } = require('../services/guideUpgrade');
+const practicalOldPages = require('../data/practicalGuideOldPages.json');
 
 const fail = (res, error, what) => {
   console.error(`Study guide ${what} error:`, error);
@@ -9,9 +11,11 @@ const fail = (res, error, what) => {
 };
 
 // One set of handlers per guide: the theory guide ('main') and the practical guidance ('practical').
-function makeGuideController(key, defaultGuide) {
+function makeGuideController(key, defaultGuide, oldPages) {
+// A saved copy still picks up corrections to pages the teacher never changed.
+const current = (content) => (oldPages ? upgradeGuide(content, defaultGuide, oldPages) : content);
 // The guide as students see it: the published copy, or the one that ships with the app.
-const liveContent = (guide) => guide.published || defaultGuide;
+const liveContent = (guide) => (guide.published ? current(guide.published) : defaultGuide);
 
 // @desc    The guide students read
 // @route   GET /api/guide
@@ -34,7 +38,7 @@ const getEditable = async (req, res) => {
     res.status(200).json({
       status: 'success',
       data: {
-        content: guide.draft || liveContent(guide),
+        content: guide.draft ? current(guide.draft) : liveContent(guide),
         hasDraft: !!guide.draft,
         draftSavedAt: guide.draftSavedAt,
         publishedAt: guide.publishedAt,
@@ -122,6 +126,6 @@ return { getGuide, getEditable, saveDraft, discardDraft, publish, resetToOrigina
 }
 
 const theory = makeGuideController('main', theoryDefault);
-const practical = makeGuideController('practical', practicalDefault);
+const practical = makeGuideController('practical', practicalDefault, practicalOldPages);
 
 module.exports = { ...theory, practical };

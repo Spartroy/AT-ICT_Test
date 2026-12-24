@@ -1,4 +1,5 @@
 const PracticalProgress = require('../models/PracticalProgress');
+const PracticalTime = require('../models/PracticalTime');
 
 const ID = /^[a-z0-9][a-z0-9._-]{1,79}$/;
 const GUIDE = /^(word|powerpoint|access|excel|sharepoint)-(cg|ht)\d{1,2}$/;
@@ -50,6 +51,23 @@ const setPracticalProgress = async (req, res) => {
   }
 };
 
+/** Stores (or replaces) the evidence for one guide. */
+async function saveEvidence(student, guide, files, note) {
+  const row = (await PracticalProgress.findOne({ student })) || new PracticalProgress({ student });
+  const existing = row.submissions.find(s => s.guide === guide);
+  if (!files.length && !existing) return { error: 'Attach your evidence document or output files to submit this guide' };
+  if (existing) {
+    // A resubmission replaces the files when new ones are sent, otherwise only the note changes
+    if (files.length) existing.files = files;
+    existing.note = note;
+    existing.updatedAt = new Date();
+  } else {
+    row.submissions.push({ guide, note, files });
+  }
+  await row.save();
+  return { row, existing };
+}
+
 // @route POST /api/student/practical-progress/submit/:guide   multipart: homework (files) + note
 const submitGuide = async (req, res) => {
   try {
@@ -57,18 +75,8 @@ const submitGuide = async (req, res) => {
     if (!GUIDE.test(guide)) return res.status(400).json({ status: 'error', message: 'Unknown practical guide' });
     const files = (req.files || []).map(f => ({ filename: f.filename, originalName: f.originalname, path: f.path, size: f.size, mimetype: f.mimetype }));
     const note = String(req.body.note || '').trim().slice(0, 1000);
-    const row = (await PracticalProgress.findOne({ student: req.user.id })) || new PracticalProgress({ student: req.user.id });
-    const existing = row.submissions.find(s => s.guide === guide);
-    if (!files.length && !existing) return res.status(400).json({ status: 'error', message: 'Attach your evidence document or output files to submit this guide' });
-    if (existing) {
-      // A resubmission replaces the files when new ones are sent, otherwise only the note changes
-      if (files.length) existing.files = files;
-      existing.note = note;
-      existing.updatedAt = new Date();
-    } else {
-      row.submissions.push({ guide, note, files });
-    }
-    await row.save();
+    const { row, existing, error } = await saveEvidence(req.user.id, guide, files, note);
+    if (error) return res.status(400).json({ status: 'error', message: error });
     res.status(existing ? 200 : 201).json({ status: 'success', data: shape(row.toObject()) });
   } catch (err) {
     console.error('Practical submission error:', err);
@@ -96,11 +104,18 @@ const listPracticalSubmissions = async (req, res) => {
       });
     });
     out.sort((a, b) => new Date(b.updatedAt || b.submittedAt) - new Date(a.updatedAt || a.submittedAt));
-    res.json({ status: 'success', data: { submissions: out.slice(0, limit), total: out.length } });
+    const filter = { hard: { $nin: [null, ''] } };
+    if (req.query.guide) filter.guide = req.query.guide;
+    const said = await PracticalTime.find(filter).populate('student', 'firstName lastName studentInfo.group').sort({ updatedAt: -1 }).limit(200).lean();
+    const comments = said.filter(c => c.student && (!req.query.app || c.guide.startsWith(`${req.query.app}-`))).map(c => ({
+      id: String(c._id), guide: c.guide, text: c.hard, at: c.updatedAt,
+      student: { name: `${c.student.firstName || ''} ${c.student.lastName || ''}`.trim(), group: c.student.studentInfo?.group || null }
+    }));
+    res.json({ status: 'success', data: { submissions: out.slice(0, limit), total: out.length, comments } });
   } catch (err) {
     console.error('Practical submissions error:', err);
     res.status(500).json({ status: 'error', message: 'Server error loading practical submissions' });
   }
 };
 
-module.exports = { getPracticalProgress, setPracticalProgress, submitGuide, listPracticalSubmissions, shape };
+module.exports = { getPracticalProgress, setPracticalProgress, submitGuide, listPracticalSubmissions, saveEvidence, shape };

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, BarChart3, BookOpen, Bold, ClipboardList, Columns3, Eye, EyeOff, HelpCircle, Italic, LayoutGrid, Lightbulb, ListOrdered, MoreHorizontal, Network, Palette, Play, Plus, Puzzle, Redo2, Search, Send, Table2, Tags, Type, Underline, Undo2 } from 'lucide-react';
+import { AlertTriangle, BarChart3, BookOpen, Bold, ClipboardList, Columns3, Eye, EyeOff, HelpCircle, IndentDecrease, IndentIncrease, Italic, LayoutGrid, Lightbulb, List, ListOrdered, MoreHorizontal, Network, Palette, Play, Plus, Puzzle, Redo2, Search, Send, Table2, Tags, Type, Underline, Undo2 } from 'lucide-react';
 import useApi from '../../hooks/useApi';
 import { api } from '../../lib/api';
 import { API_ENDPOINTS } from '../../config/api';
@@ -10,6 +10,7 @@ import { GuideCtx } from './GuideBlocks';
 import ChapterView from './GuideChapter';
 import GuideNav from './GuideNav';
 import GuideScreen from './GuideScreen';
+import FloatingToolbox from './FloatingToolbox';
 import { scrollToSection } from './StudyGuideReader';
 import { AUTO_COLOR, BLOCK_KINDS, GUIDE_KINDS, TEXT_COLORS, TEXT_SIZES, insertAt, isActivity, moveItem, newBlock, newSection, removeAt, setIn } from './guideLogic';
 
@@ -104,7 +105,7 @@ function ToolMenu({ icon, label, disabled, children }) {
   }, [open]);
   return (
     <span className="sg-menu" ref={ref}>
-      <button type="button" title={label} aria-label={label} aria-expanded={open} disabled={disabled}
+      <button type="button" title={label} aria-label={label} aria-expanded={open} disabled={disabled} className="in-menu"
         onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(o => !o)}><Ic as={icon} /></button>
       {open && <div className="sg-menu-pop" role="menu" onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(false)}>{children}</div>}
     </span>
@@ -127,7 +128,6 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
   const [preview, setPreview] = useState(false);
   const [picker, setPicker] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [scrolled, setScrolled] = useState(false); // the tools bar shrinks out of the way once the page moves
   const saved = useRef(null); // the version the server has: when `doc` is a different object, there is something to save
   const latest = useRef(null);
   latest.current = doc;
@@ -170,13 +170,6 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
 
   const edit = commit;
 
-  // Scroll events do not bubble, so listen on the way down.
-  useEffect(() => {
-    const onScroll = (e) => { if (e.target.classList?.contains('sg-screen-body')) setScrolled(e.target.scrollTop > 60); };
-    document.addEventListener('scroll', onScroll, true);
-    return () => document.removeEventListener('scroll', onScroll, true);
-  }, []);
-
   // Ctrl+Z / Ctrl+Y outside of a text box undo and redo the whole document; inside a box the browser handles the text.
   useEffect(() => {
     const onKey = (e) => {
@@ -213,7 +206,7 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
     onClose();
   };
   const screen = (children) => (
-    <GuideScreen title={info.editorTitle} backLabel="Library" onClose={requestClose} escCloses={false} editor pdf={kind === 'practical'}>{children}</GuideScreen>
+    <GuideScreen title={info.editorTitle} backLabel="Library" onClose={requestClose} escCloses={false} editor pdf>{children}</GuideScreen>
   );
 
   if (loaded.loading && !doc) return screen(<Loading label="Opening the guide editor…" />);
@@ -288,50 +281,57 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
 
   return screen(
     <>
-      <div className={`sg-ebar ${scrolled ? 'mini' : ''}`}>
-        <div className="sg-ebar-l">
-          <span className={`sg-status ${status}`} role="status">{STATUS[status]}</span>
-          <span className="sg-muted">
-            {unpublished ? 'Draft: students do not see these edits yet.' : meta.publishedAt ? `Live since ${fmtDateTime(meta.publishedAt)}.` : 'Students see the original guide.'}
-          </span>
-        </div>
-        <div className="sg-ebar-r">
-          <div className="sg-tools" role="toolbar" aria-label="Editing tools">
-            <button type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled={!history.canUndo || preview} onClick={undo}><Ic as={Undo2} /></button>
-            <button type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled={!history.canRedo || preview} onClick={redo}><Ic as={Redo2} /></button>
-            <span className="sep" />
-            <button type="button" title="Bold the selected text (Ctrl+B)" aria-label="Bold" disabled={preview} onMouseDown={keepSelection} onClick={() => format('bold')}><Ic as={Bold} /></button>
-            <button type="button" title="Italic the selected text (Ctrl+I)" aria-label="Italic" disabled={preview} onMouseDown={keepSelection} onClick={() => format('italic')}><Ic as={Italic} /></button>
-            <button type="button" title="Underline the selected text (Ctrl+U)" aria-label="Underline" disabled={preview} onMouseDown={keepSelection} onClick={() => format('underline')}><Ic as={Underline} /></button>
-            <ToolMenu icon={Type} label="Text size" disabled={preview}>
-              {TEXT_SIZES.map(sz => (
-                <button key={sz.id} type="button" role="menuitem" className={`sg-size sg-size-${sz.id}`} onClick={() => format('fontSize', sz.size)}>{sz.label}</button>
-              ))}
-            </ToolMenu>
-            <ToolMenu icon={Palette} label="Text colour" disabled={preview}>
-              <div className="sg-swatches">
-                <button type="button" role="menuitem" className="sg-swatch auto" title="Automatic: crimson when bold, normal text otherwise" aria-label="Automatic colour" onClick={() => format('foreColor', AUTO_COLOR)}>A</button>
-                {TEXT_COLORS.map(c => (
-                  <button key={c.id} type="button" role="menuitem" className="sg-swatch" style={{ background: c.hex }} title={c.label} aria-label={c.label} onClick={() => format('foreColor', c.hex)} />
-                ))}
-              </div>
-              <small className="sg-swatch-hint">Bold text is crimson unless you pick another colour.</small>
-            </ToolMenu>
+      <FloatingToolbox>
+        <div className="sg-ebar">
+          <div className="sg-ebar-l">
+            <span className={`sg-status ${status}`} role="status">{STATUS[status]}</span>
+            <span className="sg-muted">
+              {unpublished ? 'Draft: students do not see these edits yet.' : meta.publishedAt ? `Live since ${fmtDateTime(meta.publishedAt)}.` : 'Students see the original guide.'}
+            </span>
           </div>
-          <button type="button" className="btn o sm" onClick={() => setPreview(p => !p)} aria-pressed={preview}>
-            <Ic as={preview ? EyeOff : Eye} />{preview ? 'Back to editing' : 'Preview as student'}
-          </button>
-          <details className="sg-more">
-            <summary className="btn o sm" aria-label="More options"><Ic as={MoreHorizontal} /></summary>
-            <div className="sg-more-menu">
-              <button type="button" onClick={discard} disabled={busy || !unpublished}>Discard unpublished changes</button>
-              <button type="button" className="dng" onClick={resetOriginal} disabled={busy}>Restore the original guide</button>
+          <div className="sg-ebar-r">
+            <div className="sg-tools" role="toolbar" aria-label="Editing tools">
+              <button type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled={!history.canUndo || preview} onClick={undo}><Ic as={Undo2} /></button>
+              <button type="button" title="Redo (Ctrl+Y)" aria-label="Redo" disabled={!history.canRedo || preview} onClick={redo}><Ic as={Redo2} /></button>
+              <span className="sep" />
+              <button type="button" title="Bold the selected text (Ctrl+B)" aria-label="Bold" disabled={preview} onMouseDown={keepSelection} onClick={() => format('bold')}><Ic as={Bold} /></button>
+              <button type="button" title="Italic the selected text (Ctrl+I)" aria-label="Italic" disabled={preview} onMouseDown={keepSelection} onClick={() => format('italic')}><Ic as={Italic} /></button>
+              <button type="button" title="Underline the selected text (Ctrl+U)" aria-label="Underline" disabled={preview} onMouseDown={keepSelection} onClick={() => format('underline')}><Ic as={Underline} /></button>
+              <button type="button" title="Bulleted list (Enter adds an item)" aria-label="Bulleted list" disabled={preview} onMouseDown={keepSelection} onClick={() => format('insertUnorderedList')}><Ic as={List} /></button>
+              <button type="button" title="Numbered list" aria-label="Numbered list" disabled={preview} onMouseDown={keepSelection} onClick={() => format('insertOrderedList')}><Ic as={ListOrdered} /></button>
+              <button type="button" title="Indent (Tab inside a list)" aria-label="Indent" disabled={preview} onMouseDown={keepSelection} onClick={() => format('indent')}><Ic as={IndentIncrease} /></button>
+              <button type="button" title="Outdent (Shift+Tab inside a list)" aria-label="Outdent" disabled={preview} onMouseDown={keepSelection} onClick={() => format('outdent')}><Ic as={IndentDecrease} /></button>
+              <span className="sep" />
+              <ToolMenu icon={Type} label="Text size" disabled={preview}>
+                {TEXT_SIZES.map(sz => (
+                  <button key={sz.id} type="button" role="menuitem" className={`sg-size sg-size-${sz.id}`} onClick={() => format('fontSize', sz.size)}>{sz.label}</button>
+                ))}
+              </ToolMenu>
+              <ToolMenu icon={Palette} label="Text colour" disabled={preview}>
+                <div className="sg-swatches">
+                  <button type="button" role="menuitem" className="sg-swatch auto" title="Automatic: crimson when bold, normal text otherwise" aria-label="Automatic colour" onClick={() => format('foreColor', AUTO_COLOR)}>A</button>
+                  {TEXT_COLORS.map(c => (
+                    <button key={c.id} type="button" role="menuitem" className="sg-swatch" style={{ background: c.hex }} title={c.label} aria-label={c.label} onClick={() => format('foreColor', c.hex)} />
+                  ))}
+                </div>
+                <small className="sg-swatch-hint">Bold text is crimson unless you pick another colour.</small>
+              </ToolMenu>
             </div>
-          </details>
-          <button type="button" className="btn p sm" onClick={publish} disabled={busy || !unpublished}><Ic as={Send} />Publish</button>
+            <button type="button" className="btn o sm" onClick={() => setPreview(p => !p)} aria-pressed={preview}>
+              <Ic as={preview ? EyeOff : Eye} />{preview ? 'Back to editing' : 'Preview as student'}
+            </button>
+            <details className="sg-more">
+              <summary className="btn o sm" aria-label="More options"><Ic as={MoreHorizontal} /></summary>
+              <div className="sg-more-menu">
+                <button type="button" onClick={discard} disabled={busy || !unpublished}>Discard unpublished changes</button>
+                <button type="button" className="dng" onClick={resetOriginal} disabled={busy}>Restore the original guide</button>
+              </div>
+            </details>
+            <button type="button" className="btn p sm" onClick={publish} disabled={busy || !unpublished}><Ic as={Send} />Publish</button>
+          </div>
         </div>
-      </div>
-      {!preview && <p className="sg-help">Click any text to change it, then press Enter. Select words to make them bold, underlined, bigger or a different colour. Drag the grip beside any item, card or block to reorder it, and use the cross to remove it. Everything saves as a draft until you press Publish.</p>}
+      </FloatingToolbox>
+      {!preview && <p className="sg-help">Click any text to change it, then press Enter. Select words to make them bold, underlined, bigger or a different colour, and use the list and indent buttons for bullets (Shift+Enter starts a new line). Drag the grip beside any item, card or block to reorder it, and use the cross to remove it. Everything saves as a draft until you press Publish.</p>}
 
       <div className="sg-layout">
         <GuideNav chapters={chapters} current={ci} onSelect={setChapter} onSection={scrollToSection} groupTitle={info.groupTitle} />

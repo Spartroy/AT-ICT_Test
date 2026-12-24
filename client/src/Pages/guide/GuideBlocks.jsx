@@ -41,7 +41,12 @@ function EditableText({ v, onCommit, as: Tag = 'span', className = '', ph = 'Typ
         if (next !== html) onCommit(next);
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.currentTarget.blur(); }
+        // Inside a list, Enter starts the next item and Tab / Shift+Tab move it in and out
+        const node = window.getSelection()?.anchorNode;
+        const item = (node?.nodeType === 1 ? node : node?.parentElement)?.closest('li');
+        const inList = !!item && e.currentTarget.contains(item);
+        if (e.key === 'Tab' && inList) { e.preventDefault(); document.execCommand(e.shiftKey ? 'outdent' : 'indent'); return; }
+        if (e.key === 'Enter' && !e.shiftKey && !inList) { e.preventDefault(); e.currentTarget.blur(); }
         if (e.key === 'Escape') { e.currentTarget.innerHTML = html; e.currentTarget.blur(); }
       }}
       onPaste={(e) => {
@@ -409,11 +414,12 @@ function QuickCheck({ b, path }) {
 
 /** Title strip of a task: "WORD · CLASS GUIDE", its number, the brief, the time and the topics it practises. */
 function PTask({ b, path }) {
-  const { editing, set, remove } = useGuide();
+  const { editing, set, remove, timer } = useGuide();
   const list = [...path, 'tags'];
   const tags = b.tags || [];
   return (
-    <header className="sg-ptask">
+    <header className={`sg-ptask ${timer ? 'timed' : ''}`}>
+      {timer}
       <T as="div" className="sg-pt-k" v={b.kicker} path={[...path, 'kicker']} ph="WORD · CLASS GUIDE" />
       <div className="sg-pt-main">
         <T as="span" className="sg-pt-no" v={b.no} path={[...path, 'no']} ph="1" />
@@ -423,11 +429,11 @@ function PTask({ b, path }) {
         </div>
       </div>
       <div className="sg-pt-meta">
-        <span className="sg-pt-time"><Icon as={Clock} />
+        {!timer && <span className="sg-pt-time"><Icon as={Clock} />
           {editing
             ? <><input type="number" min="0" className="sg-pt-min" aria-label="Minutes" value={b.minutes ?? ''} onChange={(e) => set([...path, 'minutes'], Number(e.target.value) || 0, `min${path.join('.')}`)} /> min</>
             : <>{b.minutes >= 60 && b.minutes % 60 === 0 ? `${b.minutes / 60} h` : `${b.minutes} min`}</>}
-        </span>
+        </span>}
         <ul className="sg-chips sg-chips-sm">
           {tags.map((t, i) => (
             <li key={i}><T v={t} path={[...list, i]} ph="Topic" />
@@ -454,15 +460,22 @@ function PTip({ b, path }) {
 }
 
 /** The numbered steps. Each step can carry a "take a screenshot" box for the evidence document. */
+/** Identifies a step by its wording, so ticks stay with it when steps are added or moved. */
+export const stepKey = (block, text) => {
+  let h = 0;
+  for (const c of String(text)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return `${block}:${(h >>> 0).toString(36)}`;
+};
+
 function PSteps({ b, path }) {
-  const { editing } = useGuide();
+  const { editing, ticks } = useGuide();
   const list = [...path, 'items'];
   const start = Number(b.start) || 1;
   return (
     <>
       <ol className="sg-psteps" start={start}>
         {b.items.map((s, i) => (
-          <li key={i} className="sg-li sg-pstep" {...sortAttrs(list, i)}>
+          <li key={i} className={`sg-li sg-pstep ${ticks ? 'tickable' : ''} ${ticks?.has(stepKey(b.id, s[0])) ? 'done' : ''}`} {...sortAttrs(list, i)}>
             <span className="sg-pstep-n">{start + i}</span>
             <div className="sg-pstep-b">
               <T as="p" className="sg-pstep-t" v={s[0]} path={[...list, i, 0]} ph="Step" />
@@ -470,6 +483,7 @@ function PSteps({ b, path }) {
                 <div className="sg-evid"><Icon as={Camera} /><T as="span" v={s[1]} path={[...list, i, 1]} ph="Evidence to screenshot (leave empty if none)" /></div>
               )}
             </div>
+            {ticks && <input type="checkbox" className="sg-check" checked={ticks.has(stepKey(b.id, s[0]))} onChange={() => ticks.toggle(stepKey(b.id, s[0]))} aria-label={`I have done step ${start + i}`} />}
             <ItemBar list={list} i={i} />
           </li>
         ))}

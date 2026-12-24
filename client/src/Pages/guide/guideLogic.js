@@ -103,6 +103,10 @@ export function cleanHtml(html) {
       if (name === 'i' || name === 'em') return closing ? '</i>' : '<i>';
       if (name === 'u') return closing ? '</u>' : '<u>';
       if (name === 'br') return closing ? '' : '<br>';
+      // bullets, numbering and indentation from the editor, with every attribute removed
+      if (name === 'ul' || name === 'ol' || name === 'li' || name === 'blockquote') return closing ? `</${name}>` : `<${name}>`;
+      // the browser starts a new line with a <div> or <p>
+      if (name === 'div' || name === 'p') return closing ? '' : '<br>';
       if (name === 'span' || name === 'font') {
         if (closing) return open.pop() ? '</span>' : '';
         const classes = spanClasses(m[3]);
@@ -112,7 +116,7 @@ export function cleanHtml(html) {
       return '';
     })
     .replace(/ /g, ' ')
-    .replace(/(<br>)+$/g, '');
+    .replace(/^(<br>)+|(<br>)+$/g, '');
 }
 
 /** Text without markup, for labels and sorting. */

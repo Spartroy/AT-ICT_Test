@@ -24,6 +24,20 @@ export default function PracticalSubmissions() {
       <SearchBox value={q} onChange={setQ} placeholder="Search a student or guide" style={{ margin: '8px 0' }} />
       {list.loading && !list.data && <Loading label="Loading submissions…" />}
       {list.error && <ErrorNote error={list.error} onRetry={list.reload} />}
+      {list.data?.comments?.length > 0 && (
+        <section aria-label="What students found hard">
+          <h4>What students found hard</h4>
+          <div className="tbl" role="list">
+            {list.data.comments.map(c => (
+              <div className="trow qz-prow" role="listitem" key={c.id}>
+                <span className="av" aria-hidden="true">{initials(c.student.name)}</span>
+                <span className="lmain"><b>{c.student.name}</b><small>{GUIDE.get(c.guide) ? `${APPS.find(a => a.id === GUIDE.get(c.guide).app)?.name} · ${GUIDE.get(c.guide).label}` : c.guide}{c.student.group ? ` · Group ${c.student.group}` : ''} · {fmtDateTime(c.at)}</small><small className="qz-pnote">“{c.text}”</small></span>
+              </div>
+            ))}
+          </div>
+          <h4>Handed in</h4>
+        </section>
+      )}
       {list.data && !rows.length && <Empty icon={Paperclip}>No practical submissions yet.</Empty>}
       <div className="tbl" role="list">
         {rows.map(r => {

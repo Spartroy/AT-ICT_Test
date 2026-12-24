@@ -5,7 +5,9 @@ jest.mock('../models/PracticalProgress', () => {
   M.find = jest.fn();
   return M;
 });
+jest.mock('../models/PracticalTime', () => ({ find: jest.fn() }));
 const PracticalProgress = require('../models/PracticalProgress');
+const PracticalTime = require('../models/PracticalTime');
 const { getPracticalProgress, setPracticalProgress, submitGuide, listPracticalSubmissions, shape } = require('../controllers/practicalProgressController');
 
 const res = () => { const r = {}; r.status = jest.fn(() => r); r.json = jest.fn(() => r); return r; };
@@ -82,11 +84,13 @@ describe('practical skill tree progress', () => {
     PracticalProgress.find.mockReturnValue({ populate: () => ({ lean: async () => [{ _id: 'p1', student, skills: ['a', 'b'], submissions: [
       { _id: 's1', guide: 'word-cg1', files: [file], submittedAt: new Date('2026-11-01'), updatedAt: new Date('2026-11-01') },
       { _id: 's2', guide: 'excel-cg2', files: [file], submittedAt: new Date('2026-11-05'), updatedAt: new Date('2026-11-05') }] }] }) });
+    PracticalTime.find.mockReturnValue({ populate: () => ({ sort: () => ({ limit: () => ({ lean: async () => [{ _id: 't1', student, guide: 'word-cg1', hard: 'Columns', updatedAt: new Date('2026-11-02') }] }) }) }) });
     const r = res();
     await listPracticalSubmissions({ query: {} }, r);
     const data = r.json.mock.calls[0][0].data;
     expect(data.submissions.map(s => s.guide)).toEqual(['excel-cg2', 'word-cg1']);
     expect(data.submissions[0]).toMatchObject({ student: { name: 'Sam Ali', group: 'G1' }, skillsTicked: 2 });
+    expect(data.comments).toEqual([expect.objectContaining({ guide: 'word-cg1', text: 'Columns', student: { name: 'Sam Ali', group: 'G1' } })]);
     const r2 = res();
     await listPracticalSubmissions({ query: { app: 'word' } }, r2);
     expect(r2.json.mock.calls[0][0].data.submissions).toHaveLength(1);

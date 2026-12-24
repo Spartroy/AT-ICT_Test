@@ -6,7 +6,7 @@
    "key": "word",
    "n": "1",
    "title": "Word",
-   "hl": "Document production.",
+   "hl": "",
    "blurb": "4 practical tasks for Word: work through them in order and keep your evidence as you go.",
    "secs": [
     {
@@ -33,7 +33,7 @@
       {
        "id": "p-word-cg1-p1",
        "t": "ptip",
-       "h": "Serif = Times New Roman Sans Serif = Arial"
+       "h": "Serif = Times New Roman<br>Sans Serif = Arial"
       },
       {
        "id": "p-word-cg1-s0",
@@ -70,7 +70,7 @@
         ],
         [
          "Create a new Word document and name it Evidence.",
-         "Screenshot showing the file location Place it in your evidence document."
+         "Screenshot showing the file location. Place it in your evidence document."
         ],
         [
          "Place your name left aligned and today's date right aligned in the header.",
@@ -172,8 +172,8 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Confusion between font Names DON'T Forget",
-        "Use inches instead of centimetres to fix this go to File Options Advanced Choose cm).",
+        "Confusing the font names. DON'T forget them!",
+        "Using inches instead of centimetres (to fix this go to File ▸ Options ▸ Advanced and choose cm).",
         "Forgetting to save each screenshot into your Evidence document as you go."
        ]
       }
@@ -297,7 +297,7 @@
        "items": [
         [
          "Save the document as \"Essay made by\" followed by your name saved as a Word document.",
-         "Take a screenshot showing all settings for the IT.BODY style only."
+         "Screenshot all the settings for the IT.BODY style only and place it in your evidence document."
         ],
         [
          "Create a new Word document called Evidence to store your screenshots.",
@@ -333,38 +333,14 @@
         ],
         [
          "Insert a tab at the start of the first line of the second paragraph to indent it by 3 cm.",
-         "Screenshot and place it in your evidence document. \"show the paragraph marks\""
+         "Screenshot it with the paragraph marks showing and place it in your evidence document."
         ],
         [
-         "Locate the table table in the document, apply IT.TITLE style to it, and make the following edits:",
+         "Locate the table in the document, apply IT.TITLE style to it, and make the following edits:<ul><li>Add a new row after the last row of data with the values: C / Mid / Yemen</li><li>Make all borders visible, with only the outside borders set to black and 3 pt thick</li><li>Merge the first row, then centre align and bold the title</li><li>Shade the first row with 20-30% grey</li></ul>",
          ""
         ],
         [
-         "Add a new row after the last row of data with the values: C / Mid / Yemen",
-         ""
-        ],
-        [
-         "Make all borders visible, with only the outside borders set to black and 3 pt thick",
-         ""
-        ],
-        [
-         "Merge the first row, then centre align and bold the title",
-         ""
-        ],
-        [
-         "Shade the first row with 20-30% grey",
-         ""
-        ],
-        [
-         "Insert the image Coffeeset.png after the text \"due to unsustainable low prices\" and make the following edits:",
-         ""
-        ],
-        [
-         "Resize the image to a height of 3.5 cm and centre align it",
-         ""
-        ],
-        [
-         "Add a 2 pt border around the image",
+         "Insert the image Coffeeset.png after the text \"due to unsustainable low prices\" and make the following edits:<ul><li>Resize the image to a height of 3.5 cm and centre align it</li><li>Add a 2¼ pt border around the image</li></ul>",
          ""
         ],
         [
@@ -399,8 +375,8 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Using inches when the task specifies centimetres (check File Options Advanced).",
-        "Formatting paragraphs by hand instead of applying a saved house styl",
+        "Using inches when the task specifies centimetres (check File ▸ Options ▸ Advanced).",
+        "Formatting paragraphs by hand instead of applying a saved house style.",
         "Leaving your name or the filename out of the header or footer."
        ]
       }
@@ -477,11 +453,7 @@
          ""
         ],
         [
-         "Format the document into 2 equal-width columns",
-         ""
-        ],
-        [
-         "with a 1.5 cm space between the columns.",
+         "Format the document into columns:<ul><li>2 equal-width columns</li><li>With a 1.5 cm space between the columns.</li></ul>",
          ""
         ],
         [
@@ -522,7 +494,7 @@
         ],
         [
          "Import the image CoffelMG and place it after the text \"this makes even more difference.\"",
-         "Take a screenshot showing the bookmark setting place it in your e vidence document."
+         "Screenshot showing the bookmark setting and place it in your evidence document."
         ],
         [
          "Edit the image so that it fills the column width and maintains the aspect ratio.",
@@ -642,7 +614,7 @@
        "items": [
         [
          "Save the document as \"PizzaStore by\" followed by your name saved as a Word document.",
-         "Create a new Word document called Evidence to store your screenshots."
+         ""
         ],
         [
          "Create a new Word document called Evidence to store your screenshots.",
@@ -685,39 +657,15 @@
          ""
         ],
         [
-         "Insert a tab at the start of the first line of the second paragraph . to indent it by 2 cm",
-         "Screenshot \"showing the paragraph marks\" and place it in your evidence document."
+         "Insert a tab at the start of the first line of the second paragraph to indent it by 2 cm.",
+         "Screenshot it with the paragraph marks showing and place it in your evidence document."
         ],
         [
-         "Locate the table in the document. Apply the P_Table style to it and make the following edits:",
+         "Locate the table in the document. Apply the P_Table style to it and make the following edits:<ul><li>Add a new row after the last row of data</li><li>Make all borders visible, with only the outside borders set to black and 3 pt thick</li><li>Merge the first row, then centre align and bold the title text</li><li>Shade the first row with 20-30% grey</li></ul>",
          ""
         ],
         [
-         "Add a new row after the last row of data",
-         ""
-        ],
-        [
-         "Make all borders visible, with only the outside borders set to black and 3 pt thick",
-         ""
-        ],
-        [
-         "Merge the first row, then centre align and bold the title text",
-         ""
-        ],
-        [
-         "Shade the first row with 20-30% grey",
-         ""
-        ],
-        [
-         "Insert the image PizzaShop.jpg after the text \"served hot and fresh to your door.\" then make the following edits:",
-         ""
-        ],
-        [
-         "Resize the image to a height of 4 cm and centre align it",
-         ""
-        ],
-        [
-         "Add a 2 pt border around the image",
+         "Insert the image PizzaShop.jpg after the text \"served hot and fresh to your door.\" then make the following edits:<ul><li>Resize the image to a height of 4 cm and centre align it</li><li>Add a 2 pt border around the image</li></ul>",
          ""
         ],
         [
@@ -763,7 +711,7 @@
    "key": "powerpoint",
    "n": "2",
    "title": "PowerPoint",
-   "hl": "Presentation authoring.",
+   "hl": "",
    "blurb": "4 practical tasks for PowerPoint: work through them in order and keep your evidence as you go.",
    "secs": [
     {
@@ -788,7 +736,7 @@
       {
        "id": "p-powerpoint-cg1-p1",
        "t": "ptip",
-       "h": "Make sure that you when Editing the Slide Master to always choose the first layout and to remove the 3 boxes of the footer to avoid techincal issues"
+       "h": "When editing the Slide Master, always choose the <b>first layout</b> and remove the 3 footer boxes to avoid technical issues."
       },
       {
        "id": "p-powerpoint-cg1-s0",
@@ -800,7 +748,7 @@
          ""
         ],
         [
-         "Create a <b>master slide</b> that includes all of the following elements:<br>• A light green background<br>• Your name in 12 pt serif font placed in the bottom left corner<br>• An automated slide number placed at the bottom centre<br>• Today's date placed in the bottom right corner<br>• One horizontal 3 pt thick black line positioned 3 cm from the top<br>• A dark blue background area taking up one quarter of the slide from the right<br>• The image Logo.jpg placed in the top right corner<br>• The title \"Unidots\" in 48 pt black sans-serif font above the horizontal line<br>• Headings formatted as 36 pt red, right-aligned<br>• Bulleted lists formatted as 14 pt black, left-aligned",
+         "Create a <b>master slide</b> that includes all of the following elements:<ul><li>A light green background</li><li>Your name in 12 pt serif font placed in the bottom left corner</li><li>An automated slide number placed at the bottom centre</li><li>Today's date placed in the bottom right corner</li><li>One horizontal 3 pt thick black line positioned 3 cm from the top</li><li>A dark blue background area taking up one quarter of the slide from the right</li><li>The image Logo.jpg placed in the top right corner</li><li>The title \"Unidots\" in 48 pt black sans-serif font above the horizontal line</li><li>Headings formatted as 36 pt red, right-aligned</li><li>Bulleted lists formatted as 14 pt black, left-aligned</li></ul>",
          ""
         ],
         [
@@ -820,7 +768,7 @@
          ""
         ],
         [
-         "Add the following items as a bulleted list on the second slide: Software, Hardware, Computers.",
+         "Add the following items as a bulleted list on the second slide:<ul><li>Software</li><li>Hardware</li><li>Computers</li></ul>",
          ""
         ],
         [
@@ -828,11 +776,11 @@
          ""
         ],
         [
-         "Add the heading Unidotsbranches on the third slide.",
+         "Add the heading Unidots branches on the third slide.",
          ""
         ],
         [
-         "Add the following items as a bulleted list on the third slide: Ain shams, Rehab, Sheraton.",
+         "Add the following items as a bulleted list on the third slide:<ul><li>Ain Shams</li><li>Rehab</li><li>Sheraton</li></ul>",
          ""
         ],
         [
@@ -886,23 +834,7 @@
        "start": 1,
        "items": [
         [
-         "Create a new master slide that includes:",
-         ""
-        ],
-        [
-         "A white background",
-         ""
-        ],
-        [
-         "Your name in 12 pt placed at the bottom right,",
-         ""
-        ],
-        [
-         "A horizontal 3 points thick black line positioned 3 cm from the top",
-         ""
-        ],
-        [
-         "Automated slide number at the bottom left, and the image Logo.png placed in the top right corner.",
+         "Create a new master slide that includes:<ul><li>A white background</li><li>Your name in 12 pt placed at the bottom right,</li><li>A horizontal 3 points thick black line positioned 3 cm from the top</li><li>Automated slide number at the bottom left, and the image Logo.png placed in the top right corner.</li></ul>",
          ""
         ],
         [
@@ -930,24 +862,16 @@
          ""
         ],
         [
-         "On the 3rd slide,Promote the last 3 bullet points so they become sub-bullets.",
+         "On the 3rd slide, promote the last 3 bullet points so they become sub-bullets.",
          ""
         ],
         [
          "Apply an animation effect to the bullet points on the 3rd slide so that they appear one at a time.",
-         ""
-        ],
-        [
-         "For the animation effect setting.",
-         "Screenshot and place it in your evidence document."
+         "Screenshot the animation effect settings and place it in your evidence document."
         ],
         [
          "Apply a transitional effect to all slides in the presentation.",
-         ""
-        ],
-        [
-         "For the transitional effect setting.",
-         "Screenshot and place it in your evidence document."
+         "Screenshot the transition effect settings and place it in your evidence document."
         ],
         [
          "Set the slideshow to loop continuously until it is stopped.",
@@ -993,9 +917,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Make sure you get the stars icons, key numbers of animation components in your screenshot",
-        "Make sure you choose the correct slide number for custom prints",
-        "Forgetting Loop continuously evidence screenshot (Slideshow tab Set up slide show click on checkbox loop)"
+        "Missing the star icons and the animation order numbers in your screenshot.",
+        "Choosing the wrong slide number for custom prints.",
+        "Forgetting the evidence screenshot for “Loop continuously” (Slideshow tab ▸ Set Up Slide Show ▸ tick the loop box)."
        ]
       }
      ]
@@ -1029,51 +953,11 @@
          ""
         ],
         [
-         "Create a master slide that includes all of the following elements:",
+         "Create a master slide that includes all of the following elements:<ul><li>A white background</li><li>Your name in 12 pt sans-serif font placed at the bottom left corner</li><li>An automated slide number placed at the bottom right corner</li><li>The date and time placed at the bottom centre</li><li>Two horizontal 3 points thick black lines:<ul><li>one 3 cm from the top</li><li>one 3 cm from the bottom</li></ul></li><li>A light blue background area taking up three quarters of the slide from the Left</li><li>The image Tech.jpg placed between the two horizontal lines on the white area</li><li>The title \"ITStore\" in 46 pt serif font placed at the top of the slide</li><li>Headings formatted as 36 pt dark blue, right-aligned</li><li>Bullet points formatted as 14 pt black, left-aligned</li></ul>",
          ""
         ],
         [
-         "A white background",
-         ""
-        ],
-        [
-         "Your name in 12 pt sans-serif font placed at the bottom left corner",
-         ""
-        ],
-        [
-         "An automated slide number placed at the bottom right corner",
-         ""
-        ],
-        [
-         "The date and time placed at the bottom centre",
-         ""
-        ],
-        [
-         "Two horizontal 3 points thick black lines: - one 3 cm from the top - one 3 cm from the bottom",
-         ""
-        ],
-        [
-         "A light blue background area taking up three quarters of the slide from the Left",
-         ""
-        ],
-        [
-         "The image Tech.jpg placed between the two horizontal lines on the white area",
-         ""
-        ],
-        [
-         "The title \"ITStore\" in 46 pt serif font placed at the top of the slide",
-         ""
-        ],
-        [
-         "Headings formatted as 36 pt dark blue, right-aligned",
-         ""
-        ],
-        [
-         "Bullet points formatted as 14 pt black, left-aligned",
-         ""
-        ],
-        [
-         "Add the heading ITStorecompany on the first slide.",
+         "Add the heading ITStore company on the first slide.",
          ""
         ],
         [
@@ -1138,23 +1022,7 @@
        "start": 1,
        "items": [
         [
-         "Create a master slide that includes:",
-         ""
-        ],
-        [
-         "a white background",
-         ""
-        ],
-        [
-         "Your name in 10 pt placed at the bottom left",
-         ""
-        ],
-        [
-         "Today's date at the bottom right",
-         ""
-        ],
-        [
-         "Image ElcLogo placed in the top left corner.",
+         "Create a master slide that includes:<ul><li>A white background</li><li>Your name in 10 pt placed at the bottom left</li><li>Today's date at the bottom right</li><li>Image ElcLogo placed in the top left corner.</li></ul>",
          ""
         ],
         [
@@ -1178,7 +1046,7 @@
          ""
         ],
         [
-         "On the 4th slide,Promote the last 3 bullet points.",
+         "On the 4th slide, promote the last 3 bullet points.",
          ""
         ],
         [
@@ -1248,7 +1116,7 @@
    "key": "access",
    "n": "3",
    "title": "Access",
-   "hl": "Database design.",
+   "hl": "",
    "blurb": "9 practical tasks for Access: work through them in order and keep your evidence as you go.",
    "secs": [
     {
@@ -1273,7 +1141,7 @@
       {
        "id": "p-access-cg1-p3",
        "t": "ptip",
-       "h": "Edit the data types in the Design view only Not inside the table insertion Wizard"
+       "h": "Edit the data types in the Design view only, not inside the table import wizard."
       },
       {
        "id": "p-access-cg1-s0",
@@ -1405,6 +1273,11 @@
        "id": "p-access-cg2-b6"
       },
       {
+       "t": "ptip",
+       "h": "Set each field's data type as you create it. Fixing it after entering data can corrupt values.",
+       "id": "p-access-cg2-tip"
+      },
+      {
        "id": "p-access-cg2-s0",
        "t": "psteps",
        "start": 1,
@@ -1496,15 +1369,15 @@
         ],
         [
          "Set the Place field to be the primary key in the Areas table.",
-         "Create an evidence document and take a screenshot showing the field names and data types in both tables.<br>Take a screenshot and place it in your evidence document."
+         "Create an evidence document and screenshot the field names and data types in both tables."
         ],
         [
          "Create a one-to-many relationship between the Branch field in the Employees table and the Place field in the Areas table.",
-         "Screenshot and place it in your evidence document."
+         "Screenshot it and place it in your evidence document."
         ],
         [
          "Limit the entries in the Department field so that it only accepts the values A or B.",
-         "Take a screenshot showing how you achieved step 9.<br>Screenshot and place it in your evidence document."
+         "Screenshot showing how you limited the values and place it in your evidence document."
         ],
         [
          "Set up a data entry form that can be used to enter new employees into the database.",
@@ -1512,15 +1385,15 @@
         ],
         [
          "Using a drop-down list on the form, limit the Branch field so that it only accepts the following values: Merghany, Nasr City, Sheraton, Ain Shams, Roxy.",
-         "Take a screenshot showing the drop-down list setting.<br>Screenshot and place it in your evidence document."
+         "Screenshot showing the drop-down list setting and place it in your evidence document."
         ],
         [
-         "Make sure the form is well-designed and includes radio &amp; navigation buttons.",
+         "Make sure the form is well-designed and includes radio and navigation buttons.",
          ""
         ],
         [
          "Use the data entry form to add a new employee record to the database.",
-         "Screenshot and place it in your evidence document."
+         "Screenshot the completed data entry form (including the data inserted) and place it in your evidence document."
         ]
        ]
       },
@@ -1561,12 +1434,8 @@
        "start": 12,
        "items": [
         [
-         "\"Showing completed data entry form design (Including the Data inserted) \"",
-         ""
-        ],
-        [
          "Create a folder called Unidots DB and save the database file inside it.",
-         "Take a screenshot showing the new folder"
+         "Screenshot showing the new folder."
         ]
        ]
       },
@@ -1617,80 +1486,32 @@
          ""
         ],
         [
-         "Create a query using both tables and apply all of the following:",
+         "Create a query using both tables and apply all of the following:<ul><li>A new field called Bonus_Salary which is calculated at run-time, this field will calculate the Salary multiplied by the Bonus.</li><li>Format the result as currency with 2 decimal places.</li><li>Show only records where Senior Employee is No</li><li>Role is Designer</li><li>Salary is more than or equal to 5000</li><li>Show only employees who were recruited between 01/01/2018 and 31/12/2018</li><li>Sort the results by Name in ascending order</li></ul>",
          ""
         ],
         [
-         "A new field called Bonus_Salary which is calculated at run-time, this field will calculate the Salary multiplied by the Bonus.",
+         "Display only the following fields:<ul><li>Code, Name, Branch, Role, Area, Working Hours, Bonus_Salary</li></ul>",
          ""
         ],
         [
-         "Format the result as currency with 2 decimal places.",
+         "Save the query as <b>Unidots Designers</b>.",
+         "Screenshot all the criteria you entered and place them in your evidence document."
+        ],
+        [
+         "Create a second query and apply all of the following:<ul><li>A new field called Net_Salary, calculated at run-time: the Salary multiplied by the Bonus, minus the Insurance</li><li>Format this new field to be currency</li><li>Only the records that the code starts with SH</li><li>Role is Supervisor or Designer</li><li>Name doesn't start with S or L</li><li>Only the departments: B</li><li>Salary is sorted descending order</li></ul>",
          ""
         ],
         [
-         "Show only records where Senior Employee is No",
+         "Display only the following fields:<ul><li>Code, Name, Day_of_Employment, Salary, Bonus, Insurance, Net_Salary</li></ul>",
          ""
         ],
         [
-         "Role is Designer",
-         ""
-        ],
-        [
-         "Salary is more than or equal to 5000",
-         ""
-        ],
-        [
-         "Show only employees who were recruited between 01/01/2018 and 31/12/2018",
-         ""
-        ],
-        [
-         "Sort the results by Name in ascending order",
-         ""
-        ],
-        [
-         "Display only the following fields:",
-         ""
-        ],
-        [
-         "Code, Name, Branch, Role, Area, Working Hours, Bonus_Salary Save the query as Unidots Designers. Take screenshots of all the criteria you have entered and place them in the evidence document.",
+         "Save the query as <b>Unidots Supervisors</b>.",
          "Screenshot all the criteria made and place it in your evidence document."
         ],
         [
-         "Create a second query and apply all of the following: A new field called Net_Salary that is calculated at run time, this will calculate the Salary Multiplied by the Bonus minus the Insurance",
+         "Print the evidence document with all screenshots.",
          ""
-        ],
-        [
-         "Format this new field to be currency",
-         ""
-        ],
-        [
-         "Only the records that the code starts with SH",
-         ""
-        ],
-        [
-         "Role is Supervisor or Designer",
-         ""
-        ],
-        [
-         "Name Doesn't start with S And L",
-         ""
-        ],
-        [
-         "Only the departments: B",
-         ""
-        ],
-        [
-         "Salary is sorted descending order",
-         ""
-        ],
-        [
-         "Display only the following fields: Code, Name, Day_of_Employment, Salary, Bonus, Insurance, Net_Salary",
-         ""
-        ],
-        [
-         "Save the query as Unidots Supervisors.",
-         "Screenshot all the criteria made and place it in your evidence document.<br>Print the evidence document with all screenshots."
         ]
        ]
       },
@@ -1700,9 +1521,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Doing Spelling mistakes in criteria",
-        "Forgetting a field unchecked or add an unneeded field",
-        "Confusion between OR &amp; AND in criteria"
+        "Spelling mistakes in the criteria.",
+        "Leaving a field unchecked, or adding an unneeded field.",
+        "Confusing OR and AND in the criteria."
        ]
       }
      ]
@@ -1729,7 +1550,7 @@
       {
        "id": "p-access-cg4-p1",
        "t": "ptip",
-       "h": "When choosing the given fields for report Uncheck all fields then check them 3 by 3 for a faster and a more correct output"
+       "h": "When choosing fields for the report, uncheck all fields first, then check them 3 at a time. It is faster and more accurate."
       },
       {
        "id": "p-access-cg4-s0",
@@ -1741,95 +1562,15 @@
          ""
         ],
         [
-         "Create a report which",
-         ""
-        ],
-        [
-         "Contains a new field called Hourly_Rate which calculated at run-time, this will calculate the Salary divided by the Working Hours.",
-         ""
-        ],
-        [
-         "The new field is formatted to be Standard and 2 DP",
-         ""
-        ],
-        [
-         "Shows only the records where the department is B",
-         ""
-        ],
-        [
-         "Branch is Merghany or Sheraton",
-         ""
-        ],
-        [
-         "Shows only the fields : Code / Name / Day_of_Employment / Role / Salary Bonus &amp; Hourly_Rate in this order and fully visible.",
-         ""
-        ],
-        [
-         "Fits on a single page.",
-         ""
-        ],
-        [
-         "Has a portrait orientation.",
-         ""
-        ],
-        [
-         "Sorted ascending order of Salary.",
-         ""
-        ],
-        [
-         "Has the report title \"B Team in Downtown\".",
-         ""
-        ],
-        [
-         "Calculates the Total Salary below the Salary column.",
-         ""
-        ],
-        [
-         "The total is formatted to currency with 0 DP and has the label Total Salary.",
-         "Screenshot showing how did you made the total.<br>Screenshot and place it in your evidence document."
-        ],
-        [
-         "Contains your candidate details in the bottom right in the footer.",
-         ""
+         "Create a report which:<ul><li>Contains a new field called Hourly_Rate which is calculated at run-time, this will calculate the Salary divided by the Working Hours.</li><li>The new field is formatted to be Standard and 2 DP</li><li>Shows only the records where the department is B</li><li>Branch is Merghany or Sheraton</li><li>Shows only the fields : Code / Name / Day_of_Employment / Role / Salary Bonus &amp; Hourly_Rate in this order and fully visible.</li><li>Fits on a single page.</li><li>Has a portrait orientation.</li><li>Sorted ascending order of Salary.</li><li>Has the report title \"B Team in Downtown\".</li><li>Calculates the Total Salary below the Salary column.</li><li>The total is formatted to currency with 0 DP and has the label Total Salary.</li><li>Contains your candidate details in the bottom right in the footer.</li></ul>",
+         "Screenshot showing how you made the total and place it in your evidence document."
         ],
         [
          "Save and print this report.",
          ""
         ],
         [
-         "Create a new Label report which",
-         ""
-        ],
-        [
-         "- Shows two side-by-side labels.",
-         ""
-        ],
-        [
-         "- Shows only the records where the Role is Designer",
-         ""
-        ],
-        [
-         "- Department is A.",
-         ""
-        ],
-        [
-         "- Branch is Sheraton. ----------------------------------------------------------------------------------------------------",
-         ""
-        ],
-        [
-         "- Shows the title \"Our Designers Team in Sheraton\" on top of each label.",
-         ""
-        ],
-        [
-         "- Shows only the fields: Name/ Place/ Salary &amp; Senior Employee each on a separate line.",
-         ""
-        ],
-        [
-         "- Sorted in Descending order by Name.",
-         ""
-        ],
-        [
-         "- Shows your candidate details at the bottom of each label It may look like this:",
+         "Create a new Label report which:<ul><li>Shows two side-by-side labels.</li><li>Shows only the records where the Role is Designer</li><li>Department is A.</li><li>Branch is Sheraton.</li><li>Shows the title \"Our Designers Team in Sheraton\" on top of each label.</li><li>Shows only the fields: Name/ Place/ Salary &amp; Senior Employee each on a separate line.</li><li>Sorted in Descending order by Name.</li><li>Shows your candidate details at the bottom of each label</li></ul>",
          ""
         ]
        ]
@@ -1840,9 +1581,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Doing a mistake in prototype, which leads to whole label to be produced wrong",
-        "Screenshot the report totals from the equation part at the design view",
-        "Placing candidate details at the Report Footer instead of the Page Footer"
+        "A mistake in the label prototype, which makes every label come out wrong.",
+        "Not screenshotting the report totals from the equation in Design view.",
+        "Placing candidate details in the Report Footer instead of the Page Footer."
        ]
       }
      ]
@@ -1883,7 +1624,7 @@
         ],
         [
          "Change the Engine_size field to a Numeric data type.",
-         "Take a screenshot showing the field names and data types.<br>Screenshot and place it in your evidence document."
+         "Screenshot showing the field names and data types and place it in your evidence document."
         ],
         [
          "Apply the following validation rules to the table:",
@@ -1943,12 +1684,12 @@
          ""
         ],
         [
-         "Update the records for these cars by entering new data into the following fields:- Discount_applied Date_sold Sales_person",
+         "Update the records for these cars by entering new data into the following fields:<ul><li>Discount_applied</li><li>Date_sold</li><li>Sales_person</li></ul>",
          ""
         ],
         [
-         "- Check your data entry for any errors and save the data.",
-         "Take a screenshot showing how you applied both length check validations.<br>Take a screenshot and place it in your evidence document."
+         "Check your data entry for any errors and save the data.",
+         "Screenshot showing how you applied both length check validations and place it in your evidence document."
         ],
         [
          "Find only the MicroEco cars that were sold in Madrid or London. Produce a report showing Sales_person, Model, and Price.",
@@ -2075,11 +1816,19 @@
         ],
         [
          "Import the file Country.csv as a new table. Set the Country field to be the primary key.",
-         "Create an evidence document and take a screenshot showing the field names and data types in both tables.<br>Screenshot and place it in your evidence document."
+         "Create an evidence document and screenshot the field names and data types in both tables."
         ],
         [
          "Create a one-to-many relationship between the Country field in the Offshore table and the Country field in the Country table.",
-         "Take a screenshot showing the relationship.<br>Print the evidence document. Save the database in the Task 1 Folder.<br>Screenshot and place it in your evidence document."
+         "Screenshot showing the relationship and place it in your evidence document."
+        ],
+        [
+         "Print the evidence document.",
+         ""
+        ],
+        [
+         "Save the database in the Task 1 folder.",
+         ""
         ]
        ]
       },
@@ -2206,28 +1955,28 @@
          ""
         ],
         [
-         "Create one-many relationship between the Learning_Place field in the ICTCO table and the Learning_Place field in the ICTCO_Places table.",
-         "Screenshot evidence showing the relationship between the tables.<br>Screenshot and place it in your evidence document."
+         "Create a one-to-many relationship between the Learning_Place field in the ICTCO table and the Learning_Place field in the ICTCO_Places table.",
+         "Screenshot showing the relationship between the tables and place it in your evidence document."
         ],
         [
          "Limit the Session field so that it only accepts JUN or NOV.",
-         "Screenshot and place it in your evidence document. \"Showing how you achieved step 9\""
+         "Screenshot showing how you limited the Session field and place it in your evidence document."
         ],
         [
          "Set up a data entry form to enter new students",
          ""
         ],
         [
-         "Make sure it is well designed and it contains radio &amp; navigation buttons.",
+         "Make sure it is well designed and it contains radio and navigation buttons.",
          ""
         ],
         [
-         "Using a drop down list limit the Learning_Place field to: Rajac, IG Core, NIS, AIS, Summits.",
+         "Using a drop-down list, limit the Learning_Place field to:<ul><li>Rajac</li><li>IG Core</li><li>NIS</li><li>AIS</li><li>Summits</li></ul>",
          ""
         ],
         [
          "Use the data entry form to insert two new records into the database.",
-         "Screenshot and place it in your evidence document. \"Showing the design of the data entry form.\"<br>Make sure that the screenshot contains record data."
+         "Screenshot the design of the data entry form, with the record data visible, and place it in your evidence document."
         ]
        ]
       },
@@ -2277,8 +2026,8 @@
        "start": 12,
        "items": [
         [
-         "Make sure that the screenshot contains record data",
-         "Screenshot showing field names and data types used in both tables."
+         "Screenshot the field names and data types used in both tables.",
+         "Place it in your evidence document."
         ]
        ]
       },
@@ -2324,55 +2073,31 @@
          ""
         ],
         [
-         "Create a Query that contains:",
+         "Create a query that contains:<ul><li>A new field called After_Discount which is calculated at run time</li><li>It is calculated as Fees minus the Points, formatted as Euros with 0 decimal places</li><li>Only the records that the Retake is Yes.</li><li>Points is more than 250.</li><li>Area is not New Cairo.</li><li>Names are sorted in ascending order</li></ul>",
          ""
         ],
         [
-         "A new field called After_Discount which is calculated at run time",
+         "Show only the fields:<ul><li>Code / Name / Learning_Place / Session / Points / After_Discount</li></ul>",
          ""
         ],
         [
-         "this field is calculated by Fees minus the points Format this new field to be Euros 0 Decimal Places",
+         "Save this query as <b>“New Chance for Retakers”</b>.",
+         "Screenshot all the criteria made and place it in your evidence document."
+        ],
+        [
+         "Create another query that contains:<ul><li>A new field called Working_Rate, calculated at run-time: the Points divided by 100, multiplied by 1.5</li><li>Format this new field as Standard with 2 DP</li><li>Only the records where the code starts with SU, RA or IG</li><li>Only the Learning Types that are “Inclass”</li><li>Session is NOV</li><li>Day_Off is Saturday or Thursday</li><li>Working_Rate is sorted in descending order</li><li>Name is sorted in ascending order</li></ul>",
          ""
         ],
         [
-         "Only the records that the Retake is Yes.",
+         "Show only the fields:<ul><li>Code / Name / Day_of_Join / Working_Rate / Points / Learning_Place</li></ul>",
          ""
         ],
         [
-         "Points is more than 250.",
-         ""
+         "Save this query as <b>“Hard Workers”</b>.",
+         "Screenshot all the criteria made and place it in your evidence document."
         ],
         [
-         "Area is not New Cairo.",
-         ""
-        ],
-        [
-         "Names are sorted ascending order. Show only the fields:",
-         ""
-        ],
-        [
-         "Code / Name / Learning_Place / Session Points / After_Discount",
-         ""
-        ],
-        [
-         "Save this Query as \"New Chance for Retakers\"",
-         "Take screenshots showing all criteria made."
-        ],
-        [
-         "-take screenshots showing all criteria made.",
-         ""
-        ],
-        [
-         "Create another Query that contains: A new field called Working_Rate that is calculated at run-time, this will calculate the Points divide 100 multiplied by 1.5. Format this new field to be Standard and 2 DP. Only the records that the code start with SU or RA or IG Only the Learning Types that are \"Inclass\" Session is NOV Day_Off is Saturday or Thursday Working_Rate is sorted descending order. Name is sorted Ascending order Show only the fields :",
-         ""
-        ],
-        [
-         "Code / Name / Day_of Join / Working Rate / Points and Learning Place. Save this Query as \"Hard Workers\" and take screenshots showing all criteria made. Print the evidence document including all the screenshots.",
-         ""
-        ],
-        [
-         "Save this Query as \"Hard Workers\" and take screenshots showing all criteria made.",
+         "Print the evidence document including all the screenshots.",
          ""
         ]
        ]
@@ -2418,59 +2143,7 @@
          ""
         ],
         [
-         "Create a report which:",
-         ""
-        ],
-        [
-         "Contains a new field called New_Rate which is calculated at run-time, this will calculate the Points plus 25divide by 100.",
-         ""
-        ],
-        [
-         "The new field is formatted to be Standard and 2 DP.",
-         ""
-        ],
-        [
-         "Shows only the records where the Learning_type is Inclass",
-         ""
-        ],
-        [
-         "Session is NOV.",
-         ""
-        ],
-        [
-         "Area is Maadi or New Cairo",
-         ""
-        ],
-        [
-         "Shows only the fields : Code/ Name/ Day_of _Join/ Learning_Place / Session &amp; New Rate in this order and fully visible.",
-         ""
-        ],
-        [
-         "Fits on a single page wide.",
-         ""
-        ],
-        [
-         "Has a landscape orientation.",
-         ""
-        ],
-        [
-         "Sorted descending order of Code.",
-         ""
-        ],
-        [
-         "Has the report title \"Our NOV Students\"",
-         ""
-        ],
-        [
-         "Calculate the Average New Working Rate below the New_Rate column.",
-         ""
-        ],
-        [
-         "The Average is formatted to 2 DP and has the label Average Rate.",
-         ""
-        ],
-        [
-         "Contains your candidate details in the bottom left in the footer.",
+         "Create a report which:<ul><li>Contains a new field called New_Rate which is calculated at run-time, this will calculate the Points plus 25, divided by 100.</li><li>The new field is formatted to be Standard and 2 DP.</li><li>Shows only the records where the Learning_type is Inclass</li><li>Session is NOV.</li><li>Area is Maadi or New Cairo</li><li>Shows only the fields : Code/ Name/ Day_of _Join/ Learning_Place / Session &amp; New Rate in this order and fully visible.</li><li>Fits on a single page wide.</li><li>Has a landscape orientation.</li><li>Sorted descending order of Code.</li><li>Has the report title \"Our NOV Students\"</li><li>Calculate the Average New Working Rate below the New_Rate column.</li><li>The Average is formatted to 2 DP and has the label Average Rate.</li><li>Contains your candidate details in the bottom left in the footer.</li></ul>",
          ""
         ],
         [
@@ -2478,47 +2151,7 @@
          ""
         ],
         [
-         "Create a new Label report which:",
-         ""
-        ],
-        [
-         "Shows two side by side labels.",
-         ""
-        ],
-        [
-         "Shows only the records where the Session is NOV",
-         ""
-        ],
-        [
-         "Joined between 01/01/2016 and 31/12/2017.",
-         ""
-        ],
-        [
-         "Learning Place is Summits",
-         ""
-        ],
-        [
-         "Fees is greater than 2500$",
-         ""
-        ],
-        [
-         "----------------------------------------------------------------------------------------------------",
-         ""
-        ],
-        [
-         "Shows the title \"Summits Students of 16/17\" on top of each label",
-         ""
-        ],
-        [
-         "Shows only the fields: Name/ Points/ Learning_Place &amp; New_Rate each on a separate line",
-         ""
-        ],
-        [
-         "Sorted ascending order on Name.",
-         ""
-        ],
-        [
-         "Shows your candidate details at the bottom of each label",
+         "Create a new Label report which:<ul><li>Shows two side by side labels.</li><li>Shows only the records where the Session is NOV</li><li>Joined between 01/01/2016 and 31/12/2017.</li><li>Learning Place is Summits</li><li>Fees is greater than 2500$</li><li>Shows the title \"Summits Students of 16/17\" on top of each label</li><li>Shows only the fields: Name/ Points/ Learning_Place &amp; New_Rate each on a separate line</li><li>Sorted ascending order on Name.</li><li>Shows your candidate details at the bottom of each label</li></ul>",
          ""
         ]
        ]
@@ -2544,7 +2177,7 @@
    "key": "excel",
    "n": "4",
    "title": "Excel",
-   "hl": "Spreadsheets &amp; data modelling.",
+   "hl": "",
    "blurb": "8 practical tasks for Excel: work through them in order and keep your evidence as you go.",
    "secs": [
     {
@@ -2571,7 +2204,7 @@
       {
        "id": "p-excel-cg1-p1",
        "t": "ptip",
-       "h": "At Formula &amp; Questions steps Read carefully, Plan, Then start answering DON'T RUSH Formula: You Do it Manually Function: It's Built in inside Excel"
+       "h": "At formula and question steps: read carefully, plan, then start answering. DON'T RUSH.<br><b>Formula:</b> you write it yourself.<br><b>Function:</b> it is built into Excel."
       },
       {
        "id": "p-excel-cg1-s0",
@@ -2599,11 +2232,7 @@
          ""
         ],
         [
-         "Format the heading rows A10:I10 and A20:H20 so that they are:",
-         ""
-        ],
-        [
-         "Bold, 14 pt, Centre aligned, with an outside border.",
+         "Format the heading rows A10:I10 and A20:H20 so that they are:<ul><li>Bold, 14 pt, Centre aligned, with an outside border.</li></ul>",
          ""
         ],
         [
@@ -2704,7 +2333,7 @@
       {
        "id": "p-excel-cg2-p1",
        "t": "ptip",
-       "h": "Lock ranges with $ (e.g. $B$2:$B$50) before copying a formula down so the range does get messed up. \"Using FN + F4\" keys"
+       "h": "Lock ranges with $ (e.g. $B$2:$B$50) before copying a formula down so the range doesn't get messed up. \"Using FN + F4\" keys"
       },
       {
        "id": "p-excel-cg2-s0",
@@ -2728,7 +2357,7 @@
          ""
         ],
         [
-         "In Cell B41use a Countifsfunction to calculate the total number of NIS events in SCode Column Which are Cancelled Absolute and relative referencing must be used in this function.",
+         "In Cell B41 use a Countifs function to calculate the total number of NIS events in SCode Column Which are Cancelled Absolute and relative referencing must be used in this function.",
          ""
         ],
         [
@@ -2810,7 +2439,7 @@
          ""
         ],
         [
-         "In cell C21 use a lookup function to show the locations. Use the Scode column for the lookup value &amp; the file Locations.csvfor the array. Replicate this function to show all the roles.",
+         "In cell C21 use a lookup function to show the locations. Use the Scode column for the lookup value &amp; the file Locations.csv for the array. Replicate this function to show all the roles.",
          ""
         ],
         [
@@ -2881,9 +2510,8 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Confusion between Vlookup and Hlookup",
-        "Using Vlookup instead of Xlookup \"Beware that V &amp; H Lookups Doesn't Support Backward",
-        "Indexing\"",
+        "Confusing VLOOKUP and HLOOKUP.",
+        "Using VLOOKUP instead of XLOOKUP. Beware: VLOOKUP and HLOOKUP can't look backwards.",
         "Not locking ranges with $ before copying a formula down."
        ]
       }
@@ -2911,7 +2539,7 @@
       {
        "id": "p-excel-cg4-p1",
        "t": "ptip",
-       "h": "IF Functions Need a deep Focus in wording and needs a correct Planning before answering , if you got stick use the Flowchart Method to brainstorm better"
+       "h": "IF functions need focus on the wording and planning before you answer. If you get stuck, use a flowchart to think it through."
       },
       {
        "id": "p-excel-cg4-s0",
@@ -2923,16 +2551,16 @@
          ""
         ],
         [
-         "In cell I11 use an IF function to determine if each event exceeded the duration If the total duration is more than 10 then it should display Yes otherwise it should display No. Replicate the formula for all entries.",
+         "In cell I11 use an IF function to determine if each event exceeded the duration:<ul><li>If the total duration is more than 10, display Yes</li><li>Otherwise, display No</li></ul>Replicate the formula for all entries.",
          ""
         ],
         [
-         "In cell H11 use an IF function to calculate the flight costs paid for each country: If the type is P then you will multiply the cell Platinum by the total events If the type is G then you will multiply the cell Gold by the total events If the type is S then you will multiply the cell Silver by the total events If the type is not P, G, or S then the cost should be zero",
+         "In cell H11 use an IF function to calculate the flight costs paid for each country:<ul><li>If the type is P, multiply the cell Platinum by the total events</li><li>If the type is G, multiply the cell Gold by the total events</li><li>If the type is S, multiply the cell Silver by the total events</li><li>If the type is not P, G or S, the cost should be zero</li></ul>",
          ""
         ],
         [
-         "For the range I11:I16, apply Conditional Formatting so that cells displaying Yes are filled with green and cells displaying No are filled with red. formatting settings\"",
-         "Screenshot and place it in your evidence document. \"Showing the conditional"
+         "For the range I11:I16, apply Conditional Formatting so that cells displaying Yes are filled with green and cells displaying No are filled with red.",
+         "Screenshot the conditional formatting settings and place it in your evidence document."
         ],
         [
          "In Cell E21 insert a function that converts the event duration which is calculated in hours to be in minutes, make sure that cancelled events show a blank cell. Add text \"min\" after each converted duration Replicate this function to show all the converted durations.",
@@ -3064,11 +2692,7 @@
          ""
         ],
         [
-         "In cell P18 use a function to calculate the average hours worked",
-         ""
-        ],
-        [
-         "round this number as an 1 DP, replicate this for each employee.",
+         "In cell P18 use a function to calculate the average hours worked<ul><li>Round this number to 1 DP</li><li>Replicate this for each employee</li></ul>",
          ""
         ],
         [
@@ -3080,7 +2704,7 @@
          ""
         ],
         [
-         "Print this sheet showing the functions and formulae used, sure that all the contents are visible and landscape. Printed on 1 page wide and 1 page tall, and contains your name, center number, and candidate number in the header.",
+         "Print this sheet showing the functions and formulae used, make sure that all the contents are visible and landscape. Printed on 1 page wide and 1 page tall, and contains your name, center number, and candidate number in the header.",
          ""
         ],
         [
@@ -3229,7 +2853,7 @@
          ""
         ],
         [
-         "In cell C18use a lookup function to show the Pay Rate Code for each employee Use Role Code column for the lookup value and PRC Table for the array Replicate this function to show all the Pay Rates for all the employees.",
+         "In cell C18 use a lookup function to show the Pay Rate Code for each employee Use Role Code column for the lookup value and PRC Table for the array Replicate this function to show all the Pay Rates for all the employees.",
          ""
         ],
         [
@@ -3340,35 +2964,11 @@
          ""
         ],
         [
-         "In cell G3 use an IF function to determine if each role had passed the target hours or not:",
+         "In cell G3 use an IF function to determine if each role had passed the target hours or not:<ul><li>If the total hours is more than Target then it should display Reached</li><li>otherwise it should display Not Reached</li></ul>",
          ""
         ],
         [
-         "If the total hours is more than Target then it should display Reached",
-         ""
-        ],
-        [
-         "otherwise it should display Not Reached",
-         ""
-        ],
-        [
-         "In cell H3 use an IF function to calculate the salaries paid for each role",
-         ""
-        ],
-        [
-         "If the pay rate is A then you will multiply RateA by the total hours.",
-         ""
-        ],
-        [
-         "If the pay rate is B then you will multiply RateB by the total hours.",
-         ""
-        ],
-        [
-         "If the pay rate is C then you will multiply RateC by the total hours.",
-         ""
-        ],
-        [
-         "If not A, B or C, the salary should be zero.",
+         "In cell H3 use an IF function to calculate the salaries paid for each role<ul><li>If the pay rate is A then you will multiply RateA by the total hours.</li><li>If the pay rate is B then you will multiply RateB by the total hours.</li><li>If the pay rate is C then you will multiply RateC by the total hours.</li><li>If not A, B or C, the salary should be zero.</li></ul>",
          ""
         ],
         [
@@ -3380,7 +2980,7 @@
          ""
         ],
         [
-         "In Cell B40 use CountifsFunctiontocount the number of Super Employees They are who worked for more than 10 hours &amp;Haven't took Days off",
+         "In Cell B40 use a Countifs function to count the number of Super Employees: those who worked more than 10 hours and haven't taken days off.",
          ""
         ],
         [
@@ -3414,7 +3014,7 @@
    "key": "sharepoint",
    "n": "5",
    "title": "SharePoint",
-   "hl": "Web authoring &amp; integration.",
+   "hl": "",
    "blurb": "8 practical tasks for SharePoint: work through them in order and keep your evidence as you go.",
    "secs": [
     {
@@ -3440,7 +3040,7 @@
       {
        "id": "p-sharepoint-cg1-p3",
        "t": "ptip",
-       "h": "Font names here is typed as it is, No Serif and Sans serif Conversion Comments is typed like this /* Content */"
+       "h": "Font names are typed as they are (no Serif / Sans-serif conversion).<br>Comments are typed like this: /* Content */"
       },
       {
        "id": "p-sharepoint-cg1-s0",
@@ -3448,11 +3048,11 @@
        "start": 1,
        "items": [
         [
-         "Use the following files within your website: Source Files: New Project.htm, Tech.jpg, IT-AUD.mp3, IT-VID.mp4 Required files for this website task.",
+         "Use the following files within your website.<br><b>Source files:</b> New Project.htm, Tech.jpg, IT-AUD.mp3, IT-VID.mp4",
          ""
         ],
         [
-         "Create a new cascading stylesheet and name it SS followed by your candidate number. to be used within all web pages on your website Make sure it's saved with the .css file extension.",
+         "Create a new cascading stylesheet and name it SS followed by your candidate number, to be used within all web pages on your website Make sure it's saved with the .css file extension.",
          ""
         ],
         [
@@ -3579,11 +3179,7 @@
          ""
         ],
         [
-         "Insert the following content into cell D of the table: the text",
-         ""
-        ],
-        [
-         "Unicore offers as a paragraph (p) Internal Hardware (li) External Hardware (li) System Software (li) Sale is next month as a paragraph (p).",
+         "Insert the following content into cell D of the table:<ul><li>“Unicore offers” as a paragraph (p)</li><li>Internal Hardware (li)</li><li>External Hardware (li)</li><li>System Software (li)</li><li>“Sale is next month” as a paragraph (p)</li></ul>",
          ""
         ],
         [
@@ -3606,8 +3202,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Using wrong unit for sizes, it's usually pt for font size, but it could differ according to the question. applying different style than the given",
-        "Forgetting to link the stylesheet to the page, It's so simple, just drag the css file to the html preview"
+        "Using the wrong unit for sizes: font size is usually pt, but it can differ according to the question.",
+        "Applying a different style from the one given.",
+        "Forgetting to link the stylesheet to the page. It's simple: just drag the CSS file onto the HTML preview."
        ]
       }
      ]
@@ -3647,7 +3244,7 @@
          ""
         ],
         [
-         "Open the file Unicore.htm. you created in the previous class guide.",
+         "Open the file Unicore.htm you created in the previous class guide.",
          ""
         ],
         [
@@ -3667,11 +3264,7 @@
          ""
         ],
         [
-         "From the text Contact us, create a hyperlink to send an email to your own email",
-         ""
-        ],
-        [
-         "with the subject Hello I am \"Your name\" .",
+         "From the text Contact us, create a hyperlink to send an email to your own address:<ul><li>With the subject: Hello I am “Your name”.</li></ul>",
          ""
         ],
         [
@@ -3683,7 +3276,7 @@
          ""
         ],
         [
-         "Insert 2 new rows at the bottom of the table. Merge each new row",
+         "Insert 2 new rows at the bottom of the table. Merge each new row.",
          ""
         ],
         [
@@ -3691,19 +3284,7 @@
          ""
         ],
         [
-         "Add the video file IT-VID.mp4 in the second new row.",
-         ""
-        ],
-        [
-         "Add message \"This browser doesn't support videos\"",
-         ""
-        ],
-        [
-         "Set the width to be 300 and the height to be 400",
-         ""
-        ],
-        [
-         "<b>Don't forget the video embed code edit.</b>",
+         "Add the video file IT-VID.mp4 in the second new row.<ul><li>Add message \"This browser doesn't support videos\"</li><li>Set the width to be 300 and the height to be 400</li><li><b>Don't forget the video embed code edit.</b></li></ul>",
          ""
         ],
         [
@@ -3722,9 +3303,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this guide",
        "items": [
-        "Applying different style than the given",
-        "Forgetting to link the stylesheet to the page, It's so simple, just drag the css file to the html preview",
-        "Forgetting to close the video tag"
+        "Applying a different style from the one given.",
+        "Forgetting to link the stylesheet to the page. It's simple: just drag the CSS file onto the HTML preview.",
+        "Forgetting to close the video tag."
        ]
       }
      ]
@@ -3752,7 +3333,7 @@
       {
        "id": "p-sharepoint-cg3-p1",
        "t": "ptip",
-       "h": "Font names here is typed as it is, No Serif and Sans serif Conversion Comments is typed like this /* Content */"
+       "h": "Font names are typed as they are (no Serif / Sans-serif conversion).<br>Comments are typed like this: /* Content */"
       },
       {
        "id": "p-sharepoint-cg3-s0",
@@ -3799,7 +3380,7 @@
       {
        "id": "p-sharepoint-cg3-t2",
        "t": "table",
-       "title": "Table colors: all the following colors are in",
+       "title": "Table colors",
        "head": [
         "Table part",
         "Color"
@@ -3837,7 +3418,7 @@
          ""
         ],
         [
-         "Make the Stylesheet 3112 has a higher priority",
+         "Make the Stylesheet 3112 have a higher priority",
          ""
         ],
         [
@@ -3845,7 +3426,7 @@
          ""
         ],
         [
-         "Resize the image so that it's 1024 pixels wide and maintain aspectratio.",
+         "Resize the image so that it's 1024 pixels wide and maintain aspect ratio.",
          ""
         ],
         [
@@ -3854,7 +3435,7 @@
         ],
         [
          "Open the image Background2.JPG and change its color-depth to 16 bits per channel and save it as Background3.jpg.",
-         "Screenshot evidence showing how changed the color-depth."
+         "Screenshot evidence showing how you changed the color-depth."
         ],
         [
          "Open the image Logo1.JPG.",
@@ -3873,7 +3454,7 @@
          ""
         ],
         [
-         "Attach the stylesheet saved in step 4.",
+         "Attach the stylesheet you created (Style1505.css).",
          ""
         ]
        ]
@@ -3915,7 +3496,7 @@
       {
        "id": "p-sharepoint-cg4-p5",
        "t": "ptip",
-       "h": "Font names here is typed as it is, No Serif and Sans serif Conversion Comments is typed like this /* Content */"
+       "h": "Font names are typed as they are (no Serif / Sans-serif conversion).<br>Comments are typed like this: /* Content */"
       },
       {
        "id": "p-sharepoint-cg4-s0",
@@ -4025,7 +3606,7 @@
          ""
         ],
         [
-         "Attach the style sheet you've made in step 2 to the Panworks.html page",
+         "Attach the ST-3112 stylesheet to the Panworks.html page",
          ""
         ],
         [
@@ -4161,7 +3742,8 @@
        "sub": "watch out for these on this guide",
        "items": [
         "Leaving a tag unclosed before testing in the browser.",
-        "Using wrong unit for sizes, it's usually pt for font size, but it could differ according to the question. applying different style than the given"
+        "Using the wrong unit for sizes: font size is usually pt, but it can differ according to the question.",
+        "Applying a different style from the one given."
        ]
       }
      ]
@@ -4305,10 +3887,10 @@
       {
        "id": "p-sharepoint-ht1-s4",
        "t": "psteps",
-       "start": 8,
+       "start": 7,
        "items": [
         [
-         "Attach the stylesheet you saved in step 4.",
+         "Attach the stylesheet you you saved.",
          ""
         ],
         [
@@ -4328,7 +3910,7 @@
          ""
         ],
         [
-         "Set the style of all the text added in the table to top.",
+         "Set the style of all the text added in the table to p.",
          ""
         ],
         [
@@ -4340,7 +3922,7 @@
          ""
         ],
         [
-         "Before the heading insert the text Go to the bottom of the page and set the style of text to top.",
+         "Before the heading insert the text Go to the bottom of the page and set the style of text to p.",
          ""
         ],
         [
@@ -4355,8 +3937,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this task",
        "items": [
-        "Using wrong unit for sizes, it's usually pt for font size, but it could differ according to the question. applying different style than the given",
-        "Forgetting to link the stylesheet to the page, It's so simple, just drag the css file to the html preview"
+        "Using the wrong unit for sizes: font size is usually pt, but it can differ according to the question.",
+        "Applying a different style from the one given.",
+        "Forgetting to link the stylesheet to the page. It's simple: just drag the CSS file onto the HTML preview."
        ]
       }
      ]
@@ -4407,7 +3990,7 @@
          ""
         ],
         [
-         "From the text know more, create a hyperlink to point to the website www.Coldhouseportfolio.com, it should in a new window called _portfolio.",
+         "From the text know more, create a hyperlink to point to the website www.Coldhouseportfolio.com, it should open in a new window called _portfolio.",
          ""
         ],
         [
@@ -4419,11 +4002,7 @@
          ""
         ],
         [
-         "Insert an anchor called Bottom at the bottom of the page to linked with the text",
-         ""
-        ],
-        [
-         "Go to the bottom of the page.",
+         "Insert an anchor called Bottom at the bottom of the page to be linked with the text “Go to the bottom of the page”.",
          ""
         ],
         [
@@ -4443,7 +4022,7 @@
          ""
         ],
         [
-         "Print this webpage showing the html source. Print this webpage as it viewed in your web browser.",
+         "Print this webpage twice:<ul><li>Showing the HTML source</li><li>As it is viewed in your web browser</li></ul>",
          ""
         ],
         [
@@ -4599,7 +4178,7 @@
         ],
         [
          "Open the image Image2.JPG and change its color-depth to 8 bits per channel and save it as Image3.jpg",
-         "Screenshot evidence showing how changed the color-depth."
+         "Screenshot evidence showing how you changed the color-depth."
         ],
         [
          "Open the image Picture1.JPG.",
@@ -4618,7 +4197,7 @@
          ""
         ],
         [
-         "Attach the stylesheet saved in step 4.",
+         "Attach the stylesheet you created in step 1.",
          ""
         ]
        ]
@@ -4629,8 +4208,9 @@
        "title": "Common mistakes",
        "sub": "watch out for these on this task",
        "items": [
-        "Using wrong unit for sizes, it's usually pt for font size, but it could differ according to the question. applying different style than the given",
-        "Forgetting to link the stylesheet to the page, It's so simple, just drag the css file to the html preview"
+        "Using the wrong unit for sizes: font size is usually pt, but it can differ according to the question.",
+        "Applying a different style from the one given.",
+        "Forgetting to link the stylesheet to the page. It's simple: just drag the CSS file onto the HTML preview."
        ]
       }
      ]
@@ -4731,11 +4311,11 @@
          ""
         ],
         [
-         "Insert Logo.png and make it aligned center and set it's width as 200px",
+         "Insert Logo.png and make it aligned center and set its width as 200px",
          ""
         ],
         [
-         "Attach the style sheet you've made in step-2 to the Favplayers.htm page",
+         "Attach your ST-1907 stylesheet to the Favplayers.htm page",
          ""
         ],
         [
@@ -4772,23 +4352,11 @@
        "start": 9,
        "items": [
         [
-         "Insert in cells A, B, C (Specify the height of each cell to be 250px)",
+         "Insert in cells A, B, C (Specify the height of each cell to be 250px)<ul><li>Three photos of your favorite players from the Players folder</li><li>Set the 3 Pictures to have a height of 250px maintain the aspect ratio</li></ul>",
          ""
         ],
         [
-         "Three photos of your favorite players from the Players folder",
-         ""
-        ],
-        [
-         "Set the 3 Pictures to have a height of 250px maintain the aspect ratio",
-         ""
-        ],
-        [
-         "In cells D, E, F (Specify the height of each cell to be 250px)",
-         ""
-        ],
-        [
-         "Insert each player name under each photo",
+         "In cells D, E, F (Specify the height of each cell to be 250px)<ul><li>Insert each player name under each photo</li></ul>",
          ""
         ],
         [
@@ -4893,26 +4461,14 @@
       {
        "id": "p-sharepoint-ht4-s6",
        "t": "psteps",
-       "start": 21,
+       "start": 17,
        "items": [
         [
          "Insert an anchor called Top at the top of the page to be linked with the text Go to the top.",
          ""
         ],
         [
-         "Add Meta-Data to the webpage",
-         ""
-        ],
-        [
-         "Define the character to be set to UTF-8",
-         ""
-        ],
-        [
-         "Include your name as an Author",
-         ""
-        ],
-        [
-         "Set Keywords as: Football, Al Ahly, Sports",
+         "Add Meta-Data to the webpage:<ul><li>Define the character to be set to UTF-8</li><li>Include your name as an Author</li><li>Set Keywords as: Football, Al Ahly, Sports</li></ul>",
          ""
         ]
        ]

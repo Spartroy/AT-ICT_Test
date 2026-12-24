@@ -1,0 +1,209 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Flag, ListTree } from 'lucide-react';
+import useApi from '../../../hooks/useApi';
+import { api } from '../../../lib/api';
+import { useLearnPreview } from '../../../lib/learnPreview';
+import { usePortalUI } from '../../../components/portal/PortalUI';
+import { GuideCtx, stepKey } from '../GuideBlocks';
+import { SectionView } from '../GuideChapter';
+import { plainText, sectionNum } from '../guideLogic';
+import TaskTimer from './TaskTimer';
+import { HandIn, Leaderboard, Struggles } from './HandIn';
+import { flatten, forGulf, guideId, isTimed, programName } from './practicalItems';
+
+const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;
+const URL = '/api/student/practical-times';
+const IDLE = { state: 'idle', seconds: 0, pausesLeft: 2 };
+const stamp = (timer) => ({ ...timer, at: Date.now() });
+
+const readSummary = (body) => ({
+  gulf: !!body.data?.gulf,
+  times: Object.fromEntries(Object.entries(body.data?.times || {}).map(([k, v]) => [k, { ...v, timer: stamp(v.timer) }]))
+});
+
+/** Programs, and under the open one its guides and its tasks. */
+function Nav({ chapters, items, item, gulf, times, onOpen }) {
+  const [open, setOpen] = useState(false);
+  const go = (next) => { onOpen(next); setOpen(false); };
+  const mine = items.filter(i => i.ci === item.ci);
+  const group = (title, list, cls) => list.length > 0 && (
+    <div className={`sg-pn-group ${cls}`}>
+      <div className="sg-pn-h"><Icon as={cls === 'task' ? Flag : BookOpen} />{title}</div>
+      <ul>
+        {list.map(i => {
+          const t = times[guideId(i.sec)];
+          return (
+            <li key={i.sec.id}>
+              <button type="button" className={i.sec.id === item.sec.id ? 'on' : ''} aria-current={i.sec.id === item.sec.id ? 'page' : undefined} onClick={() => go(i)}>
+                <i>{sectionNum(i.sec)}</i><span>{plainText(i.sec.title)}</span>
+                {t?.grade && <em title={`Your grade: ${t.grade}`}>{t.grade}</em>}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+  return (
+    <nav className={`sg-nav sg-pn ${open ? 'open' : ''}`} aria-label="Guides and tasks">
+      <button type="button" className="sg-nav-toggle" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        <Icon as={ListTree} />
+        <span><small>{programName(item.ch, gulf)}</small><b>{plainText(item.sec.title)}</b></span>
+        <Icon as={ChevronDown} />
+      </button>
+      <div className="sg-nav-body">
+        {chapters.map((ch, ci) => (
+          <div key={ch.id}>
+            <button type="button" className={`sg-nav-ch ${ci === item.ci ? 'on' : ''}`} onClick={() => go(items.find(i => i.ci === ci))}>
+              <span>{programName(ch, gulf)}</span>
+            </button>
+            {ci === item.ci && <>{group('Guides', mine.filter(i => !i.task), 'guide')}{group('Tasks', mine.filter(i => i.task), 'task')}</>}
+          </div>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+/** One guide or task on its own page: the timer on its title card, the upload and the leaderboard under it. */
+function Item({ item, summary, preview }) {
+  const { toast } = usePortalUI();
+  const guide = guideId(item.sec);
+  const timed = isTimed(item.sec);
+  const minutes = item.sec.blocks.find(b => b.t === 'ptask')?.minutes;
+  const board = useApi(!timed || preview ? null : `${URL}/${guide}/board`);
+  const [busy, setBusy] = useState(false);
+  const timer = summary.data?.times[guide]?.timer || IDLE;
+
+  const patch = (change) => summary.setData(d => ({ ...d, times: { ...d?.times, [guide]: { ...d?.times?.[guide], ...change } } }));
+
+  const act = async (action) => {
+    if (preview) return toast('You are previewing as a student, so the timer is off.');
+    setBusy(true);
+    try {
+      const res = await api.post(`${URL}/${guide}/${action}`, {});
+      patch({ timer: stamp(res.data.timer) });
+    } catch (err) {
+      toast(err?.message || "Couldn't reach the timer. Please try again.");
+      summary.reload();
+    } finally {
+      setBusy(false);
+    }
+    return undefined;
+  };
+
+  const submit = async (files, note) => {
+    const fd = new FormData();
+    files.forEach(f => fd.append('homework', f));
+    fd.append('note', note);
+    const res = await api.post(`${URL}/${guide}/submit`, fd);
+    board.setData(res.data.board);
+    patch({ ...(res.data.result ? { timer: stamp(IDLE) } : {}), grade: res.data.board.grade, best: res.data.board.best });
+    return res.data;
+  };
+
+  // Ticks and the comment are saved as the student goes; a teacher's preview keeps them on screen only.
+  const [mine, setMine] = useState({ done: null, hard: null });
+  const saved = summary.data?.times[guide];
+  const done = new Set(mine.done || saved?.done || []);
+  const hard = mine.hard ?? saved?.hard ?? '';
+  const save = async (change) => {
+    setMine(m => ({ ...m, ...change }));
+    if (preview) return true;
+    try {
+      await api.put(`${URL}/${guide}/notes`, change);
+      patch(change);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const ticks = {
+    has: (k) => done.has(k),
+    toggle: async (k) => {
+      const next = new Set(done);
+      if (next.has(k)) next.delete(k); else next.add(k);
+      if (!(await save({ done: [...next] }))) toast("Couldn't save your tick. Please try again.");
+    }
+  };
+  const keys = item.sec.blocks.filter(b => b.t === 'psteps').flatMap(b => b.items.map(s => stepKey(b.id, s[0])));
+  const ticked = keys.filter(k => done.has(k)).length;
+  const ready = preview || !summary.loading;
+
+  const ctx = { editing: false, ticks: ready ? ticks : undefined };
+  return (
+    <>
+      <GuideCtx.Provider value={timed ? { ...ctx, timer: <TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} /> } : ctx}>
+        <div className="sg-chapter">
+          <SectionView sec={item.sec} path={['chapters', item.ci, 'secs', item.si]} index={item.si} />
+        </div>
+      </GuideCtx.Provider>
+      {keys.length > 0 && (
+        <div className="sg-progress" role="status">
+          <i><em style={{ width: `${(ticked / keys.length) * 100}%` }} /></i>
+          <span>{ticked === keys.length ? 'All steps ticked. Nice work!' : `${ticked} of ${keys.length} steps done`}</span>
+        </div>
+      )}
+      <div className="sg-end"><span>End of {plainText(item.sec.title)}</span></div>
+      {timed && (
+        <div className="sg-finish">
+          {ready && <Struggles value={hard} onSave={(text) => save({ hard: text })} preview={preview} />}
+          <HandIn timer={timer} onSubmit={submit} preview={preview} note={hard} />
+          <Leaderboard board={board.data} />
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The practical guidance as students use it: `?ch=word&s=word-cg1`. */
+export default function PracticalReader({ content }) {
+  const preview = useLearnPreview();
+  const summary = useApi(preview ? null : URL, readSummary);
+  const gulf = !!summary.data?.gulf;
+  const chapters = useMemo(() => (gulf ? forGulf(content.chapters) : content.chapters), [content, gulf]);
+  const items = useMemo(() => flatten(chapters), [chapters]);
+  const [params, setParams] = useSearchParams();
+  const top = useRef(null);
+
+  const s = params.get('s');
+  let at = items.findIndex(i => guideId(i.sec) === s);
+  if (at === -1) at = Math.max(0, items.findIndex(i => i.ch.key === params.get('ch')));
+  const item = items[at];
+
+  const open = (target) => {
+    const next = new URLSearchParams(params);
+    next.set('ch', target.ch.key);
+    next.set('s', guideId(target.sec));
+    setParams(next, { replace: true });
+  };
+
+  // A new page starts at the top.
+  useEffect(() => {
+    if (params.get('s')) top.current?.scrollIntoView?.({ block: 'start' });
+    // Only when the page changes, not on every param change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.get('s')]);
+
+  if (!item) return null;
+  const prev = items[at - 1];
+  const next = items[at + 1];
+  const kindOf = (i) => (i.ci !== item.ci ? programName(i.ch, gulf) : i.task ? 'task' : 'guide');
+
+  return (
+    <div ref={top}>
+      <div className="sg-layout">
+        <Nav chapters={chapters} items={items} item={item} gulf={gulf} times={summary.data?.times || {}} onOpen={open} />
+        <main className={`sg-paper sg-kind-${item.task ? 'task' : 'guide'}`}>
+          <div className="sg-crumb"><b>{programName(item.ch, gulf)}</b><span>{item.task ? 'Task' : 'Guide'}</span></div>
+          <Item key={item.sec.id} item={item} summary={summary} preview={preview} />
+          <div className="sg-pager">
+            {prev ? <button type="button" className="sg-btn" onClick={() => open(prev)}><Icon as={ArrowLeft} /><span><small>Previous {kindOf(prev)}</small>{plainText(prev.sec.title)}</span></button> : <span />}
+            {next ? <button type="button" className="sg-btn pri" onClick={() => open(next)}><span><small>Next {kindOf(next)}</small>{plainText(next.sec.title)}</span><Icon as={ArrowRight} /></button> : <span />}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
