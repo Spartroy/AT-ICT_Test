@@ -525,3 +525,8 @@
 @keyframes om-item { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .atp .om-down, .atp .om-up, .atp .om-closing, .atp .om-menu button { animation: none; opacity: 1; } }
 .atp[dir="rtl"] .om-up { transform-origin: bottom left; }
+
+/* one motion (tokens.css); PortalShell plays it for pages */
+.atp .view.on { animation: none; }
+.atp .sub-v.on, .atp-teacher .pkp.on { animation: mo-in var(--mo-in) var(--mo-ease) backwards; }
+@media (prefers-reduced-motion: reduce) { .atp .sub-v.on, .atp-teacher .pkp.on { animation: none; } }

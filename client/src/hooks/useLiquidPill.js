@@ -1,11 +1,11 @@
 import { useLayoutEffect } from 'react';
 import '../styles/liquid.css';
 
-// The pill's leading edge springs ahead (a touch of overshoot) while the trailing edge lags and settles smoothly,
-// so it stretches and then pulls together like a drop of liquid.
-const LEAD = '0.42s cubic-bezier(0.3, 1.35, 0.5, 1)';
-const TRAIL = '0.78s cubic-bezier(0.22, 1, 0.36, 1)';
-const MID = '0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+// The pill's leading edge moves a little ahead of the trailing one, so it stretches slightly like a drop of liquid
+// without ever spreading over the labels in between.
+const LEAD = '0.3s cubic-bezier(0.22, 1, 0.36, 1)';
+const TRAIL = '0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+const MID = '0.34s cubic-bezier(0.22, 1, 0.36, 1)';
 
 /**
  * Liquid "tap pill" for any row of items. The host's direct children are the items; the one matching `selector`

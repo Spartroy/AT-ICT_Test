@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, LogOut, MoreHorizontal } from 'lucide-react';
 import useLiquidPill from '../../hooks/useLiquidPill';
@@ -110,6 +110,14 @@ function TabBar({ nav, t }) {
 export default function PortalShell({ variant, nav, user, tagline, aside, bell, bellSlot, meTo, children }) {
   const navigate = useNavigate();
   const { t, dir, lang } = useLang();
+  // Moving to another page of the portal plays the same entrance as a tab does, without mounting anything again
+  const { pathname } = useLocation();
+  const section = pathname.split('/')[2] || '';
+  const page = useRef(null);
+  useLayoutEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    page.current?.animate?.([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+  }, [section]);
 
   const logout = async () => {
     try {
@@ -167,7 +175,7 @@ export default function PortalShell({ variant, nav, user, tagline, aside, bell, 
               )}
             </header>
             <main id="main-content" tabIndex={-1}>
-              <section className="view on">{children}</section>
+              <section ref={page} className="view on">{children}</section>
             </main>
           </div>
         </div>

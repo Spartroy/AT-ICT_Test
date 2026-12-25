@@ -25,7 +25,7 @@ export default function Inbox() {
     <>
       <PageHead title="Inbox" />
       <Seg tabs={tabs} value={tab} onChange={id => navigate(`${base}/inbox/${id}`)} label="Inbox sections" slide />
-      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+      <TabPanel value={tab}>
         {tab === 'announcements' ? <AnnouncementFeed /> : <StudentChat onRead={dashboard.reload} />}
       </TabPanel>
     </>

@@ -87,6 +87,7 @@ function Item({ item, summary, preview }) {
   const minutes = item.sec.blocks.find(b => b.t === 'ptask')?.minutes;
   const board = useApi(!timed || preview ? null : `${URL}/${guide}/board`);
   const [busy, setBusy] = useState(false);
+  const [nudge, setNudge] = useState(0); // hand-in pressed while still solving
   const timer = summary.data?.times[guide]?.timer || IDLE;
 
   const patch = (change) => summary.setData(d => ({ ...d, times: { ...d?.times, [guide]: { ...d?.times?.[guide], ...change } } }));
@@ -163,7 +164,7 @@ function Item({ item, summary, preview }) {
           {review.comment && <span>“{review.comment}”</span>}
         </div>
       )}
-      {timed && <div className="sg-dock"><TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} /></div>}
+      {timed && <div className="sg-dock"><TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} nudge={nudge} /></div>}
       <GuideCtx.Provider value={ctx}>
         <div className="sg-chapter">
           <SectionView sec={item.sec} path={['chapters', item.ci, 'secs', item.si]} index={item.si} />
@@ -179,7 +180,7 @@ function Item({ item, summary, preview }) {
       {timed && (
         <div className="sg-finish">
           {ready && <Struggles value={hard} onSave={(text) => save({ hard: text })} preview={preview} />}
-          <HandIn timer={timer} onSubmit={submit} preview={preview} note={hard} required={required} submission={saved?.submission} />
+          <HandIn timer={timer} onSubmit={submit} onBlocked={() => setNudge(n => n + 1)} preview={preview} note={hard} required={required} submission={saved?.submission} />
           <Leaderboard board={board.data} />
         </div>
       )}

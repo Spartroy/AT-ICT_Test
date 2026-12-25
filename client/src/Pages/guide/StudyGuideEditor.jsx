@@ -129,6 +129,7 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
   const [preview, setPreview] = useState(false);
   const [picker, setPicker] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const saved = useRef(null); // the version the server has: when `doc` is a different object, there is something to save
   const latest = useRef(null);
   latest.current = doc;
@@ -204,7 +205,9 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
         return;
       }
     }
-    onClose();
+    // Saved, but students only see what is published: say so before leaving
+    if (doc && (meta.hasDraft || status !== 'saved')) setLeaving(true);
+    else onClose();
   };
   const screen = (children) => (
     <GuideScreen title={info.editorTitle} backLabel="Library" onClose={requestClose} escCloses={false} editor pdf>{children}</GuideScreen>
@@ -225,7 +228,10 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
 
   const publish = async () => {
     const ok = await confirm({ title: `Publish the ${info.noun}?`, body: 'Students will see this version in their Labs tab straight away.', confirmLabel: 'Publish' });
-    if (!ok) return;
+    if (ok) await send();
+  };
+
+  const send = async () => {
     setBusy(true);
     try {
       const res = await api.post(EP.PUBLISH, { content: doc });
@@ -233,8 +239,10 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
       setStatus('saved');
       setMeta({ hasDraft: false, publishedAt: res.data?.publishedAt, draftSavedAt: null });
       toast(res.message || 'Published');
+      return true;
     } catch (err) {
       toast(apiError(err));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -346,6 +354,17 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
           </main>
         </div>
       )}
+      <Dialog open={leaving} onClose={() => setLeaving(false)} labelledBy="sg-leave">
+        <div className="mbody">
+          <h3 id="sg-leave">Your work is saved as a draft</h3>
+          <p className="sub">Students do not see these edits until you publish them.</p>
+          <div className="mfoot">
+            <button type="button" className="btn o" onClick={() => setLeaving(false)}>Keep editing</button>
+            <button type="button" className="btn o" onClick={onClose}>Leave as draft</button>
+            <button type="button" className="btn p" disabled={busy} onClick={async () => { if (await send()) onClose(); }}>Publish and leave</button>
+          </div>
+        </div>
+      </Dialog>
       {picker && <BlockPicker kind={kind} onPick={addBlock} onClose={() => setPicker(null)} />}
     </>
   );

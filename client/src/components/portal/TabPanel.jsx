@@ -2,13 +2,13 @@ import React, { createContext, useCallback, useContext, useEffect, useLayoutEffe
 import '../../styles/tabpanel.css';
 
 /**
- * Animated content swap for a row of tabs.
- *  1. Direction-aware slide + fade: content enters from the side of the tab you tapped (order = the tab ids in order).
- *  2. Staggered cascade: the first rows / cards of the new content rise in one after another.
- *  3. Keep previous content: the old tab stays on screen, dimmed, while the new one loads (anything that renders the
- *     portal <Loading/> holds the swap), so the area never flashes empty.
+ * Content swap for a row of tabs, one step after the other:
+ *  1. The old tab stays on screen while the new one mounts hidden and loads (anything that renders the portal
+ *     <Loading/> holds the swap), so the area never flashes empty.
+ *  2. The old tab fades out.
+ *  3. The new tab fades in. The two are never visible together.
  *
- *   <TabPanel value={tab} order={tabs.map(t => t.id)}>{...content for the tab...}</TabPanel>
+ *   <TabPanel value={tab}>{...content for the tab...}</TabPanel>
  */
 const HoldContext = createContext(null);
 
@@ -22,54 +22,36 @@ export function useTabHold(active = true) {
   }, [ctx, active]);
 }
 
-const ROWS = '.lrow, tbody tr, li, .tn, .srow, .qrow, .row';
-const CARDS = '.card, .stat, .st';
-const MAX_STAGGER = 14;
 const MAX_WAIT = 1500;
-const EXIT_MS = 240;
+const OUT_MS = 130; // the same as --mo-out
 
-function tagStagger(layer) {
-  const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!layer || reduce) return;
-  let i = 0;
-  layer.querySelectorAll(`${ROWS}, ${CARDS}`).forEach(el => {
-    if (i >= MAX_STAGGER) return;
-    if (el.matches(CARDS) && el.querySelector(ROWS)) return; // its rows animate instead
-    if (el.parentElement && el.parentElement.closest(`${ROWS}`) && layer.contains(el.parentElement.closest(ROWS))) return; // nested row
-    el.style.setProperty('--tpl-i', i);
-    el.classList.add('tpl-s');
-    i += 1;
-  });
-}
+const reducedMotion = () => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function TabPanel({ value, order = [], className = '', children }) {
-  const [cur, setCur] = useState({ key: value, dir: 1 });
+export default function TabPanel({ value, className = '', children }) {
+  const [cur, setCur] = useState(value);
   const [old, setOld] = useState(null);
-  const [phase, setPhase] = useState('still'); // still | held | enter
+  const [phase, setPhase] = useState('still'); // still | wait (old on screen) | out (old fading) | in
   const nodeRef = useRef(children);
-  const layerRef = useRef(null);
   const holds = useRef(0);
   const waiting = useRef(false);
   const timers = useRef([]);
 
-  // Tab changed: keep the old content on screen and mount the new content hidden next to it.
-  if (value !== cur.key) {
-    const a = order.indexOf(cur.key);
-    const b = order.indexOf(value);
-    const dir = a >= 0 && b >= 0 && b < a ? -1 : 1;
-    setOld({ key: cur.key, node: nodeRef.current });
-    setCur({ key: value, dir });
-    setPhase('held');
+  if (value !== cur) {
+    // If the last pick never made it on screen, the tab still showing stays as the old one
+    const unseen = old && (phase === 'wait' || phase === 'out');
+    const showing = unseen ? old : { key: cur, node: nodeRef.current };
+    const back = showing.key === value;
+    setOld(back ? null : showing);
+    setCur(value);
+    setPhase(back ? 'still' : 'wait');
   }
   useEffect(() => { nodeRef.current = children; });
 
+  const clear = () => { waiting.current = false; timers.current.forEach(clearTimeout); timers.current = []; };
   const release = useCallback(() => {
-    waiting.current = false;
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-    tagStagger(layerRef.current);
-    setPhase('enter');
-    timers.current.push(setTimeout(() => setOld(null), EXIT_MS));
+    clear();
+    setPhase('out');
+    timers.current.push(setTimeout(() => { setOld(null); setPhase('in'); }, reducedMotion() ? 0 : OUT_MS));
   }, []);
 
   const ctx = useMemo(() => ({
@@ -79,33 +61,34 @@ export default function TabPanel({ value, order = [], className = '', children }
 
   // Once the new content has mounted, swap right away unless something in it is still loading.
   useLayoutEffect(() => {
-    if (phase !== 'held') return undefined;
+    if (phase !== 'wait') return undefined;
+    clear();
     const raf = requestAnimationFrame(() => {
       if (holds.current === 0) { release(); return; }
       waiting.current = true;
       timers.current.push(setTimeout(release, MAX_WAIT));
     });
     return () => cancelAnimationFrame(raf);
-  }, [cur.key, phase, release]);
+  }, [cur, phase, release]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const holdingOld = old && phase === 'held';
+  // Both layers are keyed by their tab and built the same way, so the old one stays the very same component:
+  // it is not mounted again, does not reload and keeps what was on screen.
+  const layer = (key, node, isOld) => (
+    <div
+      key={`tab-${key}`}
+      className={`tpl-layer ${isOld ? (phase === 'out' ? 'tpl-old tpl-exit' : 'tpl-old') : phase === 'wait' || phase === 'out' ? 'tpl-held' : phase === 'in' ? 'tpl-enter' : ''}`}
+      aria-hidden={isOld || undefined}
+      ref={el => { if (el) el.toggleAttribute('inert', isOld); }}
+    >
+      <HoldContext.Provider value={isOld ? null : ctx}>{node}</HoldContext.Provider>
+    </div>
+  );
   return (
-    <div className={`tpl ${className}`} style={{ '--tpl-d': cur.dir }}>
-      {old && (
-        <div
-          key={`old-${old.key}`}
-          className={`tpl-layer tpl-old ${holdingOld ? 'tpl-dim' : 'tpl-exit'}`}
-          aria-hidden="true"
-          ref={el => { if (el) el.setAttribute('inert', ''); }}
-        >
-          {old.node}
-        </div>
-      )}
-      <div key={`cur-${cur.key}`} ref={layerRef} className={`tpl-layer tpl-new ${phase === 'held' ? 'tpl-held' : phase === 'enter' ? 'tpl-enter' : ''}`}>
-        <HoldContext.Provider value={ctx}>{children}</HoldContext.Provider>
-      </div>
+    <div className={`tpl ${className}`}>
+      {old && layer(old.key, old.node, true)}
+      {layer(cur, children, false)}
     </div>
   );
 }

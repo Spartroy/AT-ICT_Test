@@ -40,7 +40,7 @@ export default function LearnView({ base, learnPath = '/learn' }) {
     <>
       <div className="ph"><h1>Everything you study, in one place</h1></div>
       <Seg tabs={tabs} value={tab} onChange={id => navigate(`${root}/${id}`)} label="Learning sections" slide />
-      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+      <TabPanel value={tab}>
         <Component />
       </TabPanel>
     </>

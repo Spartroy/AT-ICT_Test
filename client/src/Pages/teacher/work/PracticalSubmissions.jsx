@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronRight, Download, ListChecks, Trophy, X } from 'lucide-react';
+import { ChevronRight, Download, ListChecks, Maximize2, Minimize2, Trophy, X } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
 import { API_ENDPOINTS } from '../../../config/api';
@@ -28,6 +28,17 @@ const extOf = (name) => String(name).split('.').pop().toLowerCase();
 function WordPreview({ blob, name }) {
   const frame = useRef(null);
   const [state, setState] = useState('loading');
+  const watch = useRef(null);
+  useEffect(() => () => watch.current?.disconnect(), []);
+  /** Zooms the pages so one fills the width: no sideways scrolling, bigger text on a big screen. */
+  const fit = () => {
+    const doc = frame.current?.contentDocument;
+    const sheet = doc?.querySelector('section.docx');
+    if (!sheet) return;
+    doc.body.style.zoom = 1;
+    const wide = sheet.getBoundingClientRect().width;
+    if (wide) doc.body.style.zoom = Math.min(2, (frame.current.clientWidth - 40) / wide);
+  };
   const draw = async () => {
     const doc = frame.current?.contentDocument;
     if (!doc) return;
@@ -37,7 +48,14 @@ function WordPreview({ blob, name }) {
       const styles = document.createElement('div');
       await renderAsync(blob, page, styles, { renderAltChunks: false, useBase64URL: true });
       page.querySelectorAll('a[href]').forEach(a => a.removeAttribute('href'));
-      doc.body.replaceChildren(styles, page);
+      const tight = document.createElement('style');
+      tight.textContent = '.docx-wrapper{padding:10px 0 0!important}.docx-wrapper>section.docx{margin-bottom:10px!important}';
+      doc.body.replaceChildren(styles, tight, page);
+      fit();
+      if (window.ResizeObserver) {
+        watch.current = new window.ResizeObserver(fit);
+        watch.current.observe(frame.current);
+      }
       setState('done');
     } catch {
       setState('failed');
@@ -84,7 +102,8 @@ function Preview({ file }) {
   if (state.text !== undefined) return <pre className="pr-text">{state.text}</pre>;
   if (state.doc) return <WordPreview blob={state.doc} name={file.name} />;
   if (!state.src) return <Loading label="Opening the file…" />;
-  return type.startsWith('image/') ? <img src={state.src} alt={file.name} /> : <iframe src={state.src} title={file.name} />;
+  // #view=FitH opens a PDF at full width, without the thumbnail column
+  return type.startsWith('image/') ? <img src={state.src} alt={file.name} /> : <iframe src={type === 'application/pdf' ? `${state.src}#view=FitH&navpanes=0` : state.src} title={file.name} />;
 }
 
 /** Marking one hand-in: the file on screen, with the guide's steps in a drawer that slides in from the side. */
@@ -101,6 +120,25 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   ];
   const [at, setAt] = useState(() => Math.max(0, boxes.findIndex(b => b.file)));
   const box = boxes[at] || boxes[0];
+  const stage = useRef(null);
+  const [full, setFull] = useState(false);
+  // Leaving fullscreen with Esc has to put the button back too
+  useEffect(() => {
+    const sync = () => { if (!document.fullscreenElement) setFull(false); };
+    document.addEventListener('fullscreenchange', sync);
+    return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+  // The stage fills the window straight away; real fullscreen follows where the device allows it
+  const toggleFull = () => {
+    setFull(!full);
+    if (full) { if (document.fullscreenElement) document.exitFullscreen(); } else stage.current?.requestFullscreen?.()?.catch(() => {});
+  };
+  // Anything typed or flagged but not sent is not lost by a stray click outside
+  const { confirm } = usePortalUI();
+  const dirty = text !== (sub.review?.comment || '') || [...flags].sort().join() !== [...(sub.review?.steps || [])].sort().join();
+  const close = async () => {
+    if (!dirty || await confirm({ title: 'Leave without sending?', body: 'Your comment and flagged steps have not been sent to the student.', confirmLabel: 'Leave' })) onClose();
+  };
   const steps = page.sec.blocks.filter(b => b.t === 'psteps').flatMap(b => b.items.map((s, i) => ({ n: (b.start || 1) + i, html: s[0] })));
   const toggle = (n) => setFlags(old => { const next = new Set(old); if (next.has(n)) next.delete(n); else next.add(n); return next; });
 
@@ -118,15 +156,15 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   };
 
   return (
-    <Dialog open onClose={onClose} size="pr-marker" label={`Mark ${student.name}`}>
+    <Dialog open onClose={close} size="pr-marker" label={`Mark ${student.name}`}>
       <header className="pr-mh">
-        <div>
+        <div className="pr-who">
           <h3>{student.name} · {PROGRAMS[page.ch.key]} · {plainText(page.sec.title)}</h3>
           <small className={`pr-st ${statusOf(sub)}`}>{WORDS[statusOf(sub)]}</small>
           <small className="sub"> · {fmtDateTime(sub.updatedAt || sub.submittedAt)}</small>
           {(hard || sub.note) && <p className="qz-pnote">{hard ? `Found hard: “${hard}”` : `“${sub.note}”`}</p>}
         </div>
-        <button type="button" className="ib x" aria-label="Close" onClick={onClose}><Ic as={X} /></button>
+        <button type="button" className="ib x" aria-label="Close" onClick={close}><Ic as={X} /></button>
       </header>
       <nav className="pr-tabs" aria-label="Files">
         {boxes.map((b, i) => (
@@ -135,14 +173,14 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
           </button>
         ))}
       </nav>
-      <div className="pr-stage">
+      <div ref={stage} className={`pr-stage ${full ? 'full' : ''}`}>
         <div className="pr-view">
-          {box?.file ? (
-            <>
-              <div className="pr-fname"><span>{box.file.name}</span><a className="btn o sm" href={`${API_ENDPOINTS.BASE_URL || ''}${box.file.url}`} target="_blank" rel="noreferrer"><Ic as={Download} />Download</a></div>
-              <Preview key={box.file.url} file={box.file} />
-            </>
-          ) : <p className="pr-none">Nothing uploaded for this one.</p>}
+          {box?.file ? <Preview key={box.file.url} file={box.file} /> : <p className="pr-none">Nothing uploaded for this one.</p>}
+          <div className="pr-float">
+            {box?.file && <span>{box.file.name}</span>}
+            {box?.file && <a href={`${API_ENDPOINTS.BASE_URL || ''}${box.file.url}`} target="_blank" rel="noreferrer" aria-label="Download" title="Download"><Ic as={Download} /></a>}
+            <button type="button" onClick={toggleFull} aria-pressed={full}><Ic as={full ? Minimize2 : Maximize2} />{full ? 'Exit full screen' : 'Full screen'}</button>
+          </div>
         </div>
         <button type="button" className={`pr-handle ${drawer ? 'open' : ''}`} aria-expanded={drawer} onClick={() => setDrawer(d => !d)}>
           <Ic as={ListChecks} /><span>{drawer ? 'Hide steps' : 'Show steps'}</span>{flags.size > 0 && <b>{flags.size}</b>}
@@ -157,7 +195,7 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
         </aside>
       </div>
       <footer className="pr-foot">
-        <textarea className="inp" rows={2} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} placeholder="What should they fix? (optional)" aria-label="Comment to the student" />
+        <textarea className="inp" rows={1} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} placeholder="What should they fix? (optional)" aria-label="Comment to the student" />
         <button type="button" className="btn o" disabled={busy} onClick={() => send('redo')}>Send back{flags.size ? ` (${flags.size} step${flags.size === 1 ? '' : 's'})` : ''}</button>
         <button type="button" className="btn p" disabled={busy} onClick={() => send('accepted')}>Accept</button>
       </footer>

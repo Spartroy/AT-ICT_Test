@@ -36,7 +36,7 @@ export default function Inbox() {
         onChange={id => navigate(`${base}/inbox/${id}`)}
         label="Inbox sections"
       />
-      <TabPanel value={tab} order={['announcements', 'chat', 'sessions']}>
+      <TabPanel value={tab}>
         {tab === 'announcements' && <Announcements />}
         {tab === 'chat' && <TeacherChat />}
         {tab === 'sessions' && <Sessions />}

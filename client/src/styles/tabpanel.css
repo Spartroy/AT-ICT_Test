@@ -1,17 +1,8 @@
-/* TabPanel (components/portal/TabPanel.jsx): slide + stagger + keep-previous-content */
-.tpl { position: relative; --tpl-rtl: 1; }
-[dir="rtl"] .tpl { --tpl-rtl: -1; }
+/* TabPanel (components/portal/TabPanel.jsx): old fades out, then new fades in (--mo-* in tokens.css) */
+.tpl { position: relative; }
 .tpl-layer { min-width: 0; }
-/* the old tab stays put, dimmed, while the new one loads */
-.tpl-old.tpl-dim { opacity: 0.5; filter: saturate(0.7); pointer-events: none; transition: opacity 0.25s ease, filter 0.25s ease; }
-.tpl-old.tpl-exit { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; animation: tpl-out 0.24s cubic-bezier(0.4, 0, 1, 1) both; }
-.tpl-new.tpl-held { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; }
-.tpl-new.tpl-enter { animation: tpl-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.tpl-enter .tpl-s { animation: tpl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--tpl-i, 0) * 32ms + 70ms); }
-@keyframes tpl-in { from { opacity: 0; transform: translateX(calc(var(--tpl-d, 1) * var(--tpl-rtl, 1) * 26px)); } }
-@keyframes tpl-out { to { opacity: 0; transform: translateX(calc(var(--tpl-d, 1) * var(--tpl-rtl, 1) * -18px)); } }
-@keyframes tpl-rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
-@media (prefers-reduced-motion: reduce) {
-  .tpl-new.tpl-enter, .tpl-enter .tpl-s, .tpl-old.tpl-exit { animation: none; }
-  .tpl-old.tpl-exit { display: none; }
-}
+.tpl-old { pointer-events: none; }
+.tpl-old.tpl-exit { animation: mo-out var(--mo-out) ease-in both; }
+.tpl-held { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; pointer-events: none; }
+.tpl-enter { animation: mo-in var(--mo-in) var(--mo-ease) backwards; }
+@media (prefers-reduced-motion: reduce) { .tpl-enter, .tpl-old.tpl-exit { animation: none; } }

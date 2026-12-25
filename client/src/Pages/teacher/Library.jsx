@@ -119,7 +119,7 @@ export default function Library() {
         )}
       />
       <Seg tabs={tabs.map(t => ({ id: t.id, label: t.label, icon: t.icon }))} value={tab} onChange={id => navigate(`${base}/library/${id}`)} label="Library sections" />
-      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+      <TabPanel value={tab}>
         {tab === 'site' ? <SiteContent /> : tab === 'guide' ? <StudyGuideManager /> : tab === 'practical' ? <StudyGuideManager kind="practical" /> : tab === 'samples' ? <SamplesManager /> : <LibraryList key={tab} config={current} />}
       </TabPanel>
     </>

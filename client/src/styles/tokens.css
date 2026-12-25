@@ -136,3 +136,10 @@
   --touch-min: 44px;
   --container-max: 1200px;
 }
+
+/* ---------- one motion for every change of content, in both portals ----------
+   What was there fades out first, then the new content fades in with a small rise. The two are never on screen
+   together, so text cannot overlap. */
+:root { --mo-out: 130ms; --mo-in: 280ms; --mo-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes mo-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes mo-out { to { opacity: 0; } }

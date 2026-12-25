@@ -9,7 +9,7 @@ const ACCEPT = '.doc,.docx,.pdf,.ppt,.pptx,.xls,.xlsx,.csv,.zip,.txt,.png,.jpg,.
 export const GRADE_WORDS = { 'A*': 'Legendary speed', A: 'Brilliant', B: 'Solid work', C: 'Getting there', D: 'Keep practising' };
 
 /** One box for each thing the guide asks for, right under it. It also hands in the matching homework. */
-export function HandIn({ timer, onSubmit, preview, note = '', required, submission }) {
+export function HandIn({ timer, onSubmit, onBlocked, preview, note = '', required, submission }) {
   const [picked, setPicked] = useState({});
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(0);
@@ -22,6 +22,7 @@ export function HandIn({ timer, onSubmit, preview, note = '', required, submissi
   const filled = required.filter(r => picked[r] || uploaded[r]).length;
 
   const send = async () => {
+    if (solving) { onBlocked?.(); return; }
     setBusy(true);
     setError('');
     setSent(0);
@@ -64,14 +65,14 @@ export function HandIn({ timer, onSubmit, preview, note = '', required, submissi
             <label>
               <span><b>{r}</b><small>{picked[r]?.name || uploaded[r] || (submission ? 'Missing' : 'No file yet')}</small></span>
               <em><Icon as={Upload} />{picked[r] || uploaded[r] ? 'Change' : 'Choose file'}</em>
-              <input type="file" accept={ACCEPT} aria-label={r} disabled={solving || preview} onChange={(e) => { const file = e.target.files?.[0]; setPicked(p => ({ ...p, [r]: file })); e.target.value = ''; }} />
+              <input type="file" accept={ACCEPT} aria-label={r} disabled={preview} onChange={(e) => { const file = e.target.files?.[0]; setPicked(p => ({ ...p, [r]: file })); e.target.value = ''; }} />
             </label>
           </li>
         ))}
       </ul>
       {error && <p className="sg-handin-err" role="alert">{error}</p>}
       {preview && <p className="sg-muted">You are previewing as a student, so nothing can be uploaded.</p>}
-      <button type="button" className={`sg-btn pri sg-send ${busy ? 'busy' : ''}`} style={{ '--sent': busy ? Math.min(0.95, sent) : 0 }} disabled={busy || solving || preview || !chosen.length} onClick={send}>
+      <button type="button" className={`sg-btn pri sg-send ${busy ? 'busy' : ''}`} style={{ '--sent': busy ? Math.min(0.95, sent) : 0 }} disabled={busy || preview || (!solving && !chosen.length)} onClick={send}>
         <span><Icon as={Upload} />{busy ? (sent < 1 ? `Uploading ${Math.round(sent * 100)}%` : 'Saving…') : `Hand in ${filled} of ${required.length}`}</span>
       </button>
     </section>

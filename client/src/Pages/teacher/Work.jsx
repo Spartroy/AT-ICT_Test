@@ -50,7 +50,7 @@ export default function Work() {
         onChange={id => navigate(`${base}/work/${id}`)}
         label="Work sections"
       />
-      <TabPanel value={tab} order={['submissions', 'assignments', 'quizzes', 'practicals', 'reports']}>
+      <TabPanel value={tab}>
         {tab === 'submissions' && <Submissions />}
         {tab === 'practicals' && <PracticalSubmissions />}
         {tab === 'assignments' && <AssignmentTable />}

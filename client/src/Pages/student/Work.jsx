@@ -51,7 +51,7 @@ export default function Work() {
     <>
       <PageHead title="Your work" />
       <Seg tabs={TABS} value={tab} onChange={id => navigate(`${base}/work/${id}`)} label="Work sections" slide />
-      <TabPanel value={tab} order={TABS.map(t => t.id)}>
+      <TabPanel value={tab}>
         {tab === 'assignments' && <AssignmentList onChange={dashboard.reload} />}
         {tab === 'quizzes' && <StudentQuizzes onChange={dashboard.reload} />}
         {tab === 'reports' && <MyReports />}

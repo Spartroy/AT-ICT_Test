@@ -24,7 +24,7 @@ export default function Income() {
     <>
       <PageHead title="Income"><p className="sub">What comes in, what goes out and what is left.</p></PageHead>
       <Seg tabs={tabs} value={tab} onChange={id => navigate(`${base}/income/${id}`)} label="Income sections" />
-      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+      <TabPanel value={tab}>
         {tab === 'overview' && <Overview />}
         {tab === 'proofs' && <Proofs />}
         {tab === 'entries' && <Entries />}

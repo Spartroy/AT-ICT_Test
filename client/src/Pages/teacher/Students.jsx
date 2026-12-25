@@ -40,7 +40,7 @@ export default function Students() {
         onChange={id => navigate(`${base}/students/${id}`)}
         label="Student sections"
       />
-      <TabPanel value={tab} order={tabs.map(t => t.id)}>
+      <TabPanel value={tab}>
         {tab === 'all' ? <StudentList /> : tab === 'groups' ? <GroupsPanel /> : tab === 'parents' ? <ParentNumbersPanel /> : tab === 'leads' ? <LeadsPanel /> : tab === 'deleted' ? <DeletedPanel /> : <Registrations />}
       </TabPanel>
     </>
