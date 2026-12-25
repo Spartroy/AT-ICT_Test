@@ -53,3 +53,15 @@ test('returning a book gives the teacher\'s mark over the mark scheme\'s', async
   expect(entry).toMatchObject({ status: 'graded', score: q.marks, feedback: 'Good' });
   expect(ClassifiedWork.updateOne.mock.calls[0][1].$set.annotations).toEqual([{ q: qid, type: 'question', x: 1, y: 0.5 }]);
 });
+
+test('a book stored with only its answers opens, and can still be written in', async () => {
+  work = { answers: {} };
+  const r = res();
+  await h.open(student(), r);
+  expect(sent(r).data).toMatchObject({ status: 'in_progress', redo: [] });
+
+  const saved = res();
+  await h.save(student({ id: qid, answer: { lines: { 1: 'more' } } }), saved);
+  expect(saved.status).not.toHaveBeenCalled();
+  expect(ClassifiedWork.updateOne.mock.calls[0][1].$setOnInsert).toEqual({ status: 'in_progress' });
+});

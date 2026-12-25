@@ -23,7 +23,8 @@ async function homework(id, studentId) {
 }
 const entryOf = (a, studentId) => a.assignedTo.find(x => String(x.student?._id || x.student) === String(studentId));
 const blank = { status: 'in_progress', answers: {}, marks: {}, annotations: [], redo: [], comment: '' };
-const workOf = async (a, studentId) => (await ClassifiedWork.findOne({ assignment: a._id, student: studentId }).lean()) || blank;
+// lean() adds no schema defaults, so anything a stored book lacks is filled in from a blank one
+const workOf = async (a, studentId) => ({ ...blank, ...(await ClassifiedWork.findOne({ assignment: a._id, student: studentId }).lean()) });
 const about = (a) => ({ id: String(a._id), title: a.title, dueDate: a.dueDate, instructions: a.instructions || '', chapter: a.classified.chapter, maxScore: a.maxScore });
 const answersOf = (work) => Object.fromEntries(Object.entries(work.answers || {}).map(([k, v]) => [k, unpack(v)]));
 /** The teacher's mark where they gave one, otherwise the mark scheme's. */
@@ -65,7 +66,7 @@ const save = async (req, res) => {
     if (!rows.some(r => String(r.q._id) === uid)) return no(res, 400, 'That question is not in this homework');
     const work = await workOf(a, req.user.id);
     if (!editable(work, uid)) return no(res, 409, 'This book has been handed in, so it can no longer be changed');
-    await ClassifiedWork.updateOne({ assignment: a._id, student: req.user.id }, { $set: { [`answers.${uid}`]: pack(cleanAnswer(req.body.answer)) } }, { upsert: true, setDefaultsOnInsert: false });
+    await ClassifiedWork.updateOne({ assignment: a._id, student: req.user.id }, { $set: { [`answers.${uid}`]: pack(cleanAnswer(req.body.answer)) }, $setOnInsert: { status: 'in_progress' } }, { upsert: true });
     if (entryOf(a, req.user.id)?.status === 'assigned') {
       await Assignment.updateOne({ _id: a._id, 'assignedTo.student': req.user.id }, { $set: { 'assignedTo.$.status': 'in_progress' } });
     }
