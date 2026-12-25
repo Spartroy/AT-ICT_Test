@@ -18,7 +18,8 @@ const DEFAULT_SITE = Object.freeze({
   phones: ['(+20) 127 458 4000', '(+20) 107 089 5012'],
   sections: { fees: false, hallOfFame: true, results: true },
   // Parts of the student portal the teacher can switch off
-  portal: { skillTree: false },
+  // taskLock: a practical task set as homework stays covered until the student starts its timer
+  portal: { skillTree: false, taskLock: true },
   banner: { enabled: false, text: '', link: '' }
 });
 

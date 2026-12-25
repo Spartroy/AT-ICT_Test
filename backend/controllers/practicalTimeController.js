@@ -3,6 +3,8 @@ const PracticalProgress = require('../models/PracticalProgress');
 const StudyGuide = require('../models/StudyGuide');
 const Assignment = require('../models/Assignment');
 const User = require('../models/User');
+const AppSettings = require('../models/AppSettings');
+const { withDefaults } = require('../validators/siteSettings');
 const practicalDefault = require('../data/practicalGuideDefault.json');
 const { saveEvidence, shape } = require('./practicalProgressController');
 const { recordSubmission } = require('../services/homeworkSubmit');
@@ -40,6 +42,17 @@ async function boardOf(guide, me) {
   return { top, total: rows.length, best: mine?.seconds ?? null, ...(rules.standing(times, mine?.seconds) || {}) };
 }
 
+/** Guides and tasks this student has as homework and has not handed in, and whether they are locked until Start. */
+async function pendingFor(studentId) {
+  const [list, settings] = await Promise.all([
+    Assignment.find({ isActive: true, 'lesson.kind': { $in: ['guide', 'task'] }, 'assignedTo.student': studentId }).select('lesson assignedTo.student assignedTo.status').lean(),
+    AppSettings.getGlobal()
+  ]);
+  const open = list.filter(a => !['submitted', 'graded'].includes(a.assignedTo.find(e => String(e.student) === String(studentId))?.status));
+  const pending = [...new Set(open.map(a => `${a.lesson.program}-${a.lesson.kind === 'guide' ? 'cg' : 'ht'}${a.lesson.number}`))];
+  return { pending, lock: withDefaults(settings.site).portal.taskLock };
+}
+
 // @route GET /api/student/practical-times   every timer and best time of the signed-in student
 const getSummary = async (req, res) => {
   try {
@@ -58,7 +71,7 @@ const getSummary = async (req, res) => {
       times[s.guide] = { timer: rules.timerView(), ...times[s.guide], submission: { files: s.files, missing: s.missing, review: s.review } };
     }
     const phone = toInternational(me?.contactNumber, { country: me?.address?.country, nationality: me?.studentInfo?.royalNationality });
-    res.json({ status: 'success', data: { times, gulf: rules.isGulfNumber(phone) } });
+    res.json({ status: 'success', data: { times, gulf: rules.isGulfNumber(phone), ...(await pendingFor(req.user.id)) } });
   } catch (err) {
     fail(res, err, 'loading your times');
   }
@@ -107,13 +120,14 @@ const timerAction = async (req, res) => {
 };
 
 /** Also hands the files in to any homework set for this same guide or task that is not graded yet. */
-async function handInHomework(guide, student, attachments, note) {
+async function handInHomework(guide, student, attachments, note, redo = false) {
   const g = rules.parseGuide(guide);
   const list = await Assignment.find({ 'lesson.program': g.app, 'lesson.kind': g.kind, 'lesson.number': g.number, isActive: true, 'assignedTo.student': student._id });
   const done = [];
   for (const assignment of list) {
     const entry = assignment.assignedTo.find(a => String(a.student) === String(student._id));
-    if (!entry || entry.status === 'graded') continue;
+    if (!entry || (entry.status === 'graded' && !redo)) continue;
+    if (entry.status === 'graded') entry.status = 'submitted'; // sent back: it waits to be marked again
     if (entry.status === 'submitted') {
       // Already handed in: swap the files until the teacher grades it
       entry.submission = { text: note || entry.submission?.text || '', attachments, editedAt: new Date() };
@@ -144,9 +158,12 @@ const submit = async (req, res) => {
 
     const note = String(req.body.note || row?.hard || '').trim().slice(0, 1000);
     const student = await User.findById(req.user.id);
+    // Read before saving: a new upload clears the teacher's verdict
+    const before = await PracticalProgress.findOne({ student: req.user.id }).lean();
+    const redo = before?.submissions?.find(s => s.guide === guide)?.review?.status === 'redo';
     const saved = await saveEvidence(req.user.id, guide, attachments, note, required);
     const missing = saved.missing;
-    const homework = await handInHomework(guide, student, saved.files, note);
+    const homework = await handInHomework(guide, student, saved.files, note, redo);
 
     let result = null;
     // The time counts once every box is filled; until then the finished clock is kept.

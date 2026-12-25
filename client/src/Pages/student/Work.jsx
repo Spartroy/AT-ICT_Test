@@ -1,7 +1,7 @@
 import React, { useId, useState } from 'react';
 import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { ClipboardCheck, GraduationCap, FileBarChart, CheckCircle2, XCircle, RefreshCw, ChevronDown, Clock, Upload, Paperclip, FileText, Pencil, RotateCcw, X } from 'lucide-react';
+import { ClipboardCheck, GraduationCap, FileBarChart, CheckCircle2, XCircle, RefreshCw, ChevronDown, Clock, Upload, Paperclip, FileText, Pencil, RotateCcw, X, Monitor, ArrowRight } from 'lucide-react';
 import useApi from '../../hooks/useApi';
 import { api } from '../../lib/api';
 import { API_ENDPOINTS } from '../../config/api';
@@ -37,7 +37,8 @@ function Instructions({ text }) {
 }
 
 const TABS = [
-  { id: 'assignments', label: 'Assignments', icon: ClipboardCheck },
+  { id: 'assignments', label: 'Theory Classified', icon: ClipboardCheck },
+  { id: 'practical', label: 'Practical Tasks', icon: Monitor },
   { id: 'quizzes', label: 'Quizzes', icon: GraduationCap },
   { id: 'reports', label: 'Weekly reports', icon: FileBarChart }
 ];
@@ -52,7 +53,8 @@ export default function Work() {
       <PageHead title="Your work" />
       <Seg tabs={TABS} value={tab} onChange={id => navigate(`${base}/work/${id}`)} label="Work sections" slide />
       <TabPanel value={tab}>
-        {tab === 'assignments' && <AssignmentList onChange={dashboard.reload} />}
+        {tab === 'assignments' && <AssignmentList section="theory" onChange={dashboard.reload} />}
+        {tab === 'practical' && <AssignmentList section="practical" onChange={dashboard.reload} />}
         {tab === 'quizzes' && <StudentQuizzes onChange={dashboard.reload} />}
         {tab === 'reports' && <MyReports />}
       </TabPanel>
@@ -182,7 +184,45 @@ function SubmissionEditor({ assignment, data, onSaved }) {
   );
 }
 
-function AssignmentList({ onChange }) {
+const guideOf = (l) => `${l.program}-${l.kind === 'guide' ? 'cg' : 'ht'}${l.number}`;
+
+/**
+ * A practical task set as homework. It is solved inside the digital guide, and the mark, the comment and the
+ * steps to redo all come back to this card.
+ */
+function PracticalTask({ assignment: a, review, onOpen }) {
+  const sd = a.studentData || {};
+  const graded = sd.status === 'graded';
+  const submitted = DONE.includes(sd.status);
+  const redo = review?.status === 'redo';
+  const overdue = !submitted && new Date(a.dueDate) < new Date();
+  const [chip, tone] = redo ? ['Redo', 'c-rd'] : graded ? ['Graded', 'c-pr'] : submitted ? ['Waiting for your mark', 'c-th'] : overdue ? ['Overdue', 'c-rd'] : ['To solve', 'c-gy'];
+  const comment = sd.feedback || review?.comment;
+  return (
+    <article className="card ptk" aria-label={a.title}>
+      <div className="ptk-h">
+        <div>
+          <h4>{a.title}<span className={`chip ${tone}`}>{chip}</span></h4>
+          <p className="sub">Due {fmtDateTime(a.dueDate)}</p>
+        </div>
+        {(graded || submitted) && <div className="ptk-sc"><ScoreBox score={graded ? sd.score : null} max={a.maxScore} /></div>}
+        <button type="button" className={`btn sm ${redo || !submitted ? 'p' : 'o'}`} onClick={onOpen}>{redo ? 'Open and redo' : submitted ? 'Open' : 'Solve it'}<Ic as={ArrowRight} /></button>
+      </div>
+      {(comment || redo) && (
+        <div className={`ptk-said ${redo ? 'redo' : ''}`}>
+          {redo && review.steps.length > 0 && <p><b>Redo step{review.steps.length === 1 ? '' : 's'}</b>{review.steps.map(n => <i key={n}>{n}</i>)}</p>}
+          {comment && <p>“{comment}”</p>}
+        </div>
+      )}
+      <Instructions text={a.instructions || a.description} />
+    </article>
+  );
+}
+
+function AssignmentList({ section, onChange }) {
+  const navigate = useNavigate();
+  const { base } = useStudent();
+  const practical = useApi(section === 'practical' ? '/api/student/practical-times' : null, b => b.data?.times || {});
   const list = useApi(API_ENDPOINTS.STUDENT.ASSIGNMENTS, b => b.data?.assignments || []);
   const [open, setOpen] = useState(() => new Set());
   const [files, setFiles] = useState({});
@@ -191,7 +231,11 @@ function AssignmentList({ onChange }) {
 
   if (list.loading && !list.data) return <Loading label="Loading assignments…" />;
   if (list.error) return <ErrorNote error={list.error} onRetry={list.reload} />;
-  const items = list.data || [];
+  const linked = (a) => !!(a.lesson?.program && a.lesson?.kind && a.lesson?.number);
+  // Practical work is solved in the digital guide. Old homework with no guide or task only stays as a record once handed in.
+  const items = (list.data || []).filter(a => (section === 'practical'
+    ? a.section === 'practical' && (linked(a) || DONE.includes(a.studentData?.status))
+    : a.section !== 'practical'));
   const done = items.filter(a => DONE.includes(a.studentData?.status)).length;
 
   const toggle = (id) => setOpen(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
@@ -218,8 +262,15 @@ function AssignmentList({ onChange }) {
   return (
     <>
       <Summary done={done} pending={items.length - done} onRefresh={list.reload} loading={list.loading} />
-      {!items.length && <Empty icon={ClipboardCheck}>No assignments yet.</Empty>}
+      {!items.length && <Empty icon={ClipboardCheck}>{section === 'practical' ? 'No practical tasks yet.' : 'No assignments yet.'}</Empty>}
       {items.map(a => {
+        if (section === 'practical' && linked(a)) {
+          const { program } = a.lesson;
+          return (
+            <PracticalTask key={a._id} assignment={a} review={practical.data?.[guideOf(a.lesson)]?.submission?.review}
+              onOpen={() => navigate(`${base}/learn/labs?lab=practical&ch=${program}&s=${guideOf(a.lesson)}&hw=1&back=work`)} />
+          );
+        }
         const sd = a.studentData || {};
         const graded = sd.status === 'graded';
         const submitted = DONE.includes(sd.status);

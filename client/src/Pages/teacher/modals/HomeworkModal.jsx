@@ -38,6 +38,7 @@ export default function HomeworkModal({ open, onClose }) {
     const finalTitle = title.trim() || auto;
     const next = {};
     if (!lesson.section && !finalTitle) next.lesson = 'Pick a section or type a title';
+    else if (lesson.section === 'practical' && !lesson.kind) next.lesson = 'Pick the guide or task students will solve';
     else if (!finalTitle) next.lesson = `Pick a ${lesson.section === 'theory' ? 'chapter' : 'guide or task'} or type a title`;
     else if (finalTitle.length < 3) next.title = 'Title must be at least 3 characters';
     if (!due) next.due = 'Choose a due date';

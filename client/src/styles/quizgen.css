@@ -735,3 +735,7 @@ body.sg-sorting { cursor: grabbing; user-select: none; -webkit-user-select: none
 .atp-teacher .hw-opt > span { display: grid; min-width: 0; text-align: left; }
 .atp-teacher .hw-opt > span b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .atp-teacher .hw-opt em { color: var(--mu); font-size: 0.74rem; font-style: normal; }
+
+/* The homework score sits with Accept and Send back */
+.pr-score { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pr-score .inp { width: 108px; }

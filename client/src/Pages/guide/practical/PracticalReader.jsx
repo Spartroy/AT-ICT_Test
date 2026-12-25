@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Flag, ListTree } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Flag, ListTree, Lock, Play } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
 import { useLearnPreview } from '../../../lib/learnPreview';
-import { usePortalUI } from '../../../components/portal/PortalUI';
+import { Dialog, usePortalUI } from '../../../components/portal/PortalUI';
 import { GuideCtx, stepKey } from '../GuideBlocks';
 import { SectionView } from '../GuideChapter';
 import { plainText, sectionNum } from '../guideLogic';
@@ -19,6 +19,8 @@ const stamp = (timer) => ({ ...timer, at: Date.now() });
 
 const readSummary = (body) => ({
   gulf: !!body.data?.gulf,
+  pending: body.data?.pending || [],
+  lock: !!body.data?.lock,
   times: Object.fromEntries(Object.entries(body.data?.times || {}).map(([k, v]) => [k, { ...v, timer: stamp(v.timer) }]))
 });
 
@@ -80,7 +82,7 @@ export function Nav({ chapters, items, item, gulf, times, onOpen }) {
 }
 
 /** One guide or task on its own page: the timer on its title card, the upload and the leaderboard under it. */
-function Item({ item, summary, preview }) {
+function Item({ item, summary, preview, fromHomework }) {
   const { toast } = usePortalUI();
   const guide = guideId(item.sec);
   const timed = isTimed(item.sec);
@@ -150,6 +152,19 @@ function Item({ item, summary, preview }) {
   const ticked = keys.filter(k => done.has(k)).length;
   const ready = preview || !summary.loading;
 
+  // Homework is timed. Locked: the steps stay covered until Start. Not locked: opening it from the homework starts the clock.
+  const untouched = timed && !preview && timer.state === 'idle' && !saved?.submission && !!summary.data?.pending?.includes(guide);
+  const locked = untouched && !!summary.data?.lock;
+  const covered = locked || (timed && !preview && summary.loading && !summary.data);
+  const [asking, setAsking] = useState(true);
+  const started = useRef(false);
+  useEffect(() => {
+    if (!fromHomework || !untouched || locked || started.current) return;
+    started.current = true;
+    act('start');
+    toast('Your timer has started. Press Finish when you are done.');
+  });
+
   const review = saved?.submission?.review;
   const flags = review?.status === 'redo' ? new Set(review.steps) : undefined;
   const listed = item.sec.blocks.find(b => b.t === 'ptask')?.files?.filter(Boolean);
@@ -165,19 +180,39 @@ function Item({ item, summary, preview }) {
         </div>
       )}
       {timed && <div className="sg-dock"><TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} nudge={nudge} /></div>}
-      <GuideCtx.Provider value={ctx}>
-        <div className="sg-chapter">
-          <SectionView sec={item.sec} path={['chapters', item.ci, 'secs', item.si]} index={item.si} />
+      {locked && (
+        <div className="sg-lock">
+          <Icon as={Lock} />
+          <b>{plainText(item.sec.title)} is homework. Press Start to open it.</b>
+          <button type="button" className="sg-btn pri" disabled={busy} onClick={() => act('start')}><Icon as={Play} />Start the timer</button>
         </div>
-      </GuideCtx.Provider>
-      {keys.length > 0 && (
+      )}
+      <Dialog open={locked && asking} onClose={() => setAsking(false)} label="Start the timer first">
+        <div className="sg-lockask">
+          <Icon as={Lock} />
+          <h3>Start the timer first</h3>
+          <p>The steps of this task stay covered until you press Start.{minutes ? ` The book time is ${minutes} minutes.` : ''} Press Finish when you are done, then hand in.</p>
+          <div>
+            <button type="button" className="btn o" onClick={() => setAsking(false)}>Not now</button>
+            <button type="button" className="btn p" disabled={busy} onClick={() => { setAsking(false); act('start'); }}><Icon as={Play} />Start the timer</button>
+          </div>
+        </div>
+      </Dialog>
+      <div className={covered ? 'sg-veil' : undefined} inert={covered ? '' : undefined}>
+        <GuideCtx.Provider value={ctx}>
+          <div className="sg-chapter">
+            <SectionView sec={item.sec} path={['chapters', item.ci, 'secs', item.si]} index={item.si} />
+          </div>
+        </GuideCtx.Provider>
+      </div>
+      {!covered && keys.length > 0 && (
         <div className="sg-progress" role="status">
           <i><em style={{ width: `${(ticked / keys.length) * 100}%` }} /></i>
           <span>{ticked === keys.length ? 'All steps ticked. Nice work!' : `${ticked} of ${keys.length} steps done`}</span>
         </div>
       )}
-      <div className="sg-end"><span>End of {plainText(item.sec.title)}</span></div>
-      {timed && (
+      {!covered && <div className="sg-end"><span>End of {plainText(item.sec.title)}</span></div>}
+      {timed && !covered && (
         <div className="sg-finish">
           {ready && <Struggles value={hard} onSave={(text) => save({ hard: text })} preview={preview} />}
           <HandIn timer={timer} onSubmit={submit} onBlocked={() => setNudge(n => n + 1)} preview={preview} note={hard} required={required} submission={saved?.submission} />
@@ -207,6 +242,7 @@ export default function PracticalReader({ content }) {
     const next = new URLSearchParams(params);
     next.set('ch', target.ch.key);
     next.set('s', guideId(target.sec));
+    next.delete('hw');
     setParams(next, { replace: true });
   };
 
@@ -233,7 +269,7 @@ export default function PracticalReader({ content }) {
         <main className={`sg-paper sg-app-${item.ch.key} sg-kind-${item.task ? 'task' : 'guide'}`}>
           <div key={item.sec.id} className={`sg-slide ${trail.dir}`}>
             <div className="sg-crumb"><b>{programName(item.ch, gulf)}</b><span>{item.task ? 'Task' : 'Guide'}</span></div>
-            <Item item={item} summary={summary} preview={preview} />
+            <Item item={item} summary={summary} preview={preview} fromHomework={params.get('hw') === '1'} />
           </div>
           <div className="sg-pager">
             {prev ? <button type="button" className="sg-btn" onClick={() => open(prev)}><Icon as={ArrowLeft} /><span><small>Previous {kindOf(prev)}</small>{plainText(prev.sec.title)}</span></button> : <span />}

@@ -58,3 +58,16 @@ test('students tick steps off and leave a comment', async () => {
   expect(await screen.findByText('Saved. Your teacher can read this.')).toBeInTheDocument();
   expect(api.put).toHaveBeenCalledWith('/api/student/practical-times/word-cg1/notes', { hard: 'Columns' });
 });
+
+test('homework stays covered until the timer is started', async () => {
+  api.get.mockImplementation((path) => Promise.resolve({ data: path.endsWith('/board') ? board : { times: {}, pending: ['word-ht2'], lock: true } }));
+  api.post.mockResolvedValue({ data: { timer: { state: 'running', seconds: 0, pausesLeft: 2 } } });
+  const { container } = render(<MemoryRouter initialEntries={['/?ch=word&s=word-ht2']}><PortalUIProvider><PracticalReader content={doc} /></PortalUIProvider></MemoryRouter>);
+  expect(await screen.findByRole('heading', { name: 'Start the timer first' })).toBeInTheDocument();
+  expect(container.querySelector('.sg-veil')).not.toBeNull();
+  expect(screen.queryByRole('region', { name: 'Hand in your work' })).toBeNull();
+  fireEvent.click(screen.getAllByRole('button', { name: 'Start the timer' }).pop());
+  await waitFor(() => expect(container.querySelector('.sg-veil')).toBeNull());
+  expect(screen.getByRole('region', { name: 'Hand in your work' })).toBeInTheDocument();
+  expect(api.post).toHaveBeenCalledWith('/api/student/practical-times/word-ht2/start', {});
+});

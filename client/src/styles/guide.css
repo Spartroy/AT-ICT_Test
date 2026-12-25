@@ -887,3 +887,10 @@ body.sg-sorting * { cursor: grabbing !important; }
 
 /* changing guide or task: the same entrance as everywhere else */
 @media (prefers-reduced-motion: no-preference) { .sg-slide.from-right, .sg-slide.from-left { animation: mo-in var(--mo-in) var(--mo-ease) backwards; } }
+
+/* Homework that has not been started: covered, and too short to scroll through */
+.sg-veil { max-height: 320px; overflow: hidden; filter: blur(9px); user-select: none; pointer-events: none; }
+.sg-lock { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 16px 0; padding: 22px 16px; border: 2px dashed currentColor; border-radius: 16px; text-align: center; }
+.sg-lockask { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.sg-lockask > .sg-i { width: 34px; height: 34px; }
+.sg-lockask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

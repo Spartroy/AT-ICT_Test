@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FlaskConical, Network, NotebookText, ArrowRight, Layers, ClipboardList } from 'lucide-react';
 import { Ic } from '../../../components/portal/kit';
 import ResourceViewer from '../../../components/portal/viewer/ResourceViewer';
@@ -20,7 +20,10 @@ export default function Labs() {
   const [open, setOpen] = useState(null);
   const [params, setParams] = useSearchParams();
   const lab = params.get('lab');
+  const navigate = useNavigate();
   const setLab = (id) => setParams(id ? { lab: id } : {}, { replace: false });
+  // A guide opened from a homework card goes back to the card, where the mark and comments are
+  const closePractical = () => (params.get('back') === 'work' ? navigate(-1) : setLab(null));
 
   if (lab === 'flashcards') return <Flashcards onBack={() => setLab(null)} />;
   return (
@@ -43,7 +46,7 @@ export default function Labs() {
         ))}
       </div>
       {lab === 'guide' && <StudyGuideReader onBack={() => setLab(null)} />}
-      {lab === 'practical' && <StudyGuideReader kind="practical" onBack={() => setLab(null)} />}
+      {lab === 'practical' && <StudyGuideReader kind="practical" onBack={closePractical} backLabel={params.get('back') === 'work' ? 'Back to my tasks' : undefined} />}
       {open && <ResourceViewer kind="web" src={open.src} title={open.title} backLabel="Back to Labs" onClose={() => setOpen(null)} />}
     </>
   );

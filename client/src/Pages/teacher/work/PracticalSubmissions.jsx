@@ -9,6 +9,7 @@ import { Choice, Reveal } from '../modals/MaterialWizard';
 import { cleanHtml, plainText } from '../../guide/guideLogic';
 import { PROGRAMS, flatten, guideId, isTimed } from '../../guide/practical/practicalItems';
 import FilePreview, { useFullscreen } from './FilePreview';
+import { announceChange } from '../modals/form';
 import '../../../styles/quizgen.css';
 
 const URL = '/api/teacher/practical-submissions';
@@ -24,6 +25,8 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   const [flags, setFlags] = useState(() => new Set(sub.review?.steps || []));
   const [text, setText] = useState(sub.review?.comment || '');
   const [busy, setBusy] = useState(false);
+  const hw = sub.homework; // set when this hand-in also counts for homework
+  const [score, setScore] = useState(hw?.score ?? '');
   const [drawer, setDrawer] = useState(false);
   const required = page.sec.blocks.find(b => b.t === 'ptask')?.files?.filter(Boolean) || [];
   const boxes = [
@@ -36,7 +39,7 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   const [full, toggleFull] = useFullscreen(stage);
   // Anything typed or flagged but not sent is not lost by a stray click outside
   const { confirm } = usePortalUI();
-  const dirty = text !== (sub.review?.comment || '') || [...flags].sort().join() !== [...(sub.review?.steps || [])].sort().join();
+  const dirty = String(score) !== String(hw?.score ?? '') || text !== (sub.review?.comment || '') || [...flags].sort().join() !== [...(sub.review?.steps || [])].sort().join();
   const close = async () => {
     if (!dirty || await confirm({ title: 'Leave without sending?', body: 'Your comment and flagged steps have not been sent to the student.', confirmLabel: 'Leave' })) onClose();
   };
@@ -44,10 +47,17 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   const toggle = (n) => setFlags(old => { const next = new Set(old); if (next.has(n)) next.delete(n); else next.add(n); return next; });
 
   const send = async (status) => {
+    const value = score === '' ? null : Number(score);
+    if (hw && value === null && status === 'accepted') return toast(`Give a score out of ${hw.max} first.`);
+    if (value !== null && !(value >= 0 && value <= hw.max)) return toast(`The score must be between 0 and ${hw.max}.`);
     setBusy(true);
     try {
       const res = await api.put(`${URL}/${sub.id}/review`, { status, comment: text, steps: [...flags] });
-      onReviewed(sub.id, res.data.review);
+      if (value !== null) {
+        await api.put(`/api/teacher/assignments/${hw.assignmentId}/students/${sub.student._id}`, { score: value, feedback: text.trim() });
+        announceChange('assignment');
+      }
+      onReviewed(sub.id, res.data.review, value === null ? hw : { ...hw, score: value });
       toast(status === 'accepted' ? 'Accepted.' : 'Sent back to the student.');
       onClose();
     } catch (err) {
@@ -97,6 +107,12 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
       </div>
       <footer className="pr-foot">
         <textarea className="inp" rows={1} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} placeholder="What should they fix? (optional)" aria-label="Comment to the student" />
+        {hw && (
+          <label className="pr-score" title={`Score for the homework “${hw.title}”`}>
+            <input className="inp" type="number" min="0" max={hw.max} value={score} onChange={(e) => setScore(e.target.value)} placeholder="Score" aria-label={`Score out of ${hw.max}`} />
+            <span>/ {hw.max}</span>
+          </label>
+        )}
         <button type="button" className="btn o" disabled={busy} onClick={() => send('redo')}>Send back{flags.size ? ` (${flags.size} step${flags.size === 1 ? '' : 's'})` : ''}</button>
         <button type="button" className="btn p" disabled={busy} onClick={() => send('accepted')}>Accept</button>
       </footer>
@@ -136,7 +152,7 @@ export default function PracticalSubmissions() {
   const match = (s) => !q || s.name.toLowerCase().includes(q.toLowerCase());
   const subOf = (s, p) => subs.get(`${s._id}:${guideId(p.sec)}`);
   const toReview = (s) => pages.filter(p => waiting(subOf(s, p))).length;
-  const reviewed = (id, review) => list.setData(d => ({ ...d, submissions: d.submissions.map(s => (s.id === id ? { ...s, review } : s)) }));
+  const reviewed = (id, review, homework) => list.setData(d => ({ ...d, submissions: d.submissions.map(s => (s.id === id ? { ...s, review, ...(homework && { homework }) } : s)) }));
   const student = students.find(s => s._id === studentId);
   const chosen = pages.filter(p => p.ch.key === app && (p.task ? 'task' : 'guide') === kind);
   const page = chosen.find(p => guideId(p.sec) === guide);

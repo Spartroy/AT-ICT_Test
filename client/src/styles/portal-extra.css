@@ -530,3 +530,16 @@
 .atp .view.on { animation: none; }
 .atp .sub-v.on, .atp-teacher .pkp.on { animation: mo-in var(--mo-in) var(--mo-ease) backwards; }
 @media (prefers-reduced-motion: reduce) { .atp .sub-v.on, .atp-teacher .pkp.on { animation: none; } }
+
+/* Practical homework cards: solve, mark and redo in one place */
+.ptk { display: grid; gap: 12px; margin-bottom: 12px; }
+.ptk-h { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.ptk-h > div:first-child { flex: 1; min-width: 200px; }
+.ptk-h h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
+.ptk-said { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: rgb(127 127 127 / 0.1); }
+.ptk-said.redo { background: rgb(225 29 72 / 0.12); }
+.ptk-said p { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.ptk-said i { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: 99px; background: #e11d48; color: #fff; font-size: 0.8rem; font-weight: 700; font-style: normal; }
+.ptk-sc > div { display: grid; justify-items: end; line-height: 1.25; }
+.ptk-sc small, .ptk-sc em { font-size: 0.72rem; font-style: normal; color: var(--mu); }
+.ptk-sc b { font-size: 1.15rem; }

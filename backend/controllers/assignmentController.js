@@ -622,7 +622,7 @@ const gradeAssignment = async (req, res) => {
 
     await assignment.save();
 
-    notify([studentId], { type: 'hw_graded', title: 'Your homework was graded', body: `${assignment.title}: ${studentAssignment.score}/${assignment.maxScore}`, url: '/student-dashboard/work/assignments', dedupeKey: `graded:${assignment._id}:${studentId}:${Date.now()}` });
+    notify([studentId], { type: 'hw_graded', title: 'Your homework was graded', body: `${assignment.title}: ${studentAssignment.score}/${assignment.maxScore}`, url: `/student-dashboard/work/${assignment.section === 'practical' ? 'practical' : 'assignments'}`, dedupeKey: `graded:${assignment._id}:${studentId}:${Date.now()}` });
 
     // Award points to the student
     try {

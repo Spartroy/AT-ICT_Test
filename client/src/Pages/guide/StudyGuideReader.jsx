@@ -19,7 +19,7 @@ export const scrollToSection = (id) => {
 };
 
 /** Learn › Labs › the revision study guide, as students read it: full screen over the portal. */
-export default function StudyGuideReader({ onBack, kind = 'theory' }) {
+export default function StudyGuideReader({ onBack, kind = 'theory', backLabel = 'Back to Labs' }) {
   const info = GUIDE_KINDS[kind];
   const guide = useApi(kind === 'practical' ? API_ENDPOINTS.GUIDE.PRACTICAL.BASE : API_ENDPOINTS.GUIDE.BASE, (b) => b.data);
   const [params, setParams] = useSearchParams();
@@ -43,7 +43,7 @@ export default function StudyGuideReader({ onBack, kind = 'theory' }) {
   }, [params.get('ch')]);
 
   const screen = (children, actions) => (
-    <GuideScreen title={info.title} pdf backLabel="Back to Labs" onClose={onBack} actions={actions}>{children}</GuideScreen>
+    <GuideScreen title={info.title} pdf backLabel={backLabel} onClose={onBack} actions={actions}>{children}</GuideScreen>
   );
   if (guide.loading && !guide.data) return screen(<Loading label="Opening the guide…" />);
   if (guide.error) return screen(<ErrorNote error={guide.error} onRetry={guide.reload} />);

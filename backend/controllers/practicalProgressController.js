@@ -1,5 +1,6 @@
 const PracticalProgress = require('../models/PracticalProgress');
 const PracticalTime = require('../models/PracticalTime');
+const Assignment = require('../models/Assignment');
 
 const ID = /^[a-z0-9][a-z0-9._-]{1,79}$/;
 const GUIDE = /^(word|powerpoint|access|excel|sharepoint)-(cg|ht)\d{1,2}$/;
@@ -96,6 +97,18 @@ const submitGuide = async (req, res) => {
   }
 };
 
+/** The homework a hand-in counts for, so it can be scored in the same window. Keyed "word-cg1:studentId". */
+async function homeworkByHandIn(teacherId) {
+  const list = await Assignment.find({ createdBy: teacherId, isActive: true, 'lesson.kind': { $in: ['guide', 'task'] } }).select('title maxScore lesson assignedTo').sort({ createdAt: 1 }).lean();
+  const found = new Map();
+  list.forEach(a => (a.assignedTo || []).forEach(e => {
+    if (!['submitted', 'graded'].includes(e.status)) return;
+    const guide = `${a.lesson.program}-${a.lesson.kind === 'guide' ? 'cg' : 'ht'}${a.lesson.number}`;
+    found.set(`${guide}:${e.student}`, { assignmentId: String(a._id), title: a.title, max: a.maxScore, score: e.score ?? null });
+  }));
+  return found;
+}
+
 // @route GET /api/teacher/practical-submissions?guide=&app=&limit=
 const listPracticalSubmissions = async (req, res) => {
   try {
@@ -115,6 +128,10 @@ const listPracticalSubmissions = async (req, res) => {
         });
       });
     });
+    if (req.user) {
+      const homework = await homeworkByHandIn(req.user.id);
+      out.forEach(s => { const hw = homework.get(`${s.guide}:${s.student._id}`); if (hw) s.homework = hw; });
+    }
     out.sort((a, b) => new Date(b.updatedAt || b.submittedAt) - new Date(a.updatedAt || a.submittedAt));
     const filter = { hard: { $nin: [null, ''] } };
     if (req.query.guide) filter.guide = req.query.guide;

@@ -153,6 +153,7 @@ const getAssignments = async (req, res) => {
         description: assignment.description,
         type: assignment.type,
         section: assignment.section,
+        lesson: assignment.lesson,
         dueDate: assignment.dueDate,
         maxScore: assignment.maxScore,
         difficulty: assignment.difficulty,
