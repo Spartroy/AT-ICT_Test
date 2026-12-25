@@ -1,19 +1,20 @@
 import React, { useEffect } from 'react';
 import TabPanel from '../../components/portal/TabPanel';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ClipboardCheck, GraduationCap, FileBarChart, Plus, Trophy } from 'lucide-react';
+import { BookOpen, ClipboardCheck, GraduationCap, FileBarChart, Plus, Trophy } from 'lucide-react';
 import useApi from '../../hooks/useApi';
 import { useTeacherChange } from './modals/form';
 import { Chips, Ic, PageHead, Seg } from '../../components/portal/kit';
 import { useTeacher } from './TeacherPortal';
 import Submissions from './work/Submissions';
+import ClassifiedMarking from './work/ClassifiedMarking';
 import Reports from './work/Reports';
 import PracticalSubmissions from './work/PracticalSubmissions';
 import QuizLibrary from '../quiz/QuizLibrary';
 import '../../components/reports/reports.css';
 
-const TABS = ['submissions', 'quizzes', 'practicals', 'reports'];
-const TAB_FEATURE = { submissions: 'submissions', quizzes: 'quizzes', practicals: 'submissions', reports: 'submissions' };
+const TABS = ['submissions', 'classified', 'quizzes', 'practicals', 'reports'];
+const TAB_FEATURE = { submissions: 'submissions', classified: 'quizzes', quizzes: 'quizzes', practicals: 'submissions', reports: 'submissions' };
 
 export default function Work() {
   const { tab } = useParams();
@@ -46,6 +47,7 @@ export default function Work() {
       <Seg
         tabs={[
           { id: 'submissions', label: 'Assignments', icon: ClipboardCheck, count: count('theory') },
+          { id: 'classified', label: 'Classified', icon: BookOpen },
           { id: 'quizzes', label: 'Quizzes', icon: GraduationCap },
           { id: 'practicals', label: 'Practical Tasks', icon: Trophy, count: count('practical') },
           { id: 'reports', label: 'Weekly reports', icon: FileBarChart }
@@ -56,6 +58,7 @@ export default function Work() {
       />
       <TabPanel value={tab}>
         {tab === 'submissions' && <Submissions />}
+        {tab === 'classified' && <ClassifiedMarking canEdit={can('quizzes', 'edit')} />}
         {tab === 'practicals' && <PracticalTasks waiting={count('practical')} />}
         {tab === 'quizzes' && <QuizLibrary canEdit={can('quizzes', 'edit')} />}
         {tab === 'reports' && <Reports />}

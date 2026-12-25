@@ -7,7 +7,9 @@ import { Empty, ErrorNote, Ic, Loading } from '../../../components/portal/kit';
 import { useToast } from '../../../components/portal/PortalUI';
 import GuideScreen from '../../guide/GuideScreen';
 import useShrinkNav from '../../guide/useShrinkNav';
+import { groupChapters } from '../../guide/guideLogic';
 import ClassifiedQuestion from './ClassifiedQuestion';
+import { sheets } from './classifiedShared';
 import '../../../styles/quizgen.css';
 
 const URL = '/api/theory-quiz/student/classified';
@@ -21,14 +23,6 @@ const readSaved = () => {
 };
 
 const isEmpty = (v) => (v && typeof v === 'object' ? Object.values(v).every(isEmpty) : !v);
-
-/** Questions grouped by the page of the printed book they start on. */
-const sheets = (items) => items.reduce((out, item) => {
-  const last = out[out.length - 1];
-  if (last && last.page === item.page) last.items.push(item);
-  else out.push({ page: item.page, items: [item] });
-  return out;
-}, []);
 
 /** The mark, what was right, and the mark scheme. */
 function Result({ result }) {
@@ -61,15 +55,19 @@ function Contents({ chapters, current, solved, onSelect }) {
         <Ic as={ChevronDown} />
       </button>
       <div className="sg-nav-body">
-        <div className="sg-nav-phase">Chapters</div>
-        {chapters.map((c, i) => (
-          <button type="button" key={c.key} className={`sg-nav-ch ${i === current ? 'on' : ''}`} aria-current={i === current ? 'page' : undefined} onClick={() => { onSelect(i); setOpen(false); }}>
-            <i>{c.key}</i>
-            <span>{c.title}</span>
-            {solved(c.key) >= c.count
-              ? <em className="sg-nav-act done" title="All questions solved"><Ic as={Check} /></em>
-              : solved(c.key) > 0 && <em className="cls-count">{solved(c.key)}/{c.count}</em>}
-          </button>
+        {groupChapters(chapters).map(group => (
+          <div key={group.title} className="sg-nav-group">
+            <div className="sg-nav-phase">{group.title}</div>
+            {group.items.map(({ ch: c, index: i }) => (
+              <button type="button" key={c.key} className={`sg-nav-ch ${i === current ? 'on' : ''}`} aria-current={i === current ? 'page' : undefined} onClick={() => { onSelect(i); setOpen(false); }}>
+                <i>{c.key}</i>
+                <span>{c.title}</span>
+                {solved(c.key) >= c.count
+                  ? <em className="sg-nav-act done" title="All questions solved"><Ic as={Check} /></em>
+                  : solved(c.key) > 0 && <em className="cls-count">{solved(c.key)}/{c.count}</em>}
+              </button>
+            ))}
+          </div>
         ))}
       </div>
     </nav>

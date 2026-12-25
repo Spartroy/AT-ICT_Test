@@ -1,0 +1,39 @@
+/* Work > Classified: a wooden table per group, with the students' books lying on it */
+.cm-room { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; margin-top: 16px; }
+.cm-table h3 { margin: 0 0 8px; font-size: 1rem; }
+.cm-top { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 26px 20px; min-height: 190px; padding: 26px 22px 54px; border-radius: 18px; background: repeating-linear-gradient(92deg, rgb(0 0 0 / 0.09) 0 2px, transparent 2px 46px), linear-gradient(160deg, #8a5a33, #6d4425 55%, #5b371d); border-bottom: 12px solid #3f2613; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), inset 0 0 40px rgb(0 0 0 / 0.25), 0 18px 30px -18px rgb(0 0 0 / 0.7); }
+.atp .cm-book { position: relative; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; transform: rotate(var(--tilt)); transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.atp .cm-book:hover, .atp .cm-book:focus-visible { z-index: 2; background: none; transform: rotate(0deg) translateY(-10px) scale(1.07); }
+.cm-cover { position: relative; display: grid; align-content: center; gap: 4px; width: 82px; height: 112px; border-radius: 4px 9px 9px 4px; border-left: 9px solid #7d0a24; background: linear-gradient(135deg, #d3143f, #a50d31); color: #fff; box-shadow: 3px 3px 0 #efe7da, 5px 5px 0 #cfc5b4, 6px 10px 16px rgb(0 0 0 / 0.45); }
+.cm-cover b { font-size: 0.72rem; letter-spacing: 0.04em; }
+.cm-cover small { font-size: 0.68rem; opacity: 0.85; }
+.cm-book.in_progress .cm-cover { opacity: 0.45; filter: grayscale(0.7); }
+.cm-cover .ribbon { position: absolute; top: -9px; right: -12px; padding: 2px 8px; border-radius: 99px; background: #f59e0b; color: #1a1a1a; font-size: 0.62rem; font-style: normal; font-weight: 800; }
+.cm-cover .ribbon.redo { background: #fecaca; }
+.cm-cover .seal { position: absolute; top: -10px; right: -12px; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 4px; border: 2px solid #fff; border-radius: 50%; background: #16a34a; font-size: 0.75rem; font-style: normal; font-weight: 800; }
+.cm-name { position: absolute; top: calc(100% + 12px); left: 50%; z-index: 3; display: grid; padding: 4px 12px; border-radius: 10px; background: #111113; color: #fff; font-size: 0.8rem; font-weight: 600; white-space: nowrap; opacity: 0; transform: translate(-50%, -6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.cm-name small { color: #b9b9c2; font-weight: 400; }
+.cm-book:hover .cm-name, .cm-book:focus-visible .cm-name { opacity: 1; transform: translate(-50%, 0); }
+
+/* marking one book */
+.cm-total { font-size: 1.05rem; color: #fff; white-space: nowrap; }
+.cm-tools { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto 12px; padding: 6px; border-radius: 16px; background: #111113; box-shadow: 0 10px 24px rgb(0 0 0 / 0.45); }
+.atp .cm-tools button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 11px; background: transparent; color: #fff; box-shadow: none; }
+.atp .cm-tools button[aria-pressed='true'] { background: #fff; color: #111113; }
+.cm-tools .cls-sticker { position: static; transform: none; width: 28px; height: 28px; font-size: 1rem; animation: none; box-shadow: none; }
+.cls-ink[data-tool] { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.cm-grade { display: flex; flex-wrap: wrap; align-items: center; justify-self: stretch; gap: 8px; padding: 8px 10px; border: 1.5px dashed #c9123d; border-radius: 12px; background: #fdf6f7; color: #111; }
+.atp .cm-grade button { display: inline-flex; align-items: center; gap: 4px; min-width: 32px; min-height: 0; height: 32px; justify-content: center; padding: 0 8px; border: 1px solid #c9c9ce; border-radius: 8px; background: #fff; color: #111; box-shadow: none; font-size: 0.8rem; }
+.atp .cm-grade button.changed { border-color: #f59e0b; background: #fef3c7; }
+.atp .cm-grade input[type='number'] { width: 64px; height: 32px; min-height: 0; padding: 0 6px; border: 1px solid #c9c9ce; border-radius: 8px; background: #fff; color: #c9123d; text-align: center; font-size: 1.05rem; font-weight: 800; }
+.cm-grade small { color: #6b6b73; }
+.cm-grade label { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-weight: 600; }
+.cm-end { flex-direction: column; align-items: stretch; color: #111; }
+.cm-end label { display: grid; gap: 6px; font-weight: 600; }
+.atp .cm-end textarea { width: 100%; border: 1px solid #c9c9ce; background: #fff; color: #111; }
+.cm-end > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.cm-end > div b { margin-right: auto; font-size: 1.2rem; }
+@media (hover: none) { .cm-name { position: static; transform: none; opacity: 1; background: none; color: #fff; padding: 6px 0 0; justify-items: center; } .cm-book:hover .cm-name, .cm-book:focus-visible .cm-name { transform: none; } .cm-name small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .atp .cm-book, .cm-name, .cls-sticker { transition: none; animation: none; } }
+.cm-grade, .cm-end { color-scheme: light; }
+.atp .cm-grade input[type='checkbox'] { appearance: auto; accent-color: #c9123d; }

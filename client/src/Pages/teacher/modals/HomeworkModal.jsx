@@ -5,6 +5,7 @@ import { API_ENDPOINTS } from '../../../config/api';
 import { useToast } from '../../../components/portal/PortalUI';
 import { PHASES, PROGRAMS, autoTitle } from '../curriculum';
 import { FormDialog, Fld, ChoiceRow, apiError, announceChange } from './form';
+import ClassifiedPick, { classifiedTotal } from './ClassifiedPick';
 import AudiencePicker, { audienceBody, audienceError, emptyAudience } from './AudiencePicker';
 
 const SCORES = [10, 20, 30, 40, 50, 100];
@@ -20,15 +21,18 @@ export default function HomeworkModal({ open, onClose }) {
   const [audience, setAudience] = useState(emptyAudience);
   const [instructions, setInstructions] = useState('');
   const [errors, setErrors] = useState({});
+  const [book, setBook] = useState(null); // { chapter, title, numbers, questions } when solved in the digital Classified
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setLesson(empty); setTitle(''); setMax(30); setDue(''); setAudience(emptyAudience());
-    setInstructions(''); setErrors({});
+    setInstructions(''); setErrors({}); setBook(null);
   }, [open]);
 
-  const auto = autoTitle(lesson);
+  const digital = lesson.section === 'theory' && !!book;
+  const total = digital ? classifiedTotal(book) : 0;
+  const auto = digital && book.chapter ? `Classified · CH ${book.chapter} ${book.title}` : autoTitle(lesson);
   const phase = PHASES.find(p => p.phase === lesson.phase);
   const program = PROGRAMS.find(p => p.key === lesson.program);
   const pick = (patch) => setLesson(l => ({ ...l, ...patch }));
@@ -39,10 +43,11 @@ export default function HomeworkModal({ open, onClose }) {
     const next = {};
     if (!lesson.section && !finalTitle) next.lesson = 'Pick a section or type a title';
     else if (lesson.section === 'practical' && !lesson.kind) next.lesson = 'Pick the guide or task students will solve';
+    else if (digital && !book.numbers.length) next.lesson = 'Choose a chapter and at least one question';
     else if (!finalTitle) next.lesson = `Pick a ${lesson.section === 'theory' ? 'chapter' : 'guide or task'} or type a title`;
     else if (finalTitle.length < 3) next.title = 'Title must be at least 3 characters';
     if (!due) next.due = 'Choose a due date';
-    if (!(Number(max) >= 1)) next.max = 'Max score must be at least 1';
+    if (!digital && !(Number(max) >= 1)) next.max = 'Max score must be at least 1';
     const audienceProblem = audienceError(audience);
     if (audienceProblem) next.students = audienceProblem;
     setErrors(next);
@@ -54,7 +59,8 @@ export default function HomeworkModal({ open, onClose }) {
       type: section === 'practical' ? 'task' : 'classified',
       section,
       dueDate: new Date(due).toISOString(),
-      maxScore: Number(max),
+      maxScore: digital ? Math.ceil(total) : Number(max),
+      ...(digital && { classified: { chapter: book.chapter, numbers: book.numbers } }),
       instructions: instructions.trim() || undefined,
       ...audienceBody(audience),
       ...(lesson.section && {
@@ -93,8 +99,11 @@ export default function HomeworkModal({ open, onClose }) {
       {!lesson.section && <p className="sub" style={{ margin: '0 0 14px' }}>Pick a section to choose the lesson.</p>}
       {lesson.section === 'theory' && (
         <>
+          <ChoiceRow title="How is it solved?" options={[{ value: 'files', label: 'Students upload files' }, { value: 'book', label: 'In the digital Classified' }]} value={book ? 'book' : 'files'} onChange={v => setBook(v === 'book' ? { chapter: '', title: '', numbers: [], questions: [] } : null)} />
+          {book ? <ClassifiedPick value={book} onChange={setBook} /> : <>
           <ChoiceRow title="Phase" options={PHASES.map(p => ({ value: p.phase, label: p.label }))} value={lesson.phase} onChange={v => pick({ phase: v, chapter: '' })} />
           {phase && <ChoiceRow title="Chapter" options={phase.chapters.map(c => ({ value: c, label: c }))} value={lesson.chapter} onChange={v => pick({ chapter: v })} />}
+          </>}
         </>
       )}
       {lesson.section === 'practical' && (
@@ -117,7 +126,7 @@ export default function HomeworkModal({ open, onClose }) {
         <input className="inp" value={title} onChange={e => setTitle(e.target.value)} placeholder={auto || 'Title (optional)'} />
       </Fld>
 
-      <div className="hwq">
+      {digital ? <p className="sub" style={{ margin: '0 0 14px' }}>Out of {total} marks, from the mark scheme.</p> : <div className="hwq">
         <small>Max score</small>
         <div className="chips" role="group" aria-label="Max score">
           {SCORES.map(v => (
@@ -126,7 +135,7 @@ export default function HomeworkModal({ open, onClose }) {
           <input className="inp hw-custom" type="number" min="1" value={max} onChange={e => setMax(e.target.value)} aria-label="Custom max score" placeholder="Custom" />
         </div>
         {errors.max && <span className="fld-err">{errors.max}</span>}
-      </div>
+      </div>}
 
       <Fld label="Due date *" error={errors.due}>
         <input className="inp" type="datetime-local" value={due} onChange={e => setDue(e.target.value)} />

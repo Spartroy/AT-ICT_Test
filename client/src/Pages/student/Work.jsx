@@ -219,6 +219,30 @@ function PracticalTask({ assignment: a, review, onOpen }) {
   );
 }
 
+/** Homework solved in the digital Classified: the card opens the student's book. */
+function ClassifiedTask({ assignment: a, onOpen }) {
+  const sd = a.studentData || {};
+  const graded = sd.status === 'graded';
+  const submitted = DONE.includes(sd.status);
+  const redo = sd.status === 'in_progress' && !!sd.gradedDate;
+  const overdue = !submitted && new Date(a.dueDate) < new Date();
+  const [chip, tone] = redo ? ['Redo', 'c-rd'] : graded ? ['Marked', 'c-pr'] : submitted ? ['Waiting for your mark', 'c-th'] : overdue ? ['Overdue', 'c-rd'] : sd.status === 'in_progress' ? ['In progress', 'c-am'] : ['To solve', 'c-gy'];
+  return (
+    <article className="card ptk" aria-label={a.title}>
+      <div className="ptk-h">
+        <div>
+          <h4>{a.title}<span className={`chip ${tone}`}>{chip}</span></h4>
+          <p className="sub">{a.classified.count} questions · due {fmtDateTime(a.dueDate)}</p>
+        </div>
+        {(graded || submitted) && <div className="ptk-sc"><ScoreBox score={graded ? sd.score : null} max={a.maxScore} /></div>}
+        <button type="button" className={`btn sm ${redo || !submitted ? 'p' : 'o'}`} onClick={onOpen}>{redo ? 'Open and redo' : graded ? 'See marking' : submitted ? 'Open' : sd.status === 'in_progress' ? 'Continue' : 'Solve it'}<Ic as={ArrowRight} /></button>
+      </div>
+      {sd.feedback && (graded || redo) && <div className={`ptk-said ${redo ? 'redo' : ''}`}><p>“{sd.feedback}”</p></div>}
+      <Instructions text={a.instructions || a.description} />
+    </article>
+  );
+}
+
 function AssignmentList({ section, onChange }) {
   const navigate = useNavigate();
   const { base } = useStudent();
@@ -271,6 +295,7 @@ function AssignmentList({ section, onChange }) {
               onOpen={() => navigate(`${base}/learn/labs?lab=practical&ch=${program}&s=${guideOf(a.lesson)}&hw=1&back=work`)} />
           );
         }
+        if (a.classified) return <ClassifiedTask key={a._id} assignment={a} onOpen={() => navigate(`${base}/learn/labs?lab=classified&hw=${a._id}&back=work`)} />;
         const sd = a.studentData || {};
         const graded = sd.status === 'graded';
         const submitted = DONE.includes(sd.status);

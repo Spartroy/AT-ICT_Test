@@ -10,9 +10,11 @@ const pickFilters = (query) => Object.fromEntries(FILTER_KEYS.filter(k => query[
 
 // All submission rows for assignments this teacher created (grading is creator-only too).
 async function loadRows(teacherId) {
-  const assignments = await Assignment.find({ createdBy: teacherId, isActive: true })
-    .select('title type section maxScore dueDate lesson assignedTo')
+  const all = await Assignment.find({ createdBy: teacherId, isActive: true })
+    .select('title type section maxScore dueDate lesson assignedTo classified.chapter')
     .lean();
+  // Digital Classified homework has no files: it is marked at its own tables (classifiedHomeworkController)
+  const assignments = all.filter(a => !a.classified?.chapter);
   const ids = new Set();
   assignments.forEach(a => (a.assignedTo || []).forEach(e => ids.add(String(e.student))));
   const users = await User.find({ _id: { $in: [...ids] } }).select('firstName lastName email').lean();

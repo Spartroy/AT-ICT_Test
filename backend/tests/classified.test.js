@@ -2,7 +2,8 @@ jest.mock('../models/TheoryQuestion', () => ({ find: jest.fn(), findOne: jest.fn
 jest.mock('../services/theoryQuiz/bank', () => ({ ensureBank: jest.fn(), chapters: () => [] }));
 
 const TheoryQuestion = require('../models/TheoryQuestion');
-const { getChapter, checkAnswer, mark } = require('../controllers/classifiedController');
+const { getChapter, checkAnswer } = require('../controllers/classifiedController');
+const { mark, pack, unpack, cleanAnswer } = require('../services/classifiedBook');
 const book = require('../data/classifiedBook.json');
 const seed = require('../data/theoryBank.json');
 
@@ -73,4 +74,12 @@ test('an empty page scores nothing on every question', () => {
     const n = Number(q.qNo.slice(1));
     expect(mark({ ...q, _id: id, chapterKey: String(q.chapter) }, page(q.chapter, n), {}).awarded).toBe(0);
   });
+});
+
+test('answers are kept in the shape the page sends them, with nothing else', () => {
+  const sent = { lines: { 3: 'typed', '2.g0': 'blank', '4.0.1': 'cell', 'bad.key$': 'x' }, ticks: { '5.0': 2 }, chosen: ['Mouse'], extra: 1 };
+  const clean = cleanAnswer(sent);
+  expect(Object.keys(clean.lines).sort()).toEqual(['2.g0', '3', '4.0.1']);
+  expect(Object.keys(pack(clean).lines).some(k => k.includes('.'))).toBe(false);
+  expect(unpack(pack(clean))).toEqual(clean);
 });

@@ -2,6 +2,7 @@ const Assignment = require('../models/Assignment');
 const { notify } = require('../services/notifications');
 const User = require('../models/User');
 const groups = require('../services/groups');
+const { chapterQuestions } = require('../services/classifiedBook');
 const { validationResult } = require('express-validator');
 const path = require('path');
 const { calculateAssignmentPoints, awardPoints } = require('../utils/pointsHelper');
@@ -66,6 +67,14 @@ const createAssignment = async (req, res) => {
       return res.status(400).json({ status: 'error', message: 'Invalid lesson' });
     }
 
+    // Solved in the digital Classified: the questions decide what it is out of
+    let classified;
+    if (req.body.classified?.chapter) {
+      const rows = await chapterQuestions(req.body.classified.chapter, (req.body.classified.numbers || []).map(Number));
+      if (!rows.length) return res.status(400).json({ status: 'error', message: 'Choose at least one question from the chapter' });
+      classified = { chapter: String(req.body.classified.chapter), numbers: rows.map(r => r.page.n), total: rows.reduce((n, r) => n + r.q.marks, 0) };
+    }
+
     // Handle file attachments
     let attachments = [];
     if (req.files && req.files.length > 0) {
@@ -85,7 +94,8 @@ const createAssignment = async (req, res) => {
       type,
       section,
       dueDate: new Date(dueDate),
-      maxScore: parseInt(maxScore),
+      maxScore: classified ? Math.ceil(classified.total) : parseInt(maxScore),
+      ...(classified && { classified: { chapter: classified.chapter, numbers: classified.numbers } }),
       difficulty,
       instructions,
       attachments,

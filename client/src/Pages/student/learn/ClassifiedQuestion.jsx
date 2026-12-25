@@ -6,6 +6,19 @@ const GAP = /((?:…{2,}|\.{4,})[.…]*)/;
 
 const Marks = ({ n }) => <span className="cls-marks">{n} mark{n === 1 ? '' : 's'}</span>;
 
+/** Is this word already written in one of the boxes? Whole words only: "hard" is not in "hardware". */
+const written = (lines, word) => {
+  const want = new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`, 'i');
+  return Object.values(lines).some(text => want.test(text));
+};
+
+/** Restarts the "word arrives" animation on a box. */
+const land = (box) => {
+  box.classList.remove('cls-land');
+  void box.offsetWidth; // eslint-disable-line no-void
+  box.classList.add('cls-land');
+};
+
 /** One question drawn as the book prints it: blanks, answer lines and boxes to fill, and a word bank to drag from. */
 export default function ClassifiedQuestion({ item, value, onChange }) {
   const { lines = {}, ticks = {}, chosen = [] } = value || {};
@@ -26,6 +39,7 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
   const place = (box, word) => {
     const now = box.value.trim();
     latest.current(box.dataset.drop, box.tagName === 'TEXTAREA' && now ? `${now} ${word}` : word);
+    land(box);
   };
   const boxAt = (e) => {
     const box = document.elementFromPoint?.(e.clientX, e.clientY)?.closest('[data-drop]');
@@ -82,8 +96,17 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
     });
   };
 
+  // A word leaves the bank once it is used, unless there are more spaces than words (so a word is needed twice)
+  const spaces = item.blocks.reduce((n, b) => {
+    if (b.t === 'a') return n + 1;
+    if (b.t === 'p') return n + b.runs.reduce((m, [text]) => m + Math.floor(text.split(GAP).length / 2), 0);
+    if (b.t === 'table' && !b.head.some(h => h.includes('✓'))) return n + b.rows.flat().filter(c => !c).length;
+    return n;
+  }, 0);
+  const used = (b, word) => item.type !== 'pick' && b.words.length >= spaces && written(lines, word);
+
   return (
-    <div ref={root} className={`cls-body ${held ? 'holding' : ''}`}>
+    <div ref={root} className={`cls-body ${held || ghost ? 'holding' : ''}`}>
       {item.blocks.map((b, i) => {
         // marks sit beside the text they belong to, as in the book
         if (b.t === 'p') return <p key={i} className="cls-p"><span>{sentence(b, i)}</span>{item.blocks[i + 1]?.t === 'm' && <Marks n={item.blocks[i + 1].n} />}</p>;
@@ -101,7 +124,7 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
             <div key={i} className="cls-bank">
               <small>{item.type === 'pick' ? 'Tap your choices' : 'Word bank — drag a word into a box'}</small>
               {b.words.map(word => (
-                <button key={word} type="button" className="qz-word" aria-pressed={item.type === 'pick' ? chosen.includes(word) : held === word} onPointerDown={grab(word)} onClick={tap(word)}>{word}</button>
+                <button key={word} type="button" className={`qz-word ${used(b, word) ? 'used' : ''}`} disabled={used(b, word)} aria-pressed={item.type === 'pick' ? chosen.includes(word) : held === word} onPointerDown={grab(word)} onClick={tap(word)}>{word}</button>
               ))}
             </div>
           );

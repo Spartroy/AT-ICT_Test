@@ -40,6 +40,11 @@ const assignmentSchema = new mongoose.Schema({
     kind: { type: String, enum: ['guide', 'task'] },
     number: { type: Number, min: 1 }
   },
+  // Set for homework solved in the digital Classified: which chapter, and which of its question numbers
+  classified: {
+    type: new mongoose.Schema({ chapter: String, numbers: [Number] }, { _id: false }),
+    default: undefined
+  },
   difficulty: {
     type: String,
     enum: ['easy', 'medium', 'hard'],

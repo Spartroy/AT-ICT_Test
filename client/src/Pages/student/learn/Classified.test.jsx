@@ -6,6 +6,7 @@ import { api } from '../../../lib/api';
 jest.mock('../../../lib/api', () => ({ api: { get: jest.fn(), post: jest.fn() } }));
 jest.mock('../../../components/portal/PortalUI', () => {
   const toast = jest.fn();
+    // eslint-disable-next-line no-undef
   return { useToast: () => toast, usePortalUI: () => ({ layer: globalThis.document.body, toast }) };
 });
 
@@ -13,7 +14,7 @@ const item = {
   uid: 'q1', number: 1, page: 2, marks: 3, type: 'multi',
   blocks: [
     { t: 'p', runs: [['A printed question.', true]] },
-    { t: 'bank', words: ['hardware'] },
+    { t: 'bank', words: ['hardware', 'software'] },
     { t: 'p', runs: [['(a) Parts are called ……………… here.', false]] }, { t: 'm', n: 1 },
     { t: 'a', rows: 2 },
     { t: 'table', head: ['', 'True (✓)', 'False (✓)'], rows: [['A statement', '', '']] }, { t: 'm', n: 2 }
@@ -33,6 +34,8 @@ test('a printed question is answered on its blanks, lines and boxes, then checke
   fireEvent.click(await screen.findByRole('button', { name: 'hardware' }));
   fireEvent.click(screen.getByLabelText('Blank 1'));
   expect(screen.getByLabelText('Blank 1')).toHaveValue('hardware');
+  expect(screen.getByRole('button', { name: 'hardware' })).toBeDisabled(); // used words leave the bank
+  expect(screen.getByText('Computer hardware')).toBeInTheDocument(); // phases in the contents
   fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'typed' } });
   fireEvent.click(screen.getByRole('checkbox', { name: 'A statement: True (✓)' }));
   fireEvent.click(screen.getByRole('button', { name: /Check my answer/ }));

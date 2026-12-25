@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Flag, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { Flag, Pause, Play, RotateCcw } from 'lucide-react';
 import { fmtClock } from './practicalItems';
 
 const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;

@@ -3,6 +3,7 @@ const { protect, studentOnly } = require('../middleware/auth');
 const t = require('../controllers/theoryQuizTeacherController');
 const s = require('../controllers/theoryQuizStudentController');
 const c = require('../controllers/classifiedController');
+const h = require('../controllers/classifiedHomeworkController');
 
 const router = express.Router();
 router.use(protect);
@@ -12,6 +13,11 @@ const teacher = express.Router();
 teacher.use((req, res, next) => (req.user.role === 'student' || req.user.role === 'parent'
   ? res.status(403).json({ status: 'error', message: 'Not authorized to access this route' })
   : next()));
+teacher.get('/classified-chapters', h.chapters);
+teacher.get('/classified-chapters/:chapter', h.chapterList);
+teacher.get('/classified-homework', h.list);
+teacher.get('/classified-homework/:id/:studentId', h.openBook);
+teacher.put('/classified-homework/:id/:studentId', h.saveMarking);
 teacher.get('/meta', t.getMeta);
 teacher.get('/bank', t.listBank);
 teacher.post('/bank', t.createQuestion);
@@ -41,6 +47,9 @@ router.use('/teacher', teacher);
 // Students
 const student = express.Router();
 student.use(studentOnly);
+student.get('/classified-homework/:id', h.open);
+student.put('/classified-homework/:id', h.save);
+student.post('/classified-homework/:id/submit', h.submit);
 student.get('/classified', c.listChapters);
 student.post('/classified/check', c.checkAnswer);
 student.get('/classified/:chapter', c.getChapter);

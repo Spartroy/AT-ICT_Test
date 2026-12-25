@@ -6,6 +6,7 @@ import ResourceViewer from '../../../components/portal/viewer/ResourceViewer';
 import Flashcards from './Flashcards';
 import StudyGuideReader from '../../guide/StudyGuideReader';
 import Classified from './Classified';
+import ClassifiedHomework from './ClassifiedHomework';
 
 // Experiments that are not part of the normal course yet. They are the same pages the public website links to.
 const LABS = [
@@ -47,7 +48,9 @@ export default function Labs() {
           </button>
         ))}
       </div>
-      {lab === 'classified' && <Classified onBack={() => setLab(null)} />}
+      {lab === 'classified' && (params.get('hw')
+        ? <ClassifiedHomework id={params.get('hw')} onBack={closePractical} />
+        : <Classified onBack={() => setLab(null)} />)}
       {lab === 'guide' && <StudyGuideReader onBack={() => setLab(null)} />}
       {lab === 'practical' && <StudyGuideReader kind="practical" onBack={closePractical} backLabel={params.get('back') === 'work' ? 'Back to my tasks' : undefined} />}
       {open && <ResourceViewer kind="web" src={open.src} title={open.title} backLabel="Back to Labs" onClose={() => setOpen(null)} />}
