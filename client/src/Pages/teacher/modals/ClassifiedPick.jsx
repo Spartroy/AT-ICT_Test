@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import useApi from '../../../hooks/useApi';
 import { Loading } from '../../../components/portal/kit';
+import { groupChapters } from '../../guide/guideLogic';
 import { ChoiceRow } from './form';
 
 const URL = '/api/theory-quiz/teacher/classified-chapters';
@@ -29,7 +30,9 @@ export default function ClassifiedPick({ value, onChange }) {
 
   return (
     <>
-      <ChoiceRow title="Chapter" options={(chapters.data || []).map(c => ({ value: c.key, label: `${c.key} · ${c.title}` }))} value={value.chapter} onChange={pickChapter} />
+      {groupChapters(chapters.data || []).map(group => (
+        <ChoiceRow key={group.title} title={group.title} options={group.items.map(({ ch }) => ({ value: ch.key, label: `${ch.key} · ${ch.title}` }))} value={value.chapter} onChange={pickChapter} />
+      ))}
       {value.chapter && list.loading && !value.questions.length && <Loading label="Loading the questions…" />}
       {value.questions.length > 0 && (
         <div className="hwq">

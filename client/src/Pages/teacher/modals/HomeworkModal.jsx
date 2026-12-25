@@ -63,7 +63,8 @@ export default function HomeworkModal({ open, onClose }) {
       ...(digital && { classified: { chapter: book.chapter, numbers: book.numbers } }),
       instructions: instructions.trim() || undefined,
       ...audienceBody(audience),
-      ...(lesson.section && {
+      // the digital Classified has no phase to pick, and the server refuses a lesson without one
+      ...(lesson.section && !digital && {
         lesson: lesson.section === 'theory'
           ? { section: 'theory', phase: lesson.phase, ...(lesson.chapter && { chapter: lesson.chapter }) }
           : { section: 'practical', program: lesson.program, ...(lesson.kind && { kind: lesson.kind, number: lesson.number }) }
