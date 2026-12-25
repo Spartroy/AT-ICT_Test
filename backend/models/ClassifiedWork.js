@@ -14,6 +14,8 @@ const classifiedWorkSchema = new mongoose.Schema({
   annotations: { type: [mongoose.Schema.Types.Mixed], default: [] },
   redo: { type: [String], default: [] },
   comment: { type: String, trim: true, maxlength: 2000, default: '' },
+  // questions that lost marks when it was marked: { number, chapter, topic, score, max }
+  lost: { type: [mongoose.Schema.Types.Mixed], default: [] },
   submittedAt: Date,
   markedAt: Date
 }, { timestamps: true, minimize: false });

@@ -9,6 +9,8 @@ import { Choice, Reveal } from '../modals/MaterialWizard';
 import { cleanHtml, plainText } from '../../guide/guideLogic';
 import { PROGRAMS, flatten, guideId, isTimed } from '../../guide/practical/practicalItems';
 import FilePreview, { useFullscreen } from './FilePreview';
+import guessSkill from './guessSkill';
+import { SKILL_BY_ID, skillsOfGuide } from '../../student/learn/skillTreeLogic';
 import { announceChange } from '../modals/form';
 import '../../../styles/quizgen.css';
 
@@ -44,6 +46,10 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
     if (!dirty || await confirm({ title: 'Leave without sending?', body: 'Your comment and flagged steps have not been sent to the student.', confirmLabel: 'Leave' })) onClose();
   };
   const steps = page.sec.blocks.filter(b => b.t === 'psteps').flatMap(b => b.items.map((s, i) => ({ n: (b.start || 1) + i, html: s[0] })));
+  // The skill behind each flagged step: guessed from its wording, and the teacher can change it
+  const skills = skillsOfGuide(sub.guide).map(id => SKILL_BY_ID.get(id));
+  const [picked, setPicked] = useState({});
+  const skillOf = (step) => picked[step.n] ?? guessSkill(plainText(step.html), skills);
   const toggle = (n) => setFlags(old => { const next = new Set(old); if (next.has(n)) next.delete(n); else next.add(n); return next; });
 
   const send = async (status) => {
@@ -52,7 +58,8 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
     if (value !== null && !(value >= 0 && value <= hw.max)) return toast(`The score must be between 0 and ${hw.max}.`);
     setBusy(true);
     try {
-      const res = await api.put(`${URL}/${sub.id}/review`, { status, comment: text, steps: [...flags] });
+      const weak = steps.filter(s => flags.has(s.n)).map(s => ({ step: s.n, skill: skillOf(s), name: SKILL_BY_ID.get(skillOf(s))?.name || '' }));
+      const res = await api.put(`${URL}/${sub.id}/review`, { status, comment: text, steps: [...flags], ...(status === 'redo' && { weak }) });
       if (value !== null) {
         await api.put(`/api/teacher/assignments/${hw.assignmentId}/students/${sub.student._id}`, { score: value, feedback: text.trim() });
         announceChange('assignment');
@@ -100,7 +107,17 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
           <p className="sub">Click any step the student should check again.</p>
           <ol className="pr-page">
             {steps.map(s => (
-              <li key={s.n}><button type="button" aria-pressed={flags.has(s.n)} onClick={() => toggle(s.n)}><i>{s.n}</i><span dangerouslySetInnerHTML={{ __html: cleanHtml(s.html) }} /></button></li>
+              <li key={s.n}>
+                <button type="button" aria-pressed={flags.has(s.n)} onClick={() => toggle(s.n)}><i>{s.n}</i><span dangerouslySetInnerHTML={{ __html: cleanHtml(s.html) }} /></button>
+                {flags.has(s.n) && skills.length > 0 && (
+                  <label className="pr-skill">Weak skill
+                    <select aria-label={`Skill for step ${s.n}`} value={skillOf(s)} onChange={(e) => setPicked(p => ({ ...p, [s.n]: e.target.value }))}>
+                      <option value="">None</option>
+                      {skills.map(k => <option key={k.id} value={k.id}>{k.name}</option>)}
+                    </select>
+                  </label>
+                )}
+              </li>
             ))}
           </ol>
         </aside>

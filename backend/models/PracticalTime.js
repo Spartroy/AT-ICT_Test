@@ -9,6 +9,8 @@ const schema = new mongoose.Schema({
   bestAt: { type: Date, default: null },
   last: { type: Number, default: null },
   tries: { type: Number, default: 0 },
+  // every time Finish was pressed, handed in or not, for tuning the book times
+  runs: { type: [new mongoose.Schema({ seconds: Number, at: Date }, { _id: false })], default: [] },
   done: { type: [String], default: [] }, // steps the student ticked off
   hard: { type: String, default: '', maxlength: 1000 } // what they found hard, for the teacher
 }, { timestamps: true, minimize: false });

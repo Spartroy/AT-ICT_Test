@@ -110,6 +110,17 @@ export default function SkillTree() {
         <div className="sk-bar"><i style={{ width: `${stats.percent}%` }} /></div>
       </section>
 
+      {prog.weak.size > 0 && (
+        <section className="card sk-focus" aria-label="Focus on these">
+          <b>Your teacher sent these back. Practise them next:</b>
+          <div>
+            {[...prog.weak].map(id => SKILL_BY_ID.get(id)).filter(Boolean).map(k => (
+              <button type="button" key={k.id} onClick={() => { setAppId(k.app); setSel({ kind: 'skill', id: k.id }); }}>{k.name}</button>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="sk-grid">
         <aside className="card sk-quests" aria-label="Practical guides">
           <h4>Quest line</h4>
@@ -167,7 +178,7 @@ function Branch({ cat, prog, sel, lit, fresh, onPick }) {
           const cls = ['skn', st, isBonus(s) ? 'bonus' : '', fresh.has(s.id) ? 'fresh' : '', picked ? 'sel' : '', lit && !lit.skills.has(s.id) ? 'dim' : '', lit && lit.skills.has(s.id) && sel?.kind === 'guide' ? 'hl' : ''].filter(Boolean).join(' ');
           const lines = labelLines(s.name);
           return (
-            <g key={s.id} className={cls} transform={`translate(${n.x},${n.y})`} role="button" tabIndex={0} aria-label={`${s.name}, ${st}`} aria-pressed={picked}
+            <g key={s.id} className={prog.weak.has(s.id) ? `${cls} weak` : cls} transform={`translate(${n.x},${n.y})`} role="button" tabIndex={0} aria-label={`${s.name}, ${st}`} aria-pressed={picked}
               onClick={() => onPick('skill', s.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick('skill', s.id); } }}>
               <rect className="skn-halo" x={-BOX.halo} y={-BOX.halo} width={BOX.halo * 2} height={BOX.halo * 2} rx="20" />
               <rect className="skn-hex" x={-BOX.r} y={-BOX.r} width={BOX.r * 2} height={BOX.r * 2} rx="15" />

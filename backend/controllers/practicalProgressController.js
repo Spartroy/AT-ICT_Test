@@ -16,7 +16,9 @@ const submissionOut = (s) => ({ guide: s.guide, note: s.note || '', submittedAt:
 function shape(row) {
   const submissions = (row?.submissions || []).map(submissionOut);
   const guides = [...new Set([...(row?.guides || []), ...submissions.map(s => s.guide)])];
-  return { guides, skills: row?.skills || [], submissions };
+  // skills still to practise: flagged by the teacher and not accepted since
+  const weak = (row?.weak || []).filter(w => w.skill && !w.fixedAt).map(w => ({ guide: w.guide, step: w.step, skill: w.skill, name: w.name }));
+  return { guides, skills: row?.skills || [], submissions, weak };
 }
 
 // @route GET /api/student/practical-progress
@@ -158,6 +160,16 @@ const reviewPracticalSubmission = async (req, res) => {
     if (!sub) return res.status(404).json({ status: 'error', message: 'That submission no longer exists' });
     const steps = status === 'redo' && Array.isArray(req.body.steps) ? [...new Set(req.body.steps.map(Number).filter(n => Number.isInteger(n) && n > 0 && n < 500))] : [];
     sub.review = { status, comment: String(req.body.comment || '').trim().slice(0, 1000), steps, at: new Date() };
+    // Flagged steps are noted aside as weak points; accepting the work marks that guide's as fixed
+    if (status === 'redo') {
+      const named = (Array.isArray(req.body.weak) ? req.body.weak : []).slice(0, 100)
+        .filter(w => steps.includes(Number(w?.step)))
+        .map(w => ({ guide: sub.guide, step: Number(w.step), skill: ID.test(String(w.skill || '')) ? String(w.skill) : '', name: String(w.name || '').slice(0, 80), at: sub.review.at }));
+      const again = new Set(named.map(w => w.step));
+      row.weak = [...(row.weak || []).filter(w => w.guide !== sub.guide || !again.has(w.step)), ...named].slice(-300);
+    } else {
+      (row.weak || []).forEach(w => { if (w.guide === sub.guide && !w.fixedAt) w.fixedAt = sub.review.at; });
+    }
     await row.save();
     res.json({ status: 'success', data: { review: reviewOut(sub.review) } });
   } catch (err) {

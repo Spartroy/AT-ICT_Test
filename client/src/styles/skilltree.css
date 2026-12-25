@@ -170,3 +170,9 @@
   .sk-st { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .skn.fresh .skn-hex, .sk-detail { animation: none; } .sk-xp i, .sk-bar i { transition: none; } }
+
+/* skills the teacher flagged */
+.sk-focus { display: grid; gap: 8px; padding: 14px 18px; border-left: 4px solid #f59e0b; }
+.sk-focus > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.atp .sk-focus button { padding: 6px 14px; border: 1px solid #f59e0b; border-radius: 99px; background: rgb(245 158 11 / 0.14); color: var(--tx); }
+.sk-svg g.weak .skn-hex { stroke: #f59e0b; stroke-width: 3.5px; stroke-dasharray: 5 4; }

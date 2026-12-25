@@ -3,6 +3,7 @@ import { Award, CheckCircle2, Clock, GraduationCap, ClipboardCheck, MinusCircle,
 import { Ring } from '../portal/kit';
 import { badgesFor, lessonPoints, previousOf, ratingAverage, tierFor, weekPercent, weekRange, weekTotals } from './reportLogic';
 import './reports.css';
+import ReportFocus from './ReportFocus';
 
 const plain = (text, params) => String(text).replace(/\{(\w+)\}/g, (_, k) => (params && params[k] !== undefined ? params[k] : `{${k}}`));
 const RING = { top: 'var(--dark-warn)', great: 'var(--dark-ok)', good: 'var(--phase-1)', ok: 'var(--phase-3)', low: 'var(--crimson-glow)', none: 'var(--p-bd2)' };
@@ -131,6 +132,8 @@ export default function ReportCard({ report, reports = [], name, t = plain, loca
           {avg > 0 && <p className="rp-avg"><Star className="i on" aria-hidden="true" />{t('Average rating {n} / 5', { n: avg })}</p>}
         </section>
       )}
+
+      <ReportFocus focus={report.focus} t={t} />
 
       {report.comments && (
         <section className="rp-section" aria-labelledby="rp-note">

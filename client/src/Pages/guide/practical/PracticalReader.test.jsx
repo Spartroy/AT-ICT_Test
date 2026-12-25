@@ -81,3 +81,10 @@ test('bullets inside a step can be ticked one by one', async () => {
   await waitFor(() => expect(bullet).toHaveAttribute('aria-checked', 'true'));
   expect(api.put).toHaveBeenCalledWith('/api/student/practical-times/powerpoint-cg1/notes', { done: [expect.stringMatching(/\.0$/)] });
 });
+
+test('with the lock on, practice steps are covered again while the clock is paused', async () => {
+  api.get.mockImplementation((path) => Promise.resolve({ data: path.endsWith('/board') ? board : { times: { 'word-ht2': { timer: { state: 'paused', seconds: 75, pausesLeft: 1 } } }, pending: [], lock: true } }));
+  render(<MemoryRouter initialEntries={['/?ch=word&s=word-ht2']}><PortalUIProvider><PracticalReader content={doc} /></PortalUIProvider></MemoryRouter>);
+  expect(await screen.findByText('Paused. Resume to see the steps again.')).toBeInTheDocument();
+  expect(screen.getAllByRole('button', { name: /^Resume$/ })).toHaveLength(2); // on the timer and on the cover
+});

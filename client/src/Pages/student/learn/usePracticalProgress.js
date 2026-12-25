@@ -7,7 +7,8 @@ const URL = '/api/student/practical-progress';
 const read = (d) => ({
   guides: new Set(d?.guides || []),
   skills: new Set(d?.skills || []),
-  submissions: new Map((d?.submissions || []).map(s => [s.guide, s]))
+  submissions: new Map((d?.submissions || []).map(s => [s.guide, s])),
+  weak: new Set((d?.weak || []).map(w => w.skill))
 });
 
 /**
@@ -23,7 +24,7 @@ export default function usePracticalProgress() {
     const apply = (on) => setData(d => {
       const next = new Set(d?.[key] || []);
       if (on) next.add(id); else next.delete(id);
-      return { guides: d?.guides || new Set(), skills: d?.skills || new Set(), submissions: d?.submissions || new Map(), [key]: next };
+      return { guides: d?.guides || new Set(), skills: d?.skills || new Set(), submissions: d?.submissions || new Map(), weak: d?.weak || new Set(), [key]: next };
     });
     apply(done);
     // A teacher's preview ticks on screen only
@@ -52,6 +53,7 @@ export default function usePracticalProgress() {
     guides: data?.guides || new Set(),
     skills: data?.skills || new Set(),
     submissions: data?.submissions || new Map(),
+    weak: data?.weak || new Set(),
     loading, error, reload, set, submit, preview
   };
 }

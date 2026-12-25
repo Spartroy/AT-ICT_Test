@@ -21,7 +21,7 @@ describe('practical skill tree progress', () => {
     PracticalProgress.findOne.mockReturnValue(lean(null));
     const r = res();
     await getPracticalProgress({ user: { id: 's1' } }, r);
-    expect(r.json).toHaveBeenCalledWith({ status: 'success', data: { guides: [], skills: [], submissions: [] } });
+    expect(r.json).toHaveBeenCalledWith({ status: 'success', data: { guides: [], skills: [], submissions: [], weak: [] } });
   });
 
   test('a guide counts as done once evidence is handed in, and older self-marked guides are kept', () => {

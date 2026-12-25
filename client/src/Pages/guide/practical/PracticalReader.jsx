@@ -157,9 +157,11 @@ function Item({ item, summary, preview, fromHomework }) {
   const ticked = keys.filter(k => done.has(k)).length;
   const ready = preview || !summary.loading;
 
-  // Homework is timed. Locked: the steps stay covered until Start. Not locked: opening it from the homework starts the clock.
-  const untouched = timed && !preview && timer.state === 'idle' && !saved?.submission && !!summary.data?.pending?.includes(guide);
-  const locked = untouched && !!summary.data?.lock;
+  // With the lock on (the teacher's switch), the steps are only on screen while the clock runs, so working time is
+  // collected for every guide and task. Work sent back to redo stays open. With the lock off, opening homework starts the clock.
+  const homework = !!summary.data?.pending?.includes(guide);
+  const untouched = timed && !preview && timer.state === 'idle' && !saved?.submission && homework;
+  const locked = timed && !preview && !!summary.data?.lock && timer.state !== 'running' && saved?.submission?.review?.status !== 'redo';
   const covered = locked || (timed && !preview && summary.loading && !summary.data);
   const [asking, setAsking] = useState(true);
   const started = useRef(false);
@@ -188,11 +190,14 @@ function Item({ item, summary, preview, fromHomework }) {
       {locked && (
         <div className="sg-lock">
           <Icon as={Lock} />
-          <b>{plainText(item.sec.title)} is homework. Press Start to open it.</b>
-          <button type="button" className="sg-btn pri" disabled={busy} onClick={() => act('start')}><Icon as={Play} />Start the timer</button>
+          <b>{timer.state === 'paused' ? 'Paused. Resume to see the steps again.'
+            : timer.state === 'finished' ? 'You pressed Finish. Hand in your work below.'
+              : `${plainText(item.sec.title)}${homework ? ' is homework' : ''}. Press Start to see the steps.`}</b>
+          {timer.state === 'paused' && <button type="button" className="sg-btn pri" disabled={busy} onClick={() => act('resume')}><Icon as={Play} />Resume</button>}
+          {timer.state === 'idle' && <button type="button" className="sg-btn pri" disabled={busy} onClick={() => act('start')}><Icon as={Play} />Start the timer</button>}
         </div>
       )}
-      <Dialog open={locked && asking} onClose={() => setAsking(false)} label="Start the timer first">
+      <Dialog open={locked && timer.state === 'idle' && asking} onClose={() => setAsking(false)} label="Start the timer first">
         <div className="sg-lockask">
           <Icon as={Lock} />
           <h3>Start the timer first</h3>
@@ -217,7 +222,7 @@ function Item({ item, summary, preview, fromHomework }) {
         </div>
       )}
       {!covered && <div className="sg-end"><span>End of {plainText(item.sec.title)}</span></div>}
-      {timed && !covered && (
+      {timed && (!covered || timer.state === 'finished' || !!saved?.submission) && (
         <div className="sg-finish">
           {ready && <Struggles value={hard} onSave={(text) => save({ hard: text })} preview={preview} />}
           <HandIn timer={timer} onSubmit={submit} onBlocked={() => setNudge(n => n + 1)} preview={preview} note={hard} required={required} submission={saved?.submission} />

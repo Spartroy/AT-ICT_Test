@@ -124,7 +124,7 @@ export default function WebsiteSettings() {
         </label>
         <label className="cbx set-switch">
           <input type="checkbox" checked={!!form.portal?.taskLock} onChange={e => set({ portal: { ...form.portal, taskLock: e.target.checked } })} />
-          <span><b>Lock practical homework until Start</b><small className="sub"> The steps stay covered until the student starts the timer. Off: they read freely and the timer starts by itself when they open the homework.</small></span>
+          <span><b>Show practical steps only while the timer runs</b><small className="sub"> Every guide and task: covered until Start, and again when paused or finished, so working time is collected. Work sent back to redo stays open. Off: students read freely.</small></span>
         </label>
       </section>
 

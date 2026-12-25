@@ -10,6 +10,7 @@ const Assignment = require('../models/Assignment');
 const Quiz = require('../models/Quiz');
 const WeeklyReport = require('../models/WeeklyReport');
 const { notify } = require('../services/notifications');
+const { focusFor } = require('../services/focus');
 const {
   DEFAULT_ATTITUDE, weekStartOf, weekEnd, buildLessons, totals, cleanReport, ratingAverage
 } = require('../services/weeklyReport');
@@ -124,12 +125,14 @@ const detail = async (req, res, next) => {
       suggestWeekNumber(start)
     ]);
     const lessons = buildLessons(student._id, work.assignments, work.quizzes);
+    const [focus] = await focusFor(student._id, [start]);
     res.json({
       status: 'success',
       data: {
         student: studentCard(student),
         weekStart: start,
         report: saved || null,
+        focus,
         fromSite: withTotals(blankReport(student, start, weekNumber, lessons))
       }
     });
@@ -241,7 +244,8 @@ async function tellFamily(reports) {
 /** Published reports of a student, newest week first, in the shape the report card shows. */
 const publishedFor = async (studentId) => {
   const rows = await WeeklyReport.find({ student: studentId, status: 'published' }).sort({ weekStart: -1 }).limit(60).lean();
-  return rows.map(r => ({ ...r, percent: r.possible ? Math.round((r.gained / r.possible) * 100) : null, rating: ratingAverage(r) }));
+  const focus = await focusFor(studentId, rows.map(r => r.weekStart));
+  return rows.map((r, i) => ({ ...r, focus: focus[i], percent: r.possible ? Math.round((r.gained / r.possible) * 100) : null, rating: ratingAverage(r) }));
 };
 
 // @route GET /api/student/reports

@@ -112,6 +112,7 @@ const timerAction = async (req, res) => {
     if (next.error) return res.status(400).json({ status: 'error', message: next.error });
     row.run = next.run;
     row.markModified('run');
+    if (action === 'finish') row.runs = [...(row.runs || []), { seconds: rules.timerView(next.run).seconds, at: new Date() }].slice(-60);
     await row.save();
     res.json({ status: 'success', data: { timer: rules.timerView(row.run) } });
   } catch (err) {
@@ -185,4 +186,4 @@ const submit = async (req, res) => {
   }
 };
 
-module.exports = { getSummary, saveNotes, getBoard, timerAction, submit, handInHomework };
+module.exports = { getSummary, saveNotes, getBoard, timerAction, submit, handInHomework, liveGuide };

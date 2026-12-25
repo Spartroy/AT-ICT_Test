@@ -181,3 +181,11 @@
   .rp-badges li, .rp-bar i, .rp-stars .i.on { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rp-section, .rp-lesson { break-inside: avoid; }
 }
+
+/* what to practise, and practical times */
+.rp-focus { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.rp-focus li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--bd); border-left: 4px solid #c9123d; border-radius: 12px; }
+.rp-focus li.slow { border-left-color: #f59e0b; }
+.rp-focus li.fixed { border-left-color: #16a34a; }
+.rp-focus .i { grid-row: span 2; }
+.rp-focus small { color: var(--mu); }

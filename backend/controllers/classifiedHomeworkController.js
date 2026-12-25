@@ -180,7 +180,7 @@ const saveMarking = async (req, res) => {
     const a = await homework(req.params.id);
     if (!a || !entryOf(a, studentId)) return no(res, 404, 'That book is not available');
     const action = ['save', 'return', 'redo'].includes(req.body?.action) ? req.body.action : 'save';
-    const { work, results } = await book(a, studentId);
+    const { work, rows, results } = await book(a, studentId);
     if (work.status === 'in_progress') return no(res, 409, 'This student has not handed the book in yet');
     const ids = new Set(Object.keys(results));
 
@@ -195,8 +195,13 @@ const saveMarking = async (req, res) => {
     if (action === 'redo' && !redo.length) return no(res, 400, 'Choose at least one question to send back');
     const comment = String(req.body.comment || '').trim().slice(0, 2000);
     const status = action === 'return' ? 'marked' : action === 'redo' ? 'redo' : work.status;
+    const lost = rows.flatMap(({ q, page }) => {
+      const uid = String(q._id);
+      const given = uid in marks ? marks[uid] : results[uid].auto;
+      return given < results[uid].max ? [{ number: page.n, chapter: a.classified.chapter, topic: q.topic || '', score: given, max: results[uid].max }] : [];
+    });
     await ClassifiedWork.updateOne({ assignment: a._id, student: studentId }, {
-      $set: { marks, redo: action === 'save' ? work.redo : redo, comment, status, annotations: cleanAnnotations(req.body.annotations, ids), ...(action !== 'save' && { markedAt: new Date() }) }
+      $set: { ...(action !== 'save' && { lost }), marks, redo: action === 'save' ? work.redo : redo, comment, status, annotations: cleanAnnotations(req.body.annotations, ids), ...(action !== 'save' && { markedAt: new Date() }) }
     });
 
     const score = half(Object.entries(results).reduce((n, [uid, r]) => n + (uid in marks ? marks[uid] : r.auto), 0));

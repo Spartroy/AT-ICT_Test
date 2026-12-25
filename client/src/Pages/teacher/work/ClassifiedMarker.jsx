@@ -5,6 +5,7 @@ import { api } from '../../../lib/api';
 import { ErrorNote, Ic, Loading, fmtDateTime } from '../../../components/portal/kit';
 import { useToast } from '../../../components/portal/PortalUI';
 import GuideScreen from '../../guide/GuideScreen';
+import FloatingToolbox from '../../guide/FloatingToolbox';
 import ClassifiedQuestion from '../../student/learn/ClassifiedQuestion';
 import { Ink, STICKERS, sheets } from '../../student/learn/classifiedShared';
 import '../../../styles/quizgen.css';
@@ -131,15 +132,19 @@ function Desk({ assignment, student, data, canEdit, onClose }) {
   const total = results.reduce((n, [id, r]) => n + (marks[id] ?? r.auto), 0);
   const out = results.reduce((n, [, r]) => n + r.max, 0);
 
+  // Folds into a round button while the book scrolls, like the guide editor's. Buttons don't take focus, or it would stay open.
+  const keep = (e) => e.preventDefault();
   const toolbar = canEdit && (
-    <div className="cm-tools" role="toolbar" aria-label="Marking tools">
-      {TOOLS.map(t => (
-        <button type="button" key={t.id} title={t.label} aria-label={t.label} aria-pressed={tool === t.id} onClick={() => setTool(t.id)}>
-          {t.sticker ? <span className={`cls-sticker ${t.sticker}`}>{STICKERS[t.sticker]}</span> : <Ic as={t.icon} />}
-        </button>
-      ))}
-      <button type="button" title="Undo" aria-label="Undo" disabled={!history.length} onClick={undo}><Ic as={Undo2} /></button>
-    </div>
+    <FloatingToolbox label="Marking tools">
+      <div className="cm-tools" role="toolbar" aria-label="Marking tools">
+        {TOOLS.map(t => (
+          <button type="button" key={t.id} title={t.label} aria-label={t.label} aria-pressed={tool === t.id} onMouseDown={keep} onClick={() => setTool(t.id)}>
+            {t.sticker ? <span className={`cls-sticker ${t.sticker}`}>{STICKERS[t.sticker]}</span> : <Ic as={t.icon} />}
+          </button>
+        ))}
+        <button type="button" title="Undo" aria-label="Undo" disabled={!history.length} onMouseDown={keep} onClick={undo}><Ic as={Undo2} /></button>
+      </div>
+    </FloatingToolbox>
   );
 
   return (

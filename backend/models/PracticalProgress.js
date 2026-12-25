@@ -33,7 +33,12 @@ const schema = new mongoose.Schema({
   student: { type: mongoose.Schema.ObjectId, ref: 'User', required: true, unique: true },
   guides: { type: [String], default: [] },
   skills: { type: [String], default: [] },
-  submissions: { type: [submissionSchema], default: [] }
+  submissions: { type: [submissionSchema], default: [] },
+  // Steps the teacher sent back, with the skill each one practises. Kept after the work is redone, to plan revision.
+  weak: {
+    type: [new mongoose.Schema({ guide: String, step: Number, skill: String, name: String, at: Date, fixedAt: Date }, { _id: false })],
+    default: []
+  }
 }, { timestamps: true });
 
 module.exports = mongoose.model('PracticalProgress', schema);

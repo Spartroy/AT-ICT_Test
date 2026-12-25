@@ -27,6 +27,7 @@ test('the teacher opens a hand-in, flags a step and sends it back', async () => 
   expect(screen.getByText('missing')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: /Show steps/ }));
   fireEvent.click(screen.getByText(/open the file Early\.rtf/));
+  expect(screen.getByLabelText('Skill for step 2')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Send back (1 step)' }));
-  await waitFor(() => expect(api.put).toHaveBeenCalledWith('/api/teacher/practical-submissions/r1:s1/review', { status: 'redo', comment: '', steps: [2] }));
+  await waitFor(() => expect(api.put).toHaveBeenCalledWith('/api/teacher/practical-submissions/r1:s1/review', { status: 'redo', comment: '', steps: [2], weak: [expect.objectContaining({ step: 2 })] }));
 });

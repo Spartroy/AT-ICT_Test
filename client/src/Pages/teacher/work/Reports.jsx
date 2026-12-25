@@ -5,6 +5,7 @@ import { api } from '../../../lib/api';
 import { Chips, Empty, ErrorNote, Ic, Loading, Seg, initials } from '../../../components/portal/kit';
 import { useConfirm, useToast } from '../../../components/portal/PortalUI';
 import ReportCard from '../../../components/reports/ReportCard';
+import ReportFocus from '../../../components/reports/ReportFocus';
 import {
   DEFAULT_ATTITUDE, QUICK_COMMENTS, STATES, lessonPoints, mondayOf, shareText, weekRange, weekTotals
 } from '../../../components/reports/reportLogic';
@@ -308,6 +309,9 @@ function ReportEditor({ studentId, week, onBack, onSaved, next, onNext }) {
               </div>
             ))}
           </section>
+
+          {/* from the website: added to the report by itself */}
+          <ReportFocus focus={detail.data.focus} />
 
           <section className="rp-block">
             <h4>Comments</h4>

@@ -20,10 +20,19 @@ const book = {
 };
 
 test('books sit on their group tables; the teacher opens one, changes the mark and returns it', async () => {
-  api.get.mockImplementation(async (url) => (url.endsWith('/classified-homework') ? { data: { homework: [homework] } } : { data: book }));
+  api.get.mockImplementation(async (url) => {
+    if (url.endsWith('/classified-homework')) return { data: { homework: [homework] } };
+    return url.endsWith('/classified-chapters') ? { data: { chapters: [{ key: '1', title: 'Computer Structure' }] } } : { data: book };
+  });
   api.put.mockResolvedValue({ data: {} });
   render(<ClassifiedMarking />);
-  expect(await screen.findByRole('region', { name: 'Group B' })).toBeInTheDocument();
+  // no table until a homework is chosen by phase and chapter
+  fireEvent.click(await screen.findByRole('button', { name: /Computer hardware/ }));
+  expect(screen.queryByRole('region')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: /^CH 1/ }));
+  expect(screen.getByRole('region', { name: 'Group B' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Group A' }));
+  expect(screen.queryByRole('region', { name: 'Group B' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Sara Ali: To mark' }));
 
   expect(await screen.findByLabelText('Mark for question 1')).toHaveValue(1); // the mark scheme's

@@ -1,5 +1,6 @@
 /* Work > Classified: a wooden table per group, with the students' books lying on it */
 .cm-room { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; margin-top: 16px; }
+.cm-room.one { grid-template-columns: minmax(0, 720px); justify-content: center; }
 .cm-table h3 { margin: 0 0 8px; font-size: 1rem; }
 .cm-top { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 26px 20px; min-height: 190px; padding: 26px 22px 54px; border-radius: 18px; background: repeating-linear-gradient(92deg, rgb(0 0 0 / 0.09) 0 2px, transparent 2px 46px), linear-gradient(160deg, #8a5a33, #6d4425 55%, #5b371d); border-bottom: 12px solid #3f2613; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.18), inset 0 0 40px rgb(0 0 0 / 0.25), 0 18px 30px -18px rgb(0 0 0 / 0.7); }
 .atp .cm-book { position: relative; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; transform: rotate(var(--tilt)); transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1); }
@@ -17,7 +18,7 @@
 
 /* marking one book */
 .cm-total { font-size: 1.05rem; color: #fff; white-space: nowrap; }
-.cm-tools { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto 12px; padding: 6px; border-radius: 16px; background: #111113; box-shadow: 0 10px 24px rgb(0 0 0 / 0.45); }
+.cm-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .atp .cm-tools button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; border-radius: 11px; background: transparent; color: #fff; box-shadow: none; }
 .atp .cm-tools button[aria-pressed='true'] { background: #fff; color: #111113; }
 .cm-tools .cls-sticker { position: static; transform: none; width: 28px; height: 28px; font-size: 1rem; animation: none; box-shadow: none; }
@@ -37,3 +38,43 @@
 @media (prefers-reduced-motion: reduce) { .atp .cm-book, .cm-name, .cls-sticker { transition: none; animation: none; } }
 .cm-grade, .cm-end { color-scheme: light; }
 .atp .cm-grade input[type='checkbox'] { appearance: auto; accent-color: #c9123d; }
+
+/* choosing a homework: phase pills that branch into chapters */
+.cm-pick { display: grid; justify-items: center; gap: 0; padding-bottom: 6px; }
+.cm-phases, .cm-branch, .cm-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.atp .cm-phases button { display: grid; justify-items: center; gap: 1px; position: relative; min-width: 190px; padding: 10px 22px; border: 1px solid var(--bd); border-radius: 99px; background: var(--s2); color: var(--tx); font-weight: 600; transition: transform 0.25s, background 0.25s, border-color 0.25s; }
+.atp .cm-phases button small { color: var(--mu); font-size: 0.68rem; font-weight: 500; }
+.atp .cm-phases button[aria-expanded='true'] { border-color: #c9123d; background: #c9123d; color: #fff; transform: translateY(-2px); }
+.atp .cm-phases button[aria-expanded='true'] small { color: #ffd5de; }
+.atp .cm-phases button:disabled { opacity: 0.4; }
+.cm-branch { position: relative; margin-top: 26px; }
+.cm-branch::before { content: ''; position: absolute; top: -22px; left: 50%; width: 2px; height: 18px; background: #c9123d; transform-origin: top; animation: cm-stem 0.25s ease-out; }
+.atp .cm-branch button, .atp .cm-groups button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--bd); border-radius: 99px; background: var(--s2); color: var(--tx); font-size: 0.85rem; }
+.atp .cm-branch button { animation: cm-bud 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both; animation-delay: calc(var(--i) * 45ms + 0.1s); }
+.atp .cm-branch button[aria-pressed='true'], .atp .cm-groups button[aria-pressed='true'] { border-color: #c9123d; background: rgb(201 18 61 / 0.18); }
+.cm-pick i { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #f59e0b; color: #1a1a1a; font-size: 0.7rem; font-style: normal; font-weight: 800; }
+.cm-phases i { position: absolute; top: -6px; right: -2px; }
+.cm-hint, .cm-facts { text-align: center; margin-top: 16px; }
+.cm-groups { margin-top: 12px; }
+@keyframes cm-stem { from { transform: scaleY(0); } }
+@keyframes cm-bud { from { opacity: 0; transform: translateY(-14px) scale(0.7); } }
+
+/* a book leaving its table and opening */
+.atp .cm-book.gone, .cm-book.gone { visibility: hidden; }
+.cm-flight { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: rgb(10 10 12 / 0); perspective: 1600px; transition: background 0.6s; }
+.cm-flight.open { background: rgb(10 10 12 / 0.82); }
+.cm-3d { position: relative; width: 260px; height: 355px; transform-style: preserve-3d; transform: translate(var(--x), var(--y)) scale(var(--from)) rotate(-4deg); transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1); }
+.cm-flight.open .cm-3d { transform: translate(65px, 0) scale(1.15); }
+/* opening: fly first, then lift the cover. closing: shut the cover first, then fly home */
+.cm-flight.closing .cm-3d { transition-delay: 0.3s; }
+.cm-leaf { position: absolute; inset: 4px 4px 4px 9px; display: grid; align-content: start; gap: 22px; padding: 46px 28px; border-radius: 3px 8px 8px 3px; background: #fbf8f1; box-shadow: 0 24px 50px rgb(0 0 0 / 0.55), 3px 3px 0 #e4dccd; }
+.cm-leaf i { height: 2px; background: #d9d2c3; }
+.cm-leaf i:first-child { width: 60%; height: 9px; background: #c9123d; }
+.cm-lid { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: left center; transition: transform 0.4s ease-in-out; }
+.cm-flight.open .cm-lid { transform: rotateY(-158deg); transition-delay: 0.42s; }
+.cm-lid-front, .cm-lid-back { position: absolute; inset: 0; border-radius: 6px 14px 14px 6px; backface-visibility: hidden; }
+.cm-lid-front { display: grid; place-content: center; justify-items: center; gap: 10px; border-left: 24px solid #7d0a24; background: linear-gradient(135deg, #d3143f, #a50d31); color: #fff; }
+.cm-lid-front b { font-size: 1.8rem; letter-spacing: 0.04em; }
+.cm-lid-front em { margin-top: 26px; padding: 5px 18px; border-radius: 6px; background: #fbf8f1; color: #111; font-style: normal; font-weight: 600; }
+.cm-lid-back { background: #efe7da; transform: rotateY(180deg); box-shadow: inset 0 0 30px rgb(0 0 0 / 0.12); }
+@media (prefers-reduced-motion: reduce) { .atp .cm-branch button, .cm-branch::before { animation: none; } }
