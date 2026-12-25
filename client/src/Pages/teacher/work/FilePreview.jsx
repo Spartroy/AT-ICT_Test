@@ -10,20 +10,23 @@ const extOf = (name) => String(name).split('.').pop().toLowerCase();
  * A Word file drawn on the page. It is a student's upload, so it goes into a frame that cannot run
  * scripts, links are switched off, and embedded HTML chunks are not rendered.
  */
-function WordPreview({ blob, name }) {
+function WordPreview({ blob, name, zoom }) {
   const frame = useRef(null);
+  const scale = useRef(zoom);
+  scale.current = zoom;
   const [state, setState] = useState('loading');
   const watch = useRef(null);
   useEffect(() => () => watch.current?.disconnect(), []);
-  /** Zooms the pages so one fills the width: no sideways scrolling, bigger text on a big screen. */
+  /** Sizes the pages like the books: a comfortable reading width in the middle of the desk, then the chosen zoom. */
   const fit = () => {
     const doc = frame.current?.contentDocument;
     const sheet = doc?.querySelector('section.docx');
     if (!sheet) return;
     doc.body.style.zoom = 1;
     const wide = sheet.getBoundingClientRect().width;
-    if (wide) doc.body.style.zoom = Math.min(2, (frame.current.clientWidth - 40) / wide);
+    if (wide) doc.body.style.zoom = Math.min((frame.current.clientWidth - 40) / wide, 900 / wide) * scale.current;
   };
+  useEffect(fit, [zoom]); // eslint-disable-line react-hooks/exhaustive-deps
   const draw = async () => {
     const doc = frame.current?.contentDocument;
     if (!doc) return;
@@ -55,7 +58,7 @@ function WordPreview({ blob, name }) {
   );
 }
 
-export default function FilePreview({ file }) {
+export default function FilePreview({ file, zoom = 1 }) {
   const ext = extOf(file.name);
   const type = TYPES[ext];
   const word = ext === 'docx';
@@ -85,7 +88,7 @@ export default function FilePreview({ file }) {
   if (!type && !word) return <p className="pr-none">.{ext} files can't be shown here yet. Use Download to open this one.</p>;
   if (state.failed) return <p className="pr-none" role="alert">This file is no longer on the server. Ask the student to upload it again.</p>;
   if (state.text !== undefined) return <pre className="pr-text">{state.text}</pre>;
-  if (state.doc) return <WordPreview blob={state.doc} name={file.name} />;
+  if (state.doc) return <WordPreview blob={state.doc} name={file.name} zoom={zoom} />;
   if (!state.src) return <Loading label="Opening the file…" />;
   // #view=FitH opens a PDF at full width, without the thumbnail column
   return type.startsWith('image/') ? <img src={state.src} alt={file.name} /> : <iframe src={type === 'application/pdf' ? `${state.src}#view=FitH&navpanes=0` : state.src} title={file.name} />;

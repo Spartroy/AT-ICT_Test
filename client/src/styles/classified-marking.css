@@ -142,10 +142,12 @@
 .cm-zoom.zoom { background: rgb(10 10 12 / 1); }
 /* the screen's middle is 90px down the rig, 15px above its centre */
 .cm-rig { width: 300px; height: 210px; transform-origin: 50% 90px; transform: translate(var(--x), var(--y)) scale(var(--from)); perspective: 900px; transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1); }
-.cm-zoom.centre .cm-rig { transform: translate(0, 0) scale(1.25); }
-.cm-zoom.zoom .cm-rig { transform: translate(0, 15px) scale(7.5); transition: transform 0.9s cubic-bezier(0.6, 0, 0.35, 1) 0.05s; }
+.cm-zoom.centre .cm-rig { transform: translate(0, 0) scale(var(--mid)); }
+.cm-zoom.zoom .cm-rig { transform: translate(0, 15px) scale(var(--fill)); transition: transform 0.9s cubic-bezier(0.6, 0, 0.35, 1) 0.05s; }
 .cm-rig-lid { display: grid; place-content: center; justify-items: center; gap: 6px; width: 270px; height: 180px; margin: 0 auto; border: 9px solid #2b2d33; border-bottom-width: 13px; border-radius: 16px 16px 5px 5px; background: linear-gradient(150deg, var(--c), #16171c 130%); color: #fff; transform-origin: bottom center; transform: rotateX(-86deg); transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.5, 1); }
 .cm-zoom.zoom .cm-rig-lid { transform: rotateX(0deg); }
+.cm-rig-lid > * { transition: opacity 0.35s; }
+.cm-zoom.zoom .cm-rig-lid > * { opacity: 0; transition-delay: 0.45s; }
 .cm-rig-lid b { font-size: 1.15rem; }
 .cm-rig-lid small { opacity: 0.85; }
 .cm-rig-deck { width: 300px; height: 30px; border-radius: 5px 5px 18px 18px; background: linear-gradient(#cfd2d8, #8d929c); box-shadow: 0 18px 30px rgb(0 0 0 / 0.5); }

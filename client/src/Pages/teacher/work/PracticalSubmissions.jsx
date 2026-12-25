@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, ListChecks, Maximize2, Minimize2, Trophy, X } from 'lucide-react';
+import { ArrowLeft, Download, ListChecks, Maximize2, Minimize2, Minus, Plus, Trophy } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
 import { API_ENDPOINTS } from '../../../config/api';
@@ -35,6 +35,12 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   const hw = sub.homework; // set when this hand-in also counts for homework
   const [score, setScore] = useState(hw?.score ?? '');
   const [drawer, setDrawer] = useState(false);
+  const [zoom, setZoom] = useState(1);
+  // Full screen like the books, so the winter decorations stay out of the way of reading
+  useEffect(() => {
+    document.body.classList.add('sg-reading');
+    return () => document.body.classList.remove('sg-reading');
+  }, []);
   const required = page.sec.blocks.find(b => b.t === 'ptask')?.files?.filter(Boolean) || [];
   const boxes = [
     ...required.map(r => ({ label: r, file: sub.files.find(f => f.slot === r) })),
@@ -81,13 +87,20 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   return (
     <Dialog open onClose={close} size="pr-marker" label={`Mark ${student.name}`}>
       <header className="pr-mh">
+        <button type="button" className="btn o sm" onClick={close}><Ic as={ArrowLeft} />Back to the table</button>
         <div className="pr-who">
           <h3>{student.name} · {PROGRAMS[page.ch.key]} · {plainText(page.sec.title)}</h3>
           <small className={`pr-st ${statusOf(sub)}`}>{WORDS[statusOf(sub)]}</small>
           <small className="sub"> · {fmtDateTime(sub.updatedAt || sub.submittedAt)}</small>
           {(hard || sub.note) && <p className="qz-pnote">{hard ? `Found hard: “${hard}”` : `“${sub.note}”`}</p>}
         </div>
-        <button type="button" className="ib x" aria-label="Close" onClick={close}><Ic as={X} /></button>
+        {/\.docx$/i.test(box?.file?.name || '') && (
+          <div className="pr-zoom" role="group" aria-label="Zoom">
+            <button type="button" aria-label="Zoom out" disabled={zoom <= 0.75} onClick={() => setZoom(z => z - 0.25)}><Ic as={Minus} /></button>
+            <button type="button" className="pct" title="Back to 100%" onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
+            <button type="button" aria-label="Zoom in" disabled={zoom >= 2} onClick={() => setZoom(z => z + 0.25)}><Ic as={Plus} /></button>
+          </div>
+        )}
       </header>
       <nav className="pr-tabs" aria-label="Files">
         {boxes.map((b, i) => (
@@ -98,7 +111,7 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
       </nav>
       <div ref={stage} className={`pr-stage ${full ? 'full' : ''}`}>
         <div className="pr-view">
-          {box?.file ? <FilePreview key={box.file.url} file={box.file} /> : <p className="pr-none">Nothing uploaded for this one.</p>}
+          {box?.file ? <FilePreview key={box.file.url} file={box.file} zoom={zoom} /> : <p className="pr-none">Nothing uploaded for this one.</p>}
           <div className="pr-float">
             {box?.file && <span>{box.file.name}</span>}
             {box?.file && <a href={`${API_ENDPOINTS.BASE_URL || ''}${box.file.url}`} target="_blank" rel="noreferrer" aria-label="Download" title="Download"><Ic as={Download} /></a>}

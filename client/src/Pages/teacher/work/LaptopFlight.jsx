@@ -25,7 +25,10 @@ export default function LaptopFlight({ from, program, label, name, closing }) {
     '--x': `${from.left + from.width / 2 - window.innerWidth / 2}px`,
     '--y': `${from.top + from.height / 2 - window.innerHeight / 2}px`,
     '--from': from.width / 300 || 0.35,
-    '--c': `var(--prog-${program})`
+    '--c': `var(--prog-${program})`,
+    // sized from this window: comfortably in the middle, then the 270×180 screen covers all of it
+    '--mid': Math.min(window.innerWidth * 0.55 / 300, window.innerHeight * 0.6 / 210),
+    '--fill': Math.max(window.innerWidth / 270, window.innerHeight / 180) * 1.12
   };
   return createPortal(
     <div className={`cm-zoom ${stage}`} style={style} aria-hidden="true">
