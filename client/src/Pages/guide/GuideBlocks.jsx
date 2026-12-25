@@ -492,23 +492,29 @@ export const stepKey = (block, text) => {
 };
 
 function PSteps({ b, path }) {
-  const { editing, ticks, flags } = useGuide();
+  const { editing, ticks, flags, add } = useGuide();
   const list = [...path, 'items'];
+  // Steps whose evidence box was opened with the camera button but not typed in yet
+  const [opened, setOpened] = useState({});
   const start = Number(b.start) || 1;
   return (
     <>
       <ol className="sg-psteps" start={start}>
         {b.items.map((s, i) => (
           <li key={i} className={`sg-li sg-pstep ${ticks ? 'tickable' : ''} ${ticks?.has(stepKey(b.id, s[0])) ? 'done' : ''} ${flags?.has(start + i) ? 'flagged' : ''}`} {...sortAttrs(list, i)}>
-            <span className="sg-pstep-n">{start + i}</span>
+            <span key={start + i} className="sg-pstep-n">{start + i}</span>
             <div className="sg-pstep-b">
               {flags?.has(start + i) && <small className="sg-flag">Your teacher asked you to check this step again</small>}<T as="p" className="sg-pstep-t" v={s[0]} path={[...list, i, 0]} ph="Step" />
-              {(s[1] || editing) && (
-                <div className="sg-evid"><Icon as={Camera} /><T as="span" v={s[1]} path={[...list, i, 1]} ph="Evidence to screenshot (leave empty if none)" /></div>
+              {(s[1] || (editing && opened[`${b.items.length}:${i}`])) && (
+                <div className="sg-evid"><Icon as={Camera} /><T as="span" v={s[1]} path={[...list, i, 1]} ph="What to screenshot" /></div>
               )}
             </div>
             {ticks && <input type="checkbox" className="sg-check" checked={ticks.has(stepKey(b.id, s[0]))} onChange={() => ticks.toggle(stepKey(b.id, s[0]))} aria-label={`I have done step ${start + i}`} />}
             <ItemBar list={list} i={i} />
+            {editing && !s[1] && (
+              <button type="button" className="sg-evid-add" title="Add evidence to screenshot" aria-label={`Add evidence to step ${start + i}`} onClick={() => setOpened(o => ({ ...o, [`${b.items.length}:${i}`]: true }))}><Icon as={Camera} /></button>
+            )}
+            {editing && <button type="button" className="sg-step-add" title="Add a step here" aria-label={`Add a step after step ${start + i}`} onClick={() => add(list, i + 1, ['New step', ''])}><Icon as={Plus} /></button>}
           </li>
         ))}
       </ol>

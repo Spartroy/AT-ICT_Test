@@ -33,8 +33,11 @@ const FolderHint = ({ url }) => (isDriveFolder(url)
   ? <small className="sub wz-hint">This is a Drive folder, so students will be taken to Drive. For a one-click download, link the .zip or .rar file inside it instead.</small>
   : null);
 
+/** The next question of a step-by-step form: it opens up and its options arrive one after another. */
+export const Reveal = ({ children }) => <div className="wz-step"><div>{children}</div></div>;
+
 /** Option cards: one choice, big and obvious. */
-function Choice({ title, options, value, onChange, cols }) {
+export function Choice({ title, options, value, onChange, cols }) {
   return (
     <div className="wz-q" role="group" aria-label={title}>
       <b className="wz-qt">{title}</b>
@@ -220,23 +223,29 @@ export function MaterialModal({ open, onClose, material, pastpaper }) {
       {isPast && <PastPaperForm state={pp} setState={setPp} errors={errors} />}
 
       {showTitle && (
-        <Fld label="Title" error={errors.title}>
-          <input className="inp" value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Classified" autoFocus />
-        </Fld>
+        <Reveal>
+          <Fld label="Title" error={errors.title}>
+            <input className="inp" value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Classified" autoFocus />
+          </Fld>
+        </Reveal>
       )}
-      {showType && <Choice title="Which section?" options={SECTIONS} value={type} onChange={setType} cols={3} />}
+      {showType && <Reveal><Choice title="Which section?" options={SECTIONS} value={type} onChange={setType} cols={3} /></Reveal>}
       {showLink && !editingLegacyFile && (
-        <Fld label="Link" error={errors.link}>
-          <input className="inp" type="url" value={link} onChange={e => setLink(e.target.value)} placeholder={kind === 'source' ? 'Link to the .zip / .rar file' : 'https://drive.google.com/…'} />
-          {kind === 'source' && <FolderHint url={link} />}
-        </Fld>
+        <Reveal>
+          <Fld label="Link" error={errors.link}>
+            <input className="inp" type="url" value={link} onChange={e => setLink(e.target.value)} placeholder={kind === 'source' ? 'Link to the .zip / .rar file' : 'https://drive.google.com/…'} />
+            {kind === 'source' && <FolderHint url={link} />}
+          </Fld>
+        </Reveal>
       )}
       {showLink && kind === 'revsheet' && (
-        <Fld label="Source files link (optional)" error={errors.sourceUrl}>
-          <input className="inp" type="url" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} placeholder="Link to the .zip / .rar file" />
-          <small className="sub wz-hint">Students get a "Download source files" button inside the sheet.</small>
-          <FolderHint url={sourceUrl} />
-        </Fld>
+        <Reveal>
+          <Fld label="Source files link (optional)" error={errors.sourceUrl}>
+            <input className="inp" type="url" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} placeholder="Link to the .zip / .rar file" />
+            <small className="sub wz-hint">Students get a "Download source files" button inside the sheet.</small>
+            <FolderHint url={sourceUrl} />
+          </Fld>
+        </Reveal>
       )}
       {showLink && editingLegacyFile && <p className="sub">This material uses an uploaded file, which stays as it is.</p>}
     </FormDialog>

@@ -13,6 +13,7 @@ import GuideScreen from './GuideScreen';
 import FloatingToolbox from './FloatingToolbox';
 import { scrollToSection } from './StudyGuideReader';
 import { AUTO_COLOR, BLOCK_KINDS, GUIDE_KINDS, TEXT_COLORS, TEXT_SIZES, insertAt, isActivity, moveItem, newBlock, newSection, removeAt, setIn } from './guideLogic';
+import PracticalEditorPage from './practical/PracticalEditorPage';
 
 const HISTORY_LIMIT = 80;
 const AUTOSAVE_MS = 1200;
@@ -333,14 +334,18 @@ export default function StudyGuideEditor({ onClose, kind = 'theory' }) {
       </FloatingToolbox>
       {!preview && <p className="sg-help">Click any text to change it, then press Enter. Select words to make them bold, underlined, bigger or a different colour, and use the list and indent buttons for bullets (Shift+Enter starts a new line). Drag the grip beside any item, card or block to reorder it, and use the cross to remove it. Everything saves as a draft until you press Publish.</p>}
 
-      <div className="sg-layout">
-        <GuideNav chapters={chapters} current={ci} onSelect={setChapter} onSection={scrollToSection} groupTitle={info.groupTitle} />
-        <main className="sg-paper">
-          <GuideCtx.Provider value={actions}>
-            <ChapterView key={chapters[ci].id} ch={chapters[ci]} ci={ci} practical={kind === 'practical'} />
-          </GuideCtx.Provider>
-        </main>
-      </div>
+      {kind === 'practical' ? (
+        <GuideCtx.Provider value={actions}><PracticalEditorPage chapters={chapters} /></GuideCtx.Provider>
+      ) : (
+        <div className="sg-layout">
+          <GuideNav chapters={chapters} current={ci} onSelect={setChapter} onSection={scrollToSection} groupTitle={info.groupTitle} />
+          <main className="sg-paper">
+            <GuideCtx.Provider value={actions}>
+              <ChapterView key={chapters[ci].id} ch={chapters[ci]} ci={ci} />
+            </GuideCtx.Provider>
+          </main>
+        </div>
+      )}
       {picker && <BlockPicker kind={kind} onPick={addBlock} onClose={() => setPicker(null)} />}
     </>
   );

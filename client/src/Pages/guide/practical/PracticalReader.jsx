@@ -23,7 +23,7 @@ const readSummary = (body) => ({
 });
 
 /** Programs, and under the open one its guides and its tasks. */
-function Nav({ chapters, items, item, gulf, times, onOpen }) {
+export function Nav({ chapters, items, item, gulf, times, onOpen }) {
   const [open, setOpen] = useState(false);
   const go = (next) => { onOpen(next); setOpen(false); };
   // One of Guides / Tasks is open at a time; moving to another page opens the list it is in.

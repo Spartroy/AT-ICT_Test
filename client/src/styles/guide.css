@@ -843,3 +843,26 @@ body.sg-sorting * { cursor: grabbing !important; }
 .sg-slots li.picked label { border-style: solid; border-color: var(--g-cr); background: var(--g-cr-soft); }
 .sg-review { display: grid; gap: 2px; margin-bottom: 12px; padding: 12px 18px; border-radius: 12px; background: #ecfdf5; color: #065f46; }
 .sg-review.redo { background: #fef2f2; color: #991b1b; }
+
+/* ---------- ticking a step: the box fills, the tick draws, the number pops ---------- */
+.sg .sg-check { appearance: none; -webkit-appearance: none; position: relative; border: 2px solid #c3c4ca; border-radius: 7px; background: #fff; transition: border-color 0.25s; }
+.sg .sg-check::before { content: ''; position: absolute; inset: -2px; border-radius: 7px; background: #059669; transform: scale(0); transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.sg .sg-check::after { content: ''; position: absolute; left: 6px; top: 2px; width: 5px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) scale(0); transition: transform 0.25s 0.12s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.sg .sg-check:checked { border-color: #059669; }
+.sg .sg-check:checked::before { transform: scale(1); }
+.sg .sg-check:checked::after { transform: rotate(45deg) scale(1); }
+.sg-pstep-n { transition: background 0.3s, color 0.3s; animation: sg-num-in 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.sg-pstep.done .sg-pstep-n { animation: sg-num-done 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes sg-num-in { from { transform: scale(0.4); opacity: 0; } }
+@keyframes sg-num-done { 40% { transform: scale(1.3) rotate(-8deg); } }
+
+/* ---------- editor: add a step between two, add evidence from the side ---------- */
+.sg-pstep { position: relative; }
+.sg-step-add, .sg-evid-add { display: grid; place-items: center; border-radius: 50%; opacity: 0; transition: opacity 0.2s, transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.sg .sg-step-add { position: absolute; left: 50%; bottom: -13px; z-index: 6; width: 26px; height: 26px; margin-left: -13px; background: var(--g-cr, #ca133e); color: #fff; transform: scale(0.5); }
+.sg .sg-evid-add { position: absolute; right: -36px; top: 8px; width: 30px; height: 30px; border: 1.5px dashed #1d4ed8; color: #1d4ed8; background: #eaf2fe; }
+.sg-pstep:hover > .sg-step-add, .sg-pstep:focus-within > .sg-step-add, .sg-step-add:focus-visible { opacity: 1; transform: scale(1); }
+.sg-pstep:hover > .sg-evid-add, .sg-pstep:focus-within > .sg-evid-add, .sg-evid-add:focus-visible { opacity: 1; }
+.sg-pstep:hover > .sg-evid-add::before { content: ''; position: absolute; inset: 0 100% 0 -12px; }
+@media (hover: none) { .sg-step-add, .sg-evid-add { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sg-pstep-n, .sg-pstep.done .sg-pstep-n { animation: none; } .sg .sg-check::before, .sg .sg-check::after, .sg-step-add { transition: none; } }
