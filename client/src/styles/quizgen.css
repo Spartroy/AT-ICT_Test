@@ -714,3 +714,24 @@ body.sg-sorting { cursor: grabbing; user-select: none; -webkit-user-select: none
 .pr-page button[aria-pressed="true"] > i { background: #dc2626; color: #fff; transform: scale(1.12); }
 .pr-page ul { list-style: disc; margin: 4px 0; padding-left: 20px; }
 @media (prefers-reduced-motion: reduce) { .pr-fold, .pr-drawer, .pr-handle { transition: none; } .pr-pane, .pr-split, .pr-steps { animation: none; } }
+
+/* Homework marking: the student's file fills the pane, the grade sits under it */
+.atp-teacher .sub-grid { margin-bottom: 84px; }
+.atp-teacher .sp-body { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.atp-teacher .sp-side { width: 100%; }
+.hw-stage { position: relative; height: clamp(340px, 56vh, 820px); overflow: hidden; border-radius: 14px; background: #2b2d30; }
+.hw-stage .pr-view { padding-right: 0; }
+.hw-stage.full { position: fixed; inset: 0; z-index: 90; height: auto; border-radius: 0; }
+.hw-stage:fullscreen { width: 100vw; height: 100vh; }
+.hw-stage .pr-float button { display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 6px 12px; border: 0; border-radius: 99px; background: none; color: #fff; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.hw-stage .pr-float button:hover { background: #ffffff26; }
+.hw-stage .pr-float svg { width: 1.15em; height: 1.15em; }
+.hw-tabs { padding: 0; }
+.hw-note { margin: 0; color: var(--mu); font-size: 0.86rem; }
+.hw-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 2px 12px; font-size: 0.86rem; }
+.hw-strip span { color: var(--mu); }
+.hw-strip .ib { margin-left: auto; }
+.atp-teacher .hw-pick .pkp { width: min(420px, 92vw); }
+.atp-teacher .hw-opt > span { display: grid; min-width: 0; text-align: left; }
+.atp-teacher .hw-opt > span b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atp-teacher .hw-opt em { color: var(--mu); font-size: 0.74rem; font-style: normal; }
