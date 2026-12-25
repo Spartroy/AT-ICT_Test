@@ -20,6 +20,7 @@
       "port": 3005,
       "autoPort": false
     },
+    { "name": "client-e2e-b", "runtimeExecutable": "cmd", "runtimeArgs": ["/c", "cd client && npx cross-env PORT=3006 BROWSER=none REACT_APP_API_URL=http://localhost:5001 react-scripts start"], "port": 3006, "autoPort": false },
     {
       "name": "static-build",
       "runtimeExecutable": "node",

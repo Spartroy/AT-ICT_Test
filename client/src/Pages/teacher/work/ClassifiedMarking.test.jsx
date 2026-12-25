@@ -2,11 +2,12 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import ClassifiedMarking from './ClassifiedMarking';
 import { api } from '../../../lib/api';
 
-jest.mock('../../../lib/api', () => ({ api: { get: jest.fn(), put: jest.fn() } }));
+jest.mock('../../../lib/api', () => ({ api: { get: jest.fn(), put: jest.fn(), del: jest.fn() } }));
 jest.mock('../../../components/portal/PortalUI', () => {
   const toast = jest.fn();
+  const confirm = () => Promise.resolve(true);
   // eslint-disable-next-line no-undef
-  return { useToast: () => toast, usePortalUI: () => ({ layer: globalThis.document.body, toast }) };
+  return { useToast: () => toast, usePortalUI: () => ({ layer: globalThis.document.body, toast, confirm }) };
 });
 
 const homework = { id: 'a1', title: 'Classified · CH 1', chapter: '1', count: 1, maxScore: 2, dueDate: '2027-01-05', students: [
@@ -27,7 +28,7 @@ test('books sit on their group tables; the teacher opens one, changes the mark a
   api.put.mockResolvedValue({ data: {} });
   render(<ClassifiedMarking />);
   // no table until a phase, a chapter and a group are chosen
-  fireEvent.click(await screen.findByRole('button', { name: 'Phase I' }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Phase I( |$)/ }));
   const chapter = await screen.findByRole('button', { name: /^CH 1/ });
   expect(screen.getByRole('button', { name: 'CH 2' })).toBeInTheDocument(); // chapters with no homework are listed too
   expect(screen.queryByRole('region')).toBeNull();
@@ -37,6 +38,13 @@ test('books sit on their group tables; the teacher opens one, changes the mark a
   fireEvent.click(screen.getByRole('button', { name: 'G1' }));
   expect(screen.getByRole('region', { name: 'Group A' })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /Omar Adel/ })).toBeNull();
+  expect(screen.queryByRole('button', { name: /^CH 1/ })).toBeNull(); // only the three phases stay
+  api.del.mockResolvedValue({});
+  fireEvent.click(screen.getByRole('button', { name: 'Delete homework' }));
+  await waitFor(() => expect(api.del).toHaveBeenCalledWith(expect.stringMatching(/\/api\/assignments\/a1$/)));
+  fireEvent.click(screen.getByRole('button', { name: /^Phase I( |\d|$)/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^CH 1/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'G1' }));
   fireEvent.click(screen.getByRole('button', { name: 'Sara Ali: To mark' }));
 
   expect(await screen.findByLabelText('Mark for question 1')).toHaveValue(1); // the mark scheme's

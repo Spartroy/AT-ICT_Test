@@ -1,4 +1,5 @@
 const Assignment = require('../models/Assignment');
+const ClassifiedWork = require('../models/ClassifiedWork');
 const { notify } = require('../services/notifications');
 const User = require('../models/User');
 const groups = require('../services/groups');
@@ -350,6 +351,7 @@ const deleteAssignment = async (req, res) => {
     }
 
     await assignment.deleteOne();
+    await ClassifiedWork.deleteMany({ assignment: assignment._id }); // the students' books for it
 
     res.status(200).json({
       status: 'success',

@@ -1,17 +1,19 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { ChevronRight, Download, ListChecks, Maximize2, Minimize2, Trophy, X } from 'lucide-react';
+import { Download, ListChecks, Maximize2, Minimize2, Trash2, Trophy, X } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
 import { API_ENDPOINTS } from '../../../config/api';
-import { Chips, Empty, ErrorNote, Ic, Loading, SearchBox, fmtDateTime, initials } from '../../../components/portal/kit';
+import { Empty, ErrorNote, Ic, Loading, fmtDateTime } from '../../../components/portal/kit';
 import { Dialog, usePortalUI } from '../../../components/portal/PortalUI';
-import { Choice, Reveal } from '../modals/MaterialWizard';
 import { cleanHtml, plainText } from '../../guide/guideLogic';
 import { PROGRAMS, flatten, guideId, isTimed } from '../../guide/practical/practicalItems';
 import FilePreview, { useFullscreen } from './FilePreview';
 import guessSkill from './guessSkill';
 import { SKILL_BY_ID, skillsOfGuide } from '../../student/learn/skillTreeLogic';
-import { announceChange } from '../modals/form';
+import { announceChange, useTeacherChange } from '../modals/form';
+import PracticalPicker from './PracticalPicker';
+import useDeleteHomework from './useDeleteHomework';
+import '../../../styles/classified-marking.css';
 import '../../../styles/quizgen.css';
 
 const URL = '/api/teacher/practical-submissions';
@@ -137,121 +139,82 @@ function Marker({ student, page, sub, comment: hard, onReviewed, onClose }) {
   );
 }
 
-/** Work › Practicals: a tree of groups and students, or a step-by-step pick by program. Marking opens on top. */
-export default function PracticalSubmissions() {
+/** Work › Practical Tasks: choose a program, a guide or task and a group; that group's laptops are laid on its table. */
+export default function PracticalSubmissions({ canEdit = true }) {
+  const { toast } = usePortalUI();
   const list = useApi(`${URL}?limit=2000`, b => b.data || { submissions: [], comments: [] });
   const people = useApi(`${API_ENDPOINTS.TEACHER.STUDENTS}?all=true&status=approved`, b => b.data?.students || []);
   const book = useApi(API_ENDPOINTS.GUIDE.PRACTICAL.BASE, b => b.data.content);
-  const [view, setView] = useState('group');
-  const [openGroups, setOpenGroups] = useState({});
-  const [studentId, setStudent] = useState(null);
-  const [app, setApp] = useState(null);
-  const [kind, setKind] = useState(null);
-  const [guide, setGuide] = useState(null);
-  const [group, setGroup] = useState(null);
+  const homework = useApi(`${API_ENDPOINTS.ASSIGNMENTS}?limit=200`, b => b.data?.assignments || []);
+  useTeacherChange('assignment', homework.reload);
+  const remove = useDeleteHomework(() => { homework.reload(); list.reload(); });
+  const [chosen, setChosen] = useState(null); // { page, group }
   const [marking, setMarking] = useState(null);
-  const [q, setQ] = useState('');
 
   const pages = useMemo(() => flatten(book.data?.chapters || []).filter(p => isTimed(p.sec)), [book.data]);
   const subs = useMemo(() => new Map((list.data?.submissions || []).map(s => [`${s.student._id}:${s.guide}`, s])), [list.data]);
   const said = useMemo(() => new Map((list.data?.comments || []).map(c => [`${c.student._id}:${c.guide}`, c.text])), [list.data]);
   const students = useMemo(() => {
-    const byId = new Map((people.data || []).map(s => [String(s._id), { _id: String(s._id), name: `${s.firstName} ${s.lastName}`, group: s.group || null }]));
+    const byId = new Map((people.data || []).map(s => [String(s._id), { _id: String(s._id), name: `${s.firstName} ${s.lastName}`, group: s.group || '' }]));
     // Anyone who handed something in shows even if they are not on the approved list any more
-    (list.data?.submissions || []).forEach(s => { if (!byId.has(String(s.student._id))) byId.set(String(s.student._id), { ...s.student, _id: String(s.student._id) }); });
+    (list.data?.submissions || []).forEach(s => { if (!byId.has(String(s.student._id))) byId.set(String(s.student._id), { ...s.student, _id: String(s.student._id), group: s.student.group || '' }); });
     return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
   }, [people.data, list.data]);
 
   const loading = [list, people, book].find(x => x.loading && !x.data);
   const failed = [list, people, book].find(x => x.error);
-  const groups = [...new Set(students.map(s => s.group || ''))].sort((a, b) => (a || '~').localeCompare(b || '~'));
-  const groupName = (g) => (g ? `Group ${g}` : 'No group');
-  const match = (s) => !q || s.name.toLowerCase().includes(q.toLowerCase());
-  const subOf = (s, p) => subs.get(`${s._id}:${guideId(p.sec)}`);
-  const toReview = (s) => pages.filter(p => waiting(subOf(s, p))).length;
-  const reviewed = (id, review, homework) => list.setData(d => ({ ...d, submissions: d.submissions.map(s => (s.id === id ? { ...s, review, ...(homework && { homework }) } : s)) }));
-  const student = students.find(s => s._id === studentId);
-  const chosen = pages.filter(p => p.ch.key === app && (p.task ? 'task' : 'guide') === kind);
-  const page = chosen.find(p => guideId(p.sec) === guide);
+  if (loading) return <Loading label="Loading submissions…" />;
+  if (failed) return <ErrorNote error={failed.error} onRetry={failed.reload} />;
+  if (!students.length) return <Empty icon={Trophy}>No students yet.</Empty>;
 
-  const row = (s, p, title) => {
-    const sub = subOf(s, p);
-    const st = statusOf(sub);
-    return (
-      <li key={`${s._id}:${p.sec.id}`}>
-        <button type="button" disabled={!sub} onClick={() => setMarking({ student: s, page: p })}>
-          <span>{title}</span><small className={`pr-st ${st}`}>{WORDS[st]}</small><Ic as={ChevronRight} />
-        </button>
-      </li>
-    );
-  };
+  const groups = [...new Set(students.map(s => s.group))].sort((a, b) => (!a) - (!b) || a.localeCompare(b));
+  const subOf = (s, p) => subs.get(`${s._id}:${guideId(p.sec)}`);
+  const count = (some, group) => students.filter(s => group === undefined || s.group === group).reduce((n, s) => n + some.filter(p => waiting(subOf(s, p))).length, 0);
+  const reviewed = (id, review, hw) => list.setData(d => ({ ...d, submissions: d.submissions.map(s => (s.id === id ? { ...s, review, ...(hw && { homework: hw }) } : s)) }));
+
+  const page = chosen?.page;
+  const table = chosen && (chosen.group ? `Group ${chosen.group}` : 'No group');
+  const [, , kind, number] = (page ? guideId(page.sec).match(/^(\w+)-(cg|ht)(\d+)$/) : null) || [];
+  const sets = page ? (homework.data || []).filter(a => a.lesson?.program === page.ch.key && a.lesson?.kind === (kind === 'cg' ? 'guide' : 'task') && a.lesson?.number === Number(number)) : [];
 
   return (
-    <div className="card">
-      <h3><Ic as={Trophy} />Practical submissions<small className="sub tcount-h">{list.data?.total ?? 0} handed in</small></h3>
-      <Chips items={[{ id: 'group', label: 'By group' }, { id: 'program', label: 'By program' }]} value={view} onChange={(v) => { setView(v); setQ(''); }} label="View" />
-      {loading && <Loading label="Loading submissions…" />}
-      {failed && <ErrorNote error={failed.error} onRetry={failed.reload} />}
-      {!loading && !failed && (!students.length ? <Empty icon={Trophy}>No students yet.</Empty> : view === 'group' ? (
-        <div className="pr-split">
-          <div>
-            <SearchBox value={q} onChange={setQ} placeholder="Search a student" style={{ marginBottom: 8 }} />
-            <ul className="pr-tree" aria-label="Groups and students">
-              {groups.map(g => {
-                const mine = students.filter(s => (s.group || '') === g && match(s));
-                const open = q ? mine.length > 0 : !!openGroups[g];
-                const count = mine.reduce((n, s) => n + toReview(s), 0);
-                return (
-                  <li key={g}>
-                    <button type="button" className="pr-node" aria-expanded={open} onClick={() => setOpenGroups(o => ({ ...o, [g]: !o[g] }))}>
-                      <Ic as={ChevronRight} /><b>{groupName(g)}</b><small>{mine.length}</small>{count > 0 && <em>{count}</em>}
-                    </button>
-                    <div className={`pr-fold ${open ? 'open' : ''}`}>
-                      <ul>
-                        {mine.map(s => (
-                          <li key={s._id}>
-                            <button type="button" className={`pr-leaf ${studentId === s._id ? 'on' : ''}`} aria-pressed={studentId === s._id} onClick={() => setStudent(s._id)}>
-                              <span className="av" aria-hidden="true">{initials(s.name)}</span><span>{s.name}</span>{toReview(s) > 0 && <em>{toReview(s)}</em>}
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </li>
-                );
-              })}
+    <div className="cm">
+      <PracticalPicker pages={pages} groups={groups} chosen={chosen} waiting={count} onPick={setChosen} />
+      {!chosen ? <p className="sub cm-hint">Choose a program, a guide or task, then a group.</p> : (
+        <>
+          <p className="sub cm-facts">{PROGRAMS[page.ch.key]} · {plainText(page.sec.title)}</p>
+          {canEdit && sets.length > 0 && (
+            <ul className="cm-sets" aria-label="Homework set on this">
+              {sets.map(a => (
+                <li key={a._id}><span>{a.title} · due {fmtDateTime(a.dueDate)}</span><button type="button" className="btn o sm" aria-label={`Delete ${a.title}`} onClick={() => remove(a._id, a.title)}><Ic as={Trash2} />Delete homework</button></li>
+              ))}
             </ul>
-          </div>
-          <div key={studentId || 'none'} className="pr-pane">
-            {!student ? <p className="sub">Open a group and pick a student.</p> : (
-              <>
-                <h4>{student.name}</h4>
-                {!pages.some(p => subOf(student, p)) && <p className="sub">Nothing handed in yet.</p>}
-                {Object.entries(PROGRAMS).map(([key, name]) => {
-                  const mine = pages.filter(p => p.ch.key === key && subOf(student, p));
-                  return mine.length > 0 && (
-                    <section key={key}><h5>{name}</h5><ul className="pr-list">{mine.map(p => row(student, p, plainText(p.sec.title)))}</ul></section>
+          )}
+          <div className="cm-room one">
+            <section key={`${page.sec.id}:${chosen.group}`} className="cm-table" aria-label={table}>
+              <h3>{table}</h3>
+              <div className="cm-top">
+                {students.filter(s => s.group === chosen.group).map(s => {
+                  const sub = subOf(s, page);
+                  const st = statusOf(sub);
+                  return (
+                    <button type="button" key={s._id} className={`cm-laptop ${st}`} style={{ '--c': `var(--prog-${page.ch.key})` }} aria-label={`${s.name}: ${WORDS[st]}`}
+                      onClick={() => (sub ? setMarking({ student: s, page }) : toast(`${s.name} hasn't handed this in yet.`))}>
+                      <span className="cm-screen"><b>{PROGRAMS[page.ch.key]}</b><small>{kind === 'cg' ? 'Guide' : 'Task'} {number}</small></span>
+                      <span className="cm-deck" />
+                      {st === 'review' && <em className="ribbon">To review</em>}
+                      {st === 'missing' && <em className="ribbon">Files missing</em>}
+                      {st === 'redo' && <em className="ribbon redo">Redo</em>}
+                      {st === 'accepted' && <em className="seal">{sub.homework?.score ?? '✓'}</em>}
+                      <span className="cm-name" aria-hidden="true">{s.name}<small>{WORDS[st]}</small></span>
+                    </button>
                   );
                 })}
-              </>
-            )}
+              </div>
+            </section>
           </div>
-        </div>
-      ) : (
-        <div className="pr-steps">
-          <Reveal><Choice title="Which program?" cols={5} value={app} onChange={(id) => { setApp(id); setGuide(null); }} options={Object.entries(PROGRAMS).map(([id, label]) => ({ id, label, hint: `${pages.filter(p => p.ch.key === id).reduce((n, p) => n + students.filter(s => waiting(subOf(s, p))).length, 0)} to review` }))} /></Reveal>
-          {app && <Reveal key={app}><Choice title="Guide or task?" cols={2} value={kind} onChange={(id) => { setKind(id); setGuide(null); }} options={[{ id: 'guide', label: 'Class guides' }, { id: 'task', label: 'Home tasks' }]} /></Reveal>}
-          {app && kind && <Reveal key={`${app}-${kind}`}><Choice title="Which one?" cols={4} value={guide} onChange={setGuide} options={chosen.map(p => ({ id: guideId(p.sec), label: plainText(p.sec.title) }))} /></Reveal>}
-          {page && <Reveal key={guide}><Choice title="Which group?" cols={Math.min(4, groups.length + 1)} value={group} onChange={setGroup} options={[{ id: 'all', label: 'Everyone' }, ...groups.map(g => ({ id: g || 'none', label: groupName(g) }))]} /></Reveal>}
-          {page && group && (
-            <Reveal key={`${guide}-${group}`}>
-              <ul className="pr-list fld">
-                {students.filter(s => group === 'all' || (s.group || 'none') === group).map(s => row(s, page, s.name))}
-              </ul>
-            </Reveal>
-          )}
-        </div>
-      ))}
+        </>
+      )}
       {marking && subOf(marking.student, marking.page) && (
         <Marker student={marking.student} page={marking.page} sub={subOf(marking.student, marking.page)} comment={said.get(`${marking.student._id}:${guideId(marking.page.sec)}`)} onReviewed={reviewed} onClose={() => setMarking(null)} />
       )}

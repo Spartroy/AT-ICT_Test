@@ -14,14 +14,18 @@ test('the teacher opens a hand-in, flags a step and sends it back', async () => 
   api.raw.mockResolvedValue({ blob: async () => new Blob(['docx']) });
   api.get.mockImplementation((path) => Promise.resolve({
     data: path.includes('practical-submissions') ? { submissions: [sub], total: 1, comments: [] }
+      : path.includes('/assignments') ? { assignments: [] }
       : path.includes('students') ? { students: [{ _id: 'u1', firstName: 'Sam', lastName: 'Ali', group: 'A' }] }
         : { content: doc }
   }));
   api.put.mockResolvedValue({ data: { review: { status: 'redo', steps: [2], comment: '' } } });
   render(<PortalUIProvider><PracticalSubmissions /></PortalUIProvider>);
-  fireEvent.click(await screen.findByRole('button', { name: /Group A/ }));
-  fireEvent.click(screen.getByRole('button', { name: /Sam Ali/ }));
-  fireEvent.click(screen.getByRole('button', { name: /Class Guide 1.*Files missing/i }));
+  fireEvent.click(await screen.findByRole('button', { name: /^Word/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Guides/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Guide 1' }));
+  fireEvent.click(screen.getByRole('button', { name: 'G1' }));
+  expect(screen.queryByRole('button', { name: /^Guides/ })).toBeNull(); // only the five programs stay
+  fireEvent.click(screen.getByRole('button', { name: 'Sam Ali: Files missing' }));
   expect(screen.getByText('ev.docx')).toBeInTheDocument();
   expect(await screen.findByTitle('ev.docx')).toHaveAttribute('sandbox', 'allow-same-origin');
   expect(screen.getByText('missing')).toBeInTheDocument();

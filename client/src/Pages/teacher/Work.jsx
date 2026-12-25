@@ -59,7 +59,7 @@ export default function Work() {
       <TabPanel value={tab}>
         {tab === 'submissions' && <Submissions />}
         {tab === 'classified' && <ClassifiedMarking canEdit={can('quizzes', 'edit')} />}
-        {tab === 'practicals' && <PracticalTasks waiting={count('practical')} />}
+        {tab === 'practicals' && <PracticalTasks waiting={(waiting.data || []).filter(r => r.assignment.section === 'practical' && !r.assignment.lesson?.kind).length} canEdit={can('submissions', 'edit')} />}
         {tab === 'quizzes' && <QuizLibrary canEdit={can('quizzes', 'edit')} />}
         {tab === 'reports' && <Reports />}
       </TabPanel>
@@ -68,13 +68,13 @@ export default function Work() {
 }
 
 /** Guide and task hand-ins, plus homework that was set on a practical lesson. */
-function PracticalTasks({ waiting }) {
+function PracticalTasks({ waiting, canEdit }) {
   const [params, setParams] = useSearchParams();
   const view = params.get('view') === 'homework' ? 'homework' : 'guides';
   return (
     <>
-      {(waiting || view === 'homework') && <Chips items={[{ id: 'guides', label: 'Guides & tasks' }, { id: 'homework', label: 'Practical homework' }]} value={view} onChange={v => setParams(v === 'homework' ? { view: v } : {}, { replace: true })} label="Practical work" />}
-      {view === 'homework' ? <Submissions section="practical" /> : <PracticalSubmissions />}
+      {(waiting > 0 || view === 'homework') && <Chips items={[{ id: 'guides', label: 'Guides & tasks' }, { id: 'homework', label: 'Practical homework' }]} value={view} onChange={v => setParams(v === 'homework' ? { view: v } : {}, { replace: true })} label="Practical work" />}
+      {view === 'homework' ? <Submissions section="practical" /> : <PracticalSubmissions canEdit={canEdit} />}
     </>
   );
 }
