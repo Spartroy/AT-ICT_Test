@@ -8,11 +8,14 @@ import { Dialog, usePortalUI } from '../../../components/portal/PortalUI';
 import { GuideCtx, stepKey } from '../GuideBlocks';
 import { SectionView } from '../GuideChapter';
 import { plainText, sectionNum } from '../guideLogic';
+import useShrinkNav from '../useShrinkNav';
 import TaskTimer from './TaskTimer';
 import { HandIn, Leaderboard, Struggles } from './HandIn';
 import { flatten, forGulf, guideId, isTimed, programName } from './practicalItems';
 
 const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;
+// What stands for each program when the list is shrunk to a rail
+const ICON_LETTERS = { word: 'W', powerpoint: 'P', access: 'A', excel: 'X' };
 const URL = '/api/student/practical-times';
 const IDLE = { state: 'idle', seconds: 0, pausesLeft: 2 };
 const stamp = (timer) => ({ ...timer, at: Date.now() });
@@ -27,6 +30,7 @@ const readSummary = (body) => ({
 /** Programs, and under the open one its guides and its tasks. */
 export function Nav({ chapters, items, item, gulf, times, onOpen }) {
   const [open, setOpen] = useState(false);
+  const rail = useShrinkNav();
   const go = (next) => { onOpen(next); setOpen(false); };
   // One of Guides / Tasks is open at a time; moving to another page opens the list it is in.
   const kind = item.task ? 'task' : 'guide';
@@ -59,7 +63,7 @@ export function Nav({ chapters, items, item, gulf, times, onOpen }) {
     );
   };
   return (
-    <nav className={`sg-nav sg-pn ${open ? 'open' : ''}`} aria-label="Guides and tasks">
+    <nav className={`sg-nav sg-pn ${open ? 'open' : ''} ${rail.mini ? 'mini' : ''}`} aria-label="Guides and tasks" {...rail.props}>
       <button type="button" className="sg-nav-toggle" onClick={() => setOpen(o => !o)} aria-expanded={open}>
         <Icon as={ListTree} />
         <span><small>{programName(item.ch, gulf)}</small><b>{plainText(item.sec.title)}</b></span>
@@ -69,6 +73,7 @@ export function Nav({ chapters, items, item, gulf, times, onOpen }) {
         {chapters.map((ch, ci) => (
           <div key={ch.id} className={`sg-app-${ch.key}`}>
             <button type="button" className={`sg-nav-ch ${ci === item.ci ? 'on' : ''}`} aria-expanded={ci === item.ci} onClick={() => go(items.find(i => i.ci === ci))}>
+              <i className="sg-nav-mini" aria-hidden="true">{ICON_LETTERS[ch.key] || 'WE'}</i>
               <span>{programName(ch, gulf)}</span>
             </button>
             <div className={`sg-fold sg-prog ${ci === item.ci ? 'open' : ''}`}>

@@ -10,6 +10,8 @@ from collections import Counter
 import pymupdf
 
 BOLD, WHITE, CRIMSON = 0x111111, 0xFFFFFF, 13243198
+GAP = re.compile(r'…{2,}|\.{4,}')  # a dotted blank inside a sentence
+TYPED_MARKS = re.compile(r'(?<=[.…])\s*(\d+) marks?\s*$')  # some marks are typed after the dots
 CHAPTER_MARK = 'C H A P T E R'
 
 
@@ -64,7 +66,7 @@ def page_elements(page, offset):
     for y, n in dots.items():
         if n > 120 and not any(a <= y <= b for a, b in ranges):
             out.append((offset + y, 82, 'line', 1))
-    lines = {}
+    lines = []
     for i, s in enumerate(spans):
         x, y = s['bbox'][0], s['bbox'][1]
         size, colour, text = round(s['size'], 1), s['color'], s['text']
@@ -83,10 +85,17 @@ def page_elements(page, offset):
         elif size == 10.5 and colour == CRIMSON and text.strip().isdigit():
             out.append((offset + y, x, 'num', text.strip()))
         elif size in (11.0, 10.5):
-            lines.setdefault(round(y / 3), []).append((x, y, text, colour == BOLD))
-    for parts in lines.values():
-        parts.sort()
-        out.append((offset + parts[0][1], parts[0][0], 'text', [[p[2], p[3]] for p in parts]))
+            lines.append((y, x, text, colour == BOLD))
+    # pieces within a few points of each other are one printed line (dots sit a little off the words beside them)
+    rows = []
+    for piece in sorted(lines):
+        if rows and piece[0] - rows[-1][0][0] <= 5:
+            rows[-1].append(piece)
+        else:
+            rows.append([piece])
+    for parts in rows:
+        parts.sort(key=lambda p: p[1])
+        out.append((offset + parts[0][0], parts[0][1], 'text', [[p[2], p[3]] for p in parts]))
     return out
 
 
@@ -100,7 +109,7 @@ def merge(runs):
     return [[re.sub(r'\s+', ' ', t), b] for t, b in out]
 
 
-def shape(number, elements):
+def shape(number, elements, page):
     """One question's elements as the blocks the site draws."""
     blocks, last_y = [], -99
     # A marks pill printed beside a line of text belongs after it, whichever sits a point higher
@@ -139,6 +148,19 @@ def shape(number, elements):
         elif kind == 'table':
             blocks.append({'t': 'table', 'head': value[0], 'rows': value[1:]})
 
+    def text_of(block):
+        return ''.join(r[0] for r in block['runs'])
+
+    split = []
+    for b in blocks:
+        m = b['t'] == 'p' and TYPED_MARKS.search(text_of(b))
+        if m:
+            b['runs'][-1][0] = TYPED_MARKS.sub('', b['runs'][-1][0])
+            split += [b, {'t': 'm', 'n': int(m.group(1))}]
+        else:
+            split.append(b)
+    blocks = split
+
     # A dotted rule that only separates one part from the next is not somewhere to write
     clean, answered = [], True
     for i, b in enumerate(blocks):
@@ -165,17 +187,25 @@ def shape(number, elements):
             out.append({'t': 'a', 'rows': 1})
             waiting = marked = False
         if b['t'] == 'p':
-            waiting = True
+            waiting = not GAP.search(text_of(b))  # a blank in the sentence is its own space to write
         elif b['t'] in ('a', 'table', 'bank'):
             waiting = marked = False
         elif b['t'] == 'm' and waiting:
             marked = True
         out.append(b)
-    if (waiting and marked) or not any(b['t'] in ('a', 'table', 'bank') for b in out):
+    if (waiting and marked) or not any(b['t'] in ('a', 'table', 'bank') or (b['t'] == 'p' and GAP.search(text_of(b))) for b in out):
         # under the pill when it belongs to the text above it, otherwise between the last lines and the total
         at = len(out) - 1 if out and out[-1]['t'] == 'm' and not (waiting and marked) else len(out)
-        out.insert(at, {'t': 'a', 'rows': 2})
-    return {'n': number, 'marks': sum(b['n'] for b in out if b['t'] == 'm'), 'blocks': out}
+        out.insert(at, {'t': 'a', 'rows': 1 if waiting and marked else 2})
+    # the single rule printed under a sentence with blanks only repeats them: the blanks are where it is written
+    final = []
+    for b in out:
+        before = next((x for x in reversed(final) if x['t'] != 'm'), None)
+        if b['t'] == 'a' and b['rows'] == 1 and not b.get('label') and before and before['t'] == 'p' and GAP.search(text_of(before)):
+            continue
+        final.append(b)
+    out = final
+    return {'n': number, 'page': page, 'marks': sum(b['n'] for b in out if b['t'] == 'm'), 'blocks': out}
 
 
 def main(path):
@@ -194,16 +224,16 @@ def main(path):
             current['elements'] += page_elements(page, index * 1000)
     book = []
     for ch in chapters:
-        questions, number, bucket = [], None, []
+        questions, number, bucket, page = [], None, [], 0
         for element in sorted(ch['elements'], key=lambda e: (e[0], e[1])):
             if element[2] == 'q':
                 if number is not None:
-                    questions.append(shape(number, bucket))
-                number, bucket = element[3], []
+                    questions.append(shape(number, bucket, page))
+                number, bucket, page = element[3], [], int(element[0] + 6) // 1000  # the printed page number
             elif number is not None:
                 bucket.append(element)
         if number is not None:
-            questions.append(shape(number, bucket))
+            questions.append(shape(number, bucket, page))
         book.append({'key': ch['key'], 'questions': questions})
     out = os.path.join(os.path.dirname(__file__), '..', 'data', 'classifiedBook.json')
     with open(out, 'w', encoding='utf-8') as f:

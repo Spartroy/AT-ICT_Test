@@ -1,59 +1,133 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-/** Bold runs exactly where the book prints them. */
-const Runs = ({ runs }) => runs.map(([text, bold], i) => (bold ? <b key={i}>{text}</b> : <React.Fragment key={i}>{text}</React.Fragment>));
+// The dotted blanks printed inside a sentence. The server splits on the same pattern to mark them.
+const GAP = /((?:…{2,}|\.{4,})[.…]*)/;
 
 const Marks = ({ n }) => <span className="cls-marks">{n} mark{n === 1 ? '' : 's'}</span>;
 
-/** One question drawn as the book prints it, with its answer lines, boxes and word bank ready to use. */
+/** One question drawn as the book prints it: blanks, answer lines and boxes to fill, and a word bank to drag from. */
 export default function ClassifiedQuestion({ item, value, onChange }) {
   const { lines = {}, ticks = {}, chosen = [] } = value || {};
   const set = (patch) => onChange({ lines, ticks, chosen, ...patch });
   const write = (key, text) => set({ lines: { ...lines, [key]: text } });
   const tick = (key, col) => set({ ticks: { ...ticks, [key]: ticks[key] === col ? 0 : col } });
-  const pick = (word) => set({ chosen: chosen.includes(word) ? chosen.filter(w => w !== word) : [...chosen, word] });
+  const toggle = (word) => set({ chosen: chosen.includes(word) ? chosen.filter(w => w !== word) : [...chosen, word] });
 
-  return item.blocks.map((b, i) => {
-    // marks sit beside the text they belong to, as in the book
-    if (b.t === 'p') return <p key={i} className="cls-p"><span><Runs runs={b.runs} /></span>{item.blocks[i + 1]?.t === 'm' && <Marks n={item.blocks[i + 1].n} />}</p>;
-    if (b.t === 'm') return item.blocks[i - 1]?.t === 'p' ? null : <Marks key={i} n={b.n} />;
-    if (b.t === 'a') {
-      return (
-        <label key={i} className="cls-write">
-          {b.label && <em>{b.label}</em>}
-          <textarea rows={b.rows} aria-label={b.label ? `Answer ${b.label}` : 'Your answer'} value={lines[i] || ''} onChange={e => write(i, e.target.value)} />
-        </label>
-      );
-    }
-    if (b.t === 'bank') {
-      return (
-        <div key={i} className="cls-bank">
-          <small>{item.type === 'pick' ? 'Tap your choices' : 'Word bank — choose from these'}</small>
-          {b.words.map(word => (item.type === 'pick'
-            ? <button key={word} type="button" className="qz-word" aria-pressed={chosen.includes(word)} onClick={() => pick(word)}>{word}</button>
-            : <span key={word}>{word}</span>))}
-        </div>
-      );
-    }
-    const boxes = b.head.some(h => h.includes('✓'));
-    return (
-      <div key={i} className="cls-table">
-        <table>
-          <thead><tr>{b.head.map((h, c) => <th key={c}>{h}</th>)}</tr></thead>
-          <tbody>
-            {b.rows.map((row, r) => (
-              <tr key={r}>
-                {row.map((cell, c) => {
-                  if (cell) return <td key={c}>{cell}</td>;
-                  if (!boxes) return <td key={c}><input aria-label={`${row[0] || `Row ${r + 1}`}: ${b.head[c]}`} value={lines[`${i}.${r}.${c}`] || ''} onChange={e => write(`${i}.${r}.${c}`, e.target.value)} /></td>;
-                  const on = ticks[`${i}.${r}`] === c;
-                  return <td key={c} className="mid"><button type="button" role="checkbox" aria-checked={on} aria-label={`${row[0]}: ${b.head[c]}`} className={`qz-tickbox ${on ? 'on' : ''}`} onClick={() => tick(`${i}.${r}`, c)}>{on ? '✓' : ''}</button></td>;
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
-  });
+  // A word is dragged onto a box (mouse, pen or finger), or tapped and then the box is tapped.
+  const root = useRef(null);
+  const dragged = useRef(false);
+  const [held, setHeld] = useState('');
+  const [ghost, setGhost] = useState(null);
+  const latest = useRef(write);
+  latest.current = write;
+
+  /** An answer line keeps what is already on it; a short blank takes the new word. */
+  const place = (box, word) => {
+    const now = box.value.trim();
+    latest.current(box.dataset.drop, box.tagName === 'TEXTAREA' && now ? `${now} ${word}` : word);
+  };
+  const boxAt = (e) => {
+    const box = document.elementFromPoint?.(e.clientX, e.clientY)?.closest('[data-drop]');
+    return box && root.current?.contains(box) ? box : null;
+  };
+  const grab = (word) => (down) => {
+    if (down.button) return;
+    dragged.current = false;
+    let over = null;
+    const move = (e) => {
+      if (!dragged.current && Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) < 6) return;
+      dragged.current = true;
+      over?.classList.remove('cls-over');
+      over = boxAt(e);
+      over?.classList.add('cls-over');
+      setGhost({ word, x: e.clientX, y: e.clientY });
+    };
+    const end = (e) => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      over?.classList.remove('cls-over');
+      setGhost(null);
+      const box = dragged.current && e.type === 'pointerup' ? boxAt(e) : null;
+      if (box) place(box, word);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  };
+  const tap = (word) => () => {
+    if (dragged.current) { dragged.current = false; return; }
+    if (item.type === 'pick') toggle(word);
+    else setHeld(h => (h === word ? '' : word));
+  };
+  const drop = (e) => {
+    if (!held) return;
+    place(e.currentTarget, held);
+    setHeld('');
+  };
+
+  const box = (key, label) => ({ 'data-drop': key, 'aria-label': label, value: lines[key] || '', onChange: e => write(key, e.target.value), onClick: drop });
+
+  const sentence = (b, i) => {
+    let gap = 0;
+    const alone = b.runs.every(([text]) => !text.replace(new RegExp(GAP, 'g'), '').trim());
+    return b.runs.map(([text, bold], r) => {
+      const parts = text.split(GAP).map((bit, j) => {
+        if (!(j % 2)) return bit;
+        const k = gap++;
+        return <input key={j} type="text" autoComplete="off" className={`cls-gap ${alone ? 'wide' : ''}`} {...box(`${i}.g${k}`, `Blank ${k + 1}`)} />;
+      });
+      return bold ? <b key={r}>{parts}</b> : <React.Fragment key={r}>{parts}</React.Fragment>;
+    });
+  };
+
+  return (
+    <div ref={root} className={`cls-body ${held ? 'holding' : ''}`}>
+      {item.blocks.map((b, i) => {
+        // marks sit beside the text they belong to, as in the book
+        if (b.t === 'p') return <p key={i} className="cls-p"><span>{sentence(b, i)}</span>{item.blocks[i + 1]?.t === 'm' && <Marks n={item.blocks[i + 1].n} />}</p>;
+        if (b.t === 'm') return item.blocks[i - 1]?.t === 'p' ? null : <Marks key={i} n={b.n} />;
+        if (b.t === 'a') {
+          return (
+            <label key={i} className="cls-write">
+              {b.label && <em>{b.label}</em>}
+              <textarea rows={b.rows} {...box(String(i), b.label ? `Answer ${b.label}` : 'Your answer')} />
+            </label>
+          );
+        }
+        if (b.t === 'bank') {
+          return (
+            <div key={i} className="cls-bank">
+              <small>{item.type === 'pick' ? 'Tap your choices' : 'Word bank — drag a word into a box'}</small>
+              {b.words.map(word => (
+                <button key={word} type="button" className="qz-word" aria-pressed={item.type === 'pick' ? chosen.includes(word) : held === word} onPointerDown={grab(word)} onClick={tap(word)}>{word}</button>
+              ))}
+            </div>
+          );
+        }
+        const boxes = b.head.some(h => h.includes('✓'));
+        return (
+          <div key={i} className="cls-table">
+            <table>
+              <thead><tr>{b.head.map((h, c) => <th key={c}>{h}</th>)}</tr></thead>
+              <tbody>
+                {b.rows.map((row, r) => (
+                  <tr key={r}>
+                    {row.map((cell, c) => {
+                      if (cell) return <td key={c}>{cell}</td>;
+                      if (!boxes) return <td key={c}><input type="text" autoComplete="off" {...box(`${i}.${r}.${c}`, `${row[0] || `Row ${r + 1}`}: ${b.head[c]}`)} /></td>;
+                      const on = ticks[`${i}.${r}`] === c;
+                      return <td key={c} className="mid"><button type="button" role="checkbox" aria-checked={on} aria-label={`${row[0]}: ${b.head[c]}`} className={`qz-tickbox ${on ? 'on' : ''}`} onClick={() => tick(`${i}.${r}`, c)}>{on ? '✓' : ''}</button></td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+      {ghost && createPortal(<span className="cls-ghost" style={{ left: ghost.x, top: ghost.y }}>{ghost.word}</span>, document.body)}
+    </div>
+  );
 }

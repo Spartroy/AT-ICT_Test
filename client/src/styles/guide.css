@@ -635,6 +635,21 @@ body.sg-sorting * { cursor: grabbing !important; }
   .sg-pdf .sg-table-wrap.wide { margin-inline: 0; }
 }
 
+/* The contents list shrinks to a slim rail to give the page room, and opens on hover (useShrinkNav) */
+.sg-nav-mini { display: none; }
+@media (min-width: 961px) {
+  .sg-pdf .sg-layout { grid-template-columns: auto minmax(0, 1fr); }
+  .sg-pdf .sg-nav { width: 250px; overflow-x: hidden; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sg-pdf .sg-nav-body { width: 228px; }
+  .sg-pdf .sg-nav-ch { width: 228px; overflow: hidden; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s; }
+  .sg-pdf .sg-nav-ch > span, .sg-pdf .sg-nav-phase { transition: opacity 0.3s; }
+  .sg-pdf .sg-nav.mini { width: 68px; scrollbar-width: none; }
+  .sg-pdf .sg-nav.mini .sg-nav-ch { width: 46px; min-height: 40px; }
+  .sg-pdf .sg-nav.mini .sg-nav-ch > span, .sg-pdf .sg-nav.mini .sg-nav-phase { opacity: 0; white-space: nowrap; }
+  .sg-pdf .sg-nav.mini .sg-nav-secs, .sg-pdf .sg-nav.mini .sg-prog, .sg-pdf .sg-nav.mini .sg-nav-ch > em { display: none; }
+  .sg-pdf .sg-nav.mini .sg-nav-mini { display: inline; }
+}
+
 /* ---------- practical guidance: one guide or task per page ---------- */
 .sg-kind-task { --g-cr: #111113; --g-cr-ink: #111113; --g-cr-soft: #ececef; }
 .sg-kind-task .sg-ptask { background: linear-gradient(135deg, #050506, #1f1f24); }

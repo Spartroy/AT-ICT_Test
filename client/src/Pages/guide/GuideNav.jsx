@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, ChevronDown, ListTree, Play } from 'lucide-react';
 import { chapterActivities, chapterTag, groupChapters, plainText, sectionActivities, sectionNum } from './guideLogic';
 import { useTried } from './triedStore';
+import useShrinkNav from './useShrinkNav';
 
 const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;
 
@@ -44,6 +45,7 @@ function ActMark({ acts, tried, count = false }) {
  */
 export default function GuideNav({ chapters, current, onSelect, onSection, groupTitle }) {
   const [open, setOpen] = useState(false);
+  const rail = useShrinkNav();
   const tried = useTried();
   const groups = groupChapters(chapters, groupTitle);
   const ch = chapters[current];
@@ -53,7 +55,7 @@ export default function GuideNav({ chapters, current, onSelect, onSection, group
   const go = (fn) => { fn(); setOpen(false); };
 
   return (
-    <nav className={`sg-nav ${open ? 'open' : ''}`} aria-label="Guide contents">
+    <nav className={`sg-nav ${open ? 'open' : ''} ${rail.mini ? 'mini' : ''}`} aria-label="Guide contents" {...rail.props}>
       <button type="button" className="sg-nav-toggle" onClick={() => setOpen(o => !o)} aria-expanded={open}>
         <Icon as={ListTree} />
         <span><small>Contents</small><b>{ch ? `${chapterTag(ch)} · ${plainText(ch.title)}` : 'Choose a chapter'}</b></span>

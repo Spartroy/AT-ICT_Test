@@ -27,7 +27,6 @@ export default function Labs() {
   // A guide opened from a homework card goes back to the card, where the mark and comments are
   const closePractical = () => (params.get('back') === 'work' ? navigate(-1) : setLab(null));
 
-  if (lab === 'classified') return <Classified onBack={() => setLab(null)} />;
   if (lab === 'flashcards') return <Flashcards onBack={() => setLab(null)} />;
   return (
     <>
@@ -48,6 +47,7 @@ export default function Labs() {
           </button>
         ))}
       </div>
+      {lab === 'classified' && <Classified onBack={() => setLab(null)} />}
       {lab === 'guide' && <StudyGuideReader onBack={() => setLab(null)} />}
       {lab === 'practical' && <StudyGuideReader kind="practical" onBack={closePractical} backLabel={params.get('back') === 'work' ? 'Back to my tasks' : undefined} />}
       {open && <ResourceViewer kind="web" src={open.src} title={open.title} backLabel="Back to Labs" onClose={() => setOpen(null)} />}

@@ -17,7 +17,7 @@ test('every bank question has its printed page, with somewhere to answer', () =>
   seed.questions.forEach(q => {
     const printed = page(q.chapter, Number(q.qNo.slice(1)));
     expect(printed.n).toBe(Number(q.qNo.slice(1)));
-    expect(printed.blocks.some(b => ['a', 'table', 'bank'].includes(b.t))).toBe(true);
+    expect(printed.blocks.some(b => ['a', 'table', 'bank'].includes(b.t) || (b.t === 'p' && /\.{4,}|…{2,}/.test(b.runs.map(r => r[0]).join(''))))).toBe(true);
   });
 });
 
@@ -46,6 +46,26 @@ test('ticks on the printed table and tapped word bank choices are marked', () =>
 
   const pick = bankQ(2, 3);
   expect(mark(pick, page(2, 3), { chosen: pick.answers }).awarded).toBe(pick.marks);
+});
+
+test('both halves of the Networks chapter find their printed pages', async () => {
+  const halves = seed.questions.filter(q => q.chapter === 6);
+  for (const key of ['6a', '6b']) {
+    const mine = halves.filter(q => q.chapterKey === key).map(q => ({ ...q, _id: id }));
+    expect(mine.length).toBeGreaterThan(0);
+    TheoryQuestion.find.mockReturnValue(lean(mine));
+    const sent = res();
+    await getChapter({ params: { chapter: key } }, sent);
+    expect(sent.json.mock.calls[0][0].data.items).toHaveLength(mine.length);
+  }
+});
+
+test('dotted blanks inside a sentence are marked', () => {
+  const q = bankQ(3, 22);
+  const blanks = page(3, 22).blocks.flatMap((b, i) => (b.t === 'p' && /\.{4,}|…{2,}/.test(b.runs.map(r => r[0]).join('')) ? [`${i}.g0`] : []));
+  expect(blanks).toHaveLength(q.items.length);
+  const lines = Object.fromEntries(blanks.map((key, k) => [key, q.items[k].answers[0]]));
+  expect(mark(q, page(3, 22), { lines }).awarded).toBe(q.marks);
 });
 
 test('an empty page scores nothing on every question', () => {
