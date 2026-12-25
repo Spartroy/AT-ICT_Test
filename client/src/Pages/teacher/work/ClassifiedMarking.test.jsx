@@ -22,17 +22,21 @@ const book = {
 test('books sit on their group tables; the teacher opens one, changes the mark and returns it', async () => {
   api.get.mockImplementation(async (url) => {
     if (url.endsWith('/classified-homework')) return { data: { homework: [homework] } };
-    return url.endsWith('/classified-chapters') ? { data: { chapters: [{ key: '1', title: 'Computer Structure' }] } } : { data: book };
+    return url.endsWith('/classified-chapters') ? { data: { chapters: [{ key: '1', title: 'Computer Structure' }, { key: '2', title: 'Input Devices' }] } } : { data: book };
   });
   api.put.mockResolvedValue({ data: {} });
   render(<ClassifiedMarking />);
-  // no table until a homework is chosen by phase and chapter
-  fireEvent.click(await screen.findByRole('button', { name: /Computer hardware/ }));
+  // no table until a phase, a chapter and a group are chosen
+  fireEvent.click(await screen.findByRole('button', { name: 'Phase I' }));
+  const chapter = await screen.findByRole('button', { name: /^CH 1/ });
+  expect(screen.getByRole('button', { name: 'CH 2' })).toBeInTheDocument(); // chapters with no homework are listed too
   expect(screen.queryByRole('region')).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: /^CH 1/ }));
-  expect(screen.getByRole('region', { name: 'Group B' })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Group A' }));
-  expect(screen.queryByRole('region', { name: 'Group B' })).toBeNull();
+  fireEvent.mouseEnter(chapter);
+  fireEvent.click(chapter);
+  expect(screen.getByRole('button', { name: 'G2' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'G1' }));
+  expect(screen.getByRole('region', { name: 'Group A' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /Omar Adel/ })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Sara Ali: To mark' }));
 
   expect(await screen.findByLabelText('Mark for question 1')).toHaveValue(1); // the mark scheme's

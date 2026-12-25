@@ -711,11 +711,29 @@ body.sg-sorting * { cursor: grabbing !important; }
 .sg-pencil.dragging { opacity: 0.85; cursor: grabbing; }
 .atp .sg-pencil .sg-pencil-bubble, .sg-pencil .sg-pencil-bubble { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: rgb(24 24 28 / 0.94); color: #fff; border: 2px solid #ffffff33; box-shadow: 0 10px 30px rgb(0 0 0 / 0.5); }
 .sg-pencil-bubble .sg-i { width: 24px; height: 24px; }
-.sg-pencil-panel { display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 36px); padding: 8px; border-radius: 30px; background: rgb(24 24 28 / 0.94); border: 1px solid #ffffff24; box-shadow: 0 16px 44px rgb(0 0 0 / 0.55); backdrop-filter: blur(14px); transition: scale 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.4s; }
+.sg-pencil-panel { display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 36px); padding: 8px; border-radius: 30px; background: rgb(24 24 28 / 0.94); border: 1px solid #ffffff24; box-shadow: 0 16px 44px rgb(0 0 0 / 0.55); backdrop-filter: blur(14px); transition: scale 0.6s cubic-bezier(0.34, 1.65, 0.5, 1), opacity 0.2s, border-radius 0.5s; }
 .sg-pencil.y-bottom .sg-pencil-panel { transform-origin: bottom center; }
 .sg-pencil.y-top .sg-pencil-panel { transform-origin: top center; }
-.sg-pencil.shut .sg-pencil-panel { position: absolute; visibility: hidden; opacity: 0; scale: 0.2; pointer-events: none; }
-.sg-pencil.open .sg-pencil-bubble { display: none; }
+/* Like the Pencil palette: it squashes into the round button with a little wind-up, and springs back out with a bounce */
+.sg-pencil.shut .sg-pencil-panel { position: absolute; width: max-content; visibility: hidden; opacity: 0; scale: 0.14 0.6; border-radius: 60px; pointer-events: none; transition: scale 0.4s cubic-bezier(0.5, -0.45, 0.75, 0.6), opacity 0.18s 0.22s, visibility 0s 0.4s, border-radius 0.3s; }
+.sg-pencil.shut.x-center .sg-pencil-panel { left: 50%; translate: -50% 0; }
+.sg-pencil.shut.x-left .sg-pencil-panel { left: 0; }
+.sg-pencil.shut.x-right .sg-pencil-panel { right: 0; }
+.sg-pencil.shut.y-bottom .sg-pencil-panel { bottom: 0; }
+.sg-pencil.shut.y-top .sg-pencil-panel { top: 0; }
+.sg-pencil.x-left .sg-pencil-panel { transform-origin: left center; }
+.sg-pencil.x-right .sg-pencil-panel { transform-origin: right center; }
+.sg-pencil .sg-pencil-bubble { transition: scale 0.55s cubic-bezier(0.34, 1.9, 0.5, 1) 0.2s, rotate 0.55s cubic-bezier(0.34, 1.9, 0.5, 1) 0.2s, opacity 0.2s 0.2s; }
+.sg-pencil.open .sg-pencil-bubble { position: absolute; visibility: hidden; opacity: 0; scale: 0; rotate: -90deg; pointer-events: none; transition: scale 0.2s ease-in, rotate 0.2s, opacity 0.2s, visibility 0s 0.2s; }
+.sg-pencil.open .sg-pencil-panel > *, .sg-pencil.open .sg-pencil-panel .cm-tools > * { animation: sg-tool-pop 0.55s cubic-bezier(0.34, 1.9, 0.5, 1) both; }
+.sg-pencil.open .sg-pencil-panel > :nth-child(2), .sg-pencil.open .cm-tools > :nth-child(2) { animation-delay: 35ms; }
+.sg-pencil.open .sg-pencil-panel > :nth-child(3), .sg-pencil.open .cm-tools > :nth-child(3) { animation-delay: 70ms; }
+.sg-pencil.open .cm-tools > :nth-child(4) { animation-delay: 105ms; }
+.sg-pencil.open .cm-tools > :nth-child(5) { animation-delay: 140ms; }
+.sg-pencil.open .cm-tools > :nth-child(6) { animation-delay: 175ms; }
+.sg-pencil.open .cm-tools > :nth-child(7) { animation-delay: 210ms; }
+.sg-pencil.open .cm-tools > :nth-child(8) { animation-delay: 245ms; }
+@keyframes sg-tool-pop { from { opacity: 0; translate: 0 16px; scale: 0.4; } }
 .sg-pencil.shut.x-center { width: max-content; }
 .sg-pencil-grip, .sg-pencil-close { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #c9ccd1; }
 .sg-pencil-grip { cursor: grab; touch-action: none; }
@@ -731,7 +749,7 @@ body.sg-sorting * { cursor: grabbing !important; }
   .sg-pencil .sg-ebar-l { display: none; }
   .sg-pencil.x-center { width: auto; left: 10px; right: 10px; display: flex; justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .sg-pencil-panel { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .sg-pencil .sg-pencil-panel, .sg-pencil .sg-pencil-bubble { transition: none; } .sg-pencil .sg-pencil-panel *  { animation: none !important; } }
 @media print { .sg-pencil { display: none !important; } }
 
 /* lists and indentation typed in the editor */

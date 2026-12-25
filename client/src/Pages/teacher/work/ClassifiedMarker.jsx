@@ -151,7 +151,6 @@ function Desk({ assignment, student, data, canEdit, onClose }) {
     <GuideScreen title={`${student.name}'s book`} pdf escCloses={false} backLabel="Back to the tables" onClose={leave} actions={<b className="cm-total">{total} / {out}</b>}>
       <div className="sg-layout cls-solo">
         <main className="sg-paper">
-          {toolbar}
           <header className="cls-sheet cls-cover">
             <small>{student.group ? `Group ${student.group}` : 'Classified'}</small>
             <h1>{data.homework.title}</h1>
@@ -185,6 +184,7 @@ function Desk({ assignment, student, data, canEdit, onClose }) {
           )}
         </main>
       </div>
+      {toolbar}
     </GuideScreen>
   );
 }

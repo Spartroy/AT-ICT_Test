@@ -12,20 +12,13 @@ import '../../../styles/classified-marking.css';
 const WAITING = 'in_progress';
 const LABEL = { in_progress: 'Not handed in', submitted: 'To mark', marked: 'Marked', redo: 'Sent back' };
 
-/** Students by teaching group; those in none sit at their own table. */
-const tables = (students) => {
-  const by = students.reduce((m, s) => m.set(s.group, [...(m.get(s.group) || []), s]), new Map());
-  return [...by.entries()].sort(([a], [b]) => (!a) - (!b) || a.localeCompare(b))
-    .map(([group, list]) => ({ group, list: [...list].sort((a, b) => a.name.localeCompare(b.name)) }));
-};
-
-/** Work › Classified: choose a homework by phase and chapter, then each group's table with its books. */
+/** Work › Classified: choose by phase, chapter and group, and that group's books are laid on its table. */
 export default function ClassifiedMarking({ canEdit = true }) {
   const toast = useToast();
   const state = useApi(MARKING_URL, b => b.data?.homework || []);
   useTeacherChange('assignment', state.reload);
   const [picked, setPicked] = useState('');
-  const [group, setGroup] = useState(null); // null: every table
+  const [group, setGroup] = useState('');
   // The book in hand: { student, from, stage: 'opening' | 'open' | 'closing' }
   const [book, setBook] = useState(null);
   const timer = useRef(null);
@@ -36,8 +29,8 @@ export default function ClassifiedMarking({ canEdit = true }) {
   const all = state.data || [];
   if (!all.length) return <Empty icon={BookOpen}>No Classified homework yet. Use “Create H.W”, choose Theory, then “In the digital Classified”.</Empty>;
   const homework = all.find(h => h.id === picked);
-  const every = homework ? tables(homework.students) : [];
-  const shown = group === null ? every : every.filter(t => t.group === group);
+  const list = homework ? homework.students.filter(x => x.group === group).sort((a, b) => a.name.localeCompare(b.name)) : [];
+  const table = group ? `Group ${group}` : 'No group';
 
   const later = (ms, next) => { clearTimeout(timer.current); timer.current = setTimeout(next, ms); };
   const open = (s, e) => {
@@ -56,37 +49,28 @@ export default function ClassifiedMarking({ canEdit = true }) {
 
   return (
     <div className="cm">
-      <HomeworkPicker homework={all} value={picked} onPick={id => { setPicked(id); setGroup(null); }} />
-      {!homework ? <p className="sub cm-hint">Choose a phase, then a chapter.</p> : (
+      <HomeworkPicker homework={all} value={picked} group={group} onPick={(id, g) => { setPicked(id); setGroup(g); }} />
+      {!homework ? <p className="sub cm-hint">Choose a phase, a chapter, then a group.</p> : (
         <>
-          <p className="sub cm-facts">{homework.count} question{homework.count === 1 ? '' : 's'} · out of {homework.maxScore} · due {fmtDateTime(homework.dueDate)}</p>
-          {every.length > 1 && (
-            <div className="cm-groups" role="group" aria-label="Group">
-              {[null, ...every.map(t => t.group)].map(g => (
-                <button type="button" key={g ?? 'all'} aria-pressed={group === g} onClick={() => setGroup(g)}>{g === null ? 'All groups' : g ? `Group ${g}` : 'No group'}</button>
-              ))}
-            </div>
-          )}
-          <div className={`cm-room ${shown.length === 1 ? 'one' : ''}`}>
-            {shown.map(t => (
-              <section key={t.group || 'none'} className="cm-table" aria-label={t.group ? `Group ${t.group}` : 'No group'}>
-                <h3>{t.group ? `Group ${t.group}` : 'No group'}</h3>
-                <div className="cm-top">
-                  {t.list.map((s, i) => (
-                    <button type="button" key={s.id} className={`cm-book ${s.status} ${book?.student.id === s.id ? 'gone' : ''}`} style={{ '--tilt': `${((i * 7) % 9) - 4}deg` }} onClick={e => open(s, e)} aria-label={`${s.name}: ${LABEL[s.status]}`}>
-                      <span className="cm-cover">
-                        <b>Classified</b>
-                        <small>CH {homework.chapter}</small>
-                        {s.status === 'submitted' && <em className="ribbon">To mark</em>}
-                        {s.status === 'redo' && <em className="ribbon redo">Redo</em>}
-                        {s.status === 'marked' && <em className="seal">{s.score}</em>}
-                      </span>
-                      <span className="cm-name" aria-hidden="true">{s.name}<small>{LABEL[s.status]}</small></span>
-                    </button>
-                  ))}
-                </div>
-              </section>
-            ))}
+          <p className="sub cm-facts">CH {homework.chapter} · {homework.count} question{homework.count === 1 ? '' : 's'} · out of {homework.maxScore} · due {fmtDateTime(homework.dueDate)}</p>
+          <div className="cm-room one">
+            <section key={`${homework.id}:${group}`} className="cm-table" aria-label={table}>
+              <h3>{table}</h3>
+              <div className="cm-top">
+                {list.map((s, i) => (
+                  <button type="button" key={s.id} className={`cm-book ${s.status} ${book?.student.id === s.id ? 'gone' : ''}`} style={{ '--tilt': `${((i * 7) % 9) - 4}deg` }} onClick={e => open(s, e)} aria-label={`${s.name}: ${LABEL[s.status]}`}>
+                    <span className="cm-cover">
+                      <b>Classified</b>
+                      <small>CH {homework.chapter}</small>
+                      {s.status === 'submitted' && <em className="ribbon">To mark</em>}
+                      {s.status === 'redo' && <em className="ribbon redo">Redo</em>}
+                      {s.status === 'marked' && <em className="seal">{s.score}</em>}
+                    </span>
+                    <span className="cm-name" aria-hidden="true">{s.name}<small>{LABEL[s.status]}</small></span>
+                  </button>
+                ))}
+              </div>
+            </section>
           </div>
         </>
       )}

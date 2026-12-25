@@ -39,25 +39,31 @@
 .cm-grade, .cm-end { color-scheme: light; }
 .atp .cm-grade input[type='checkbox'] { appearance: auto; accent-color: #c9123d; }
 
-/* choosing a homework: phase pills that branch into chapters */
-.cm-pick { display: grid; justify-items: center; gap: 0; padding-bottom: 6px; }
-.cm-phases, .cm-branch, .cm-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.atp .cm-phases button { display: grid; justify-items: center; gap: 1px; position: relative; min-width: 190px; padding: 10px 22px; border: 1px solid var(--bd); border-radius: 99px; background: var(--s2); color: var(--tx); font-weight: 600; transition: transform 0.25s, background 0.25s, border-color 0.25s; }
-.atp .cm-phases button small { color: var(--mu); font-size: 0.68rem; font-weight: 500; }
-.atp .cm-phases button[aria-expanded='true'] { border-color: #c9123d; background: #c9123d; color: #fff; transform: translateY(-2px); }
-.atp .cm-phases button[aria-expanded='true'] small { color: #ffd5de; }
-.atp .cm-phases button:disabled { opacity: 0.4; }
-.cm-branch { position: relative; margin-top: 26px; }
-.cm-branch::before { content: ''; position: absolute; top: -22px; left: 50%; width: 2px; height: 18px; background: #c9123d; transform-origin: top; animation: cm-stem 0.25s ease-out; }
-.atp .cm-branch button, .atp .cm-groups button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--bd); border-radius: 99px; background: var(--s2); color: var(--tx); font-size: 0.85rem; }
-.atp .cm-branch button { animation: cm-bud 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both; animation-delay: calc(var(--i) * 45ms + 0.1s); }
-.atp .cm-branch button[aria-pressed='true'], .atp .cm-groups button[aria-pressed='true'] { border-color: #c9123d; background: rgb(201 18 61 / 0.18); }
-.cm-pick i { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #f59e0b; color: #1a1a1a; font-size: 0.7rem; font-style: normal; font-weight: 800; }
-.cm-phases i { position: absolute; top: -6px; right: -2px; }
-.cm-hint, .cm-facts { text-align: center; margin-top: 16px; }
-.cm-groups { margin-top: 12px; }
+/* choosing a homework: I, II, III branch into chapters, and a chapter floats up its groups */
+.cm-pick { display: grid; justify-items: center; }
+.cm-phases, .cm-branch, .cm-dates { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.atp .cm-phases button { position: relative; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 1px solid var(--bd); border-radius: 50%; background: var(--s2); color: var(--tx); font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; font-weight: 700; transition: transform 0.4s cubic-bezier(0.34, 1.7, 0.5, 1), background 0.25s, border-color 0.25s; }
+.atp .cm-phases button:hover { transform: scale(1.08); }
+.atp .cm-phases button[aria-expanded='true'] { border-color: #c9123d; background: #c9123d; color: #fff; transform: scale(1.14); }
+.cm-branch { position: relative; margin-top: 30px; padding-bottom: 66px; }
+.cm-branch::before { content: ''; position: absolute; top: -24px; left: 50%; width: 2px; height: 18px; background: #c9123d; transform-origin: top; animation: cm-stem 0.25s ease-out; }
+.cm-chapter { position: relative; animation: cm-bud 0.55s cubic-bezier(0.34, 1.7, 0.5, 1) both; animation-delay: calc(var(--i) * 55ms + 0.08s); }
+.atp .cm-chapter > button, .atp .cm-dates button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border: 1px solid var(--bd); border-radius: 99px; background: var(--s2); color: var(--tx); font-weight: 600; transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1), background 0.2s, border-color 0.2s; }
+.atp .cm-chapter > button.unset { opacity: 0.5; }
+.atp .cm-chapter > button[aria-expanded='true'] { transform: translateY(-3px); border-color: #c9123d; opacity: 1; }
+.atp .cm-chapter > button[aria-pressed='true'], .atp .cm-dates button[aria-pressed='true'] { border-color: #c9123d; background: rgb(201 18 61 / 0.22); }
+/* the padding bridges the gap, so the pointer can travel down to a circle */
+.cm-orbit { position: absolute; top: 100%; left: 50%; z-index: 4; display: flex; gap: 8px; padding-top: 12px; transform: translateX(-50%); white-space: nowrap; }
+.cm-orbit small { padding: 6px 12px; border-radius: 99px; background: var(--s3); color: var(--mu); animation: cm-float 0.4s cubic-bezier(0.34, 1.7, 0.5, 1) both; }
+.atp .cm-orbit button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2.5px solid var(--ring); border-radius: 50%; background: #17171b; color: #fff; font-size: 0.8rem; font-weight: 800; box-shadow: 0 8px 18px rgb(0 0 0 / 0.45); animation: cm-float 0.5s cubic-bezier(0.34, 1.8, 0.5, 1) both; animation-delay: calc(var(--k) * 60ms); }
+.atp .cm-orbit button:hover, .atp .cm-orbit button[aria-pressed='true'] { background: var(--ring); }
+.cm-pick i { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #f59e0b; color: #1a1a1a; font-family: inherit; font-size: 0.7rem; font-style: normal; font-weight: 800; }
+.cm-phases i, .cm-orbit i { position: absolute; top: -5px; right: -5px; }
+.cm-hint, .cm-facts { text-align: center; margin-top: 6px; }
+.cm-dates { margin-bottom: 8px; }
 @keyframes cm-stem { from { transform: scaleY(0); } }
-@keyframes cm-bud { from { opacity: 0; transform: translateY(-14px) scale(0.7); } }
+@keyframes cm-bud { from { opacity: 0; transform: translateY(-20px) scale(0.5); } }
+@keyframes cm-float { from { opacity: 0; transform: translateY(-22px) scale(0.3); } }
 
 /* a book leaving its table and opening */
 .atp .cm-book.gone, .cm-book.gone { visibility: hidden; }
@@ -77,4 +83,4 @@
 .cm-lid-front b { font-size: 1.8rem; letter-spacing: 0.04em; }
 .cm-lid-front em { margin-top: 26px; padding: 5px 18px; border-radius: 6px; background: #fbf8f1; color: #111; font-style: normal; font-weight: 600; }
 .cm-lid-back { background: #efe7da; transform: rotateY(180deg); box-shadow: inset 0 0 30px rgb(0 0 0 / 0.12); }
-@media (prefers-reduced-motion: reduce) { .atp .cm-branch button, .cm-branch::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cm-chapter, .atp .cm-orbit button, .cm-branch::before { animation: none; } }
