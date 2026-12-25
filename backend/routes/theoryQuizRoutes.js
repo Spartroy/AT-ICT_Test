@@ -2,6 +2,7 @@ const express = require('express');
 const { protect, studentOnly } = require('../middleware/auth');
 const t = require('../controllers/theoryQuizTeacherController');
 const s = require('../controllers/theoryQuizStudentController');
+const c = require('../controllers/classifiedController');
 
 const router = express.Router();
 router.use(protect);
@@ -40,6 +41,9 @@ router.use('/teacher', teacher);
 // Students
 const student = express.Router();
 student.use(studentOnly);
+student.get('/classified', c.listChapters);
+student.post('/classified/check', c.checkAnswer);
+student.get('/classified/:chapter', c.getChapter);
 student.get('/quizzes', s.listQuizzes);
 student.post('/quizzes/:id/start', s.startQuiz);
 student.put('/attempts/:id/save', s.saveProgress);

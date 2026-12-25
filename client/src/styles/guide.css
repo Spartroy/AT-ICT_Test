@@ -894,3 +894,10 @@ body.sg-sorting * { cursor: grabbing !important; }
 .sg-lockask { display: grid; justify-items: center; gap: 10px; text-align: center; }
 .sg-lockask > .sg-i { width: 34px; height: 34px; }
 .sg-lockask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* A tick box in place of the dot on each bullet of a step */
+.sg-pstep-t li.sg-sub { list-style: none; position: relative; cursor: pointer; }
+.sg-pstep-t li.sg-sub::before { content: ''; position: absolute; left: -23px; top: 0.3em; width: 15px; height: 15px; box-sizing: border-box; border: 2px solid #c4c7ce; border-radius: 5px; background: #fff; }
+.sg-pstep-t li.sg-sub[aria-checked='true']::before { border-color: #16a34a; background: #16a34a; }
+.sg-pstep-t li.sg-sub[aria-checked='true']::after { content: ''; position: absolute; left: -18px; top: calc(0.3em + 2px); width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sg-pstep-t li.sg-sub[aria-checked='true'] { opacity: 0.6; }

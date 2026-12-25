@@ -83,7 +83,7 @@ const saveNotes = async (req, res) => {
     const { guide } = req.params;
     if (!rules.parseGuide(guide)) return res.status(400).json({ status: 'error', message: 'Unknown practical guide' });
     const set = {};
-    if (Array.isArray(req.body.done)) set.done = [...new Set(req.body.done.filter(k => typeof k === 'string' && k.length <= 80))].slice(0, 200);
+    if (Array.isArray(req.body.done)) set.done = [...new Set(req.body.done.filter(k => typeof k === 'string' && k.length <= 80))].slice(0, 600); // steps and the bullets inside them
     if (typeof req.body.hard === 'string') set.hard = req.body.hard.trim().slice(0, 1000);
     await PracticalTime.updateOne({ student: req.user.id, guide }, { $set: set }, { upsert: true, setDefaultsOnInsert: true });
     res.json({ status: 'success', data: set });

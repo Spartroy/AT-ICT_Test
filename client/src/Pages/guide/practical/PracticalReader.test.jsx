@@ -71,3 +71,13 @@ test('homework stays covered until the timer is started', async () => {
   expect(screen.getByRole('region', { name: 'Hand in your work' })).toBeInTheDocument();
   expect(api.post).toHaveBeenCalledWith('/api/student/practical-times/word-ht2/start', {});
 });
+
+test('bullets inside a step can be ticked one by one', async () => {
+  api.put.mockResolvedValue({ data: {} });
+  const { container } = open('/?ch=powerpoint&s=powerpoint-cg1');
+  await waitFor(() => expect(container.querySelector('li.sg-sub')).not.toBeNull());
+  const bullet = container.querySelector('li.sg-sub');
+  fireEvent.click(bullet);
+  await waitFor(() => expect(bullet).toHaveAttribute('aria-checked', 'true'));
+  expect(api.put).toHaveBeenCalledWith('/api/student/practical-times/powerpoint-cg1/notes', { done: [expect.stringMatching(/\.0$/)] });
+});

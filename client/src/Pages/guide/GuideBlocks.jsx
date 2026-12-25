@@ -506,9 +506,29 @@ function PSteps({ b, path }) {
     before.current = b.items;
     if (b.items.length === old.length + 1) setFresh(b.items.findIndex((s, i) => s !== old[i]));
   }, [b.items]);
+  // Each bullet inside a step gets its own small tick. The bullets are part of the step's text, so they are wired up here.
+  const rows = useRef(null);
+  useEffect(() => {
+    rows.current?.querySelectorAll('.sg-pstep').forEach((row, i) => {
+      row.querySelectorAll('.sg-pstep-t li').forEach((li, j) => {
+        if (!ticks || !b.items[i]) return;
+        li.classList.add('sg-sub');
+        li.dataset.tick = `${stepKey(b.id, b.items[i][0])}.${j}`;
+        li.setAttribute('role', 'checkbox');
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-checked', String(ticks.has(li.dataset.tick)));
+      });
+    });
+  });
+  const tickBullet = (e) => {
+    const li = e.target.closest?.('li[data-tick]');
+    if (!li || !ticks || (e.type === 'keydown' && e.key !== ' ' && e.key !== 'Enter')) return;
+    e.preventDefault();
+    ticks.toggle(li.dataset.tick);
+  };
   return (
     <>
-      <ol className="sg-psteps" start={start}>
+      <ol ref={rows} className="sg-psteps" start={start} onClick={tickBullet} onKeyDown={tickBullet}>
         {b.items.map((s, i) => (
           <li key={i} className={`sg-li sg-pstep ${ticks ? 'tickable' : ''} ${ticks?.has(stepKey(b.id, s[0])) ? 'done' : ''} ${flags?.has(start + i) ? 'flagged' : ''} ${editing && fresh === i ? 'sg-new' : ''}`} onAnimationEnd={(e) => { if (e.animationName === 'sg-new') setFresh(-1); }} {...sortAttrs(list, i)}>
             <span key={start + i} className="sg-pstep-n">{start + i}</span>
