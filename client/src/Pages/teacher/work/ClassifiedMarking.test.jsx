@@ -40,7 +40,9 @@ test('books sit on their group tables; the teacher opens one, changes the mark a
   expect(screen.queryByRole('button', { name: /Omar Adel/ })).toBeNull();
   expect(screen.queryByRole('button', { name: /^CH 1/ })).toBeNull(); // only the three phases stay
   api.del.mockResolvedValue({});
-  fireEvent.click(screen.getByRole('button', { name: 'Delete homework' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Homework' }));
+  expect(screen.getByText('CH 1 · Computer Structure')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Classified · CH 1' }));
   await waitFor(() => expect(api.del).toHaveBeenCalledWith(expect.stringMatching(/\/api\/assignments\/a1$/)));
   fireEvent.click(screen.getByRole('button', { name: /^Phase I( |\d|$)/ }));
   fireEvent.click(screen.getByRole('button', { name: /^CH 1/ }));

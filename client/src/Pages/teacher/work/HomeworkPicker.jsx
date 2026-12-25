@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { PHASES, groupChapters } from '../../guide/guideLogic';
-import useApi from '../../../hooks/useApi';
 import { groupColor } from '../../../lib/groups';
 
 const ROMAN = ['I', 'II', 'III'];
@@ -21,10 +20,9 @@ const inGroup = (h, group) => h.students.filter(s => s.group === group);
  * Phases I, II, III. Clicking one branches out all its chapters; pointing at (or tapping) a chapter floats its
  * groups up as circles. Choosing a group lays out its table and folds everything away but the three phases.
  */
-export default function HomeworkPicker({ homework, value, group, onPick }) {
-  const book = useApi('/api/theory-quiz/teacher/classified-chapters', b => b.data?.chapters || []);
+export default function HomeworkPicker({ homework, book, value, group, onPick }) {
   const chosen = homework.find(h => h.id === value);
-  const phases = groupChapters(book.data || []);
+  const phases = groupChapters(book);
   const [phase, setPhase] = useState('');
   const [open, setOpen] = useState('');
   const setsOf = (key) => homework.filter(h => String(h.chapter) === key); // newest first, as the server sends them

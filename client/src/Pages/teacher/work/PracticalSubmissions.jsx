@@ -1,5 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Download, ListChecks, Maximize2, Minimize2, Trash2, Trophy, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Download, ListChecks, Maximize2, Minimize2, Trophy, X } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
 import { API_ENDPOINTS } from '../../../config/api';
@@ -13,6 +13,9 @@ import { SKILL_BY_ID, skillsOfGuide } from '../../student/learn/skillTreeLogic';
 import { announceChange, useTeacherChange } from '../modals/form';
 import PracticalPicker from './PracticalPicker';
 import useDeleteHomework from './useDeleteHomework';
+import TableCard from './TableCard';
+import LaptopFlight, { ZOOM_FLIGHT } from './LaptopFlight';
+import { canFly } from './BookFlight';
 import '../../../styles/classified-marking.css';
 import '../../../styles/quizgen.css';
 
@@ -149,7 +152,10 @@ export default function PracticalSubmissions({ canEdit = true }) {
   useTeacherChange('assignment', homework.reload);
   const remove = useDeleteHomework(() => { homework.reload(); list.reload(); });
   const [chosen, setChosen] = useState(null); // { page, group }
+  // The laptop in hand: { student, page, from, stage: 'opening' | 'open' | 'closing' }
   const [marking, setMarking] = useState(null);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const pages = useMemo(() => flatten(book.data?.chapters || []).filter(p => isTimed(p.sec)), [book.data]);
   const subs = useMemo(() => new Map((list.data?.submissions || []).map(s => [`${s.student._id}:${s.guide}`, s])), [list.data]);
@@ -172,6 +178,19 @@ export default function PracticalSubmissions({ canEdit = true }) {
   const count = (some, group) => students.filter(s => group === undefined || s.group === group).reduce((n, s) => n + some.filter(p => waiting(subOf(s, p))).length, 0);
   const reviewed = (id, review, hw) => list.setData(d => ({ ...d, submissions: d.submissions.map(s => (s.id === id ? { ...s, review, ...(hw && { homework: hw }) } : s)) }));
 
+  const later = (next) => { clearTimeout(timer.current); timer.current = setTimeout(next, ZOOM_FLIGHT); };
+  const openLaptop = (student, at, e) => {
+    if (!canFly()) return setMarking({ student, page: at, stage: 'open' });
+    const from = e.currentTarget.querySelector('.cm-deck').getBoundingClientRect();
+    setMarking({ student, page: at, from, stage: 'opening' });
+    return later(() => setMarking(m => m && { ...m, stage: 'open' }));
+  };
+  const closeLaptop = () => {
+    if (!marking.from) return setMarking(null);
+    setMarking({ ...marking, stage: 'closing' });
+    return later(() => setMarking(null));
+  };
+
   const page = chosen?.page;
   const table = chosen && (chosen.group ? `Group ${chosen.group}` : 'No group');
   const [, , kind, number] = (page ? guideId(page.sec).match(/^(\w+)-(cg|ht)(\d+)$/) : null) || [];
@@ -182,24 +201,18 @@ export default function PracticalSubmissions({ canEdit = true }) {
       <PracticalPicker pages={pages} groups={groups} chosen={chosen} waiting={count} onPick={setChosen} />
       {!chosen ? <p className="sub cm-hint">Choose a program, a guide or task, then a group.</p> : (
         <>
-          <p className="sub cm-facts">{PROGRAMS[page.ch.key]} · {plainText(page.sec.title)}</p>
-          {canEdit && sets.length > 0 && (
-            <ul className="cm-sets" aria-label="Homework set on this">
-              {sets.map(a => (
-                <li key={a._id}><span>{a.title} · due {fmtDateTime(a.dueDate)}</span><button type="button" className="btn o sm" aria-label={`Delete ${a.title}`} onClick={() => remove(a._id, a.title)}><Ic as={Trash2} />Delete homework</button></li>
-              ))}
-            </ul>
-          )}
           <div className="cm-room one">
             <section key={`${page.sec.id}:${chosen.group}`} className="cm-table" aria-label={table}>
               <h3>{table}</h3>
               <div className="cm-top">
+                <TableCard title={`${PROGRAMS[page.ch.key]} · ${kind === 'cg' ? 'Guide' : 'Task'} ${number}`}
+                  sets={sets.map(a => ({ id: a._id, title: a.title, dueDate: a.dueDate }))} onDelete={canEdit ? remove : null} />
                 {students.filter(s => s.group === chosen.group).map(s => {
                   const sub = subOf(s, page);
                   const st = statusOf(sub);
                   return (
-                    <button type="button" key={s._id} className={`cm-laptop ${st}`} style={{ '--c': `var(--prog-${page.ch.key})` }} aria-label={`${s.name}: ${WORDS[st]}`}
-                      onClick={() => (sub ? setMarking({ student: s, page }) : toast(`${s.name} hasn't handed this in yet.`))}>
+                    <button type="button" key={s._id} className={`cm-laptop ${st} ${marking?.student._id === s._id ? 'gone' : ''}`} style={{ '--c': `var(--prog-${page.ch.key})` }} aria-label={`${s.name}: ${WORDS[st]}`}
+                      onClick={e => (sub ? openLaptop(s, page, e) : toast(`${s.name} hasn't handed this in yet.`))}>
                       <span className="cm-screen"><b>{PROGRAMS[page.ch.key]}</b><small>{kind === 'cg' ? 'Guide' : 'Task'} {number}</small></span>
                       <span className="cm-deck" />
                       {st === 'review' && <em className="ribbon">To review</em>}
@@ -215,8 +228,12 @@ export default function PracticalSubmissions({ canEdit = true }) {
           </div>
         </>
       )}
-      {marking && subOf(marking.student, marking.page) && (
-        <Marker student={marking.student} page={marking.page} sub={subOf(marking.student, marking.page)} comment={said.get(`${marking.student._id}:${guideId(marking.page.sec)}`)} onReviewed={reviewed} onClose={() => setMarking(null)} />
+      {marking?.stage === 'open' && subOf(marking.student, marking.page) && (
+        <Marker student={marking.student} page={marking.page} sub={subOf(marking.student, marking.page)} comment={said.get(`${marking.student._id}:${guideId(marking.page.sec)}`)} onReviewed={reviewed} onClose={closeLaptop} />
+      )}
+      {marking?.from && marking.stage !== 'open' && (
+        <LaptopFlight from={marking.from} program={marking.page.ch.key} name={marking.student.name} closing={marking.stage === 'closing'}
+          label={`${PROGRAMS[marking.page.ch.key]} · ${/-cg/.test(marking.page.sec.id) ? 'Guide' : 'Task'} ${marking.page.sec.id.match(/\d+$/)[0]}`} />
       )}
     </div>
   );

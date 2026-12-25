@@ -25,7 +25,7 @@ export default function PracticalPicker({ pages, groups, chosen, waiting, onPick
       <div className="cm-phases cm-apps" role="group" aria-label="Program">
         {Object.entries(PROGRAMS).map(([key, name]) => (
           <button type="button" key={key} style={{ '--c': `var(--prog-${key})` }} aria-expanded={app === key} aria-pressed={chosen?.page.ch.key === key} onClick={() => start(key)}>
-            {name}<Count n={waiting(pages.filter(p => p.ch.key === key))} />
+            <s aria-hidden="true">{name[0]}</s>{name}<Count n={waiting(pages.filter(p => p.ch.key === key))} />
           </button>
         ))}
       </div>
