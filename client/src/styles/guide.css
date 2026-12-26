@@ -56,7 +56,7 @@
 .sg-nav-toggle small { color: var(--mu); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; }
 .sg-nav-toggle b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sg-nav-group { padding: 6px 0 2px; }
-.sg-nav-phase { padding: 8px 10px 6px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fa); font-weight: 700; }
+.sg-nav-phase { display: flex; width: 100%; align-items: center; justify-content: space-between; text-align: left; padding: 8px 10px 6px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fa); font-weight: 700; }
 .sg-nav-ch, .sg-nav-secs button {
   width: 100%; display: flex; align-items: baseline; gap: 10px; text-align: left; padding: 8px 10px; border-radius: 12px;
   color: var(--mu); font-size: 0.92rem; line-height: 1.3; transition: background 0.15s, color 0.15s;
@@ -648,6 +648,13 @@ body.sg-sorting * { cursor: grabbing !important; }
   .sg-pdf .sg-nav.mini .sg-nav-ch > span, .sg-pdf .sg-nav.mini .sg-nav-phase { opacity: 0; white-space: nowrap; }
   .sg-pdf .sg-nav.mini .sg-nav-secs, .sg-pdf .sg-nav.mini .sg-prog, .sg-pdf .sg-nav.mini .sg-nav-ch > em { display: none; }
   .sg-pdf .sg-nav.mini .sg-nav-mini { display: inline; }
+  .sg-pdf .sg-nav.mini .sg-nav-num { display: none; }
+  .sg-pdf .sg-nav.mini .sg-nav-ch { justify-content: center; padding-inline: 2px; white-space: nowrap; }
+  .sg-pdf .sg-nav.mini .sg-nav-ch > i { min-width: 0; }
+  .sg-pdf .sg-nav.mini .sg-nav-ch > span { display: none; }
+  /* the rail shows the open phase's chapters only, without its heading */
+  .sg-pdf .sg-nav.mini .sg-nav-group:not(.open) { display: none; }
+  .sg-pdf .sg-nav.mini button.sg-nav-phase { display: none; }
 }
 
 /* ---------- practical guidance: one guide or task per page ---------- */
@@ -922,8 +929,6 @@ body.sg-sorting * { cursor: grabbing !important; }
 @media (prefers-reduced-motion: no-preference) { .sg-slide.from-right, .sg-slide.from-left { animation: mo-in var(--mo-in) var(--mo-ease) backwards; } }
 
 /* Homework that has not been started: covered, and too short to scroll through */
-.sg-veil { max-height: 320px; overflow: hidden; filter: blur(9px); user-select: none; pointer-events: none; }
-.sg-lock { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 16px 0; padding: 22px 16px; border: 2px dashed currentColor; border-radius: 16px; text-align: center; }
 .sg-lockask { display: grid; justify-items: center; gap: 10px; text-align: center; }
 .sg-lockask > .sg-i { width: 34px; height: 34px; }
 .sg-lockask > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -934,3 +939,11 @@ body.sg-sorting * { cursor: grabbing !important; }
 .sg-pstep-t li.sg-sub[aria-checked='true']::before { border-color: #16a34a; background: #16a34a; }
 .sg-pstep-t li.sg-sub[aria-checked='true']::after { content: ''; position: absolute; left: -18px; top: calc(0.3em + 2px); width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .sg-pstep-t li.sg-sub[aria-checked='true'] { opacity: 0.6; }
+
+/* the contents open and close by phase, so no scroll bar is needed beside the page */
+.sg-nav, .sg-nav-body { scrollbar-width: none; }
+.sg-nav::-webkit-scrollbar, .sg-nav-body::-webkit-scrollbar { display: none; }
+.atp button.sg-nav-phase { min-height: 0; border: 0; background: none; box-shadow: none; }
+.sg-nav-phase:hover { color: var(--tx); }
+.sg-nav-phase .sg-i { flex: none; width: 14px; height: 14px; transition: transform 0.3s; }
+.sg-nav-group.open > .sg-nav-phase .sg-i { transform: rotate(180deg); }

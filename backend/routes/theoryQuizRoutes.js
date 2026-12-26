@@ -53,6 +53,7 @@ student.post('/classified-homework/:id/submit', h.submit);
 student.get('/classified', c.listChapters);
 student.post('/classified/check', c.checkAnswer);
 student.get('/classified/:chapter', c.getChapter);
+student.put('/classified/:chapter', c.saveAnswer);
 student.get('/quizzes', s.listQuizzes);
 student.post('/quizzes/:id/start', s.startQuiz);
 student.put('/attempts/:id/save', s.saveProgress);

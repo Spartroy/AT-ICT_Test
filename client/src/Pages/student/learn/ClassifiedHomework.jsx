@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, CloudOff, Send } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
@@ -7,11 +7,12 @@ import { useToast } from '../../../components/portal/PortalUI';
 import { Dialog } from '../../../components/portal/PortalUI';
 import GuideScreen from '../../guide/GuideScreen';
 import ClassifiedQuestion from './ClassifiedQuestion';
+import { InkProvider, InkToolbar } from './handwriting';
+import useAutosave from './useAutosave';
 import { Ink, sheets } from './classifiedShared';
 import '../../../styles/quizgen.css';
 
 const URL = '/api/theory-quiz/student/classified-homework';
-const SAVE_AFTER = 800;
 
 const isEmpty = (v) => (v && typeof v === 'object' ? Object.values(v).every(isEmpty) : !v);
 
@@ -19,40 +20,15 @@ function Book({ id, data, reload }) {
   const toast = useToast();
   const [answers, setAnswers] = useState(data.answers || {});
   const [status, setStatus] = useState(data.status);
-  const [saving, setSaving] = useState('saved');
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
-  const waiting = useRef(new Map()); // question id -> what still has to reach the server
-  const timer = useRef(null);
+  const { saving, queue, flush } = useAutosave((uid, answer) => api.put(`${URL}/${id}`, { id: uid, answer }));
 
   const canWrite = (uid) => status === 'in_progress' || (status === 'redo' && data.redo.includes(uid));
 
-  /** Sends everything not saved yet; false if any of it could not be sent. */
-  const flush = async () => {
-    clearTimeout(timer.current);
-    let ok = true;
-    for (const [uid, answer] of [...waiting.current]) {
-      try {
-        await api.put(`${URL}/${id}`, { id: uid, answer });
-        if (waiting.current.get(uid) === answer) waiting.current.delete(uid);
-      } catch {
-        ok = false;
-      }
-    }
-    setSaving(ok ? 'saved' : 'failed');
-    return ok;
-  };
-  const flushRef = useRef(flush);
-  flushRef.current = flush;
-  // Leaving the book (or the page) sends what is still waiting
-  useEffect(() => () => { flushRef.current(); }, []);
-
   const write = (uid, answer) => {
     setAnswers(a => ({ ...a, [uid]: answer }));
-    waiting.current.set(uid, answer);
-    setSaving('saving');
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => flushRef.current(), SAVE_AFTER);
+    queue(uid, answer);
   };
 
   const handIn = async () => {
@@ -86,7 +62,7 @@ function Book({ id, data, reload }) {
         {status === 'marked' && <p className="cls-state ok">Marked: {Object.values(data.results).reduce((n, r) => n + r.score, 0)} / {data.homework.maxScore}</p>}
         {status === 'redo' && <p className="cls-state redo">Sent back: redo the {data.redo.length === 1 ? 'question' : `${data.redo.length} questions`} marked in red, then hand in again.</p>}
         {data.comment && <p className="cls-said">“{data.comment}”</p>}
-        {status === 'in_progress' && <p className="cls-state">Your answers save as you type. <b role="status">{saving === 'saving' ? 'Saving…' : saving === 'failed' ? 'Not saved' : 'Saved'}</b></p>}
+        {status === 'in_progress' && <p className="cls-state">Your answers save as you type or write. <b role="status">{saving === 'saving' ? 'Saving…' : saving === 'failed' ? 'Not saved' : 'Saved'}</b></p>}
       </header>
       {saving === 'failed' && <p className="cls-offline" role="alert"><Ic as={CloudOff} />Not saved. <button type="button" className="btn o sm" onClick={flush}>Try again</button></p>}
       {sheets(data.items).map(sheet => (
@@ -125,6 +101,7 @@ function Book({ id, data, reload }) {
           <button type="button" className="sg-btn pri" onClick={() => setAsking(true)}><Ic as={Send} />Hand in</button>
         </div>
       )}
+      {(status === 'in_progress' || status === 'redo') && <InkToolbar />}
       <Dialog open={asking} onClose={() => setAsking(false)} label="Hand in your book">
         <div className="sg-lockask">
           <Ic as={CheckCircle2} />
@@ -150,7 +127,9 @@ export default function ClassifiedHomework({ id, onBack }) {
       {state.data && (
         <div className="sg-layout cls-solo">
           <main className="sg-paper">
-            <Book key={`${state.data.status}:${state.data.redo.join()}`} id={id} data={state.data} reload={state.reload} />
+            <InkProvider>
+              <Book key={`${state.data.status}:${state.data.redo.join()}`} id={id} data={state.data} reload={state.reload} />
+            </InkProvider>
           </main>
         </div>
       )}

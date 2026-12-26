@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { InkLayer, useFittedPage } from './handwriting';
 
 // The dotted blanks printed inside a sentence. The server splits on the same pattern to mark them.
 const GAP = /((?:…{2,}|\.{4,})[.…]*)/;
@@ -19,10 +20,25 @@ const land = (box) => {
   box.classList.add('cls-land');
 };
 
+/** A column heading on two lines at most: a short label never wraps, with its ✓ underneath. */
+const Head = ({ text }) => {
+  const tick = /\s*\(✓\)\s*$/.test(text);
+  const label = text.replace(/\s*\(✓\)\s*$/, '');
+  const short = label.length <= 16;
+  return (
+    <th className={short ? 'short' : 'long'}>
+      {label}
+      {tick && label && (short ? <span>(✓)</span> : ' (✓)')}
+      {tick && !label && '(✓)'}
+    </th>
+  );
+};
+
 /** One question drawn as the book prints it: blanks, answer lines and boxes to fill, and a word bank to drag from. */
 export default function ClassifiedQuestion({ item, value, onChange }) {
-  const { lines = {}, ticks = {}, chosen = [] } = value || {};
-  const set = (patch) => onChange({ lines, ticks, chosen, ...patch });
+  const { lines = {}, ticks = {}, chosen = [], ink } = value || {};
+  const set = (patch) => onChange({ lines, ticks, chosen, ...(ink && { ink }), ...patch });
+  const { frame, style } = useFittedPage(!!ink?.length);
   const write = (key, text) => set({ lines: { ...lines, [key]: text } });
   const tick = (key, col) => set({ ticks: { ...ticks, [key]: ticks[key] === col ? 0 : col } });
   const toggle = (word) => set({ chosen: chosen.includes(word) ? chosen.filter(w => w !== word) : [...chosen, word] });
@@ -35,10 +51,14 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
   const latest = useRef(write);
   latest.current = write;
 
-  /** An answer line keeps what is already on it; a short blank takes the new word. */
+  /**
+   * A box holds one word: a new one takes the old one's place, and the old one goes back to the bank. Only a bank
+   * with its own marks for several words and a single line ("circle two") collects them side by side.
+   */
+  const several = item.blocks.some((b, i) => b.t === 'bank' && item.blocks[i + 1]?.t === 'm' && item.blocks[i + 1].n > 1 && item.blocks[i + 2]?.t === 'a');
   const place = (box, word) => {
     const now = box.value.trim();
-    latest.current(box.dataset.drop, box.tagName === 'TEXTAREA' && now ? `${now} ${word}` : word);
+    latest.current(box.dataset.drop, several && box.tagName === 'TEXTAREA' && now ? `${now} ${word}` : word);
     land(box);
   };
   const boxAt = (e) => {
@@ -106,8 +126,10 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
   const used = (b, word) => item.type !== 'pick' && b.words.length >= spaces && written(lines, word);
 
   return (
-    <div ref={root} className={`cls-body ${held || ghost ? 'holding' : ''}`}>
+    <div ref={frame}>
+    <div ref={root} className={`cls-body ${held || ghost ? 'holding' : ''}`} style={style}>
       {item.blocks.map((b, i) => {
+        if (b.t === 'x') return null; // a space the book printed twice
         // marks sit beside the text they belong to, as in the book
         if (b.t === 'p') return <p key={i} className="cls-p"><span>{sentence(b, i)}</span>{item.blocks[i + 1]?.t === 'm' && <Marks n={item.blocks[i + 1].n} />}</p>;
         if (b.t === 'm') return item.blocks[i - 1]?.t === 'p' ? null : <Marks key={i} n={b.n} />;
@@ -133,7 +155,7 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
         return (
           <div key={i} className="cls-table">
             <table>
-              <thead><tr>{b.head.map((h, c) => <th key={c}>{h}</th>)}</tr></thead>
+              <thead><tr>{b.head.map((h, c) => <Head key={c} text={h} />)}</tr></thead>
               <tbody>
                 {b.rows.map((row, r) => (
                   <tr key={r}>
@@ -151,6 +173,8 @@ export default function ClassifiedQuestion({ item, value, onChange }) {
         );
       })}
       {ghost && createPortal(<span className="cls-ghost" style={{ left: ghost.x, top: ghost.y }}>{ghost.word}</span>, document.body)}
+      <InkLayer uid={item.uid} ink={ink} onInk={next => set({ ink: next })} />
+    </div>
     </div>
   );
 }

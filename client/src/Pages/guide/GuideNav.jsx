@@ -3,6 +3,7 @@ import { Check, ChevronDown, ListTree, Play } from 'lucide-react';
 import { chapterActivities, chapterTag, groupChapters, plainText, sectionActivities, sectionNum } from './guideLogic';
 import { useTried } from './triedStore';
 import useShrinkNav from './useShrinkNav';
+import PhaseGroup, { useOpenPhase } from './PhaseGroup';
 
 const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;
 
@@ -48,6 +49,7 @@ export default function GuideNav({ chapters, current, onSelect, onSection, group
   const rail = useShrinkNav();
   const tried = useTried();
   const groups = groupChapters(chapters, groupTitle);
+  const [shown, toggle] = useOpenPhase(groups, current);
   const ch = chapters[current];
   const ids = ch ? ch.secs.map(s => s.id) : [];
   const active = useActiveSection(ids);
@@ -63,12 +65,13 @@ export default function GuideNav({ chapters, current, onSelect, onSection, group
       </button>
       <div className="sg-nav-body">
         {groups.map(g => (
-          <div key={g.title} className="sg-nav-group">
-            <div className="sg-nav-phase">{g.title}</div>
+          <PhaseGroup key={g.title} title={g.title} open={groups.length === 1 || shown === g.title} onToggle={() => toggle(g.title)}>
             {g.items.map(({ ch: c, index }) => (
               <div key={c.id}>
                 <button type="button" className={`sg-nav-ch ${index === current ? 'on' : ''}`} onClick={() => go(() => onSelect(index))} aria-current={index === current ? 'page' : undefined}>
-                  <i>{String(c.n).replace(' · PART ', ' P')}</i>
+                  {groupTitle
+                    ? <i>{c.n}</i>
+                    : <i><span className="sg-nav-num">{String(c.n).replace(' · PART ', ' P')}</span><span className="sg-nav-mini" aria-hidden="true">CH {c.key}</span></i>}
                   <span>{plainText(c.title)} {plainText(c.hl)}</span>
                   {chapterActivities(c).length > 0 && <ActMark acts={chapterActivities(c)} tried={tried} count />}
                 </button>
@@ -88,7 +91,7 @@ export default function GuideNav({ chapters, current, onSelect, onSection, group
                 )}
               </div>
             ))}
-          </div>
+          </PhaseGroup>
         ))}
       </div>
     </nav>

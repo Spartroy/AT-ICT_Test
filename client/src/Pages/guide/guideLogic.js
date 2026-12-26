@@ -7,9 +7,9 @@ export const uid = (prefix = 'x') => `${prefix}${Date.now().toString(36)}${(coun
 
 /** The guide's three phases, as the chapters group in the contents list. */
 export const PHASES = [
-  { title: 'Computer hardware', keys: ['1', '2', '3', '4'] },
-  { title: 'Data, networks and security', keys: ['5', '6a', '6b', '7'] },
-  { title: 'Systems and applications', keys: ['8', '9', '10', '11', '12', '13'] }
+  { title: 'Phase I', keys: ['1', '2', '3', '4'] },
+  { title: 'Phase II', keys: ['5', '6a', '6b', '7'] },
+  { title: 'Phase III', keys: ['8', '9', '10', '11', '12', '13'] }
 ];
 
 /** Chapters grouped by phase. A chapter the teacher added (key not in any phase) lands in the last group. */

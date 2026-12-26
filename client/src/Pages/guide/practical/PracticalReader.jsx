@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Flag, ListTree, Lock, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Clock, Flag, ListTree, Play } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
 import { api } from '../../../lib/api';
 import { useLearnPreview } from '../../../lib/learnPreview';
@@ -17,13 +17,13 @@ const Icon = ({ as: I }) => <I className="sg-i" aria-hidden="true" />;
 // What stands for each program when the list is shrunk to a rail
 const ICON_LETTERS = { word: 'W', powerpoint: 'P', access: 'A', excel: 'X' };
 const URL = '/api/student/practical-times';
+const REMIND_MS = 10000;
 const IDLE = { state: 'idle', seconds: 0, pausesLeft: 2 };
 const stamp = (timer) => ({ ...timer, at: Date.now() });
 
 const readSummary = (body) => ({
   gulf: !!body.data?.gulf,
   pending: body.data?.pending || [],
-  lock: !!body.data?.lock,
   times: Object.fromEntries(Object.entries(body.data?.times || {}).map(([k, v]) => [k, { ...v, timer: stamp(v.timer) }]))
 });
 
@@ -87,7 +87,7 @@ export function Nav({ chapters, items, item, gulf, times, onOpen }) {
 }
 
 /** One guide or task on its own page: the timer on its title card, the upload and the leaderboard under it. */
-function Item({ item, summary, preview, fromHomework }) {
+function Item({ item, summary, preview }) {
   const { toast } = usePortalUI();
   const guide = guideId(item.sec);
   const timed = isTimed(item.sec);
@@ -157,20 +157,17 @@ function Item({ item, summary, preview, fromHomework }) {
   const ticked = keys.filter(k => done.has(k)).length;
   const ready = preview || !summary.loading;
 
-  // With the lock on (the teacher's switch), the steps are only on screen while the clock runs, so working time is
-  // collected for every guide and task. Work sent back to redo stays open. With the lock off, opening homework starts the clock.
+  // The steps are always open. While a timed guide or task has no clock running yet, a reminder comes back
+  // every 10 seconds. Work already handed in (or sent back to redo) is not reminded about.
   const homework = !!summary.data?.pending?.includes(guide);
-  const untouched = timed && !preview && timer.state === 'idle' && !saved?.submission && homework;
-  const locked = timed && !preview && !!summary.data?.lock && timer.state !== 'running' && saved?.submission?.review?.status !== 'redo';
-  const covered = locked || (timed && !preview && summary.loading && !summary.data);
-  const [asking, setAsking] = useState(true);
-  const started = useRef(false);
+  const unstarted = timed && !preview && !!summary.data && timer.state === 'idle' && !saved?.submission;
+  const [asking, setAsking] = useState(false);
   useEffect(() => {
-    if (!fromHomework || !untouched || locked || started.current) return;
-    started.current = true;
-    act('start');
-    toast('Your timer has started. Press Finish when you are done.');
-  });
+    if (!unstarted) { setAsking(false); return undefined; }
+    if (asking) return undefined;
+    const id = setTimeout(() => setAsking(true), REMIND_MS);
+    return () => clearTimeout(id);
+  }, [unstarted, asking]);
 
   const review = saved?.submission?.review;
   const flags = review?.status === 'redo' ? new Set(review.steps) : undefined;
@@ -187,42 +184,32 @@ function Item({ item, summary, preview, fromHomework }) {
         </div>
       )}
       {timed && <div className="sg-dock"><TaskTimer minutes={minutes} timer={timer} onAction={act} busy={busy || summary.loading} nudge={nudge} /></div>}
-      {locked && (
-        <div className="sg-lock">
-          <Icon as={Lock} />
-          <b>{timer.state === 'paused' ? 'Paused. Resume to see the steps again.'
-            : timer.state === 'finished' ? 'You pressed Finish. Hand in your work below.'
-              : `${plainText(item.sec.title)}${homework ? ' is homework' : ''}. Press Start to see the steps.`}</b>
-          {timer.state === 'paused' && <button type="button" className="sg-btn pri" disabled={busy} onClick={() => act('resume')}><Icon as={Play} />Resume</button>}
-          {timer.state === 'idle' && <button type="button" className="sg-btn pri" disabled={busy} onClick={() => act('start')}><Icon as={Play} />Start the timer</button>}
-        </div>
-      )}
-      <Dialog open={locked && timer.state === 'idle' && asking} onClose={() => setAsking(false)} label="Start the timer first">
+      <Dialog open={unstarted && asking} onClose={() => setAsking(false)} label="Start your timer">
         <div className="sg-lockask">
-          <Icon as={Lock} />
-          <h3>Start the timer first</h3>
-          <p>The steps of this task stay covered until you press Start.{minutes ? ` The book time is ${minutes} minutes.` : ''} Press Finish when you are done, then hand in.</p>
+          <Icon as={Clock} />
+          <h3>Start your timer</h3>
+          <p>{plainText(item.sec.title)}{homework ? ' is homework and' : ''} is not being timed yet.{minutes ? ` The book time is ${minutes} minutes.` : ''} Press Finish when you are done, then hand in.</p>
           <div>
             <button type="button" className="btn o" onClick={() => setAsking(false)}>Not now</button>
             <button type="button" className="btn p" disabled={busy} onClick={() => { setAsking(false); act('start'); }}><Icon as={Play} />Start the timer</button>
           </div>
         </div>
       </Dialog>
-      <div className={covered ? 'sg-veil' : undefined} inert={covered ? '' : undefined}>
+      <div>
         <GuideCtx.Provider value={ctx}>
           <div className="sg-chapter">
             <SectionView sec={item.sec} path={['chapters', item.ci, 'secs', item.si]} index={item.si} />
           </div>
         </GuideCtx.Provider>
       </div>
-      {!covered && keys.length > 0 && (
+      {keys.length > 0 && (
         <div className="sg-progress" role="status">
           <i><em style={{ width: `${(ticked / keys.length) * 100}%` }} /></i>
           <span>{ticked === keys.length ? 'All steps ticked. Nice work!' : `${ticked} of ${keys.length} steps done`}</span>
         </div>
       )}
-      {!covered && <div className="sg-end"><span>End of {plainText(item.sec.title)}</span></div>}
-      {timed && (!covered || timer.state === 'finished' || !!saved?.submission) && (
+      <div className="sg-end"><span>End of {plainText(item.sec.title)}</span></div>
+      {timed && (
         <div className="sg-finish">
           {ready && <Struggles value={hard} onSave={(text) => save({ hard: text })} preview={preview} />}
           <HandIn timer={timer} onSubmit={submit} onBlocked={() => setNudge(n => n + 1)} preview={preview} note={hard} required={required} submission={saved?.submission} />
@@ -279,7 +266,7 @@ export default function PracticalReader({ content }) {
         <main className={`sg-paper sg-app-${item.ch.key} sg-kind-${item.task ? 'task' : 'guide'}`}>
           <div key={item.sec.id} className={`sg-slide ${trail.dir}`}>
             <div className="sg-crumb"><b>{programName(item.ch, gulf)}</b><span>{item.task ? 'Task' : 'Guide'}</span></div>
-            <Item item={item} summary={summary} preview={preview} fromHomework={params.get('hw') === '1'} />
+            <Item item={item} summary={summary} preview={preview} />
           </div>
           <div className="sg-pager">
             {prev ? <button type="button" className="sg-btn" onClick={() => open(prev)}><Icon as={ArrowLeft} /><span><small>Previous {kindOf(prev)}</small>{plainText(prev.sec.title)}</span></button> : <span />}

@@ -1,7 +1,7 @@
 /* eslint-disable testing-library/no-container, testing-library/no-node-access */
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { PortalUIProvider } from '../../../components/portal/PortalUI';
 import { api } from '../../../lib/api';
 import PracticalReader from './PracticalReader';
@@ -59,17 +59,23 @@ test('students tick steps off and leave a comment', async () => {
   expect(api.put).toHaveBeenCalledWith('/api/student/practical-times/word-cg1/notes', { hard: 'Columns' });
 });
 
-test('homework stays covered until the timer is started', async () => {
-  api.get.mockImplementation((path) => Promise.resolve({ data: path.endsWith('/board') ? board : { times: {}, pending: ['word-ht2'], lock: true } }));
+test('a reminder to start the timer comes back every 10 seconds, with the steps left open', async () => {
+  jest.useFakeTimers();
+  api.get.mockImplementation((path) => Promise.resolve({ data: path.endsWith('/board') ? board : { times: {}, pending: ['word-ht2'] } }));
   api.post.mockResolvedValue({ data: { timer: { state: 'running', seconds: 0, pausesLeft: 2 } } });
-  const { container } = render(<MemoryRouter initialEntries={['/?ch=word&s=word-ht2']}><PortalUIProvider><PracticalReader content={doc} /></PortalUIProvider></MemoryRouter>);
-  expect(await screen.findByRole('heading', { name: 'Start the timer first' })).toBeInTheDocument();
-  expect(container.querySelector('.sg-veil')).not.toBeNull();
-  expect(screen.queryByRole('region', { name: 'Hand in your work' })).toBeNull();
-  fireEvent.click(screen.getAllByRole('button', { name: 'Start the timer' }).pop());
-  await waitFor(() => expect(container.querySelector('.sg-veil')).toBeNull());
+  render(<MemoryRouter initialEntries={['/?ch=word&s=word-ht2']}><PortalUIProvider><PracticalReader content={doc} /></PortalUIProvider></MemoryRouter>);
+  await act(async () => {});
   expect(screen.getByRole('region', { name: 'Hand in your work' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Start your timer' })).toBeNull();
+  act(() => { jest.advanceTimersByTime(10000); });
+  fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+  act(() => { jest.advanceTimersByTime(10000); });
+  expect(screen.getByRole('heading', { name: 'Start your timer' })).toBeInTheDocument();
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Start the timer' })); });
   expect(api.post).toHaveBeenCalledWith('/api/student/practical-times/word-ht2/start', {});
+  act(() => { jest.advanceTimersByTime(30000); });
+  expect(screen.queryByRole('heading', { name: 'Start your timer' })).toBeNull();
+  jest.useRealTimers();
 });
 
 test('bullets inside a step can be ticked one by one', async () => {
@@ -80,11 +86,4 @@ test('bullets inside a step can be ticked one by one', async () => {
   fireEvent.click(bullet);
   await waitFor(() => expect(bullet).toHaveAttribute('aria-checked', 'true'));
   expect(api.put).toHaveBeenCalledWith('/api/student/practical-times/powerpoint-cg1/notes', { done: [expect.stringMatching(/\.0$/)] });
-});
-
-test('with the lock on, practice steps are covered again while the clock is paused', async () => {
-  api.get.mockImplementation((path) => Promise.resolve({ data: path.endsWith('/board') ? board : { times: { 'word-ht2': { timer: { state: 'paused', seconds: 75, pausesLeft: 1 } } }, pending: [], lock: true } }));
-  render(<MemoryRouter initialEntries={['/?ch=word&s=word-ht2']}><PortalUIProvider><PracticalReader content={doc} /></PortalUIProvider></MemoryRouter>);
-  expect(await screen.findByText('Paused. Resume to see the steps again.')).toBeInTheDocument();
-  expect(screen.getAllByRole('button', { name: /^Resume$/ })).toHaveLength(2); // on the timer and on the cover
 });

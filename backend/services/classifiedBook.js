@@ -101,18 +101,34 @@ const scheme = (q, page, answer) => {
   return { grade, auto: itemScore(grade), model: q.model || '', tip: q.tip || '' };
 };
 
+/** Handwriting: strokes as the page draws them, within limits that keep a whole book far below a document's size. */
+function cleanInk(ink) {
+  let room = 12000; // points for one question
+  const unit = (n) => Math.round(Math.min(1, Math.max(0, Number(n) || 0)) * 10000) / 10000;
+  return (Array.isArray(ink) ? ink : []).slice(-600).flatMap(s => {
+    if (!['pen', 'pencil', 'hl'].includes(s?.t) || !/^#[0-9a-f]{6}$/i.test(s.c) || !Array.isArray(s.p) || !s.p.length || room <= 0) return [];
+    const p = s.p.slice(0, Math.min(1200, room)).map(pt => [unit(pt?.[0]), unit(pt?.[1])]);
+    room -= p.length;
+    return [{ t: s.t, c: s.c, w: Math.min(40, Math.max(0.5, Number(s.w) || 2)), p }];
+  });
+}
+const inked = (ink) => (ink?.length ? { ink } : {});
+
 /** Only the shapes the page sends are kept: keys like "3", "2.g0", "4.0.1", and short strings. */
 function cleanAnswer(answer) {
   const pick = (from, keep, value) => Object.fromEntries(Object.entries(from && typeof from === 'object' ? from : {}).filter(([k]) => keep.test(k)).slice(0, 80).map(([k, v]) => [k, value(v)]));
   return {
     lines: pick(answer?.lines, /^\d{1,3}(\.g\d{1,2}|\.\d{1,3}\.\d{1,2})?$/, v => String(v ?? '').slice(0, 6000)),
     ticks: pick(answer?.ticks, /^\d{1,3}\.\d{1,3}$/, v => Math.max(0, Math.min(20, Number(v) || 0))),
-    chosen: Array.isArray(answer?.chosen) ? answer.chosen.slice(0, 30).map(clip) : []
+    chosen: Array.isArray(answer?.chosen) ? answer.chosen.slice(0, 30).map(clip) : [],
+    ...inked(cleanInk(answer?.ink))
   };
 }
+/** Is there handwriting and nothing typed or ticked? That cannot be marked automatically. */
+const onlyInk = (a) => !!a?.ink?.length && !Object.values(a.lines || {}).some(v => String(v).trim()) && !Object.values(a.ticks || {}).some(Boolean) && !a.chosen?.length;
 // MongoDB treats a dot in a key as a path, so answers are stored with "_" instead
 const swap = (obj, from, to) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k.split(from).join(to), v]));
-const pack = (a) => ({ lines: swap(a.lines, '.', '_'), ticks: swap(a.ticks, '.', '_'), chosen: a.chosen || [] });
-const unpack = (a) => (a ? { lines: swap(a.lines, '_', '.'), ticks: swap(a.ticks, '_', '.'), chosen: a.chosen || [] } : {});
+const pack = (a) => ({ lines: swap(a.lines, '.', '_'), ticks: swap(a.ticks, '.', '_'), chosen: a.chosen || [], ...inked(a.ink) });
+const unpack = (a) => (a ? { lines: swap(a.lines, '_', '.'), ticks: swap(a.ticks, '_', '.'), chosen: a.chosen || [], ...inked(a.ink) } : {});
 
-module.exports = { IN_BOOK, numberOf, printed, chapterQuestions, toSheet, mark, scheme, cleanAnswer, pack, unpack };
+module.exports = { IN_BOOK, numberOf, printed, chapterQuestions, toSheet, mark, scheme, cleanAnswer, onlyInk, pack, unpack };

@@ -122,10 +122,6 @@ export default function WebsiteSettings() {
           <input type="checkbox" checked={!!form.portal?.skillTree} onChange={e => set({ portal: { ...form.portal, skillTree: e.target.checked } })} />
           <span><b>Skill tree</b><small className="sub"> The Learn &gt; Skill tree tab. Students' progress is kept while it is off.</small></span>
         </label>
-        <label className="cbx set-switch">
-          <input type="checkbox" checked={!!form.portal?.taskLock} onChange={e => set({ portal: { ...form.portal, taskLock: e.target.checked } })} />
-          <span><b>Show practical steps only while the timer runs</b><small className="sub"> Every guide and task: covered until Start, and again when paused or finished, so working time is collected. Work sent back to redo stays open. Off: students read freely.</small></span>
-        </label>
       </section>
 
       <section className="card set-card" aria-labelledby="web-banner">

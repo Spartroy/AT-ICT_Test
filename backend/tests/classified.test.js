@@ -83,3 +83,13 @@ test('answers are kept in the shape the page sends them, with nothing else', () 
   expect(Object.keys(pack(clean).lines).some(k => k.includes('.'))).toBe(false);
   expect(unpack(pack(clean))).toEqual(clean);
 });
+
+test('handwriting is kept with the answer, and is not marked as a blank answer', () => {
+  const { onlyInk } = require('../services/classifiedBook');
+  const ink = [{ t: 'pen', c: '#111111', w: 2, p: [[0.1, 2]] }, { t: 'spray', c: 'red', p: [] }];
+  const clean = cleanAnswer({ ink });
+  expect(clean.ink).toEqual([{ t: 'pen', c: '#111111', w: 2, p: [[0.1, 1]] }]);
+  expect(unpack(pack(clean)).ink).toEqual(clean.ink);
+  expect(onlyInk(clean)).toBe(true);
+  expect(onlyInk(cleanAnswer({ lines: { 1: 'typed' }, ink }))).toBe(false);
+});

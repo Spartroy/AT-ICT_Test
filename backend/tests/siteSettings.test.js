@@ -66,9 +66,9 @@ describe('normalizeSite', () => {
 
 describe('student portal switches', () => {
   it('keeps the skill tree off until the teacher switches it on', () => {
-    expect(withDefaults(undefined).portal).toEqual({ skillTree: false, taskLock: true });
+    expect(withDefaults(undefined).portal).toEqual({ skillTree: false });
     const { value, errors } = normalizeSite({ portal: { skillTree: true, hacked: true } }, undefined);
     expect(errors).toEqual([]);
-    expect(value.portal).toEqual({ skillTree: true, taskLock: true });
+    expect(value.portal).toEqual({ skillTree: true });
   });
 });

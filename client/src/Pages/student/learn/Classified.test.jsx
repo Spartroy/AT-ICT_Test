@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import Classified from './Classified';
 import { api } from '../../../lib/api';
 
-jest.mock('../../../lib/api', () => ({ api: { get: jest.fn(), post: jest.fn() } }));
+jest.mock('../../../lib/api', () => ({ api: { get: jest.fn(), put: jest.fn(async () => ({})), post: jest.fn() } }));
 jest.mock('../../../components/portal/PortalUI', () => {
   const toast = jest.fn();
     // eslint-disable-next-line no-undef
@@ -35,7 +35,7 @@ test('a printed question is answered on its blanks, lines and boxes, then checke
   fireEvent.click(screen.getByLabelText('Blank 1'));
   expect(screen.getByLabelText('Blank 1')).toHaveValue('hardware');
   expect(screen.getByRole('button', { name: 'hardware' })).toBeDisabled(); // used words leave the bank
-  expect(screen.getByText('Computer hardware')).toBeInTheDocument(); // phases in the contents
+  expect(screen.getByRole('button', { name: 'Phase I' })).toBeInTheDocument(); // phases in the contents
   fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'typed' } });
   fireEvent.click(screen.getByRole('checkbox', { name: 'A statement: True (✓)' }));
   fireEvent.click(screen.getByRole('button', { name: /Check my answer/ }));

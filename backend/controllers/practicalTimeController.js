@@ -3,8 +3,6 @@ const PracticalProgress = require('../models/PracticalProgress');
 const StudyGuide = require('../models/StudyGuide');
 const Assignment = require('../models/Assignment');
 const User = require('../models/User');
-const AppSettings = require('../models/AppSettings');
-const { withDefaults } = require('../validators/siteSettings');
 const practicalDefault = require('../data/practicalGuideDefault.json');
 const { saveEvidence, shape } = require('./practicalProgressController');
 const { recordSubmission } = require('../services/homeworkSubmit');
@@ -42,15 +40,12 @@ async function boardOf(guide, me) {
   return { top, total: rows.length, best: mine?.seconds ?? null, ...(rules.standing(times, mine?.seconds) || {}) };
 }
 
-/** Guides and tasks this student has as homework and has not handed in, and whether they are locked until Start. */
+/** Guides and tasks this student has as homework and has not handed in. */
 async function pendingFor(studentId) {
-  const [list, settings] = await Promise.all([
-    Assignment.find({ isActive: true, 'lesson.kind': { $in: ['guide', 'task'] }, 'assignedTo.student': studentId }).select('lesson assignedTo.student assignedTo.status').lean(),
-    AppSettings.getGlobal()
-  ]);
+  const list = await Assignment.find({ isActive: true, 'lesson.kind': { $in: ['guide', 'task'] }, 'assignedTo.student': studentId }).select('lesson assignedTo.student assignedTo.status').lean();
   const open = list.filter(a => !['submitted', 'graded'].includes(a.assignedTo.find(e => String(e.student) === String(studentId))?.status));
   const pending = [...new Set(open.map(a => `${a.lesson.program}-${a.lesson.kind === 'guide' ? 'cg' : 'ht'}${a.lesson.number}`))];
-  return { pending, lock: withDefaults(settings.site).portal.taskLock };
+  return { pending };
 }
 
 // @route GET /api/student/practical-times   every timer and best time of the signed-in student

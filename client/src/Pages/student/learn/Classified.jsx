@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronDown, ListTree, RotateCcw } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
@@ -7,19 +7,30 @@ import { Empty, ErrorNote, Ic, Loading } from '../../../components/portal/kit';
 import { useToast } from '../../../components/portal/PortalUI';
 import GuideScreen from '../../guide/GuideScreen';
 import useShrinkNav from '../../guide/useShrinkNav';
+import PhaseGroup, { useOpenPhase } from '../../guide/PhaseGroup';
 import { groupChapters } from '../../guide/guideLogic';
 import ClassifiedQuestion from './ClassifiedQuestion';
+import { InkProvider, InkToolbar } from './handwriting';
+import useAutosave from './useAutosave';
 import { sheets } from './classifiedShared';
 import '../../../styles/quizgen.css';
 
 const URL = '/api/theory-quiz/student/classified';
 
-/** What the student has answered and checked, kept on this device. */
+/**
+ * The work is kept on the server. This device holds only what has not got there yet (offline, or the tab closed
+ * too soon), which is sent the next time the chapter opens.
+ */
 const storeKey = () => {
   try { return `classified:${JSON.parse(localStorage.getItem('user'))?.id || 'me'}`; } catch { return 'classified:me'; }
 };
-const readSaved = () => {
+const readLocal = () => {
   try { return JSON.parse(localStorage.getItem(storeKey())) || {}; } catch { return {}; }
+};
+const keepLocal = (uid, entry) => {
+  const next = readLocal();
+  if (entry) next[uid] = entry; else delete next[uid];
+  try { localStorage.setItem(storeKey(), JSON.stringify(next)); } catch { /* storage full: the server copy is on its way */ }
 };
 
 const isEmpty = (v) => (v && typeof v === 'object' ? Object.values(v).every(isEmpty) : !v);
@@ -27,6 +38,16 @@ const isEmpty = (v) => (v && typeof v === 'object' ? Object.values(v).every(isEm
 /** The mark, what was right, and the mark scheme. */
 function Result({ result }) {
   const { grade, model, tip } = result;
+  if (grade.handwritten) {
+    return (
+      <div className="cls-result" role="status">
+        <b>{grade.max} mark{grade.max === 1 ? '' : 's'}</b>
+        <small>You wrote this by hand: compare it with the mark scheme below.</small>
+        <div className="qz-model"><small>Mark scheme</small>{String(model).split('\n').map((line, i) => <p key={i}>{line}</p>)}</div>
+        {tip && <small>Tip: {tip}</small>}
+      </div>
+    );
+  }
   const full = grade.awarded >= grade.max;
   return (
     <div className={`cls-result ${full ? 'full' : ''}`} role="status">
@@ -47,6 +68,8 @@ function Contents({ chapters, current, solved, onSelect }) {
   const [open, setOpen] = useState(false);
   const rail = useShrinkNav();
   const ch = chapters[current];
+  const groups = groupChapters(chapters);
+  const [shown, toggle] = useOpenPhase(groups, current);
   return (
     <nav className={`sg-nav ${open ? 'open' : ''} ${rail.mini ? 'mini' : ''}`} aria-label="Chapters" {...rail.props}>
       <button type="button" className="sg-nav-toggle" onClick={() => setOpen(o => !o)} aria-expanded={open}>
@@ -55,38 +78,64 @@ function Contents({ chapters, current, solved, onSelect }) {
         <Ic as={ChevronDown} />
       </button>
       <div className="sg-nav-body">
-        {groupChapters(chapters).map(group => (
-          <div key={group.title} className="sg-nav-group">
-            <div className="sg-nav-phase">{group.title}</div>
+        {groups.map(group => (
+          <PhaseGroup key={group.title} title={group.title} open={shown === group.title} onToggle={() => toggle(group.title)}>
             {group.items.map(({ ch: c, index: i }) => (
               <button type="button" key={c.key} className={`sg-nav-ch ${i === current ? 'on' : ''}`} aria-current={i === current ? 'page' : undefined} onClick={() => { onSelect(i); setOpen(false); }}>
-                <i>{c.key}</i>
+                <i><span className="sg-nav-mini" aria-hidden="true">CH </span>{c.key}</i>
                 <span>{c.title}</span>
                 {solved(c.key) >= c.count
                   ? <em className="sg-nav-act done" title="All questions solved"><Ic as={Check} /></em>
                   : solved(c.key) > 0 && <em className="cls-count">{solved(c.key)}/{c.count}</em>}
               </button>
             ))}
-          </div>
+          </PhaseGroup>
         ))}
       </div>
     </nav>
   );
 }
 
-function Chapter({ chapter, saved, onSave }) {
+function Chapter({ chapter, onSolved }) {
   const toast = useToast();
-  const state = useApi(`${URL}/${chapter.key}`, b => b.data?.items || []);
+  const state = useApi(`${URL}/${chapter.key}`, b => ({ items: b.data?.items || [], saved: b.data?.saved || {} }));
+  const [mineNow, setMineNow] = useState({}); // changes made on this visit; null = cleared
   const [busy, setBusy] = useState('');
+  const { saving, queue, flush, settle } = useAutosave(async (uid, answer) => {
+    await api.put(`${URL}/${chapter.key}`, { id: uid, answer });
+    if (JSON.stringify(readLocal()[uid]?.answer ?? null) === JSON.stringify(answer)) keepLocal(uid, null);
+  });
+
+  // What this device still holds goes over the server's copy, and is sent to it.
+  const [unsent] = useState(() => Object.fromEntries(Object.entries(readLocal()).filter(([, x]) => x?.chapter === chapter.key)));
+  useEffect(() => { Object.entries(unsent).forEach(([uid, x]) => queue(uid, x.answer)); }, [unsent, queue]);
+
+  const saved = { ...state.data?.saved, ...unsent, ...mineNow };
+  const solvedNow = Object.values(saved).filter(x => x?.result).length;
+  useEffect(() => { if (state.data) onSolved(chapter.key, solvedNow); }, [state.data, solvedNow, chapter.key, onSolved]);
+
+  const write = (uid, answer) => {
+    setMineNow(m => ({ ...m, [uid]: { answer } }));
+    keepLocal(uid, { answer, chapter: chapter.key });
+    queue(uid, answer);
+  };
+  const retry = (uid) => {
+    setMineNow(m => ({ ...m, [uid]: null }));
+    keepLocal(uid, { answer: null, chapter: chapter.key });
+    queue(uid, null);
+  };
 
   const check = async (item) => {
     const answer = saved[item.uid]?.answer;
     if (isEmpty(answer)) return toast('Answer the question first.');
     setBusy(item.uid);
     try {
+      await settle(item.uid);
       const res = await api.post(`${URL}/check`, { id: item.uid, answer });
-      onSave(item.uid, { answer, result: res.data, chapter: chapter.key });
+      keepLocal(item.uid, null);
+      setMineNow(m => ({ ...m, [item.uid]: { answer, result: res.data } }));
     } catch (err) {
+      queue(item.uid, answer);
       toast(err.message || "Couldn't check that. Please try again.");
     } finally {
       setBusy('');
@@ -96,7 +145,8 @@ function Chapter({ chapter, saved, onSave }) {
 
   if (state.loading && !state.data) return <Loading label="Opening the chapter…" />;
   if (state.error) return <ErrorNote error={state.error} onRetry={state.reload} />;
-  return sheets(state.data || []).map(sheet => (
+  const notSaved = saving === 'failed' && <p className="cls-offline" role="alert">Not saved yet. Your work is kept on this device. <button type="button" className="btn o sm" onClick={flush}>Try again</button></p>;
+  const pages = sheets(state.data?.items || []).map(sheet => (
     <section className="cls-sheet" key={sheet.page}>
       {sheet.items.map(item => {
         const mine = saved[item.uid];
@@ -105,11 +155,11 @@ function Chapter({ chapter, saved, onSave }) {
             <header><i>{item.number}</i></header>
             <div className="cls-answer">
               <div inert={mine?.result ? '' : undefined}>
-                <ClassifiedQuestion item={item} value={mine?.answer} onChange={answer => onSave(item.uid, { answer, chapter: chapter.key })} />
+                <ClassifiedQuestion item={item} value={mine?.answer} onChange={answer => write(item.uid, answer)} />
               </div>
               {!item.blocks.some(b => b.t === 'm') && item.marks > 0 && <span className="cls-marks">{item.marks} mark{item.marks === 1 ? '' : 's'}</span>}
               {mine?.result
-                ? <><Result result={mine.result} /><button type="button" className="btn o sm" onClick={() => onSave(item.uid, null)}><Ic as={RotateCcw} />Try again</button></>
+                ? <><Result result={mine.result} /><button type="button" className="btn o sm" onClick={() => retry(item.uid)}><Ic as={RotateCcw} />Try again</button></>
                 : <button type="button" className="btn p sm" disabled={busy === item.uid} onClick={() => check(item)}><Ic as={CheckCircle2} />{busy === item.uid ? 'Checking…' : 'Check my answer'}</button>}
             </div>
           </article>
@@ -118,13 +168,15 @@ function Chapter({ chapter, saved, onSave }) {
       <span className="cls-page">{sheet.page}</span>
     </section>
   ));
+  return <>{notSaved}{pages}</>;
 }
 
 /** Labs › Classified: the question book solved on screen, full screen like the guides: `?lab=classified&ch=1`. */
 export default function Classified({ onBack }) {
   const state = useApi(URL, b => b.data?.chapters || []);
   const [params, setParams] = useSearchParams();
-  const [saved, setSaved] = useState(readSaved);
+  const [counts, setCounts] = useState({}); // chapter -> solved, as seen on this visit
+  const count = useCallback((key, n) => setCounts(c => (c[key] === n ? c : { ...c, [key]: n })), []);
   const top = useRef(null);
 
   const chapters = state.data || [];
@@ -143,13 +195,7 @@ export default function Classified({ onBack }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.get('ch')]);
 
-  const save = (id, value) => setSaved(old => {
-    const next = { ...old };
-    if (value) next[id] = value; else delete next[id];
-    try { localStorage.setItem(storeKey(), JSON.stringify(next)); } catch { /* storage full: keep it for this visit */ }
-    return next;
-  });
-  const solved = (key) => Object.values(saved).filter(x => x.chapter === key && x.result).length;
+  const solved = (key) => counts[key] ?? chapters.find(c => c.key === key)?.solved ?? 0;
 
   const screen = (children) => <GuideScreen title="Classified" pdf backLabel="Back to Labs" onClose={onBack}>{children}</GuideScreen>;
   if (state.loading && !state.data) return screen(<Loading label="Opening the book…" />);
@@ -159,6 +205,7 @@ export default function Classified({ onBack }) {
   const prev = chapters[current - 1];
   const next = chapters[current + 1];
   return screen(
+    <InkProvider>
     <div ref={top}>
       <div className="sg-layout">
         <Contents chapters={chapters} current={current} solved={solved} onSelect={select} />
@@ -169,13 +216,15 @@ export default function Classified({ onBack }) {
             <p>{solved(ch.key)} of {ch.count} questions solved</p>
             <i><em style={{ width: `${(solved(ch.key) / ch.count) * 100}%` }} /></i>
           </header>
-          <Chapter key={ch.key} chapter={ch} saved={saved} onSave={save} />
+          <Chapter key={ch.key} chapter={ch} onSolved={count} />
           <div className="sg-pager">
             {prev ? <button type="button" className="sg-btn" onClick={() => select(current - 1)}><Ic as={ArrowLeft} /><span><small>Previous</small>Chapter {prev.n} · {prev.title}</span></button> : <span />}
             {next ? <button type="button" className="sg-btn pri" onClick={() => select(current + 1)}><span><small>Next chapter</small>Chapter {next.n} · {next.title}</span><Ic as={ArrowRight} /></button> : <span />}
           </div>
         </main>
       </div>
+      <InkToolbar />
     </div>
+    </InkProvider>
   );
 }

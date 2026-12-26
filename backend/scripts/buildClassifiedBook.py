@@ -208,6 +208,42 @@ def shape(number, elements, page):
     return {'n': number, 'page': page, 'marks': sum(b['n'] for b in out if b['t'] == 'm'), 'blocks': out}
 
 
+# The third row of these word banks prints like a sentence: its two words belong in the bank
+BANK_ROWS = {('2', 4): ['a touch screen', 'a PIN pad'], ('4', 5): ['ROM', 'a solid state drive'],
+             ('9', 7): ['a measuring program', 'a DTP package'], ('10', 1): ['serial', 'DTP']}
+
+
+def tidy(key, q):
+    """Takes out spaces that only repeat another space. A removed block stays as {'t': 'x'}, so that the
+    answers already saved (keyed by block position) still line up."""
+    blocks = q['blocks']
+    text = lambda b: ''.join(r[0] for r in b['runs'])
+    gone = {'t': 'x'}
+    words = BANK_ROWS.get((key, q['n']))
+    if words:
+        at = next(i for i, b in enumerate(blocks) if b['t'] == 'bank')
+        if blocks[at + 1]['t'] == 'p':
+            blocks[at]['words'] += words
+            blocks[at + 1:at + 3] = [dict(gone), dict(gone)]
+    # the ruled line under dotted blanks, when there is already a blank for every mark
+    real = [i for i, b in enumerate(blocks) if b['t'] not in ('m', 'x')]
+    if len(real) > 1 and blocks[real[-1]]['t'] == 'a' and not blocks[real[-1]].get('label'):
+        before = blocks[real[-2]]
+        gaps = sum(len(GAP.findall(text(b))) for b in blocks if b['t'] == 'p')
+        if before['t'] == 'p' and GAP.search(text(before)) and gaps >= q['marks']:
+            blocks[real[-1]] = dict(gone)
+    # one-off prints: a circled-words question, a table to complete and a repeated row of blanks
+    spare = {('2', 3): lambda b, prev: b['t'] == 'a' and prev['t'] == 'm',
+             ('9', 12): lambda b, prev: b['t'] == 'a' and prev['t'] == 'bank',
+             ('4', 14): lambda b, prev: b['t'] == 'p' and prev['t'] == 'p'}.get((key, q['n']))
+    if spare:
+        for i in range(1, len(blocks)):
+            if spare(blocks[i], blocks[i - 1]):
+                blocks[i] = dict(gone)
+                break
+    return q
+
+
 def main(path):
     doc = pymupdf.open(path)
     chapters, current = [], None
@@ -228,12 +264,12 @@ def main(path):
         for element in sorted(ch['elements'], key=lambda e: (e[0], e[1])):
             if element[2] == 'q':
                 if number is not None:
-                    questions.append(shape(number, bucket, page))
+                    questions.append(tidy(ch['key'], shape(number, bucket, page)))
                 number, bucket, page = element[3], [], int(element[0] + 6) // 1000  # the printed page number
             elif number is not None:
                 bucket.append(element)
         if number is not None:
-            questions.append(shape(number, bucket, page))
+            questions.append(tidy(ch['key'], shape(number, bucket, page)))
         book.append({'key': ch['key'], 'questions': questions})
     out = os.path.join(os.path.dirname(__file__), '..', 'data', 'classifiedBook.json')
     with open(out, 'w', encoding='utf-8') as f:
