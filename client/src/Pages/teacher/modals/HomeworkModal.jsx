@@ -5,7 +5,7 @@ import { API_ENDPOINTS } from '../../../config/api';
 import { useToast } from '../../../components/portal/PortalUI';
 import { PHASES, PROGRAMS, autoTitle } from '../curriculum';
 import { FormDialog, Fld, ChoiceRow, apiError, announceChange } from './form';
-import ClassifiedPick, { classifiedTotal } from './ClassifiedPick';
+import ClassifiedPick, { classifiedTotal, classifiedTitle } from './ClassifiedPick';
 import AudiencePicker, { audienceBody, audienceError, emptyAudience } from './AudiencePicker';
 
 const SCORES = [10, 20, 30, 40, 50, 100];
@@ -15,7 +15,7 @@ const empty = { section: '', phase: null, chapter: '', program: '', kind: '', nu
 export default function HomeworkModal({ open, onClose }) {
   const toast = useToast();
   const [lesson, setLesson] = useState(empty);
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState(null); // null until typed over: the field follows the selection
   const [max, setMax] = useState(30);
   const [due, setDue] = useState('');
   const [audience, setAudience] = useState(emptyAudience);
@@ -26,20 +26,20 @@ export default function HomeworkModal({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return;
-    setLesson(empty); setTitle(''); setMax(30); setDue(''); setAudience(emptyAudience());
+    setLesson(empty); setTitle(null); setMax(30); setDue(''); setAudience(emptyAudience());
     setInstructions(''); setErrors({}); setBook(null);
   }, [open]);
 
   const digital = lesson.section === 'theory' && !!book;
   const total = digital ? classifiedTotal(book) : 0;
-  const auto = digital && book.chapter ? `Classified · CH ${book.chapter} ${book.title}` : autoTitle(lesson);
+  const auto = digital && book.chapter ? classifiedTitle(book) : autoTitle(lesson);
   const phase = PHASES.find(p => p.phase === lesson.phase);
   const program = PROGRAMS.find(p => p.key === lesson.program);
   const pick = (patch) => setLesson(l => ({ ...l, ...patch }));
   const numbers = useMemo(() => Array.from({ length: program?.count || 0 }, (_, i) => i + 1), [program]);
 
   const submit = async () => {
-    const finalTitle = title.trim() || auto;
+    const finalTitle = (title || '').trim() || auto;
     const next = {};
     if (!lesson.section && !finalTitle) next.lesson = 'Pick a section or type a title';
     else if (lesson.section === 'practical' && !lesson.kind) next.lesson = 'Pick the guide or task students will solve';
@@ -123,8 +123,8 @@ export default function HomeworkModal({ open, onClose }) {
       )}
       {errors.lesson && <p className="fld-err" style={{ margin: '-6px 0 12px' }}>{errors.lesson}</p>}
 
-      <Fld label="Title (optional — auto-filled from your selection)" error={errors.title}>
-        <input className="inp" value={title} onChange={e => setTitle(e.target.value)} placeholder={auto || 'Title (optional)'} />
+      <Fld label="Title (filled from your selection)" error={errors.title}>
+        <input className="inp" value={title ?? auto} onChange={e => setTitle(e.target.value)} placeholder="Title" />
       </Fld>
 
       {digital ? <p className="sub" style={{ margin: '0 0 14px' }}>Out of {total} marks, from the mark scheme.</p> : <div className="hwq">

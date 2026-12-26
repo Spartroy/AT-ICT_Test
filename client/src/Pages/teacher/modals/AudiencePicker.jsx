@@ -45,22 +45,33 @@ export function GroupChoice({ value, onChange, groups, error }) {
 }
 
 /**
- * "Assign to": everyone, one or more groups, or hand-picked students.
- * The Groups option only shows once the teacher has made groups.
+ * "Assign to": everyone, one or more of the teacher's groups, or hand-picked students, all as buttons.
  */
 export default function AudiencePicker({ value, onChange, error, label = 'Assign to', allLabel = 'All students' }) {
   const { groups } = useGroups();
   const set = (patch) => onChange({ ...value, ...patch });
+  const inGroups = value.mode === 'groups';
+  const toggle = (code) => {
+    const next = new Set(inGroups ? value.groups : []);
+    next.has(code) ? next.delete(code) : next.add(code);
+    set({ mode: 'groups', groups: next });
+  };
+  const total = groups.filter(g => value.groups.has(g.code)).reduce((n, g) => n + g.count, 0);
+  const button = (on, onClick, children, key, color) => (
+    <button key={key} type="button" className={`aud-g ${on ? 'on' : ''}`} style={{ '--gc': color || '#c9123d' }} aria-pressed={on} onClick={onClick}>{children}</button>
+  );
   return (
     <>
-      <Fld label={label}>
-        <select className="inp" value={value.mode} onChange={e => set({ mode: e.target.value })}>
-          <option value="all">{allLabel}</option>
-          {groups.length > 0 && <option value="groups">A group (or several)</option>}
-          <option value="selected">Selected students</option>
-        </select>
-      </Fld>
-      {value.mode === 'groups' && <GroupChoice value={value.groups} onChange={g => set({ groups: g })} groups={groups} error={error} />}
+      <div className="hwq">
+        <small>{label}</small>
+        <div className="aud-groups" role="group" aria-label={label}>
+          {button(value.mode === 'all', () => set({ mode: 'all' }), allLabel, 'all')}
+          {groups.map(g => button(inGroups && value.groups.has(g.code), () => toggle(g.code), <><i aria-hidden="true" />{g.name}<small>{g.count}</small></>, g.code, groupColor(g.code)))}
+          {button(value.mode === 'selected', () => set({ mode: 'selected' }), 'Select students', 'selected')}
+        </div>
+      </div>
+      {inGroups && value.groups.size > 0 && <p className="sub aud-sum" aria-live="polite">{total} student{total === 1 ? '' : 's'} in {value.groups.size === 1 ? 'this group' : 'these groups'}. Students who join later are included.</p>}
+      {inGroups && error && <span className="fld-err">{error}</span>}
       {value.mode === 'selected' && <StudentChecklist chosen={value.students} onChange={students => set({ students })} error={error} />}
     </>
   );

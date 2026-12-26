@@ -18,9 +18,10 @@ test('digital Classified homework is sent with its questions and no half-filled 
   render(<HomeworkModal open onClose={() => {}} />);
   fireEvent.click(screen.getByRole('button', { name: 'Theory' }));
   fireEvent.click(screen.getByRole('button', { name: 'In the digital Classified' }));
-  fireEvent.click(await screen.findByRole('button', { name: '1 · Computer Structure' }));
-  expect(screen.getByRole('group', { name: 'Phase I' })).toBeInTheDocument();
-  await screen.findByRole('checkbox');
+  fireEvent.click(await screen.findByRole('button', { name: 'Phase I' }));
+  fireEvent.click(screen.getByRole('button', { name: 'CH 1 Computer Structure' }));
+  await screen.findByRole('button', { name: 'Full chapter (1)' });
+  expect(screen.getByDisplayValue('Classified · CH 1 Computer Structure')).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/Due date/), { target: { value: '2027-01-05T10:00' } });
   fireEvent.click(screen.getByRole('button', { name: 'Create H.W' }));
   await waitFor(() => expect(api.post).toHaveBeenCalled());

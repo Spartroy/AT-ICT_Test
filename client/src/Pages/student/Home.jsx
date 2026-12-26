@@ -94,7 +94,7 @@ export default function Home() {
         <Ring p={progress} color="var(--crimson-glow)" size={140} fs="1.7rem" w={12} label={`Term plan ${progress}% complete`} />
       </div>
 
-      <div className="card">
+      <div className="card home-card">
         <h3><Ic as={InboxIcon} />Latest announcement<Link className="lk" to={`${base}/inbox`}>View all →</Link></h3>
         {latest ? (
           <Link className="ann" style={{ margin: 0 }} to={`${base}/inbox/announcements?open=${latest._id}`}>
@@ -117,7 +117,7 @@ export default function Home() {
           ring={<Ring p={pct(points, Math.max(points, ...(standings.data || []).map(l => l.points || 0), 1))} color="var(--dark-warn)" size={72} fs=".95rem" w={6} label="Points compared with the top student" />} />
       </div>
 
-      <div className="card">
+      <div className="card home-card">
         <h3><Ic as={CalendarDays} />This week<Link className="lk" to={`${base}/schedule`}>Full schedule →</Link></h3>
         <WeekGrid week={week} todayIdx={todayIdx} />
       </div>

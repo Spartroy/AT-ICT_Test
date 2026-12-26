@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { FlaskConical, Network, NotebookText, ArrowRight, Layers, ClipboardList , BookCheck } from 'lucide-react';
+import { FlaskConical, Network, NotebookText, Layers, ClipboardList, BookCheck } from 'lucide-react';
 import { Ic } from '../../../components/portal/kit';
 import ResourceViewer from '../../../components/portal/viewer/ResourceViewer';
 import Flashcards from './Flashcards';
@@ -10,12 +10,12 @@ import ClassifiedHomework from './ClassifiedHomework';
 
 // Experiments that are not part of the normal course yet. They are the same pages the public website links to.
 const LABS = [
-  { id: 'mindmap', title: 'Mind Map', text: 'The whole syllabus at a glance.', src: '/ict-mindmap.html', icon: Network, tag: 'Visual revision' },
+  { id: 'mindmap', title: 'Mind Map', text: 'The whole syllabus at a glance.', src: '/ict-mindmap.html', icon: Network },
   // These two open inside the portal: the revision guide (written by the teacher) and decks of cards per phase.
-  { id: 'guide', title: 'Revision Notes', text: 'Notes, activities and quizzes by chapter.', icon: NotebookText, tag: 'Revision notes', inline: true },
-  { id: 'classified', title: 'Classified', text: 'Solve the question book on screen, chapter by chapter.', icon: BookCheck, tag: 'Exam practice', inline: true },
-  { id: 'practical', title: 'Practical Guidance', text: 'Step-by-step tasks for every application.', icon: ClipboardList, tag: 'Practical', inline: true },
-  { id: 'flashcards', title: 'Flashcards', text: 'Flip cards to test yourself.', icon: Layers, tag: 'Memorise', inline: true }
+  { id: 'guide', title: 'Revision Notes', text: 'Notes, activities and quizzes by chapter.', icon: NotebookText, inline: true },
+  { id: 'classified', title: 'Classified', text: 'Solve the question book on screen, chapter by chapter.', icon: BookCheck, inline: true },
+  { id: 'practical', title: 'Practical Guidance', text: 'Step-by-step tasks for every application.', icon: ClipboardList, inline: true },
+  { id: 'flashcards', title: 'Flashcards', text: 'Flip cards to test yourself.', icon: Layers, inline: true }
 ];
 
 /** Learn › Labs: mind map and study notes, flagged as test-only. */
@@ -41,10 +41,9 @@ export default function Labs() {
       <div className="lab-grid">
         {LABS.map(l => (
           <button type="button" className="card lab-card" key={l.id} onClick={() => (l.inline ? setLab(l.id) : setOpen(l))}>
-            <span className="lab-top"><span className="lab-ic"><Ic as={l.icon} /></span><span className="chip c-am">{l.tag}</span></span>
+            <span className="lab-ic"><Ic as={l.icon} /></span>
             <h3>{l.title}</h3>
             <p className="sub">{l.text}</p>
-            <span className="lab-go">Open <Ic as={ArrowRight} /></span>
           </button>
         ))}
       </div>

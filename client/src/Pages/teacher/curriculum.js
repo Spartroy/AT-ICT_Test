@@ -1,9 +1,9 @@
 // IGCSE ICT (0417) structure used by the teacher's lesson pickers, Create H.W and the Library tree.
 
 export const PHASES = [
-  { phase: 1, label: 'Phase 1', chapters: ['CH 1 Computer Structure', 'CH 2 Input Devices', 'CH 3 Output Devices', 'CH 4 Storage Devices'] },
-  { phase: 2, label: 'Phase 2', chapters: ['CH 5 Database', 'CH 6 P1 Networks', 'CH 6 P2 Networks', 'CH 7 Malware Attacks'] },
-  { phase: 3, label: 'Phase 3', chapters: ['CH 8 SDLC', 'CH 9 ICT Systems', 'CH 10 Banking Applications', 'CH 11 ICT Applications', 'CH 12 ICT Programs', 'CH 13 ICT Effects'] }
+  { phase: 1, label: 'Phase I', chapters: ['CH 1 Computer Structure', 'CH 2 Input Devices', 'CH 3 Output Devices', 'CH 4 Storage Devices'] },
+  { phase: 2, label: 'Phase II', chapters: ['CH 5 Database', 'CH 6 P1 Networks', 'CH 6 P2 Networks', 'CH 7 Malware Attacks'] },
+  { phase: 3, label: 'Phase III', chapters: ['CH 8 SDLC', 'CH 9 ICT Systems', 'CH 10 Banking Applications', 'CH 11 ICT Applications', 'CH 12 ICT Programs', 'CH 13 ICT Effects'] }
 ];
 
 // Guides and tasks per program (Create H.W shows numbers 1..n for each).
