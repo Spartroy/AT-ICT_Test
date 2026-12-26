@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronRight, GraduationCap, Library, Pencil, Plus, Radar, ShieldAlert, Trash2 } from 'lucide-react';
+import { GraduationCap, Library, Pencil, Plus, Radar, ShieldAlert, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { API_ENDPOINTS } from '../../config/api';
 import useApi from '../../hooks/useApi';
@@ -59,16 +59,23 @@ export default function QuizLibrary({ canEdit = true }) {
             <div className="trow" role="listitem" key={q._id}>
               <button type="button" className="trow-open" onClick={() => (q.status === 'draft' ? setBuilder({ id: q._id }) : setResults(q._id))}>
                 <span className="lic"><Ic as={GraduationCap} /></span>
-                <span className="lmain"><b>{q.title}</b><small>{q.questions} questions · {q.totalMarks} marks{q.mode === 'online' ? ` · ${q.settings.durationMin} min` : ''} · {fmtDate(q.publishedAt || q.createdAt)}</small></span>
-                <span className="tchips">
-                  <span className={`chip ${st.cls}`}>{st.label}</span>
-                  <span className="chip c-th">{q.mode === 'paper' ? 'Paper' : 'In portal'}</span>
-                  {q.status !== 'draft' && <span className="tcount"><b>{q.stats.submitted}</b> submitted</span>}
-                  {q.stats.toReview > 0 && <span className="chip c-am">{q.stats.toReview} to review</span>}
-                  {q.stats.flagged > 0 && <span className="chip c-rd"><ShieldAlert size={11} /> {q.stats.flagged}</span>}
-                  {q.stats.average !== null && <span className="chip c-pr">avg {q.stats.average}%</span>}
+                <span className="lmain">
+                  <b>{q.title}</b>
+                  <small>
+                    {[
+                      `${q.questions} questions`, `${q.totalMarks} marks`,
+                      q.mode === 'paper' ? 'on paper' : `${q.settings.durationMin} min`,
+                      fmtDate(q.publishedAt || q.createdAt),
+                      q.status !== 'draft' && `${q.stats.submitted} submitted`,
+                      q.stats.average !== null && `avg ${q.stats.average}%`
+                    ].filter(Boolean).join(' · ')}
+                  </small>
                 </span>
-                <Ic as={ChevronRight} />
+                <span className="tchips">
+                  {q.status !== 'published' && <span className={`chip ${st.cls}`}>{st.label}</span>}
+                  {q.stats.toReview > 0 && <span className="chip c-am">{q.stats.toReview} to review</span>}
+                  {q.stats.flagged > 0 && <span className="chip c-rd" title="Flagged for integrity"><ShieldAlert size={11} /> {q.stats.flagged}</span>}
+                </span>
               </button>
               {canEdit && <button type="button" className="ib sm" aria-label={`Edit ${q.title}`} onClick={() => setBuilder({ id: q._id })}><Ic as={Pencil} /></button>}
               {canEdit && <button type="button" className="ib sm dng" aria-label={`Delete ${q.title}`} onClick={() => remove(q)}><Ic as={Trash2} /></button>}

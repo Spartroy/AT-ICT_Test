@@ -12,6 +12,7 @@ import guessSkill from './guessSkill';
 import { SKILL_BY_ID, skillsOfGuide } from '../../student/learn/skillTreeLogic';
 import { announceChange, useTeacherChange } from '../modals/form';
 import PracticalPicker from './PracticalPicker';
+import Shortcuts from './Shortcuts';
 import useDeleteHomework from './useDeleteHomework';
 import TableCard from './TableCard';
 import LaptopFlight, { ZOOM_FLIGHT } from './LaptopFlight';
@@ -191,6 +192,19 @@ export default function PracticalSubmissions({ canEdit = true }) {
   const count = (some, group) => students.filter(s => group === undefined || s.group === group).reduce((n, s) => n + some.filter(p => waiting(subOf(s, p))).length, 0);
   const reviewed = (id, review, hw) => list.setData(d => ({ ...d, submissions: d.submissions.map(s => (s.id === id ? { ...s, review, ...(hw && { homework: hw }) } : s)) }));
 
+  // one row for each guide or task a group has handed something in for
+  const rows = chosen ? [] : pages.flatMap(p => groups.flatMap(g => {
+    const mine = students.filter(s => s.group === g);
+    const handed = mine.filter(s => subOf(s, p)).length;
+    if (!handed) return [];
+    const id = guideId(p.sec);
+    return [{
+      key: `${id}:${g}`, tag: PROGRAMS[p.ch.key][0], color: `var(--prog-${p.ch.key})`, title: g ? `Group ${g}` : 'No group',
+      detail: `${PROGRAMS[p.ch.key]} · ${/-cg/.test(id) ? 'Guide' : 'Task'} ${id.match(/\d+$/)[0]} · ${handed} of ${mine.length} handed in`,
+      count: count([p], g), open: () => setChosen({ page: p, group: g })
+    }];
+  }));
+
   const later = (next) => { clearTimeout(timer.current); timer.current = setTimeout(next, ZOOM_FLIGHT); };
   const openLaptop = (student, at, e) => {
     if (!canFly()) return setMarking({ student, page: at, stage: 'open' });
@@ -212,8 +226,9 @@ export default function PracticalSubmissions({ canEdit = true }) {
   return (
     <div className="cm">
       <PracticalPicker pages={pages} groups={groups} chosen={chosen} waiting={count} onPick={setChosen} />
-      {!chosen ? <p className="sub cm-hint">Choose a program, a guide or task, then a group.</p> : (
+      {!chosen ? <Shortcuts rows={rows} empty="No hand-ins yet. Pick a program above to see any guide or task." /> : (
         <>
+          <button type="button" className="btn o sm cm-back" onClick={() => setChosen(null)}>All tables</button>
           <div className="cm-room one">
             <section key={`${page.sec.id}:${chosen.group}`} className="cm-table" aria-label={table}>
               <h3>{table}</h3>

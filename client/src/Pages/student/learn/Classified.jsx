@@ -125,18 +125,32 @@ function Chapter({ chapter, onSolved }) {
     queue(uid, null);
   };
 
-  const check = async (item) => {
-    const answer = saved[item.uid]?.answer;
-    if (isEmpty(answer)) return toast('Answer the question first.');
-    setBusy(item.uid);
+  const items = state.data?.items || [];
+  const answered = items.filter(i => !saved[i.uid]?.result && !isEmpty(saved[i.uid]?.answer));
+  const blank = items.filter(i => !saved[i.uid]?.result).length - answered.length;
+
+  /** Marks every answer not checked yet, one after another; what is still empty stays open. */
+  const checkAll = async () => {
+    if (!answered.length) return toast('Answer a question first.');
+    let done = 0;
     try {
-      await settle(item.uid);
-      const res = await api.post(`${URL}/check`, { id: item.uid, answer });
-      keepLocal(item.uid, null);
-      setMineNow(m => ({ ...m, [item.uid]: { answer, result: res.data } }));
+      for (const { uid } of answered) {
+        const { answer } = saved[uid];
+        setBusy(`Checking ${done + 1} of ${answered.length}…`);
+        await settle(uid);
+        try {
+          const res = await api.post(`${URL}/check`, { id: uid, answer });
+          keepLocal(uid, null);
+          setMineNow(m => ({ ...m, [uid]: { answer, result: res.data } }));
+          done += 1;
+        } catch (err) {
+          queue(uid, answer);
+          throw err;
+        }
+      }
+      toast(`Checked ${done} answer${done === 1 ? '' : 's'}. The marks are under each question.`);
     } catch (err) {
-      queue(item.uid, answer);
-      toast(err.message || "Couldn't check that. Please try again.");
+      toast(err.message || "Couldn't check your answers. Please try again.");
     } finally {
       setBusy('');
     }
@@ -154,13 +168,11 @@ function Chapter({ chapter, onSolved }) {
           <article className="cls-q" key={item.uid} aria-label={`Question ${item.number}`}>
             <header><i>{item.number}</i></header>
             <div className="cls-answer">
-              <div inert={mine?.result ? '' : undefined}>
+              <div inert={mine?.result || busy ? '' : undefined}>
                 <ClassifiedQuestion item={item} value={mine?.answer} onChange={answer => write(item.uid, answer)} />
               </div>
               {!item.blocks.some(b => b.t === 'm') && item.marks > 0 && <span className="cls-marks">{item.marks} mark{item.marks === 1 ? '' : 's'}</span>}
-              {mine?.result
-                ? <><Result result={mine.result} /><button type="button" className="btn o sm" onClick={() => retry(item.uid)}><Ic as={RotateCcw} />Try again</button></>
-                : <button type="button" className="btn p sm" disabled={busy === item.uid} onClick={() => check(item)}><Ic as={CheckCircle2} />{busy === item.uid ? 'Checking…' : 'Check my answer'}</button>}
+              {mine?.result && <><Result result={mine.result} /><button type="button" className="btn o sm" onClick={() => retry(item.uid)}><Ic as={RotateCcw} />Try again</button></>}
             </div>
           </article>
         );
@@ -168,7 +180,18 @@ function Chapter({ chapter, onSolved }) {
       <span className="cls-page">{sheet.page}</span>
     </section>
   ));
-  return <>{notSaved}{pages}</>;
+  return (
+    <>
+      {notSaved}
+      {pages}
+      {(answered.length > 0 || blank > 0) && (
+        <div className="sg-pager cls-handin">
+          <span>{answered.length} answer{answered.length === 1 ? '' : 's'} to check{blank ? `, ${blank} still empty` : ''}</span>
+          <button type="button" className="sg-btn pri" disabled={!!busy} onClick={checkAll}><Ic as={CheckCircle2} />{busy || 'Check my answers'}</button>
+        </div>
+      )}
+    </>
+  );
 }
 
 /** Labs › Classified: the question book solved on screen, full screen like the guides: `?lab=classified&ch=1`. */

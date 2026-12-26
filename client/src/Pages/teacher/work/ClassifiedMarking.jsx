@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen } from 'lucide-react';
 import useApi from '../../../hooks/useApi';
-import { Empty, ErrorNote, Loading } from '../../../components/portal/kit';
+import { Empty, ErrorNote, Loading, fmtDate } from '../../../components/portal/kit';
 import { useToast } from '../../../components/portal/PortalUI';
 import { useTeacherChange } from '../modals/form';
 import ClassifiedMarker, { MARKING_URL } from './ClassifiedMarker';
 import HomeworkPicker from './HomeworkPicker';
+import Shortcuts from './Shortcuts';
+import { groupColor } from '../../../lib/groups';
 import useDeleteHomework from './useDeleteHomework';
 import TableCard from './TableCard';
 import BookFlight, { FLIGHT, canFly } from './BookFlight';
@@ -38,6 +40,16 @@ export default function ClassifiedMarking({ canEdit = true }) {
   // the same chapter set more than once: each by its due date
   const sets = homework ? all.filter(h => h.chapter === homework.chapter && h.students.some(x => x.group === group)) : [];
 
+  // one row for each group's table of each homework
+  const rows = all.flatMap(h => [...new Set(h.students.map(s => s.group))].map(g => {
+    const mine = h.students.filter(s => s.group === g);
+    return {
+      key: `${h.id}:${g}`, tag: `CH ${h.chapter}`, color: groupColor(g), title: g ? `Group ${g}` : 'No group',
+      detail: `${h.title} · due ${fmtDate(h.dueDate)} · ${mine.filter(s => s.status !== WAITING).length} of ${mine.length} handed in`,
+      count: mine.filter(s => s.status === 'submitted').length, open: () => { setPicked(h.id); setGroup(g); }
+    };
+  }));
+
   const later = (ms, next) => { clearTimeout(timer.current); timer.current = setTimeout(next, ms); };
   const open = (s, e) => {
     if (s.status === WAITING) return toast(`${s.name} hasn't handed the book in yet.`);
@@ -56,8 +68,9 @@ export default function ClassifiedMarking({ canEdit = true }) {
   return (
     <div className="cm">
       <HomeworkPicker homework={all} book={chapters.data || []} value={picked} group={group} onPick={(id, g) => { setPicked(id); setGroup(g); }} />
-      {!homework ? <p className="sub cm-hint">Choose a phase, a chapter, then a group.</p> : (
+      {!homework ? <Shortcuts rows={rows} empty="No books yet." /> : (
         <>
+          <button type="button" className="btn o sm cm-back" onClick={() => setPicked('')}>All tables</button>
           <div className="cm-room one">
             <section key={`${homework.id}:${group}`} className="cm-table" aria-label={table}>
               <h3>{table}</h3>

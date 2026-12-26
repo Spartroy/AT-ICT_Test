@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PROGRAMS, guideId } from '../../guide/practical/practicalItems';
 import { groupColor } from '../../../lib/groups';
 import { shortGroup } from './HomeworkPicker';
+import Under from './Under';
 
 const KINDS = [['guide', 'Guides'], ['task', 'Tasks']];
 const numberOf = (page) => Number(guideId(page.sec).match(/\d+$/)[0]);
@@ -16,6 +17,7 @@ export default function PracticalPicker({ pages, groups, chosen, waiting, onPick
   const [app, setApp] = useState('');
   const [kind, setKind] = useState('');
   const [num, setNum] = useState('');
+  const [anchor, setAnchor] = useState(null); // the program button the choices hang under
   const mine = pages.filter(p => p.ch.key === app);
   const list = mine.filter(p => (p.task ? 'task' : 'guide') === kind);
   const start = (key) => { setApp(a => (a === key ? '' : key)); setKind(''); setNum(''); };
@@ -24,13 +26,14 @@ export default function PracticalPicker({ pages, groups, chosen, waiting, onPick
     <div className="cm-pick">
       <div className="cm-phases cm-apps" role="group" aria-label="Program">
         {Object.entries(PROGRAMS).map(([key, name]) => (
-          <button type="button" key={key} style={{ '--c': `var(--prog-${key})` }} aria-expanded={app === key} aria-pressed={chosen?.page.ch.key === key} onClick={() => start(key)}>
+          <button type="button" key={key} style={{ '--c': `var(--prog-${key})` }} aria-expanded={app === key} aria-pressed={chosen?.page.ch.key === key} onClick={(e) => { setAnchor(e.currentTarget); start(key); }}>
             <s aria-hidden="true">{name[0]}</s>{name}<Count n={waiting(pages.filter(p => p.ch.key === key))} />
           </button>
         ))}
       </div>
       {app && (
-        <div className="cm-branch cm-kinds" key={app} style={{ '--c': `var(--prog-${app})` }} role="group" aria-label="Guide or task">
+        <Under key={app} at={anchor}>
+        <div className="cm-branch cm-kinds" style={{ '--c': `var(--prog-${app})` }} role="group" aria-label="Guide or task">
           {KINDS.map(([key, label], i) => (
             <div key={key} className="cm-chapter" style={{ '--i': i }} onMouseEnter={() => { setKind(key); setNum(''); }}>
               <button type="button" aria-expanded={kind === key} onClick={() => { setKind(key); setNum(''); }} onFocus={() => setKind(key)}>
@@ -39,9 +42,11 @@ export default function PracticalPicker({ pages, groups, chosen, waiting, onPick
             </div>
           ))}
         </div>
+        </Under>
       )}
       {app && kind && (
-        <div className="cm-branch cm-nums" key={`${app}-${kind}`} style={{ '--c': `var(--prog-${app})` }} role="group" aria-label="Number">
+        <Under key={`${app}-${kind}`} at={anchor}>
+        <div className="cm-branch cm-nums" style={{ '--c': `var(--prog-${app})` }} role="group" aria-label="Number">
           {list.map((page, i) => {
             const id = guideId(page.sec);
             const n = numberOf(page);
@@ -64,6 +69,7 @@ export default function PracticalPicker({ pages, groups, chosen, waiting, onPick
             );
           })}
         </div>
+        </Under>
       )}
     </div>
   );

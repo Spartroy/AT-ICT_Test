@@ -38,7 +38,7 @@ test('a printed question is answered on its blanks, lines and boxes, then checke
   expect(screen.getByRole('button', { name: 'Phase I' })).toBeInTheDocument(); // phases in the contents
   fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'typed' } });
   fireEvent.click(screen.getByRole('checkbox', { name: 'A statement: True (✓)' }));
-  fireEvent.click(screen.getByRole('button', { name: /Check my answer/ }));
+  fireEvent.click(screen.getByRole('button', { name: 'Check my answers' }));
   await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('3 / 3'));
   expect(api.post).toHaveBeenCalledWith('/api/theory-quiz/student/classified/check', { id: 'q1', answer: { lines: { '2.g0': 'hardware', 4: 'typed' }, ticks: { '5.0': 1 }, chosen: [] } });
 });

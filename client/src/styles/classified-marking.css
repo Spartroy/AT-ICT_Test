@@ -48,7 +48,7 @@
 .atp .cm-phases button:hover { background: var(--s2); color: var(--tx); transform: translateY(-2px); }
 .atp .cm-phases button[aria-expanded='true'], .atp .cm-phases button[aria-pressed='true'] { background: rgb(var(--crimson-rgb)); color: #fff; box-shadow: var(--shadow-primary); }
 .cm-branch { position: relative; margin-top: 30px; padding-bottom: 66px; }
-.cm-branch::before { content: ''; position: absolute; top: -24px; left: 50%; width: 2px; height: 18px; background: #c9123d; transform-origin: top; animation: cm-stem 0.25s ease-out; }
+.cm-branch::before { content: ''; position: absolute; top: -24px; left: var(--stem, 50%); width: 2px; height: 18px; background: #c9123d; transform-origin: top; animation: cm-stem 0.25s ease-out; }
 .cm-chapter { position: relative; animation: cm-bud 0.55s cubic-bezier(0.34, 1.7, 0.5, 1) both; animation-delay: calc(var(--i) * 55ms + 0.08s); }
 .atp .cm-chapter > button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border: 1px solid var(--bd); border-radius: 99px; background: var(--s2); color: var(--tx); font-weight: 600; transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1), background 0.2s, border-color 0.2s; }
 .atp .cm-chapter > button.unset { opacity: 0.5; }
@@ -156,3 +156,19 @@
 .cm-screen > * { opacity: 0; transition: opacity 0.3s; }
 .cm-laptop:hover .cm-screen > *, .cm-laptop:focus-visible .cm-screen > * { opacity: 1; }
 @media (hover: none) { .cm-screen > * { opacity: 1; } }
+
+/* the choices hang under the button that opened them */
+.cm-under { transition: transform 0.25s ease; }
+.cm-back { justify-self: center; margin: 6px auto 0; display: flex; }
+
+/* what the page opens on: the tables worth going to */
+.cm-short { max-width: 640px; margin: 26px auto 0; }
+.cm-short h3 { margin: 0 0 8px; font-size: 0.95rem; }
+.cm-short ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.atp .cm-short button { display: flex; width: 100%; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--bd); border-radius: 14px; background: var(--s1); color: var(--tx); text-align: left; }
+.atp .cm-short button:hover { background: var(--s2); }
+.cm-short s { display: grid; flex: none; place-items: center; min-width: 44px; height: 32px; padding: 0 8px; border-radius: 9px; background: var(--s3); color: #fff; font-size: 0.75rem; font-weight: 800; text-decoration: none; }
+.cm-short span { display: grid; flex: 1; min-width: 0; }
+.cm-short small { overflow: hidden; color: var(--mu); text-overflow: ellipsis; white-space: nowrap; }
+.cm-short em { display: grid; flex: none; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; background: #f59e0b; color: #1a1a1a; font-size: 0.75rem; font-style: normal; font-weight: 800; }
+.cm-short .i { flex: none; width: 16px; height: 16px; color: var(--mu); }

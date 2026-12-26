@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PHASES, groupChapters } from '../../guide/guideLogic';
 import { groupColor } from '../../../lib/groups';
+import Under from './Under';
 
 const ROMAN = ['I', 'II', 'III'];
 const waiting = (students) => students.filter(s => s.status === 'submitted').length;
@@ -25,6 +26,7 @@ export default function HomeworkPicker({ homework, book, value, group, onPick })
   const phases = groupChapters(book);
   const [phase, setPhase] = useState('');
   const [open, setOpen] = useState('');
+  const [anchor, setAnchor] = useState(null); // the phase button the chapters hang under
   const setsOf = (key) => homework.filter(h => String(h.chapter) === key); // newest first, as the server sends them
   const chapters = phases.find(p => p.title === phase)?.items.map(x => x.ch) || [];
 
@@ -33,13 +35,14 @@ export default function HomeworkPicker({ homework, book, value, group, onPick })
       <div className="cm-phases" role="group" aria-label="Phase">
         {PHASES.map((p, i) => (
           <button type="button" key={p.title} title={p.title} aria-expanded={phase === p.title}
-            aria-pressed={!!chosen && !!phases.find(g => g.title === p.title)?.items.some(x => x.ch.key === String(chosen.chapter))} onClick={() => { setPhase(x => (x === p.title ? '' : p.title)); setOpen(''); }}>
+            aria-pressed={!!chosen && !!phases.find(g => g.title === p.title)?.items.some(x => x.ch.key === String(chosen.chapter))} onClick={(e) => { setAnchor(e.currentTarget); setPhase(x => (x === p.title ? '' : p.title)); setOpen(''); }}>
             Phase {ROMAN[i]}<Count n={homework.filter(h => phases.find(g => g.title === p.title)?.items.some(x => x.ch.key === String(h.chapter))).reduce((n, h) => n + waiting(h.students), 0)} />
           </button>
         ))}
       </div>
       {phase && (
-        <div className="cm-branch" key={phase} role="group" aria-label="Chapter">
+        <Under key={phase} at={anchor}>
+        <div className="cm-branch" role="group" aria-label="Chapter">
           {chapters.map((c, i) => {
             const list = setsOf(c.key);
             return (
@@ -63,6 +66,7 @@ export default function HomeworkPicker({ homework, book, value, group, onPick })
             );
           })}
         </div>
+        </Under>
       )}
     </div>
   );
