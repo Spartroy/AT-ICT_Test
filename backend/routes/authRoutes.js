@@ -1,7 +1,6 @@
 const express = require('express');
 const { body } = require('express-validator');
 const {
-  register,
   login,
   getMe,
   updateProfile,
@@ -15,14 +14,6 @@ const { protect } = require('../middleware/auth');
 const router = express.Router();
 
 // Validation rules
-const registerValidation = [
-  body('firstName').trim().isLength({ min: 2 }).withMessage('First name must be at least 2 characters'),
-  body('lastName').trim().isLength({ min: 2 }).withMessage('Last name must be at least 2 characters'),
-  body('email').isEmail().normalizeEmail().withMessage('Please enter a valid email'),
-  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
-  body('role').isIn(['teacher', 'student', 'parent']).withMessage('Invalid role')
-];
-
 const loginValidation = [
   body('email').isEmail().normalizeEmail().withMessage('Please enter a valid email'),
   body('password').notEmpty().withMessage('Password is required')
@@ -33,8 +24,8 @@ const changePasswordValidation = [
   body('newPassword').isLength({ min: 6 }).withMessage('New password must be at least 6 characters')
 ];
 
-// Public routes
-router.post('/register', registerValidation, register);
+// Public routes. There is no open sign-up: students apply through /api/registration, and staff and parent accounts
+// are created by the teacher.
 router.post('/login', loginValidation, login);
 router.post('/forgot-password', [
   body('email').isEmail().normalizeEmail().withMessage('Please enter a valid email')

@@ -39,7 +39,7 @@
 - The terms checkbox is client-only; no consent timestamp is stored.
 - `ScheduleManager` / the schedule controller still hard-code `9H` / `9J` groups (not mounted; step D).
 - Client password rule is 8+ characters; the server still accepts 6+.
-- **Security:** `POST /api/auth/register` is public and creates auto-approved teacher accounts.
+- **Security:** the public `POST /api/auth/register`, which created auto-approved teacher accounts, has been removed.
   Tracked as a separate task; not changed here.
 
 ## Portals, website and cleanup (steps C–E)

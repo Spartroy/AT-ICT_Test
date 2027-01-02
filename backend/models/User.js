@@ -1148,31 +1148,6 @@ userSchema.methods.getRoleData = function() {
   }
 };
 
-/**
- * Update role-specific data and save
- * @param {Object} data - New role-specific data to merge
- * @returns {Promise} Save operation result
- */
-userSchema.methods.updateRoleData = function(data) {
-  if (!this.role) {
-    throw new Error('User role is not defined');
-  }
-  switch(this.role) {
-    case 'student':
-      this.studentInfo = { ...this.studentInfo, ...data };
-      break;
-    case 'teacher':
-      this.teacherInfo = { ...this.teacherInfo, ...data };
-      break;
-    case 'parent':
-      this.parentInfo = { ...this.parentInfo, ...data };
-      break;
-    default:
-      throw new Error(`Invalid role: ${this.role}`);
-  }
-  return this.save();
-};
-
 // ===================================================================
 // STATIC METHODS
 // ===================================================================

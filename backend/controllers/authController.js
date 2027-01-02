@@ -91,176 +91,6 @@ const getDeviceName = (userAgent) => {
 // ===================================================================
 
 /**
- * Register New User
- * @desc    Create new user account with role-based data
- * @route   POST /api/auth/register
- * @access  Public
- * @param   {Object} req - Express request object
- * @param   {Object} res - Express response object
- */
-const register = async (req, res) => {
-  try {
-    // Check for validation errors
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).json({
-        status: 'error',
-        message: 'Validation failed',
-        errors: errors.array()
-      });
-    }
-
-    const {
-      firstName,
-      lastName,
-      email,
-      password,
-      role,
-      contactNumber,
-      alternativeNumber,
-      address,
-      // Student-specific fields
-      year,
-      session,
-      nationality,
-      school,
-      isRetaker,
-      parentContactNumber,
-      techKnowledge,
-      otherSubjects,
-      // Teacher-specific fields
-      qualification,
-      experience,
-      // Parent-specific fields
-      emergencyContact
-    } = req.body;
-
-    // Validate required fields
-    if (!firstName || !lastName || !email || !password || !role) {
-      logAuthEvent('registration_fail', email, req.ip, 'Missing required fields');
-      return res.status(400).json({
-        status: 'error',
-        message: 'Please provide all required fields'
-      });
-    }
-
-    // Check if user already exists
-    const existingUser = await User.findOne({ email: email.toLowerCase() });
-    if (existingUser) {
-      logAuthEvent('registration_fail', email, req.ip, 'Email already exists');
-      return res.status(400).json({
-        status: 'error',
-        message: 'User with this email already exists'
-      });
-    }
-
-    // Create base user object
-    const userData = {
-      firstName: firstName.trim(),
-      lastName: lastName.trim(),
-      email: email.toLowerCase().trim(),
-      password,
-      role,
-      contactNumber: contactNumber?.trim(),
-      alternativeNumber: alternativeNumber?.trim(),
-      address
-    };
-
-    // Add role-specific data based on user type
-    switch (role) {
-      case 'student':
-        userData.studentInfo = {
-          year,
-          session,
-          nationality: nationality?.trim(),
-          school: school?.trim(),
-          isRetaker: Boolean(isRetaker),
-          parentContactNumber: parentContactNumber?.trim(),
-          techKnowledge,
-          otherSubjects: otherSubjects?.trim(),
-          enrolledDate: new Date()
-        };
-        userData.registrationStatus = 'pending'; // Students need approval
-        break;
-
-      case 'teacher':
-        userData.teacherInfo = {
-          qualification: qualification?.trim(),
-          experience: parseInt(experience) || 0,
-          joinDate: new Date()
-        };
-        userData.registrationStatus = 'approved'; // Teachers auto-approved
-        break;
-
-      case 'parent':
-        userData.parentInfo = {
-          emergencyContact,
-          children: []
-        };
-        userData.registrationStatus = 'approved'; // Parents auto-approved
-        break;
-
-      default:
-        logAuthEvent('registration_fail', email, req.ip, 'Invalid role');
-        return res.status(400).json({
-          status: 'error',
-          message: 'Invalid role specified. Must be student, teacher, or parent.'
-        });
-    }
-
-    // Create user in database
-    const user = await User.create(userData);
-
-    // Generate JWT token
-    const token = user.getSignedJwtToken();
-
-    // Log successful registration
-    logAuthEvent('registration_success', email, req.ip, `Role: ${role}`);
-
-    // Send response
-    const response = {
-      status: 'success',
-      message: role === 'student' 
-        ? 'Registration successful! Awaiting approval from admin.' 
-        : 'Registration successful!',
-      data: {
-        user: createUserResponse(user),
-        token
-      }
-    };
-
-    res.status(201).json(response);
-
-  } catch (error) {
-    logAuthEvent('registration_error', req.body.email || 'unknown', req.ip, error.message);
-    
-    // Handle specific database errors
-    if (error.name === 'ValidationError') {
-      const messages = Object.values(error.errors).map(err => err.message);
-      return res.status(400).json({
-        status: 'error',
-        message: 'Validation Error',
-        errors: messages
-      });
-    }
-
-    if (error.code === 11000) {
-      const field = Object.keys(error.keyValue)[0];
-      return res.status(400).json({
-        status: 'error',
-        message: `${field} already exists`
-      });
-    }
-
-    console.error('Registration error:', error);
-    res.status(500).json({
-      status: 'error',
-      message: 'Server error during registration'
-    });
-  }
-};
-
-/**
  * User Login
  * @desc    Authenticate user and return JWT token
  * @route   POST /api/auth/login
@@ -459,8 +289,7 @@ const updateProfile = async (req, res) => {
       lastName,
       contactNumber,
       alternativeNumber,
-      address,
-      roleSpecificData
+      address
     } = req.body;
 
     // Update basic fields if provided
@@ -470,12 +299,8 @@ const updateProfile = async (req, res) => {
     if (alternativeNumber) user.alternativeNumber = alternativeNumber.trim();
     if (address) user.address = { ...user.address, ...address };
 
-    // Update role-specific data
-    if (roleSpecificData) {
-      await user.updateRoleData(roleSpecificData);
-    } else {
-      await user.save();
-    }
+    // Role data (points, group, session, a parent's children) is never editable here: only teacher routes change it
+    await user.save();
 
     logAuthEvent('profile_update', user.email, req.ip, 'Profile updated');
 
@@ -741,7 +566,6 @@ const getDashboardUrl = async (req, res) => {
 // ===================================================================
 
 module.exports = {
-  register,
   login,
   getMe,
   updateProfile,
