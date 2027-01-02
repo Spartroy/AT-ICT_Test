@@ -8,6 +8,7 @@ const Message = require('../models/Message');
 const User = require('../models/User');
 const crypto = require('crypto');
 const DeviceSession = require('../models/DeviceSession');
+const { can } = require('../config/assistantAccess');
 const { freeParentEmail } = require('../utils/parentAccount');
 const { archiveStudent } = require('../services/deletedStudents');
 const { normalizePhone, isUsablePhone, escapeRegex, toInternational } = require('../utils/phone');
@@ -325,21 +326,31 @@ const getStudentDetails = async (req, res) => {
       }).length
     };
 
+    // An assistant only sees this student's private chat and graded work if the teacher
+    // granted them the matching tab. A full teacher (no req.assistant) always sees everything.
+    const acting = req.assistant;
+    const actingPerms = acting && acting.assistantInfo && acting.assistantInfo.permissions;
+    const maySee = (area) => !acting || can(actingPerms, area, 'view');
+    const showChat = maySee('chat');
+    const showSubmissions = maySee('submissions');
+
     // Get recent messages (if Message model supports it)
     let recentMessages = [];
-    try {
-      recentMessages = await Message.find({
-        $or: [
-          { sender: student._id },
-          { recipient: student._id }
-        ]
-      })
-        .populate('sender', 'firstName lastName')
-        .populate('recipient', 'firstName lastName')
-        .sort({ createdAt: -1 })
-        .limit(10);
-    } catch (messageError) {
-      console.log('Message retrieval not implemented:', messageError.message);
+    if (showChat) {
+      try {
+        recentMessages = await Message.find({
+          $or: [
+            { sender: student._id },
+            { recipient: student._id }
+          ]
+        })
+          .populate('sender', 'firstName lastName')
+          .populate('recipient', 'firstName lastName')
+          .sort({ createdAt: -1 })
+          .limit(10);
+      } catch (messageError) {
+        console.log('Message retrieval not implemented:', messageError.message);
+      }
     }
 
     // Get parent information
@@ -423,14 +434,32 @@ const getStudentDetails = async (req, res) => {
       address: student.address
     };
 
+    // For an assistant, each assignment/quiz otherwise carries the whole class's submissions and
+    // feedback in assignedTo. Keep only this student's entry, and drop the submission/feedback
+    // bodies unless they hold the Work (submissions) tab.
+    const forAssistant = (list) => {
+      if (!acting) return list;
+      const mine = (doc) => {
+        const o = doc.toObject ? doc.toObject() : doc;
+        const entries = (o.assignedTo || []).filter(at =>
+          String(at.student || '') === String(student._id) || String(at.user || '') === String(student._id)
+        );
+        o.assignedTo = showSubmissions
+          ? entries
+          : entries.map(({ submission, feedback, ...rest }) => rest);
+        return o;
+      };
+      return list.map(mine);
+    };
+
     res.status(200).json({
       status: 'success',
       data: {
         student: studentDetails,
         parentInfo,
         attendanceSummary,
-        assignments,
-        quizzes,
+        assignments: forAssistant(assignments),
+        quizzes: forAssistant(quizzes),
         stats: {
           assignments: assignmentStats,
           quizzes: quizStats

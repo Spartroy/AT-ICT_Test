@@ -7,6 +7,7 @@
 
 const { nextLoginCount } = require('../utils/loginCount');
 const User = require('../models/User');
+const DeviceSession = require('../models/DeviceSession');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { validationResult } = require('express-validator');
@@ -374,6 +375,13 @@ const changePassword = async (req, res) => {
     // Update password (will be hashed by pre-save middleware)
     user.password = newPassword;
     await user.save();
+
+    // End every other device's session so a stolen or shared token cannot outlive the change.
+    // Keep the current session active so the user stays signed in where they just changed it.
+    await DeviceSession.updateMany(
+      { userId: user._id, isActive: true, ...(req.session ? { _id: { $ne: req.session._id } } : {}) },
+      { isActive: false }
+    ).catch(() => {});
 
     logAuthEvent('password_change_success', user.email, req.ip, 'Password changed');
 

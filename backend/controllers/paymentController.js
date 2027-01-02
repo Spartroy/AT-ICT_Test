@@ -2,6 +2,7 @@ const fs = require('fs');
 const Payment = require('../models/Payment');
 const User = require('../models/User');
 const Parent = require('../models/Parent');
+const DeviceSession = require('../models/DeviceSession');
 const crypto = require('crypto');
 const { notify, teacherIds } = require('../services/notifications');
 
@@ -224,6 +225,9 @@ const resetStudentPassword = async (req, res) => {
     const tempPassword = crypto.randomBytes(4).toString('hex'); // 8-char hex
     student.password = tempPassword;
     await student.save();
+
+    // A reset is how a teacher locks out a compromised account, so end all of the student's sessions.
+    await DeviceSession.deactivateAllSessions(student._id).catch(() => {});
 
     res.json({
       status: 'success',
